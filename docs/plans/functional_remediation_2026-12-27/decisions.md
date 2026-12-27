@@ -1,6 +1,6 @@
 # Decision Log — PLAN-CARPETS-FUNCTIONAL-REMEDIATION
 
-> القرارات DEC-001..007 والأسئلة Q-001..003 محسومة أو معتمدة هنا. تخطيط المسار اليدوي وترقيم الزيارات ضمن MVP؛ تكامل الخرائط مؤجل.
+> سجل القرار المحلي للمرحلة P0. القرارات DEC-001..007 والأسئلة Q-001..003 مسجلة بحالة القرار ومالكه وتاريخه وأثره. تخطيط المسار اليدوي وترقيم الزيارات ضمن MVP؛ تكامل الخرائط وGPS خارج النطاق الحالي.
 
 تُستخدم مراجع `decisions.md#DEC-###` و`decisions.md#Q-###` في manifest كمرجع محلي دائم لسجل القرار. لا يبدأ تنفيذ ميزة نطاقها مفتوح قبل تسجيل إجابة Product Owner وتحديث التتبع والبوابات.
 
@@ -16,3 +16,11 @@
 | Q-001 | RESOLVED | Product Owner | 2026-12-27 | كلمة المرور: **إعداد عند أول تشغيل + إجراء reset موثق** (يوثق في runbook/README ضمن P6-02). | REQ-001, P1-01/P1-02. |
 | Q-002 | RESOLVED | Tech Lead | 2026-12-27 | الحزم: **السماح بـ `file_picker` و`share_plus`**. | REQ-016, P1-03/P1-04. |
 | Q-003 | RESOLVED | Product Owner | 2026-12-27 | يشمل MVP ترتيب المساجد/الزيارات يدويًا وترقيمها تلقائيًا؛ لا يشمل تكامل الخرائط أو GPS. | REQ-024, DEC-007, P3-09. |
+
+## P0 scope and traceability review
+
+| Requirement | Scope/status | Approved MVP boundary | Implementation/verification milestone |
+| --- | --- | --- | --- |
+| REQ-024 | `IN_SCOPE` / `CAPTURED` in the canonical manifest | Manual ordering and automatic visit numbering are included; maps/GPS are excluded. | `P3-09` / `WAVE-007`; regression verification in `P5-02` |
+
+Product approval is represented by the Product Owner decision records above, including the dated `APPROVED` entry for DEC-007 and `RESOLVED` entry for Q-003. This record does not claim that map/GPS work has been implemented.

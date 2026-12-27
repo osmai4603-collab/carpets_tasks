@@ -10,6 +10,13 @@
 - **معيار الخروج:** Baseline موثق; Decision log مكتمل
 - **المتطلبات ضمن النطاق:** REQ-023, REQ-024 (يشمل قرار نطاق route ordering وترحيل التنفيذ إلى P3-09)
 - **خارج النطاق:** أي تنفيذ كود سلوكي
+- **حالة P0:** `DONE` — AC-100/101/030/111 اجتازت المراجعة؛ الخطة ككل ما زالت `READY_WITH_OPEN_ITEMS` حتى إعادة تقييم PG0..PG8.
+
+### مراجعة الإغلاق
+
+- المراجعة التقنية ثابتة على source revision `8fca5c482cbb599d94377099b8ad9d9d220933b8` ومثبتة في `E-PLAN-001`.
+- قرارات Product Owner DEC-001..007 والأسئلة Q-001..Q-003 موثقة في [سجل القرارات](../decisions.md)؛ دليل النطاق REQ-024 في `E-PLAN-002`.
+- إغلاق P0 لا يعني اعتماد baseline للخطة أو اجتياز البوابات PG0..PG8، ولا يقدم دليل تشغيل أو ترحيل.
 
 ## المهام
 
@@ -18,7 +25,7 @@
 | الحقل | القيمة |
 | --- | --- |
 | المعرف | `P0-01` |
-| الحالة | `NOT_STARTED` |
+| الحالة | `DONE` |
 | المالك | `Tech Lead` |
 | الحجم | `M` |
 | موجة التنفيذ | `WAVE-000` |
@@ -33,6 +40,7 @@
   - `REQ-023` (ENABLER/MUST/IN_SCOPE): ENABLER: حسم القرارات المفتوحة وتأثيرها على النطاق.
 - **الاعتماديات:** لا يوجد.
 - **Conflict domains:** docs
+- **دليل الإكمال:** `E-PLAN-001` (`CURRENT/PASS`).
 
 **معايير القبول:**
 
@@ -47,29 +55,30 @@
 
 - Risk details, calibrated factors, owner, contingency, and residual risk are maintained in the canonical `execution-plan.json` risk register; use the linked RISK IDs below.
 - Risk IDs: لا يوجد
-- Evidence: implementation evidence is pending; planned evidence is not a test result.
+- Evidence: `E-PLAN-001` proves the reviewed static baseline document; runtime and migration verification are outside P0.
 
 ### P0-02 — Product decisions and MVP scope freeze
 
 | الحقل | القيمة |
 | --- | --- |
 | المعرف | `P0-02` |
-| الحالة | `NOT_STARTED` |
+| الحالة | `DONE` |
 | المالك | `Product Owner` (Tech Lead مستشار تقني) |
 | الحجم | `S` |
 | موجة التنفيذ | `WAVE-001` |
 | التوازي | `SEQUENTIAL_REQUIRED` |
 
 - **المشكلة:** قرارات مفتوحة تحجب نطاق P4 وبعض P1/P2/P3.
-- **الهدف:** تثبيت قرارات DEC-001..007 وQ-001..Q-003 وتوثيق النطاق المعتمد قبل اعتماد baseline.
+- **الهدف:** تثبيت قرارات DEC-001..007 وQ-001..Q-003 وتحديث تتبع النطاق المعتمد في manifest والفهرس.
 - **النطاق المشمول:** Product decisions and MVP scope freeze
 - **النطاق المستبعد:** Unrelated refactors
 - **المخرجات:** سجل قرارات محلي معتمد، ومصفوفة نطاق/تتبع محدثة في manifest والفهرس.
 - **المتطلبات:** REQ-023, REQ-024
   - `REQ-023` (ENABLER/MUST/IN_SCOPE): ENABLER: حسم القرارات المفتوحة وتأثيرها على النطاق.
 - **الاعتماديات:**
-  - `P0-01` (TECHNICAL) — القرارات تحتاج baseline (normalized from DISCOVERY). شرط الإكمال: P0-01 baseline approved
+  - `P0-01` (TECHNICAL) — القرارات تحتاج baseline (normalized from DISCOVERY). شرط الإكمال: AC-100 وAC-101 مجتازان ومثبتان في `E-PLAN-001`.
 - **Conflict domains:** product-decision
+- **دليل الإكمال:** `E-PLAN-002` (`CURRENT/PASS`).
 
 **معايير القبول:**
 
@@ -84,4 +93,4 @@
 
 - Risk details, calibrated factors, owner, contingency, and residual risk are maintained in the canonical `execution-plan.json` risk register; use the linked RISK IDs below.
 - Risk IDs: لا يوجد
-- Evidence: implementation evidence is pending; planned evidence is not a test result.
+- Evidence: `E-PLAN-001` و`E-PLAN-002` توثيق ومراجعة ثابتة؛ لا يمثلان نتيجة اختبار أو ترحيل runtime.

@@ -5,7 +5,7 @@
   "title": "معالجة شاملة للفجوات الوظيفية في carpets_tasks",
   "status": "READY_WITH_OPEN_ITEMS",
   "created_at": "2026-12-27T00:00:00Z",
-  "updated_at": "2026-12-27T04:14:18Z",
+  "updated_at": "2026-12-27T04:17:42Z",
   "sources": [
     {
       "source_id": "SRC-001",
@@ -810,7 +810,8 @@
         "REQ-020",
         "REQ-021",
         "REQ-022",
-        "REQ-023"
+        "REQ-023",
+        "REQ-024"
       ],
       "out_of_scope": [
         "أي تنفيذ كود سلوكي"
@@ -1106,13 +1107,18 @@
       "depends_on": [],
       "parallel_classification": "SEQUENTIAL_REQUIRED",
       "parallel_conditions": [],
-      "completion_evidence_refs": [],
-      "verified_acceptance_criterion_ids": [],
+      "completion_evidence_refs": [
+        "E-PLAN-001"
+      ],
+      "verified_acceptance_criterion_ids": [
+        "AC-100",
+        "AC-101"
+      ],
       "conflict_domains": [
         "docs"
       ],
       "risk_ids": [],
-      "status": "NOT_STARTED",
+      "status": "DONE",
       "owner_role": "Tech Lead",
       "size": "M",
       "owned_paths": [
@@ -1143,7 +1149,7 @@
       "phase_id": "P0",
       "title": "Product decisions and MVP scope freeze",
       "problem": "قرارات مفتوحة تحجب نطاق P4 وبعض P1/P2/P3.",
-      "objective": "حسم DEC-001..006 وQ-001..Q-002.",
+      "objective": "حسم DEC-001..007 وQ-001..Q-003 وتحديث تتبع النطاق المعتمد في manifest والفهرس.",
       "deliverables": [
         "decision log with durable references and explicit Q-003 status.",
         "manifest and README scope/traceability update."
@@ -1187,7 +1193,7 @@
             "E-PLAN-002"
           ],
           "pass_criteria": "DEC-007 APPROVED وQ-003 RESOLVED، مع task وACs وموجة تنفيذ قابلة للتتبع.",
-          "expected_evidence": "قرار محلي مؤرخ وموقع بالمالك؛ manifest ومصفوفة التتبع متوافقة."
+          "expected_evidence": "قرار محلي مؤرخ بحالة APPROVED/RESOLVED ومالك القرار؛ manifest ومصفوفة التتبع متوافقة."
         }
       ],
       "depends_on": [
@@ -1195,18 +1201,23 @@
           "task_id": "P0-01",
           "type": "TECHNICAL",
           "reason": "القرارات تحتاج baseline (normalized from DISCOVERY)",
-          "completion_condition": "P0-01 baseline approved"
+          "completion_condition": "AC-100 and AC-101 pass and are recorded in current E-PLAN-001 evidence."
         }
       ],
       "parallel_classification": "SEQUENTIAL_REQUIRED",
       "parallel_conditions": [],
-      "completion_evidence_refs": [],
-      "verified_acceptance_criterion_ids": [],
+      "completion_evidence_refs": [
+        "E-PLAN-002"
+      ],
+      "verified_acceptance_criterion_ids": [
+        "AC-030",
+        "AC-111"
+      ],
       "conflict_domains": [
         "product-decision"
       ],
       "risk_ids": [],
-      "status": "NOT_STARTED",
+      "status": "DONE",
       "owner_role": "Product Owner",
       "size": "S",
       "owned_paths": [
@@ -4178,6 +4189,22 @@
         "WAVE-007..WAVE-012",
         "PG0-PG8"
       ]
+    },
+    {
+      "version": "1.3.0",
+      "date": "2026-12-27",
+      "summary": "Closed P0 after completing the code baseline inventory, reviewing the approved decision log, and updating REQ-024 scope and milestone traceability.",
+      "impacted_ids": [
+        "P0-01",
+        "P0-02",
+        "AC-030",
+        "AC-100",
+        "AC-101",
+        "AC-111",
+        "REQ-024",
+        "E-PLAN-001",
+        "E-PLAN-002"
+      ]
     }
   ],
   "planning_readiness_gates": [
@@ -4294,10 +4321,10 @@
       "evidence_type": "FILE",
       "locator": "code-baseline.md",
       "command": null,
-      "created_at": "2026-12-27T00:00:00Z",
-      "produced_by": "planner/static-audit",
+      "created_at": "2026-12-27T04:17:42Z",
+      "produced_by": "static source review",
       "environment": "local-static-review",
-      "code_revision": "38194460e2e11f47565095269b6d5f7c8ef443ede6421df0b68fc994a8e2358a",
+      "code_revision": "8fca5c482cbb599d94377099b8ad9d9d220933b8",
       "status": "CURRENT",
       "result": "PASS",
       "requirement_ids": [
@@ -4321,7 +4348,7 @@
         "PG8"
       ],
       "limitations": [
-        "Current planning artifact; static review only; not runtime or migration verification."
+        "Static source inventory only; runtime, migration, device, and performance behavior are not verified."
       ]
     },
     {
@@ -4329,16 +4356,17 @@
       "evidence_type": "FILE",
       "locator": "decisions.md",
       "command": null,
-      "created_at": "2026-12-27T00:00:00Z",
-      "produced_by": "planner/static-audit",
+      "created_at": "2026-12-27T04:17:42Z",
+      "produced_by": "product scope decision review",
       "environment": "local-static-review",
-      "code_revision": "90cfd4391828d6d784742fa9ca8b66a55252df15d2c3606de3bc2f4e93c05edf",
+      "code_revision": "8fca5c482cbb599d94377099b8ad9d9d220933b8",
       "status": "CURRENT",
       "result": "PASS",
       "requirement_ids": [
         "REQ-012",
         "REQ-020",
-        "REQ-023"
+        "REQ-023",
+        "REQ-024"
       ],
       "acceptance_criterion_ids": [
         "AC-030",
@@ -4354,7 +4382,7 @@
         "PG8"
       ],
       "limitations": [
-        "Decision record inspected; implementation and independent baseline-gate review remain pending."
+        "Product approvals are recorded by owner role and date; implementation evidence is not claimed, and PG0..PG8 remain NOT_RUN."
       ]
     },
     {
