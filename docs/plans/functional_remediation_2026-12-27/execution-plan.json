@@ -1,0 +1,5062 @@
+{
+  "schema_version": "1.1.0",
+  "plan_id": "PLAN-CARPETS-FUNCTIONAL-REMEDIATION",
+  "plan_version": "1.3.0",
+  "title": "معالجة شاملة للفجوات الوظيفية في carpets_tasks",
+  "status": "READY_WITH_OPEN_ITEMS",
+  "created_at": "2026-12-27T00:00:00Z",
+  "updated_at": "2026-12-27T04:14:18Z",
+  "sources": [
+    {
+      "source_id": "SRC-001",
+      "type": "OTHER",
+      "reference": "docs/functional_audit_2026-12-27/functional_audit_report.md",
+      "version_or_date": "2026-12-27",
+      "authority": "Derived functional audit",
+      "review_status": "REVIEWED",
+      "reviewed_locations": [
+        "sections 1-18",
+        "FND/FR/SCN/EV/DEC"
+      ],
+      "limitations": [
+        "Static desk review only"
+      ]
+    },
+    {
+      "source_id": "SRC-002",
+      "type": "SPECIFICATION",
+      "reference": "docs/features.md",
+      "version_or_date": null,
+      "authority": "Declared product scope",
+      "review_status": "REVIEWED",
+      "reviewed_locations": [
+        "features 00-13",
+        "screens/plans context"
+      ],
+      "limitations": [
+        "Conflicts on currency, status, and language are recorded in decisions.md; feature 08 route ordering is approved for MVP, map/GPS integration is excluded."
+      ]
+    },
+    {
+      "source_id": "SRC-003",
+      "type": "CODE",
+      "reference": "lib/main.dart, lib/app.dart, lib/init_dependencies.dart",
+      "version_or_date": null,
+      "authority": "Implementation",
+      "review_status": "REVIEWED",
+      "reviewed_locations": [
+        "bootstrap",
+        "MaterialApp",
+        "DI"
+      ],
+      "limitations": [
+        "Not executed"
+      ]
+    },
+    {
+      "source_id": "SRC-004",
+      "type": "CODE",
+      "reference": "lib/core/database/sqlite_service.dart, lib/core/tables/*, lib/core/enums/*",
+      "version_or_date": null,
+      "authority": "Data model implementation",
+      "review_status": "REVIEWED",
+      "reviewed_locations": [
+        "tables",
+        "constraints",
+        "enums",
+        "version=13"
+      ],
+      "limitations": [
+        "Migrations not runtime-tested"
+      ]
+    },
+    {
+      "source_id": "SRC-005",
+      "type": "CODE",
+      "reference": "lib/features/*/presentation/pages/* and cubits",
+      "version_or_date": null,
+      "authority": "UI behavior",
+      "review_status": "REVIEWED",
+      "reviewed_locations": [
+        "dashboard",
+        "missions",
+        "mosques",
+        "resources",
+        "task details",
+        "purchases",
+        "media",
+        "settings",
+        "notifications"
+      ],
+      "limitations": [
+        "Static code review sample; not run",
+        "Static code review (not full line-by-line for every file)."
+      ]
+    },
+    {
+      "source_id": "SRC-006",
+      "type": "CODE",
+      "reference": "lib/features/*/domain/*, lib/features/*/data/*",
+      "version_or_date": null,
+      "authority": "Contracts/data access",
+      "review_status": "REVIEWED",
+      "reviewed_locations": [
+        "usecases",
+        "repositories",
+        "datasources"
+      ],
+      "limitations": [
+        "Not all files read line-by-line",
+        "Static code review (not full line-by-line for every file)."
+      ]
+    },
+    {
+      "source_id": "SRC-007",
+      "type": "TEST",
+      "reference": "test/features/campaigns/presentation/pages/missions_page_test.dart, test/features/control/presentation/cubit/dashboard_cubit_test.dart",
+      "version_or_date": null,
+      "authority": "Existing tests",
+      "review_status": "REVIEWED",
+      "reviewed_locations": [
+        "2 test files discovered"
+      ],
+      "limitations": [
+        "Not executed; minimal coverage"
+      ]
+    },
+    {
+      "source_id": "SRC-008",
+      "type": "OTHER",
+      "reference": "pubspec.yaml",
+      "version_or_date": null,
+      "authority": "Dependencies/config",
+      "review_status": "REVIEWED",
+      "reviewed_locations": [
+        "dependencies",
+        "flutter config"
+      ],
+      "limitations": [
+        "Dependency presence not proof of integration"
+      ]
+    }
+  ],
+  "requirements": [
+    {
+      "requirement_id": "REQ-001",
+      "parent_requirement_id": null,
+      "original_text": "ميزة 00 كلمة مرور/قفل",
+      "source_locator": "audit/features/code",
+      "statement": "توفير حماية دخول بكلمة مرور/PIN مع إعداد وتغيير محلي.",
+      "type": "SECURITY",
+      "priority": "MUST",
+      "scope": "IN_SCOPE",
+      "status": "CAPTURED",
+      "source_ids": [
+        "SRC-001",
+        "SRC-002",
+        "SRC-003",
+        "SRC-005"
+      ],
+      "task_ids": [
+        "P1-01",
+        "P1-02",
+        "P5-01",
+        "P5-03"
+      ],
+      "acceptance_criterion_ids": [
+        "AC-001",
+        "AC-002",
+        "AC-003",
+        "AC-028",
+        "AC-110"
+      ],
+      "disposition_reason": null,
+      "approval_reference": null
+    },
+    {
+      "requirement_id": "REQ-002",
+      "parent_requirement_id": null,
+      "original_text": "ميزة 00 قفل تلقائي",
+      "source_locator": "audit/features/code",
+      "statement": "تطبيق قفل تلقائي بعد مدة خمول قابلة للضبط.",
+      "type": "FUNCTIONAL",
+      "priority": "MUST",
+      "scope": "IN_SCOPE",
+      "status": "CAPTURED",
+      "source_ids": [
+        "SRC-001",
+        "SRC-002",
+        "SRC-005"
+      ],
+      "task_ids": [
+        "P1-02",
+        "P2-03",
+        "P5-01",
+        "P5-03"
+      ],
+      "acceptance_criterion_ids": [
+        "AC-003",
+        "AC-024",
+        "AC-028",
+        "AC-110"
+      ],
+      "disposition_reason": null,
+      "approval_reference": null
+    },
+    {
+      "requirement_id": "REQ-003",
+      "parent_requirement_id": null,
+      "original_text": "FND-009/014",
+      "source_locator": "audit/features/code",
+      "statement": "عرض مؤشرات Dashboard من بيانات حقيقية بتعريفات حالة واضحة.",
+      "type": "FUNCTIONAL",
+      "priority": "MUST",
+      "scope": "IN_SCOPE",
+      "status": "CAPTURED",
+      "source_ids": [
+        "SRC-001",
+        "SRC-002",
+        "SRC-005"
+      ],
+      "task_ids": [
+        "P3-01",
+        "P5-02"
+      ],
+      "acceptance_criterion_ids": [
+        "AC-010",
+        "AC-011",
+        "AC-105"
+      ],
+      "disposition_reason": null,
+      "approval_reference": null
+    },
+    {
+      "requirement_id": "REQ-004",
+      "parent_requirement_id": null,
+      "original_text": "ميزة 13 + FND-002/006",
+      "source_locator": "audit/features/code",
+      "statement": "تمكين نسخ احتياطي واستعادة آمنة لقاعدة البيانات.",
+      "type": "DATA",
+      "priority": "MUST",
+      "scope": "IN_SCOPE",
+      "status": "CAPTURED",
+      "source_ids": [
+        "SRC-001",
+        "SRC-002",
+        "SRC-005"
+      ],
+      "task_ids": [
+        "P1-03",
+        "P1-04",
+        "P5-01"
+      ],
+      "acceptance_criterion_ids": [
+        "AC-004",
+        "AC-005",
+        "AC-006",
+        "AC-009",
+        "AC-028"
+      ],
+      "disposition_reason": null,
+      "approval_reference": null
+    },
+    {
+      "requirement_id": "REQ-005",
+      "parent_requirement_id": null,
+      "original_text": "FND-003",
+      "source_locator": "audit/features/code",
+      "statement": "حفظ/تعديل/حذف/عرض مشتريات المهمة باتساق مع schema.",
+      "type": "FUNCTIONAL",
+      "priority": "MUST",
+      "scope": "IN_SCOPE",
+      "status": "CAPTURED",
+      "source_ids": [
+        "SRC-001",
+        "SRC-002",
+        "SRC-004",
+        "SRC-005"
+      ],
+      "task_ids": [
+        "P2-01",
+        "P2-02",
+        "P5-02"
+      ],
+      "acceptance_criterion_ids": [
+        "AC-007",
+        "AC-008",
+        "AC-102",
+        "AC-105"
+      ],
+      "disposition_reason": null,
+      "approval_reference": null
+    },
+    {
+      "requirement_id": "REQ-006",
+      "parent_requirement_id": null,
+      "original_text": "FND-004",
+      "source_locator": "audit/features/code",
+      "statement": "تمكين CRUD وتغيير حالة الحملات من واجهة المستخدم.",
+      "type": "FUNCTIONAL",
+      "priority": "MUST",
+      "scope": "IN_SCOPE",
+      "status": "CAPTURED",
+      "source_ids": [
+        "SRC-001",
+        "SRC-002",
+        "SRC-006"
+      ],
+      "task_ids": [
+        "P3-02",
+        "P3-03",
+        "P5-02"
+      ],
+      "acceptance_criterion_ids": [
+        "AC-012",
+        "AC-013",
+        "AC-019",
+        "AC-105",
+        "AC-109"
+      ],
+      "disposition_reason": null,
+      "approval_reference": null
+    },
+    {
+      "requirement_id": "REQ-007",
+      "parent_requirement_id": null,
+      "original_text": "ميزة 04/02",
+      "source_locator": "audit/features/code",
+      "statement": "دعم حقول الحملة الأساسية (الاسم/الوصف/الميزانية/الحالة) ضمن MVP؛ ربط المتبرعين متطلب منفصل مؤجل في REQ-012.",
+      "type": "FUNCTIONAL",
+      "priority": "SHOULD",
+      "scope": "IN_SCOPE",
+      "status": "CAPTURED",
+      "source_ids": [
+        "SRC-001",
+        "SRC-002",
+        "SRC-006"
+      ],
+      "task_ids": [
+        "P3-02"
+      ],
+      "acceptance_criterion_ids": [
+        "AC-013"
+      ],
+      "disposition_reason": "حقول الحملة الأساسية داخل MVP؛ ربط المتبرعين مشمول في REQ-012 المؤجل وفق DEC-005.",
+      "approval_reference": "docs/plans/functional_remediation_2026-12-27/decisions.md#DEC-005"
+    },
+    {
+      "requirement_id": "REQ-008",
+      "parent_requirement_id": null,
+      "original_text": "ميزة 08",
+      "source_locator": "audit/features/code",
+      "statement": "تمكين CRUD للمساجد.",
+      "type": "FUNCTIONAL",
+      "priority": "MUST",
+      "scope": "IN_SCOPE",
+      "status": "CAPTURED",
+      "source_ids": [
+        "SRC-001",
+        "SRC-002",
+        "SRC-005"
+      ],
+      "task_ids": [
+        "P3-05",
+        "P5-02"
+      ],
+      "acceptance_criterion_ids": [
+        "AC-015",
+        "AC-105"
+      ],
+      "disposition_reason": null,
+      "approval_reference": null
+    },
+    {
+      "requirement_id": "REQ-009",
+      "parent_requirement_id": null,
+      "original_text": "ميزة 05/03",
+      "source_locator": "audit/features/code",
+      "statement": "تمكين CRUD للعمال والناقلين.",
+      "type": "FUNCTIONAL",
+      "priority": "MUST",
+      "scope": "IN_SCOPE",
+      "status": "CAPTURED",
+      "source_ids": [
+        "SRC-001",
+        "SRC-002",
+        "SRC-005"
+      ],
+      "task_ids": [
+        "P3-06",
+        "P5-02"
+      ],
+      "acceptance_criterion_ids": [
+        "AC-016",
+        "AC-105"
+      ],
+      "disposition_reason": null,
+      "approval_reference": null
+    },
+    {
+      "requirement_id": "REQ-010",
+      "parent_requirement_id": null,
+      "original_text": "FND-004/010",
+      "source_locator": "audit/features/code",
+      "statement": "تمكين إدارة تعيين العمال للمهمة (تعيين/إزالة/بيانات مساحة وأجر أساسية) ضمن MVP؛ معاملات السلف/الدفعات المالية مؤجلة.",
+      "type": "FUNCTIONAL",
+      "priority": "SHOULD",
+      "scope": "IN_SCOPE",
+      "status": "CAPTURED",
+      "source_ids": [
+        "SRC-001",
+        "SRC-002",
+        "SRC-005",
+        "SRC-006"
+      ],
+      "task_ids": [
+        "P3-07",
+        "P5-02"
+      ],
+      "acceptance_criterion_ids": [
+        "AC-017",
+        "AC-103",
+        "AC-105"
+      ],
+      "disposition_reason": "المعاملات المالية مؤجلة حسب DEC-005؛ التعيين الأساسي ضمن MVP.",
+      "approval_reference": "user-answer-2026-12-27"
+    },
+    {
+      "requirement_id": "REQ-011",
+      "parent_requirement_id": null,
+      "original_text": "ميزة 05/09",
+      "source_locator": "audit/features/code",
+      "statement": "دعم تحديث حالة مهمة المسجد والكميات المسلمة مع تحقق.",
+      "type": "FUNCTIONAL",
+      "priority": "MUST",
+      "scope": "IN_SCOPE",
+      "status": "CAPTURED",
+      "source_ids": [
+        "SRC-001",
+        "SRC-005"
+      ],
+      "task_ids": [
+        "P3-03",
+        "P3-08",
+        "P5-02"
+      ],
+      "acceptance_criterion_ids": [
+        "AC-019",
+        "AC-104",
+        "AC-105"
+      ],
+      "disposition_reason": null,
+      "approval_reference": null
+    },
+    {
+      "requirement_id": "REQ-012",
+      "parent_requirement_id": null,
+      "original_text": "FND-010",
+      "source_locator": "audit/features/code",
+      "statement": "توفير تدفقات مالية داعمة (تبرعات/تقدير تكلفة/معاملات) أو تأجيل MVP موثق.",
+      "type": "FUNCTIONAL",
+      "priority": "SHOULD",
+      "scope": "OUT_OF_SCOPE_APPROVED",
+      "status": "OUT_OF_SCOPE_APPROVED",
+      "source_ids": [
+        "SRC-001",
+        "SRC-002",
+        "SRC-006"
+      ],
+      "task_ids": [],
+      "acceptance_criterion_ids": [],
+      "disposition_reason": "التبرعات/تقدير التكاليف/المعاملات المالية مؤجلة ضمن MVP أساسي.",
+      "approval_reference": "docs/plans/functional_remediation_2026-12-27/decisions.md#DEC-005"
+    },
+    {
+      "requirement_id": "REQ-013",
+      "parent_requirement_id": null,
+      "original_text": "FND-008",
+      "source_locator": "audit/features/code",
+      "statement": "توفير توثيق وسائط فعلي من الكاميرا/المعرض ضمن MVP.",
+      "type": "FUNCTIONAL",
+      "priority": "SHOULD",
+      "scope": "OUT_OF_SCOPE_APPROVED",
+      "status": "OUT_OF_SCOPE_APPROVED",
+      "source_ids": [
+        "SRC-001",
+        "SRC-002",
+        "SRC-005",
+        "SRC-008"
+      ],
+      "task_ids": [],
+      "acceptance_criterion_ids": [],
+      "disposition_reason": "توثيق وسائط الكاميرا/المعرض/العلامة المائية مؤجل ضمن MVP أساسي.",
+      "approval_reference": "docs/plans/functional_remediation_2026-12-27/decisions.md#DEC-005"
+    },
+    {
+      "requirement_id": "REQ-014",
+      "parent_requirement_id": null,
+      "original_text": "FND-003",
+      "source_locator": "audit/features/code",
+      "statement": "توحيد عقد نوع مادة الشراء بين UI/domain/DB.",
+      "type": "DATA",
+      "priority": "MUST",
+      "scope": "IN_SCOPE",
+      "status": "CAPTURED",
+      "source_ids": [
+        "SRC-001",
+        "SRC-004",
+        "SRC-005"
+      ],
+      "task_ids": [
+        "P2-01"
+      ],
+      "acceptance_criterion_ids": [
+        "AC-007"
+      ],
+      "disposition_reason": null,
+      "approval_reference": null
+    },
+    {
+      "requirement_id": "REQ-015",
+      "parent_requirement_id": null,
+      "original_text": "C-003",
+      "source_locator": "audit/features/code",
+      "statement": "الحفاظ على سلامة قيود SQLite والترحيل الآمن.",
+      "type": "DATA",
+      "priority": "MUST",
+      "scope": "IN_SCOPE",
+      "status": "CAPTURED",
+      "source_ids": [
+        "SRC-001",
+        "SRC-004"
+      ],
+      "task_ids": [
+        "P1-04",
+        "P2-01",
+        "P3-08",
+        "P3-09",
+        "P5-02",
+        "P6-01"
+      ],
+      "acceptance_criterion_ids": [
+        "AC-006",
+        "AC-008",
+        "AC-009",
+        "AC-104",
+        "AC-105",
+        "AC-107",
+        "AC-112",
+        "AC-114"
+      ],
+      "disposition_reason": null,
+      "approval_reference": null
+    },
+    {
+      "requirement_id": "REQ-016",
+      "parent_requirement_id": null,
+      "original_text": "FND-006",
+      "source_locator": "audit/features/code",
+      "statement": "جعل النسخ الاحتياطي قابلاً للتصدير/المشاركة.",
+      "type": "FUNCTIONAL",
+      "priority": "MUST",
+      "scope": "IN_SCOPE",
+      "status": "CAPTURED",
+      "source_ids": [
+        "SRC-001",
+        "SRC-002",
+        "SRC-005"
+      ],
+      "task_ids": [
+        "P1-03",
+        "P5-01",
+        "P5-03"
+      ],
+      "acceptance_criterion_ids": [
+        "AC-005",
+        "AC-028",
+        "AC-106"
+      ],
+      "disposition_reason": null,
+      "approval_reference": null
+    },
+    {
+      "requirement_id": "REQ-017",
+      "parent_requirement_id": null,
+      "original_text": "FND-005/013",
+      "source_locator": "audit/features/code",
+      "statement": "تطبيق إعدادات الثيم/اللغة/العملة المدعومة فعليًا.",
+      "type": "FUNCTIONAL",
+      "priority": "SHOULD",
+      "scope": "IN_SCOPE",
+      "status": "CAPTURED",
+      "source_ids": [
+        "SRC-001",
+        "SRC-002",
+        "SRC-005"
+      ],
+      "task_ids": [
+        "P2-02",
+        "P2-03",
+        "P3-01",
+        "P5-01",
+        "P5-03"
+      ],
+      "acceptance_criterion_ids": [
+        "AC-023",
+        "AC-024",
+        "AC-108",
+        "AC-110"
+      ],
+      "disposition_reason": null,
+      "approval_reference": null
+    },
+    {
+      "requirement_id": "REQ-018",
+      "parent_requirement_id": null,
+      "original_text": "FND-005",
+      "source_locator": "audit/features/code",
+      "statement": "جعل إعدادات الإشعارات/القفل ذات أثر فعلي أو تقييدها بقرار.",
+      "type": "FUNCTIONAL",
+      "priority": "MUST",
+      "scope": "IN_SCOPE",
+      "status": "CAPTURED",
+      "source_ids": [
+        "SRC-001",
+        "SRC-005"
+      ],
+      "task_ids": [
+        "P1-02",
+        "P2-03"
+      ],
+      "acceptance_criterion_ids": [
+        "AC-003",
+        "AC-024"
+      ],
+      "disposition_reason": null,
+      "approval_reference": null
+    },
+    {
+      "requirement_id": "REQ-019",
+      "parent_requirement_id": null,
+      "original_text": "FND-007",
+      "source_locator": "audit/features/code",
+      "statement": "توليد إشعارات داخل التطبيق وفق قواعد MVP محددة.",
+      "type": "FUNCTIONAL",
+      "priority": "SHOULD",
+      "scope": "OUT_OF_SCOPE_APPROVED",
+      "status": "OUT_OF_SCOPE_APPROVED",
+      "source_ids": [
+        "SRC-001",
+        "SRC-002",
+        "SRC-005"
+      ],
+      "task_ids": [],
+      "acceptance_criterion_ids": [],
+      "disposition_reason": "توليد الإشعارات التلقائي مؤجل ضمن MVP أساسي (تبقى شاشة العرض الحالية كما هي).",
+      "approval_reference": "docs/plans/functional_remediation_2026-12-27/decisions.md#DEC-005"
+    },
+    {
+      "requirement_id": "REQ-020",
+      "parent_requirement_id": null,
+      "original_text": "FND-010",
+      "source_locator": "audit/features/code",
+      "statement": "تنفيذ تقارير/مشاركة MVP أو تأجيل رسمي موثق.",
+      "type": "FUNCTIONAL",
+      "priority": "COULD",
+      "scope": "OUT_OF_SCOPE_APPROVED",
+      "status": "OUT_OF_SCOPE_APPROVED",
+      "source_ids": [
+        "SRC-001",
+        "SRC-002",
+        "SRC-008"
+      ],
+      "task_ids": [],
+      "acceptance_criterion_ids": [],
+      "disposition_reason": "التقارير/PDF/Excel/مشاركة واتساب مؤجلة ضمن MVP أساسي.",
+      "approval_reference": "docs/plans/functional_remediation_2026-12-27/decisions.md#DEC-005"
+    },
+    {
+      "requirement_id": "REQ-021",
+      "parent_requirement_id": null,
+      "original_text": "FND-011",
+      "source_locator": "audit/features/code",
+      "statement": "ENABLER: إنشاء تحقق آلي وتشغيلي للسيناريوهات الحرجة.",
+      "type": "QUALITY",
+      "priority": "MUST",
+      "scope": "IN_SCOPE",
+      "status": "CAPTURED",
+      "source_ids": [
+        "SRC-001",
+        "SRC-007"
+      ],
+      "task_ids": [
+        "P5-01",
+        "P5-02",
+        "P5-03",
+        "P6-01"
+      ],
+      "acceptance_criterion_ids": [
+        "AC-027",
+        "AC-105",
+        "AC-106",
+        "AC-107",
+        "AC-110"
+      ],
+      "disposition_reason": null,
+      "approval_reference": null
+    },
+    {
+      "requirement_id": "REQ-022",
+      "parent_requirement_id": null,
+      "original_text": "FND-012",
+      "source_locator": "audit/features/code",
+      "statement": "ENABLER: تحديث توثيق التشغيل والتسليم.",
+      "type": "DOCUMENTATION",
+      "priority": "SHOULD",
+      "scope": "IN_SCOPE",
+      "status": "CAPTURED",
+      "source_ids": [
+        "SRC-001",
+        "SRC-003"
+      ],
+      "task_ids": [
+        "P6-02"
+      ],
+      "acceptance_criterion_ids": [
+        "AC-029"
+      ],
+      "disposition_reason": null,
+      "approval_reference": null
+    },
+    {
+      "requirement_id": "REQ-023",
+      "parent_requirement_id": null,
+      "original_text": "DEC-001..006",
+      "source_locator": "audit/features/code",
+      "statement": "ENABLER: حسم القرارات المفتوحة وتأثيرها على النطاق.",
+      "type": "ENABLER",
+      "priority": "MUST",
+      "scope": "IN_SCOPE",
+      "status": "CAPTURED",
+      "source_ids": [
+        "SRC-001"
+      ],
+      "task_ids": [
+        "P0-01",
+        "P0-02"
+      ],
+      "acceptance_criterion_ids": [
+        "AC-030",
+        "AC-100",
+        "AC-101"
+      ],
+      "disposition_reason": "قرارات المستخدم حُسمت (2026-12-27)؛ التحقق النهائي عبر وجود decisions.md ومراجعة الخطة.",
+      "approval_reference": null
+    },
+    {
+      "requirement_id": "REQ-024",
+      "parent_requirement_id": null,
+      "original_text": "ميزة 08: ترتيب يدوي للمساجد/الزيارات وترقيم المسار؛ تكامل الخرائط لاحق.",
+      "source_locator": "docs/features.md feature 08; docs/functional_audit_2026-12-27/functional_audit_report.md FR-036",
+      "statement": "تمكين ترتيب يدوي لمساجد/زيارات الحملة مع حفظ الترتيب وترقيم الزيارات تلقائيًا؛ تكامل الخرائط وGPS خارج النطاق الحالي.",
+      "type": "FUNCTIONAL",
+      "priority": "SHOULD",
+      "scope": "IN_SCOPE",
+      "status": "CAPTURED",
+      "source_ids": [
+        "SRC-001",
+        "SRC-002"
+      ],
+      "task_ids": [
+        "P0-02",
+        "P3-09",
+        "P5-02"
+      ],
+      "acceptance_criterion_ids": [
+        "AC-105",
+        "AC-111",
+        "AC-113",
+        "AC-114"
+      ],
+      "disposition_reason": "DEC-007 approved: manual ordering and numbering are included; map/GPS integration is deferred.",
+      "approval_reference": "docs/plans/functional_remediation_2026-12-27/decisions.md#DEC-007"
+    }
+  ],
+  "phases": [
+    {
+      "phase_id": "P0",
+      "title": "Code-Level Baseline & Product Decisions",
+      "objective": "تثبيت baseline الكود وقرارات MVP.",
+      "in_scope_requirement_ids": [
+        "REQ-001",
+        "REQ-002",
+        "REQ-003",
+        "REQ-004",
+        "REQ-005",
+        "REQ-006",
+        "REQ-007",
+        "REQ-008",
+        "REQ-009",
+        "REQ-010",
+        "REQ-011",
+        "REQ-012",
+        "REQ-013",
+        "REQ-014",
+        "REQ-015",
+        "REQ-016",
+        "REQ-017",
+        "REQ-018",
+        "REQ-019",
+        "REQ-020",
+        "REQ-021",
+        "REQ-022",
+        "REQ-023"
+      ],
+      "out_of_scope": [
+        "أي تنفيذ كود سلوكي"
+      ],
+      "entry_criteria": [
+        "تقرير التدقيق متاح"
+      ],
+      "exit_criteria": [
+        "Baseline موثق",
+        "Decision log مكتمل"
+      ],
+      "task_ids": [
+        "P0-01",
+        "P0-02"
+      ],
+      "approval_gate": "Product+Tech review",
+      "requirement_ids": [
+        "REQ-023",
+        "REQ-024"
+      ]
+    },
+    {
+      "phase_id": "P1",
+      "title": "Data Safety & Access Control",
+      "objective": "معالجة مخاطر P0 الخاصة بالدخول والنسخ الاحتياطي.",
+      "in_scope_requirement_ids": [
+        "REQ-001",
+        "REQ-002",
+        "REQ-004",
+        "REQ-015",
+        "REQ-016",
+        "REQ-018"
+      ],
+      "out_of_scope": [
+        "Cloud backup"
+      ],
+      "entry_criteria": [
+        "P0-02 decisions for Q-001/DEC-006"
+      ],
+      "exit_criteria": [
+        "AC-001..AC-006 pass"
+      ],
+      "task_ids": [
+        "P1-01",
+        "P1-02",
+        "P1-03",
+        "P1-04"
+      ],
+      "approval_gate": "Security/data-safety review",
+      "requirement_ids": [
+        "REQ-001",
+        "REQ-002",
+        "REQ-004",
+        "REQ-015",
+        "REQ-016",
+        "REQ-018"
+      ]
+    },
+    {
+      "phase_id": "P2",
+      "title": "Data Model & Settings Consistency",
+      "objective": "توحيد العقود وتفعيل الإعدادات.",
+      "in_scope_requirement_ids": [
+        "REQ-002",
+        "REQ-005",
+        "REQ-014",
+        "REQ-015",
+        "REQ-017",
+        "REQ-018"
+      ],
+      "out_of_scope": [
+        "Full redesign"
+      ],
+      "entry_criteria": [
+        "P0-01 baseline"
+      ],
+      "exit_criteria": [
+        "AC-007..AC-009,AC-023,AC-024 pass"
+      ],
+      "task_ids": [
+        "P2-01",
+        "P2-02",
+        "P2-03"
+      ],
+      "approval_gate": "Tech review",
+      "requirement_ids": [
+        "REQ-002",
+        "REQ-005",
+        "REQ-014",
+        "REQ-015",
+        "REQ-017",
+        "REQ-018"
+      ]
+    },
+    {
+      "phase_id": "P3",
+      "title": "Core CRUD & Execution Flows",
+      "objective": "إكمال التدفقات الأساسية الناقصة.",
+      "in_scope_requirement_ids": [
+        "REQ-003",
+        "REQ-006",
+        "REQ-007",
+        "REQ-008",
+        "REQ-009",
+        "REQ-010",
+        "REQ-011"
+      ],
+      "out_of_scope": [
+        "Advanced reporting"
+      ],
+      "entry_criteria": [
+        "P0-02 decisions DEC-003/DEC-004"
+      ],
+      "exit_criteria": [
+        "AC-010..AC-019 pass"
+      ],
+      "task_ids": [
+        "P3-01",
+        "P3-02",
+        "P3-03",
+        "P3-05",
+        "P3-06",
+        "P3-07",
+        "P3-08",
+        "P3-09"
+      ],
+      "approval_gate": "Product+QA review",
+      "requirement_ids": [
+        "REQ-003",
+        "REQ-006",
+        "REQ-007",
+        "REQ-008",
+        "REQ-009",
+        "REQ-010",
+        "REQ-011",
+        "REQ-015",
+        "REQ-017",
+        "REQ-024"
+      ]
+    },
+    {
+      "phase_id": "P4",
+      "title": "Supporting Finance/Media/Notifications/Reports",
+      "objective": "مؤجل حسب DEC-005 (MVP أساسي). لا مهام تنفيذية ضمن هذا الإصدار.",
+      "in_scope_requirement_ids": [],
+      "out_of_scope": [
+        "Backend sync"
+      ],
+      "entry_criteria": [
+        "Relevant decisions approved"
+      ],
+      "exit_criteria": [
+        "تم تأجيل المرحلة بقرار منتج موثق."
+      ],
+      "task_ids": [],
+      "approval_gate": "Product scope review",
+      "requirement_ids": []
+    },
+    {
+      "phase_id": "P5",
+      "title": "Verification & Hardening",
+      "objective": "إثبات السلوك بالأدلة.",
+      "in_scope_requirement_ids": [
+        "REQ-001",
+        "REQ-002",
+        "REQ-003",
+        "REQ-004",
+        "REQ-005",
+        "REQ-006",
+        "REQ-008",
+        "REQ-009",
+        "REQ-010",
+        "REQ-011",
+        "REQ-013",
+        "REQ-016",
+        "REQ-019",
+        "REQ-021"
+      ],
+      "out_of_scope": [
+        "Performance/load"
+      ],
+      "entry_criteria": [
+        "Implementation tasks complete"
+      ],
+      "exit_criteria": [
+        "AC-027,AC-028 pass"
+      ],
+      "task_ids": [
+        "P5-01",
+        "P5-02",
+        "P5-03"
+      ],
+      "approval_gate": "QA/Tech lead review",
+      "requirement_ids": [
+        "REQ-001",
+        "REQ-002",
+        "REQ-003",
+        "REQ-004",
+        "REQ-005",
+        "REQ-006",
+        "REQ-008",
+        "REQ-009",
+        "REQ-010",
+        "REQ-011",
+        "REQ-015",
+        "REQ-016",
+        "REQ-017",
+        "REQ-021",
+        "REQ-024"
+      ]
+    },
+    {
+      "phase_id": "P6",
+      "title": "Documentation & Release Readiness",
+      "objective": "توثيق التشغيل والإغلاق.",
+      "in_scope_requirement_ids": [
+        "REQ-015",
+        "REQ-021",
+        "REQ-022"
+      ],
+      "out_of_scope": [
+        "Store release ops"
+      ],
+      "entry_criteria": [
+        "P5 evidence available"
+      ],
+      "exit_criteria": [
+        "AC-029 pass"
+      ],
+      "task_ids": [
+        "P6-01",
+        "P6-02"
+      ],
+      "approval_gate": "Tech lead review",
+      "requirement_ids": [
+        "REQ-015",
+        "REQ-021",
+        "REQ-022"
+      ]
+    }
+  ],
+  "tasks": [
+    {
+      "task_id": "P0-01",
+      "phase_id": "P0",
+      "title": "Code baseline inventory and architecture map",
+      "problem": "الفجوات موزعة على طبقات متعددة مع مسارات ميتة وازدواجية.",
+      "objective": "إنتاج خريطة كود/مسؤولية مبنية على الأدلة.",
+      "deliverables": [
+        "code-baseline.md with module state, ownership paths, and FND mapping."
+      ],
+      "scope": {
+        "included": [
+          "Code baseline inventory and architecture map"
+        ],
+        "excluded": [
+          "Unrelated refactors"
+        ]
+      },
+      "requirement_ids": [
+        "REQ-023"
+      ],
+      "acceptance_criteria": [
+        {
+          "criterion_id": "AC-100",
+          "statement": "توثيق baseline يحدد حالة الوحدات/الشاشات/المسارات الميتة.",
+          "requirement_ids": [
+            "REQ-023"
+          ],
+          "verification_method": "review",
+          "verification_procedure": "وثيقة code-baseline.md موجودة وتغطي features وDI وschema وrouting.",
+          "evidence_artifacts": [
+            "E-PLAN-001"
+          ],
+          "pass_criteria": "وثيقة code-baseline.md موجودة وتغطي features وDI وschema وrouting.",
+          "expected_evidence": "Evidence: E-PLAN-001; pass when: وثيقة code-baseline.md موجودة وتغطي features وDI وschema وrouting."
+        },
+        {
+          "criterion_id": "AC-101",
+          "statement": "ربط كل FND بملف/مكون مسؤول.",
+          "requirement_ids": [
+            "REQ-023"
+          ],
+          "verification_method": "review",
+          "verification_procedure": "جدول يربط FND-001..015 بمالك كود.",
+          "evidence_artifacts": [
+            "E-PLAN-001"
+          ],
+          "pass_criteria": "جدول يربط FND-001..015 بمالك كود.",
+          "expected_evidence": "Evidence: E-PLAN-001; pass when: جدول يربط FND-001..015 بمالك كود."
+        }
+      ],
+      "depends_on": [],
+      "parallel_classification": "SEQUENTIAL_REQUIRED",
+      "parallel_conditions": [],
+      "completion_evidence_refs": [],
+      "verified_acceptance_criterion_ids": [],
+      "conflict_domains": [
+        "docs"
+      ],
+      "risk_ids": [],
+      "status": "NOT_STARTED",
+      "owner_role": "Tech Lead",
+      "size": "M",
+      "owned_paths": [
+        "docs/plans/functional_remediation_2026-12-27/code-baseline.md"
+      ],
+      "exclusions": [
+        "Behavioral code changes",
+        "Unrelated refactors"
+      ],
+      "inputs": [
+        "docs/features.md",
+        "docs/functional_audit_2026-12-27/functional_audit_report.md",
+        "lib/",
+        "test/"
+      ],
+      "prerequisites": [
+        "Source tree and functional audit report are available."
+      ],
+      "completion_condition": "AC-100 and AC-101 are reviewed and the baseline artifact links every FND to owning code paths.",
+      "effort": {
+        "estimated_range": "2-4 engineer-days",
+        "confidence": "LOW",
+        "basis": "Relative estimate only; team velocity, capacity, and external wait times are not yet known."
+      }
+    },
+    {
+      "task_id": "P0-02",
+      "phase_id": "P0",
+      "title": "Product decisions and MVP scope freeze",
+      "problem": "قرارات مفتوحة تحجب نطاق P4 وبعض P1/P2/P3.",
+      "objective": "حسم DEC-001..006 وQ-001..Q-002.",
+      "deliverables": [
+        "decision log with durable references and explicit Q-003 status.",
+        "manifest and README scope/traceability update."
+      ],
+      "scope": {
+        "included": [
+          "Product decisions and MVP scope freeze"
+        ],
+        "excluded": [
+          "Unrelated refactors"
+        ]
+      },
+      "requirement_ids": [
+        "REQ-023",
+        "REQ-024"
+      ],
+      "acceptance_criteria": [
+        {
+          "criterion_id": "AC-030",
+          "statement": "سجل قرارات معتمد للقرارات المفتوحة.",
+          "requirement_ids": [
+            "REQ-023"
+          ],
+          "verification_method": "review",
+          "verification_procedure": "DEC-001..006 لها حالة/مالك/تاريخ/أثر.",
+          "evidence_artifacts": [
+            "E-PLAN-002"
+          ],
+          "pass_criteria": "DEC-001..006 لها حالة/مالك/تاريخ/أثر.",
+          "expected_evidence": "Evidence: E-PLAN-002; pass when: DEC-001..006 لها حالة/مالك/تاريخ/أثر."
+        },
+        {
+          "criterion_id": "AC-111",
+          "statement": "قرار Product Owner المعتمد يدرج الترتيب اليدوي وترقيم الزيارات في MVP ويستبعد تكامل الخرائط/GPS.",
+          "requirement_ids": [
+            "REQ-024"
+          ],
+          "verification_method": "review",
+          "verification_procedure": "تحقق من DEC-007 وQ-003 في decisions.md ومن انعكاسهما في نطاق REQ-024 والمهمة P3-09.",
+          "evidence_artifacts": [
+            "E-PLAN-002"
+          ],
+          "pass_criteria": "DEC-007 APPROVED وQ-003 RESOLVED، مع task وACs وموجة تنفيذ قابلة للتتبع.",
+          "expected_evidence": "قرار محلي مؤرخ وموقع بالمالك؛ manifest ومصفوفة التتبع متوافقة."
+        }
+      ],
+      "depends_on": [
+        {
+          "task_id": "P0-01",
+          "type": "TECHNICAL",
+          "reason": "القرارات تحتاج baseline (normalized from DISCOVERY)",
+          "completion_condition": "P0-01 baseline approved"
+        }
+      ],
+      "parallel_classification": "SEQUENTIAL_REQUIRED",
+      "parallel_conditions": [],
+      "completion_evidence_refs": [],
+      "verified_acceptance_criterion_ids": [],
+      "conflict_domains": [
+        "product-decision"
+      ],
+      "risk_ids": [],
+      "status": "NOT_STARTED",
+      "owner_role": "Product Owner",
+      "size": "S",
+      "owned_paths": [
+        "docs/plans/functional_remediation_2026-12-27/decisions.md",
+        "docs/plans/functional_remediation_2026-12-27/execution-plan.json",
+        "docs/plans/functional_remediation_2026-12-27/README.md"
+      ],
+      "exclusions": [
+        "Implementation work",
+        "Unrelated refactors"
+      ],
+      "inputs": [
+        "P0-01 code baseline",
+        "docs/features.md",
+        "DEC-001..DEC-007"
+      ],
+      "prerequisites": [
+        "P0-01 baseline reviewed; DEC-001..007 and Q-001..003 decisions are recorded."
+      ],
+      "completion_condition": "AC-030 and AC-111 pass; all product scope decisions are captured in the local decision record.",
+      "effort": {
+        "estimated_range": "1-2 engineer-days",
+        "confidence": "LOW",
+        "basis": "Relative estimate only; team velocity, capacity, and external wait times are not yet known."
+      }
+    },
+    {
+      "task_id": "P1-01",
+      "phase_id": "P1",
+      "title": "App lock data model and first-run password setup",
+      "problem": "لا توجد حماية دخول فعلية ولا إعداد أول تشغيل لكلمة المرور.",
+      "objective": "إضافة إعداد كلمة مرور عند أول تشغيل، تحقق عند الدخول، تغيير كلمة المرور، وإجراء reset موثق.",
+      "deliverables": [
+        "Local authentication service and first-run/change-password flows.",
+        "documented password KDF parameters and reset procedure."
+      ],
+      "scope": {
+        "included": [
+          "شاشة/تدفق إعداد أول تشغيل",
+          "حفظ hash لكلمة المرور محليًا",
+          "تغيير كلمة المرور",
+          "توثيق إجراء reset عند النسيان"
+        ],
+        "excluded": [
+          "Unrelated refactors"
+        ]
+      },
+      "requirement_ids": [
+        "REQ-001"
+      ],
+      "acceptance_criteria": [
+        {
+          "criterion_id": "AC-001",
+          "statement": "عند أول تشغيل بدون كلمة مرور يطلب التطبيق إعدادها قبل الدخول.",
+          "requirement_ids": [
+            "REQ-001"
+          ],
+          "verification_method": "test",
+          "verification_procedure": "First-run setup gate blocks dashboard until password set.",
+          "evidence_artifacts": [
+            "E-CODE-001"
+          ],
+          "pass_criteria": "First-run setup gate blocks dashboard until password is set.",
+          "expected_evidence": "Evidence: E-CODE-001; pass when: First-run setup gate blocks dashboard until password set."
+        },
+        {
+          "criterion_id": "AC-002",
+          "statement": "تغيير كلمة المرور يتحقق من الحالية ويحفظ الجديدة.",
+          "requirement_ids": [
+            "REQ-001"
+          ],
+          "verification_method": "test",
+          "verification_procedure": "Change password flow passes with correct old password and rejects wrong one.",
+          "evidence_artifacts": [
+            "E-CODE-001"
+          ],
+          "pass_criteria": "Change password flow passes with correct old password and rejects wrong one.",
+          "expected_evidence": "Evidence: E-CODE-001; pass when: Change password flow passes with correct old password and rejects wrong one."
+        }
+      ],
+      "depends_on": [
+        {
+          "task_id": "P0-01",
+          "type": "TECHNICAL",
+          "reason": "مكان الوحدة واضح",
+          "completion_condition": "P0-01 done"
+        },
+        {
+          "task_id": "P0-02",
+          "type": "APPROVAL",
+          "reason": "سياسة الإعداد الأول",
+          "completion_condition": "Q-001 resolved"
+        }
+      ],
+      "parallel_classification": "PARALLEL_CONDITIONAL",
+      "parallel_conditions": [
+        "Coordinate shared files per wave merge order",
+        "Run module verification before integration"
+      ],
+      "completion_evidence_refs": [],
+      "verified_acceptance_criterion_ids": [],
+      "conflict_domains": [
+        "auth",
+        "settings",
+        "local-storage"
+      ],
+      "risk_ids": [
+        "RISK-001"
+      ],
+      "status": "NOT_STARTED",
+      "owner_role": "Flutter Engineer",
+      "size": "M",
+      "prerequisites": [
+        "P0-01 and P0-02 are complete; password setup/reset policy is recorded."
+      ],
+      "owned_paths": [
+        "lib/features/auth/**",
+        "lib/core/constants/app_prefs.dart",
+        "lib/core/utils/prefs_service.dart"
+      ],
+      "exclusions": [
+        "Cloud authentication",
+        "Multi-user authorization",
+        "Biometrics"
+      ],
+      "inputs": [
+        "REQ-001",
+        "Q-001 decision log",
+        "existing preferences service"
+      ],
+      "completion_condition": "AC-001 and AC-002 pass; security review confirms a salted, versioned password KDF and no plaintext verifier.",
+      "effort": {
+        "estimated_range": "2-4 engineer-days",
+        "confidence": "LOW",
+        "basis": "Relative estimate only; team velocity, capacity, and external wait times are not yet known."
+      }
+    },
+    {
+      "task_id": "P1-02",
+      "phase_id": "P1",
+      "title": "Lock screen and app lifecycle auto-lock",
+      "problem": "لا يوجد قفل عند التشغيل/الخمول.",
+      "objective": "فرض شاشة قفل ودورة حياة.",
+      "deliverables": [
+        "Lock screen and lifecycle auto-lock integration.",
+        "automated launch, resume, timeout, and disabled-setting tests."
+      ],
+      "scope": {
+        "included": [
+          "Lock screen and app lifecycle auto-lock"
+        ],
+        "excluded": [
+          "Unrelated refactors"
+        ]
+      },
+      "requirement_ids": [
+        "REQ-001",
+        "REQ-002",
+        "REQ-018"
+      ],
+      "acceptance_criteria": [
+        {
+          "criterion_id": "AC-003",
+          "statement": "القفل يظهر عند الفتح وبعد مهلة الخمول.",
+          "requirement_ids": [
+            "REQ-001",
+            "REQ-002",
+            "REQ-018"
+          ],
+          "verification_method": "test",
+          "verification_procedure": "Manual/widget evidence shows lock on launch and after idle timeout.",
+          "evidence_artifacts": [
+            "E-CODE-002"
+          ],
+          "pass_criteria": "Manual/widget evidence shows lock on launch and after idle timeout.",
+          "expected_evidence": "Evidence: E-CODE-002; pass when: Manual/widget evidence shows lock on launch and after idle timeout."
+        }
+      ],
+      "depends_on": [
+        {
+          "task_id": "P1-01",
+          "type": "TECHNICAL",
+          "reason": "يعتمد خدمة auth",
+          "completion_condition": "P1-01 done"
+        }
+      ],
+      "parallel_classification": "PARALLEL_CONDITIONAL",
+      "parallel_conditions": [
+        "P1-04 must not edit settings_page.dart; restore UI is isolated behind a widget and integrated by the Tech Lead after both tasks."
+      ],
+      "completion_evidence_refs": [],
+      "verified_acceptance_criterion_ids": [],
+      "conflict_domains": [
+        "auth",
+        "app-shell"
+      ],
+      "risk_ids": [
+        "RISK-001"
+      ],
+      "status": "NOT_STARTED",
+      "owner_role": "Flutter Engineer",
+      "size": "M",
+      "owned_paths": [
+        "lib/app.dart",
+        "lib/features/auth/presentation/**",
+        "lib/features/control/presentation/pages/settings_page.dart"
+      ],
+      "exclusions": [
+        "Biometric unlock",
+        "Unrelated navigation refactor"
+      ],
+      "inputs": [
+        "P1-01 auth service",
+        "REQ-002",
+        "REQ-018",
+        "approved auto-lock duration setting"
+      ],
+      "prerequisites": [
+        "P1-01 authentication contract is implemented and reviewed."
+      ],
+      "completion_condition": "AC-003 passes for launch, background/foreground, idle timeout, disabled setting, and repeated lock/unlock transitions.",
+      "effort": {
+        "estimated_range": "2-4 engineer-days",
+        "confidence": "LOW",
+        "basis": "Relative estimate only; team velocity, capacity, and external wait times are not yet known."
+      }
+    },
+    {
+      "task_id": "P1-03",
+      "phase_id": "P1",
+      "title": "Backup export/share UX",
+      "problem": "النسخ الاحتياطي محلي غير قابل للنقل بسهولة.",
+      "objective": "إنشاء نسخة ومشاركتها/حفظها.",
+      "deliverables": [
+        "Timestamped, readable SQLite backup export.",
+        "user-accessible save/share flow and device evidence."
+      ],
+      "scope": {
+        "included": [
+          "Backup export/share UX"
+        ],
+        "excluded": [
+          "Unrelated refactors"
+        ]
+      },
+      "requirement_ids": [
+        "REQ-004",
+        "REQ-016"
+      ],
+      "acceptance_criteria": [
+        {
+          "criterion_id": "AC-004",
+          "statement": "النسخ الاحتياطي ينشئ ملف DB صالح باسم زمني.",
+          "requirement_ids": [
+            "REQ-004"
+          ],
+          "verification_method": "test",
+          "verification_procedure": "Backup file exists and is readable SQLite DB.",
+          "evidence_artifacts": [
+            "E-CODE-003"
+          ],
+          "pass_criteria": "Backup file exists and is readable SQLite DB.",
+          "expected_evidence": "Evidence: E-CODE-003; pass when: Backup file exists and is readable SQLite DB."
+        },
+        {
+          "criterion_id": "AC-005",
+          "statement": "يمكن للمستخدم مشاركة/حفظ ملف النسخة.",
+          "requirement_ids": [
+            "REQ-004",
+            "REQ-016"
+          ],
+          "verification_method": "manual",
+          "verification_procedure": "Share/save sheet opened on device or file exported.",
+          "evidence_artifacts": [
+            "E-DEVICE-001"
+          ],
+          "pass_criteria": "Share/save sheet opened on device or file exported.",
+          "expected_evidence": "Evidence: E-DEVICE-001; pass when: Share/save sheet opened on device or file exported."
+        }
+      ],
+      "depends_on": [
+        {
+          "task_id": "P0-02",
+          "type": "APPROVAL",
+          "reason": "اختيار share/file picker",
+          "completion_condition": "Q-002 resolved"
+        }
+      ],
+      "parallel_classification": "PARALLEL_CONDITIONAL",
+      "parallel_conditions": [
+        "لا يعدل نفس ملفات auth/settings state الخاصة بـP1-01 بالتزامن"
+      ],
+      "completion_evidence_refs": [],
+      "verified_acceptance_criterion_ids": [],
+      "conflict_domains": [
+        "backup",
+        "filesystem",
+        "settings-ui"
+      ],
+      "risk_ids": [
+        "RISK-001",
+        "RISK-005"
+      ],
+      "status": "NOT_STARTED",
+      "owner_role": "Flutter Engineer",
+      "size": "M",
+      "prerequisites": [
+        "P0-02 confirms the approved file picker and share mechanisms."
+      ],
+      "owned_paths": [
+        "lib/features/control/data/datasources/backup_local_data_source_impl.dart",
+        "lib/features/control/presentation/pages/settings_page.dart",
+        "pubspec.yaml"
+      ],
+      "exclusions": [
+        "Cloud backup",
+        "Automatic background upload"
+      ],
+      "inputs": [
+        "REQ-004",
+        "REQ-016",
+        "Q-002 decision",
+        "SQLite database path and lifecycle"
+      ],
+      "completion_condition": "AC-004 and AC-005 pass for a valid timestamped SQLite export and a user-accessible save/share flow.",
+      "effort": {
+        "estimated_range": "2-4 engineer-days",
+        "confidence": "LOW",
+        "basis": "Relative estimate only; team velocity, capacity, and external wait times are not yet known."
+      }
+    },
+    {
+      "task_id": "P1-04",
+      "phase_id": "P1",
+      "title": "Safe restore flow with file picker and safety backup",
+      "problem": "الاستعادة تستخدم مسارًا ثابتًا وقد تفسد البيانات.",
+      "objective": "استعادة آمنة بملف يختاره المستخدم مع تأكيد ونسخة أمان تلقائية قبل الاستبدال.",
+      "deliverables": [
+        "Restore picker widget and validated atomic restore/rollback service.",
+        "integration tests for corrupt, incompatible, and failed restore cases."
+      ],
+      "scope": {
+        "included": [
+          "Safe restore flow with file picker and safety backup"
+        ],
+        "excluded": [
+          "Unrelated refactors"
+        ]
+      },
+      "requirement_ids": [
+        "REQ-004",
+        "REQ-015"
+      ],
+      "acceptance_criteria": [
+        {
+          "criterion_id": "AC-006",
+          "statement": "الاستعادة تتم من ملف يختاره المستخدم بعد تأكيد وتنجح لملف صالح مع إنشاء نسخة أمان قبل الاستبدال.",
+          "requirement_ids": [
+            "REQ-004",
+            "REQ-015"
+          ],
+          "verification_method": "integration",
+          "verification_procedure": "Restore from picked valid DB succeeds; invalid file shows error and keeps current DB.",
+          "evidence_artifacts": [
+            "E-CODE-004"
+          ],
+          "pass_criteria": "Restore from picked valid DB succeeds; invalid file shows error and keeps current DB.",
+          "expected_evidence": "Evidence: E-CODE-004; pass when: Restore from picked valid DB succeeds; invalid file shows error and keeps current DB."
+        },
+        {
+          "criterion_id": "AC-009",
+          "statement": "تُنشأ نسخة أمان قبل الاستبدال أو تُمنع العملية عند تعذرها.",
+          "requirement_ids": [
+            "REQ-004",
+            "REQ-015"
+          ],
+          "verification_method": "integration",
+          "verification_procedure": "Safety backup file created before restore.",
+          "evidence_artifacts": [
+            "E-CODE-004"
+          ],
+          "pass_criteria": "Safety backup file created before restore.",
+          "expected_evidence": "Evidence: E-CODE-004; pass when: Safety backup file created before restore."
+        }
+      ],
+      "depends_on": [
+        {
+          "task_id": "P1-03",
+          "type": "TECHNICAL",
+          "reason": "يعتمد آلية الملفات",
+          "completion_condition": "P1-03 done"
+        },
+        {
+          "task_id": "P0-02",
+          "type": "APPROVAL",
+          "reason": "سياسة الاستعادة",
+          "completion_condition": "DEC-006 resolved"
+        }
+      ],
+      "parallel_classification": "PARALLEL_CONDITIONAL",
+      "parallel_conditions": [
+        "Do not edit settings_page.dart; expose a restore picker widget for Tech Lead integration to avoid a shared-file race with P1-02."
+      ],
+      "completion_evidence_refs": [],
+      "verified_acceptance_criterion_ids": [],
+      "conflict_domains": [
+        "backup",
+        "sqlite",
+        "settings-ui"
+      ],
+      "risk_ids": [
+        "RISK-001"
+      ],
+      "status": "NOT_STARTED",
+      "owner_role": "Flutter Engineer",
+      "size": "M",
+      "prerequisites": [
+        "P1-03 export/file access contract is complete",
+        "DEC-006 restore policy is approved."
+      ],
+      "owned_paths": [
+        "lib/features/control/data/datasources/backup_local_data_source_impl.dart",
+        "lib/features/control/presentation/cubit/**",
+        "lib/features/control/presentation/widgets/restore_picker_widget.dart",
+        "lib/core/database/sqlite_service.dart"
+      ],
+      "exclusions": [
+        "Database merge",
+        "Cloud restore"
+      ],
+      "inputs": [
+        "REQ-004",
+        "REQ-015",
+        "DEC-006",
+        "P1-03 backup contract"
+      ],
+      "completion_condition": "AC-006 and AC-009 pass for valid, corrupt, incompatible, and inaccessible files; failures preserve the active database and can restore the safety copy.",
+      "effort": {
+        "estimated_range": "2-4 engineer-days",
+        "confidence": "LOW",
+        "basis": "Relative estimate only; team velocity, capacity, and external wait times are not yet known."
+      }
+    },
+    {
+      "task_id": "P2-01",
+      "phase_id": "P2",
+      "title": "Purchase material type contract alignment and migration",
+      "problem": "UI وDB غير متوافقين لنوع مادة الشراء.",
+      "objective": "توحيد العقد وترحيل البيانات.",
+      "deliverables": [
+        "Single material-type mapping across UI/domain/database.",
+        "v13 migration fixture, preservation comparison, and rollback result."
+      ],
+      "scope": {
+        "included": [
+          "Purchase material type contract alignment and migration"
+        ],
+        "excluded": [
+          "Unrelated refactors"
+        ]
+      },
+      "requirement_ids": [
+        "REQ-005",
+        "REQ-014",
+        "REQ-015"
+      ],
+      "acceptance_criteria": [
+        {
+          "criterion_id": "AC-007",
+          "statement": "حفظ شراء لكل مادة معروضة ينجح ويعاد عرضه بشكل صحيح.",
+          "requirement_ids": [
+            "REQ-005",
+            "REQ-014"
+          ],
+          "verification_method": "test",
+          "verification_procedure": "All UI material options persist and reload.",
+          "evidence_artifacts": [
+            "E-CODE-005"
+          ],
+          "pass_criteria": "All UI material options persist and reload.",
+          "expected_evidence": "Evidence: E-CODE-005; pass when: All UI material options persist and reload."
+        },
+        {
+          "criterion_id": "AC-008",
+          "statement": "إضافة/تعديل/حذف شراء ينعكس على القائمة والملخص.",
+          "requirement_ids": [
+            "REQ-005",
+            "REQ-015"
+          ],
+          "verification_method": "test",
+          "verification_procedure": "CRUD updates list and summary without restart.",
+          "evidence_artifacts": [
+            "E-CODE-005"
+          ],
+          "pass_criteria": "CRUD updates list and summary without restart.",
+          "expected_evidence": "Evidence: E-CODE-005; pass when: CRUD updates list and summary without restart."
+        },
+        {
+          "criterion_id": "AC-112",
+          "statement": "ترحيل قاعدة v13 ببيانات مشتريات ممثلة يحافظ على عدد السجلات والقيم والمعرّفات؛ القيم غير المعروفة توقف الترحيل دون فقد.",
+          "requirement_ids": [
+            "REQ-015"
+          ],
+          "verification_method": "integration",
+          "verification_procedure": "شغّل migration على fixture v13 قبل/بعد، وقارن عدد السجلات والقيم، واختبر قيمة material غير معروفة ومسار rollback.",
+          "evidence_artifacts": [
+            "E-CODE-005"
+          ],
+          "pass_criteria": "لا حذف/إسقاط صامت؛ الترحيل الناجح يحافظ على السجلات، والفشل يعيد النسخة السابقة أو يوقف العملية بأمان.",
+          "expected_evidence": "Migration test report مع بصمات fixture والنتائج وبيان rollback."
+        }
+      ],
+      "depends_on": [
+        {
+          "task_id": "P0-01",
+          "type": "TECHNICAL",
+          "reason": "فهم schema/data",
+          "completion_condition": "P0-01 done"
+        }
+      ],
+      "parallel_classification": "PARALLEL_CONDITIONAL",
+      "parallel_conditions": [
+        "لا يشارك P1-04 في تعديل schema migration في نفس الوقت"
+      ],
+      "completion_evidence_refs": [],
+      "verified_acceptance_criterion_ids": [],
+      "conflict_domains": [
+        "purchases",
+        "sqlite-schema",
+        "migrations"
+      ],
+      "risk_ids": [
+        "RISK-002"
+      ],
+      "status": "NOT_STARTED",
+      "owner_role": "Flutter Engineer",
+      "size": "M",
+      "owned_paths": [
+        "lib/core/enums/**",
+        "lib/features/finances/data/**",
+        "lib/features/finances/domain/**",
+        "lib/features/finances/presentation/pages/purchase_form_page.dart",
+        "lib/core/database/sqlite_service.dart"
+      ],
+      "exclusions": [
+        "Unrelated finance redesign",
+        "Deleting or silently coercing unrecognized legacy values"
+      ],
+      "inputs": [
+        "REQ-005",
+        "REQ-014",
+        "REQ-015",
+        "purchase CHECK constraint",
+        "representative v13 database fixture"
+      ],
+      "prerequisites": [
+        "P0-01 schema baseline is reviewed",
+        "Migration mapping is approved before implementation."
+      ],
+      "completion_condition": "AC-007, AC-008, and AC-112 pass for every UI material type, CRUD updates, and migration from representative v13 data without lost or unmapped rows.",
+      "effort": {
+        "estimated_range": "2-4 engineer-days",
+        "confidence": "LOW",
+        "basis": "Relative estimate only; team velocity, capacity, and external wait times are not yet known."
+      }
+    },
+    {
+      "task_id": "P2-02",
+      "phase_id": "P2",
+      "title": "Purchases UX consistency and summary recalculation",
+      "problem": "ملخص المشتريات قد لا ينعكس بشكل متسق.",
+      "objective": "جعل شاشة المشتريات تعرض بيانات صحيحة بعد CRUD مع عملة YER الموحدة.",
+      "deliverables": [
+        "Purchase list/form totals that update after CRUD in the approved currency.",
+        "focused widget or cubit tests."
+      ],
+      "scope": {
+        "included": [
+          "Purchases UX consistency and summary recalculation"
+        ],
+        "excluded": [
+          "Unrelated refactors"
+        ]
+      },
+      "requirement_ids": [
+        "REQ-005",
+        "REQ-017"
+      ],
+      "acceptance_criteria": [
+        {
+          "criterion_id": "AC-102",
+          "statement": "الملخص المالي للمشتريات يعرض قيمًا متسقة بعد العمليات.",
+          "requirement_ids": [
+            "REQ-005"
+          ],
+          "verification_method": "test",
+          "verification_procedure": "Summary totals match CRUD actions.",
+          "evidence_artifacts": [
+            "E-CODE-005"
+          ],
+          "pass_criteria": "Summary totals match CRUD actions.",
+          "expected_evidence": "Evidence: E-CODE-005; pass when: Summary totals match CRUD actions."
+        }
+      ],
+      "depends_on": [
+        {
+          "task_id": "P2-01",
+          "type": "TECHNICAL",
+          "reason": "يعتمد العقد الجديد",
+          "completion_condition": "P2-01 done"
+        },
+        {
+          "task_id": "P0-02",
+          "type": "APPROVAL",
+          "reason": "سياسة العملة",
+          "completion_condition": "DEC-001 resolved"
+        }
+      ],
+      "parallel_classification": "PARALLEL_CONDITIONAL",
+      "parallel_conditions": [
+        "Coordinate shared files per wave merge order",
+        "Run module verification before integration"
+      ],
+      "completion_evidence_refs": [],
+      "verified_acceptance_criterion_ids": [],
+      "conflict_domains": [
+        "purchases-ui"
+      ],
+      "risk_ids": [],
+      "status": "NOT_STARTED",
+      "owner_role": "Flutter Engineer",
+      "size": "S",
+      "owned_paths": [
+        "lib/features/finances/presentation/pages/purchases_list_page.dart",
+        "lib/features/finances/presentation/pages/purchase_form_page.dart",
+        "lib/features/finances/presentation/cubit/**"
+      ],
+      "exclusions": [
+        "Accounting ledger redesign",
+        "Advanced reports"
+      ],
+      "inputs": [
+        "P2-01 material contract",
+        "DEC-001 currency policy",
+        "REQ-005",
+        "REQ-017"
+      ],
+      "prerequisites": [
+        "P2-01 contract and migration are accepted."
+      ],
+      "completion_condition": "AC-102 passes for create, edit, delete, reload, and totals in the approved currency.",
+      "effort": {
+        "estimated_range": "1-2 engineer-days",
+        "confidence": "LOW",
+        "basis": "Relative estimate only; team velocity, capacity, and external wait times are not yet known."
+      }
+    },
+    {
+      "task_id": "P2-03",
+      "phase_id": "P2",
+      "title": "Settings model/application wiring",
+      "problem": "الإعدادات محفوظة ولا تُطبق.",
+      "objective": "تطبيق الإعدادات المدعومة فعليًا (theme + تبديل اللغة عربي/إنجليزي + عملة YER + إشعارات/قفل).",
+      "deliverables": [
+        "Applied theme/locale/settings state across the app shell.",
+        "tests for restart and live setting changes."
+      ],
+      "scope": {
+        "included": [
+          "Settings model/application wiring"
+        ],
+        "excluded": [
+          "Unrelated refactors"
+        ]
+      },
+      "requirement_ids": [
+        "REQ-002",
+        "REQ-017",
+        "REQ-018"
+      ],
+      "acceptance_criteria": [
+        {
+          "criterion_id": "AC-023",
+          "statement": "تغيير الثيم المدعوم ينعكس على التطبيق.",
+          "requirement_ids": [
+            "REQ-017"
+          ],
+          "verification_method": "test",
+          "verification_procedure": "Theme mode changes via settings.",
+          "evidence_artifacts": [
+            "E-CODE-006"
+          ],
+          "pass_criteria": "Theme mode changes via settings.",
+          "expected_evidence": "Evidence: E-CODE-006; pass when: Theme mode changes via settings."
+        },
+        {
+          "criterion_id": "AC-024",
+          "statement": "toggles الإشعارات/القفل تؤثر فعليًا أو تُخفى حسب القرار.",
+          "requirement_ids": [
+            "REQ-017",
+            "REQ-018",
+            "REQ-002"
+          ],
+          "verification_method": "test",
+          "verification_procedure": "Toggles map to effective behavior.",
+          "evidence_artifacts": [
+            "E-CODE-006"
+          ],
+          "pass_criteria": "Toggles map to effective behavior.",
+          "expected_evidence": "Evidence: E-CODE-006; pass when: Toggles map to effective behavior."
+        },
+        {
+          "criterion_id": "AC-108",
+          "statement": "تغيير اللغة بين العربية والإنجليزية ينعكس فعليًا على واجهة التطبيق.",
+          "requirement_ids": [
+            "REQ-017"
+          ],
+          "verification_method": "test",
+          "verification_procedure": "Switch language setting and verify locale-dependent UI.",
+          "evidence_artifacts": [
+            "E-CODE-006"
+          ],
+          "pass_criteria": "UI switches between ar/en after setting change.",
+          "expected_evidence": "Evidence: E-CODE-006; pass when: locale switch works."
+        }
+      ],
+      "depends_on": [
+        {
+          "task_id": "P0-02",
+          "type": "APPROVAL",
+          "reason": "قرارات اللغة/العملة",
+          "completion_condition": "DEC-001,DEC-002 resolved"
+        },
+        {
+          "task_id": "P1-02",
+          "type": "TECHNICAL",
+          "reason": "auto-lock enforcement",
+          "completion_condition": "P1-02 done"
+        }
+      ],
+      "parallel_classification": "PARALLEL_CONDITIONAL",
+      "parallel_conditions": [
+        "Coordinate shared files per wave merge order",
+        "Run module verification before integration"
+      ],
+      "completion_evidence_refs": [],
+      "verified_acceptance_criterion_ids": [],
+      "conflict_domains": [
+        "app-shell",
+        "settings"
+      ],
+      "risk_ids": [],
+      "status": "NOT_STARTED",
+      "owner_role": "Flutter Engineer",
+      "size": "M",
+      "owned_paths": [
+        "lib/app.dart",
+        "lib/features/control/presentation/cubit/settings_cubit.dart",
+        "lib/features/control/presentation/pages/settings_page.dart",
+        "lib/l10n/**"
+      ],
+      "exclusions": [
+        "Adding unapproved locales",
+        "Unrelated app-shell refactor"
+      ],
+      "inputs": [
+        "DEC-001 currency",
+        "DEC-002 locale",
+        "REQ-002",
+        "REQ-017",
+        "REQ-018"
+      ],
+      "prerequisites": [
+        "P0-02 settings decisions are recorded",
+        "P1-02 auto-lock behavior is complete."
+      ],
+      "completion_condition": "AC-023, AC-024, and AC-108 pass after restart and live setting changes; unsupported controls are not presented as effective.",
+      "effort": {
+        "estimated_range": "2-4 engineer-days",
+        "confidence": "LOW",
+        "basis": "Relative estimate only; team velocity, capacity, and external wait times are not yet known."
+      }
+    },
+    {
+      "task_id": "P3-01",
+      "phase_id": "P3",
+      "title": "Dashboard KPI correctness and duplicate screen consolidation",
+      "problem": "dashboard مكرر ويعرض قيم ثابتة/تعريف تأخير خاطئ؛ العملة غير موحدة.",
+      "objective": "توحيد dashboard وتصحيح KPIs مع تعريف \"قيد التنفيذ\" بدل \"متأخر\" مؤقتًا وتوحيد العملة YER.",
+      "deliverables": [
+        "One canonical dashboard and data-derived KPI definitions.",
+        "statistics and dashboard regression tests."
+      ],
+      "scope": {
+        "included": [
+          "Dashboard KPI correctness and duplicate screen consolidation"
+        ],
+        "excluded": [
+          "Unrelated refactors"
+        ]
+      },
+      "requirement_ids": [
+        "REQ-003",
+        "REQ-017"
+      ],
+      "acceptance_criteria": [
+        {
+          "criterion_id": "AC-010",
+          "statement": "لا توجد قيم KPI ثابتة مضللة في الواجهة الرئيسية.",
+          "requirement_ids": [
+            "REQ-003"
+          ],
+          "verification_method": "test",
+          "verification_procedure": "Dashboard cards reflect repository data.",
+          "evidence_artifacts": [
+            "E-CODE-007"
+          ],
+          "pass_criteria": "Dashboard cards reflect repository data.",
+          "expected_evidence": "Evidence: E-CODE-007; pass when: Dashboard cards reflect repository data."
+        },
+        {
+          "criterion_id": "AC-011",
+          "statement": "تعريف delayed/pending/inProgress مطابق للقرار.",
+          "requirement_ids": [
+            "REQ-003"
+          ],
+          "verification_method": "test",
+          "verification_procedure": "Statistics query and labels match approved definition.",
+          "evidence_artifacts": [
+            "E-CODE-007"
+          ],
+          "pass_criteria": "Statistics query and labels match approved definition.",
+          "expected_evidence": "Evidence: E-CODE-007; pass when: Statistics query and labels match approved definition."
+        }
+      ],
+      "depends_on": [
+        {
+          "task_id": "P0-01",
+          "type": "TECHNICAL",
+          "reason": "معرفة الشاشة المعتمدة",
+          "completion_condition": "P0-01 done"
+        },
+        {
+          "task_id": "P0-02",
+          "type": "APPROVAL",
+          "reason": "تعريف التأخير",
+          "completion_condition": "DEC-004 resolved"
+        }
+      ],
+      "parallel_classification": "PARALLEL_CONDITIONAL",
+      "parallel_conditions": [
+        "لا يعدل app shell نفسه أثناء P2-03"
+      ],
+      "completion_evidence_refs": [],
+      "verified_acceptance_criterion_ids": [],
+      "conflict_domains": [
+        "dashboard",
+        "statistics"
+      ],
+      "risk_ids": [],
+      "status": "NOT_STARTED",
+      "owner_role": "Flutter Engineer",
+      "size": "M",
+      "owned_paths": [
+        "lib/features/execution/presentation/pages/dashboard_page.dart",
+        "lib/features/control/presentation/pages/dashboard_page.dart",
+        "lib/features/control/data/datasources/statistics_local_data_source_impl.dart",
+        "test/features/control/**"
+      ],
+      "exclusions": [
+        "New KPI not defined by an approved source",
+        "Unrelated dashboard redesign"
+      ],
+      "inputs": [
+        "REQ-003",
+        "REQ-017",
+        "DEC-004",
+        "P0-01 dashboard baseline"
+      ],
+      "prerequisites": [
+        "P0-01 is reviewed",
+        "DEC-004 definition is approved."
+      ],
+      "completion_condition": "AC-010 and AC-011 pass against seeded database cases for each displayed state and total.",
+      "effort": {
+        "estimated_range": "2-4 engineer-days",
+        "confidence": "LOW",
+        "basis": "Relative estimate only; team velocity, capacity, and external wait times are not yet known."
+      }
+    },
+    {
+      "task_id": "P3-02",
+      "phase_id": "P3",
+      "title": "Mission create/edit form and status workflow",
+      "problem": "لا يوجد CRUD UI للحملات وحالات المهمة الحالية 7 بينما القرار يعتمد 8 حالات.",
+      "objective": "إكمال CRUD حملة أساسي وتطبيق نموذج 8 حالات كما في docs مع ترحيل/توافق بيانات.",
+      "deliverables": [
+        "Mission create/edit/delete and approved eight-state workflow.",
+        "migration and UI tests for persisted state transitions."
+      ],
+      "scope": {
+        "included": [
+          "Mission create/edit form and status workflow",
+          "تحديث MissionStatus enum/DB CHECK/UI labels/migration لدعم 8 حالات"
+        ],
+        "excluded": [
+          "Unrelated refactors"
+        ]
+      },
+      "requirement_ids": [
+        "REQ-006",
+        "REQ-007"
+      ],
+      "acceptance_criteria": [
+        {
+          "criterion_id": "AC-012",
+          "statement": "إنشاء حملة جديدة يظهر في القائمة ويُحفظ.",
+          "requirement_ids": [
+            "REQ-006"
+          ],
+          "verification_method": "test",
+          "verification_procedure": "Create mission flow persists and lists item.",
+          "evidence_artifacts": [
+            "E-CODE-008"
+          ],
+          "pass_criteria": "Create mission flow persists and lists item.",
+          "expected_evidence": "Evidence: E-CODE-008; pass when: Create mission flow persists and lists item."
+        },
+        {
+          "criterion_id": "AC-013",
+          "statement": "تعديل/حذف/تغيير حالة حملة يعمل.",
+          "requirement_ids": [
+            "REQ-006",
+            "REQ-007"
+          ],
+          "verification_method": "test",
+          "verification_procedure": "Edit/delete/status update reflected in UI.",
+          "evidence_artifacts": [
+            "E-CODE-008"
+          ],
+          "pass_criteria": "Edit/delete/status update reflected in UI.",
+          "expected_evidence": "Evidence: E-CODE-008; pass when: Edit/delete/status update reflected in UI."
+        },
+        {
+          "criterion_id": "AC-109",
+          "statement": "نموذج حالات الحملة يدعم 8 الحالات المعتمدة ويعرضها/ينتقل بينها وفق القرار.",
+          "requirement_ids": [
+            "REQ-006"
+          ],
+          "verification_method": "test",
+          "verification_procedure": "Verify status enum/DB/UI/migration for 8 states.",
+          "evidence_artifacts": [
+            "E-CODE-008"
+          ],
+          "pass_criteria": "All 8 approved statuses are available and persisted.",
+          "expected_evidence": "Evidence: E-CODE-008; pass when: 8 statuses supported with migration."
+        }
+      ],
+      "depends_on": [
+        {
+          "task_id": "P0-02",
+          "type": "APPROVAL",
+          "reason": "حالات الحملة",
+          "completion_condition": "DEC-003 resolved"
+        },
+        {
+          "task_id": "P3-01",
+          "type": "TECHNICAL",
+          "reason": "توحيد مدخل الحملات",
+          "completion_condition": "P3-01 done"
+        }
+      ],
+      "parallel_classification": "PARALLEL_CONDITIONAL",
+      "parallel_conditions": [
+        "Coordinate shared files per wave merge order",
+        "Run module verification before integration"
+      ],
+      "completion_evidence_refs": [],
+      "verified_acceptance_criterion_ids": [],
+      "conflict_domains": [
+        "missions-ui",
+        "campaigns-domain"
+      ],
+      "risk_ids": [],
+      "status": "NOT_STARTED",
+      "owner_role": "Flutter Engineer",
+      "size": "L",
+      "owned_paths": [
+        "lib/features/campaigns/presentation/**",
+        "lib/core/enums/mission_status_enum.dart",
+        "lib/core/database/sqlite_service.dart",
+        "test/features/campaigns/**"
+      ],
+      "exclusions": [
+        "Donor linkage",
+        "Cost estimates",
+        "Unrelated campaign redesign"
+      ],
+      "inputs": [
+        "REQ-006",
+        "REQ-007",
+        "DEC-003 status model",
+        "P0-01 campaign baseline"
+      ],
+      "prerequisites": [
+        "DEC-003 is approved",
+        "P3-01 identifies the canonical dashboard and campaign entry point."
+      ],
+      "completion_condition": "AC-012, AC-013, and AC-109 pass for all eight statuses and supported create/edit/delete transitions, including migration compatibility.",
+      "effort": {
+        "estimated_range": "4-7 engineer-days",
+        "confidence": "LOW",
+        "basis": "Relative estimate only; team velocity, capacity, and external wait times are not yet known."
+      }
+    },
+    {
+      "task_id": "P3-03",
+      "phase_id": "P3",
+      "title": "Mission task creation flow",
+      "problem": "لا يمكن إنشاء مهمة مسجد ضمن حملة من UI.",
+      "objective": "إضافة إنشاء/تعديل مهمة مسجد مرتبط بالحملة والمسجد.",
+      "deliverables": [
+        "Mission-task creation flow linked to campaign and mosque.",
+        "integration tests for valid and invalid quantities."
+      ],
+      "scope": {
+        "included": [
+          "Mission task creation flow"
+        ],
+        "excluded": [
+          "Unrelated refactors"
+        ]
+      },
+      "requirement_ids": [
+        "REQ-006",
+        "REQ-011"
+      ],
+      "acceptance_criteria": [
+        {
+          "criterion_id": "AC-019",
+          "statement": "إنشاء مهمة مسجد وتحديث حالتها/كمياتها يعمل ضمن التحقق.",
+          "requirement_ids": [
+            "REQ-006",
+            "REQ-011"
+          ],
+          "verification_method": "test",
+          "verification_procedure": "Task create + status + delivered quantities flow passes.",
+          "evidence_artifacts": [
+            "E-CODE-009"
+          ],
+          "pass_criteria": "Task create + status + delivered quantities flow passes.",
+          "expected_evidence": "Evidence: E-CODE-009; pass when: Task create + status + delivered quantities flow passes."
+        }
+      ],
+      "depends_on": [
+        {
+          "task_id": "P3-02",
+          "type": "TECHNICAL",
+          "reason": "سياق الحملة",
+          "completion_condition": "P3-02 done"
+        },
+        {
+          "task_id": "P3-05",
+          "type": "TECHNICAL",
+          "reason": "اختيار مسجد",
+          "completion_condition": "P3-05 done"
+        }
+      ],
+      "parallel_classification": "PARALLEL_CONDITIONAL",
+      "parallel_conditions": [
+        "Coordinate shared files per wave merge order",
+        "Run module verification before integration"
+      ],
+      "completion_evidence_refs": [],
+      "verified_acceptance_criterion_ids": [],
+      "conflict_domains": [
+        "execution-ui",
+        "execution-data"
+      ],
+      "risk_ids": [],
+      "status": "NOT_STARTED",
+      "owner_role": "Flutter Engineer",
+      "size": "L",
+      "owned_paths": [
+        "lib/features/execution/presentation/pages/mission_tasks_page.dart",
+        "lib/features/execution/presentation/pages/task_details_page.dart",
+        "lib/features/execution/data/**",
+        "test/features/execution/**"
+      ],
+      "exclusions": [
+        "Route reordering is delivered separately by P3-09",
+        "Google Maps and GPS integration"
+      ],
+      "inputs": [
+        "REQ-006",
+        "REQ-011",
+        "P3-02 campaign flow",
+        "P3-05 mosque selector"
+      ],
+      "prerequisites": [
+        "P3-02 and P3-05 are accepted; route-planning decision does not change task creation contract."
+      ],
+      "completion_condition": "AC-019 passes for task creation, required quantities, status updates, and invalid boundary values against a seeded database.",
+      "effort": {
+        "estimated_range": "4-7 engineer-days",
+        "confidence": "LOW",
+        "basis": "Relative estimate only; team velocity, capacity, and external wait times are not yet known."
+      }
+    },
+    {
+      "task_id": "P3-05",
+      "phase_id": "P3",
+      "title": "Mosques CRUD completion",
+      "problem": "المساجد إضافة/عرض فقط.",
+      "objective": "إكمال تعديل/حذف المساجد.",
+      "deliverables": [
+        "Mosque create/read/update/delete flows with linked-record policy.",
+        "mosque CRUD tests."
+      ],
+      "scope": {
+        "included": [
+          "Mosques CRUD completion"
+        ],
+        "excluded": [
+          "Unrelated refactors"
+        ]
+      },
+      "requirement_ids": [
+        "REQ-008"
+      ],
+      "acceptance_criteria": [
+        {
+          "criterion_id": "AC-015",
+          "statement": "إضافة/تعديل/حذف مسجد ينعكس على القائمة والبحث.",
+          "requirement_ids": [
+            "REQ-008"
+          ],
+          "verification_method": "test",
+          "verification_procedure": "Mosque CRUD widget test passes.",
+          "evidence_artifacts": [
+            "E-CODE-011"
+          ],
+          "pass_criteria": "Mosque CRUD widget test passes.",
+          "expected_evidence": "Evidence: E-CODE-011; pass when: Mosque CRUD widget test passes."
+        }
+      ],
+      "depends_on": [
+        {
+          "task_id": "P0-01",
+          "type": "TECHNICAL",
+          "reason": "baseline",
+          "completion_condition": "P0-01 done"
+        }
+      ],
+      "parallel_classification": "PARALLEL_CANDIDATE",
+      "parallel_conditions": [
+        "No shared file ownership conflict at execution time"
+      ],
+      "completion_evidence_refs": [],
+      "verified_acceptance_criterion_ids": [],
+      "conflict_domains": [
+        "mosques-ui"
+      ],
+      "risk_ids": [],
+      "status": "NOT_STARTED",
+      "owner_role": "Flutter Engineer",
+      "size": "M",
+      "owned_paths": [
+        "lib/features/human_resources/presentation/pages/mosques_page.dart",
+        "lib/features/human_resources/presentation/cubit/**",
+        "lib/features/human_resources/data/**",
+        "test/features/human_resources/**"
+      ],
+      "exclusions": [
+        "Route planning UI",
+        "Unrelated mosque schema changes"
+      ],
+      "inputs": [
+        "REQ-008",
+        "P0-01 mosque model baseline",
+        "existing mosque use cases"
+      ],
+      "prerequisites": [
+        "P0-01 identifies the active mosque repository and existing data constraints."
+      ],
+      "completion_condition": "AC-015 passes add, edit, delete, search, and constraint-error cases without orphaning linked mission tasks.",
+      "effort": {
+        "estimated_range": "2-4 engineer-days",
+        "confidence": "LOW",
+        "basis": "Relative estimate only; team velocity, capacity, and external wait times are not yet known."
+      }
+    },
+    {
+      "task_id": "P3-06",
+      "phase_id": "P3",
+      "title": "Workers and transporters CRUD completion",
+      "problem": "العمال/الناقلون CRUD ناقص.",
+      "objective": "إكمال CRUD للعمال والناقلين.",
+      "deliverables": [
+        "Worker and transporter CRUD flows.",
+        "CRUD and validation tests for both entity types."
+      ],
+      "scope": {
+        "included": [
+          "Workers and transporters CRUD completion"
+        ],
+        "excluded": [
+          "Unrelated refactors"
+        ]
+      },
+      "requirement_ids": [
+        "REQ-009"
+      ],
+      "acceptance_criteria": [
+        {
+          "criterion_id": "AC-016",
+          "statement": "إضافة/تعديل/حذف عامل وناقل يعمل.",
+          "requirement_ids": [
+            "REQ-009"
+          ],
+          "verification_method": "test",
+          "verification_procedure": "Workers/transporters CRUD tests pass.",
+          "evidence_artifacts": [
+            "E-CODE-012"
+          ],
+          "pass_criteria": "Workers/transporters CRUD tests pass.",
+          "expected_evidence": "Evidence: E-CODE-012; pass when: Workers/transporters CRUD tests pass."
+        }
+      ],
+      "depends_on": [
+        {
+          "task_id": "P0-01",
+          "type": "TECHNICAL",
+          "reason": "baseline",
+          "completion_condition": "P0-01 done"
+        }
+      ],
+      "parallel_classification": "PARALLEL_CANDIDATE",
+      "parallel_conditions": [
+        "No shared file ownership conflict at execution time"
+      ],
+      "completion_evidence_refs": [],
+      "verified_acceptance_criterion_ids": [],
+      "conflict_domains": [
+        "resources-ui"
+      ],
+      "risk_ids": [],
+      "status": "NOT_STARTED",
+      "owner_role": "Flutter Engineer",
+      "size": "M",
+      "owned_paths": [
+        "lib/features/human_resources/presentation/pages/resources_page.dart",
+        "lib/features/human_resources/presentation/pages/**worker*",
+        "lib/features/human_resources/presentation/pages/**transporter*",
+        "lib/features/human_resources/data/**",
+        "test/features/human_resources/**"
+      ],
+      "exclusions": [
+        "Donor CRUD",
+        "Worker/transporter accounting ledger"
+      ],
+      "inputs": [
+        "REQ-009",
+        "P0-01 resource schema and repository baseline"
+      ],
+      "prerequisites": [
+        "P0-01 verifies supported worker/transporter fields and delete constraints."
+      ],
+      "completion_condition": "AC-016 passes add, edit, delete, list, and validation cases for both workers and transporters.",
+      "effort": {
+        "estimated_range": "2-4 engineer-days",
+        "confidence": "LOW",
+        "basis": "Relative estimate only; team velocity, capacity, and external wait times are not yet known."
+      }
+    },
+    {
+      "task_id": "P3-07",
+      "phase_id": "P3",
+      "title": "Task worker assignment management",
+      "problem": "تعيين العامل يمرر null ولا إدارة للتخصيص.",
+      "objective": "إدارة تعيين/إزالة/تعديل العامل.",
+      "deliverables": [
+        "Worker assignment panel with edit/remove and duplicate handling.",
+        "assignment persistence tests."
+      ],
+      "scope": {
+        "included": [
+          "Task worker assignment management"
+        ],
+        "excluded": [
+          "Unrelated refactors"
+        ]
+      },
+      "requirement_ids": [
+        "REQ-010"
+      ],
+      "acceptance_criteria": [
+        {
+          "criterion_id": "AC-017",
+          "statement": "يمكن تعيين عامل للمهمة مع بيانات التعيين الأساسية وعرضه.",
+          "requirement_ids": [
+            "REQ-010"
+          ],
+          "verification_method": "test",
+          "verification_procedure": "Assignment persists and is listed.",
+          "evidence_artifacts": [
+            "E-CODE-013"
+          ],
+          "pass_criteria": "Assignment persists and is listed.",
+          "expected_evidence": "Evidence: E-CODE-013; pass when: Assignment persists and is listed."
+        },
+        {
+          "criterion_id": "AC-103",
+          "statement": "تكرار تعيين نفس العامل يعالج برسالة واضحة.",
+          "requirement_ids": [
+            "REQ-010"
+          ],
+          "verification_method": "test",
+          "verification_procedure": "Duplicate assignment handled.",
+          "evidence_artifacts": [
+            "E-CODE-013"
+          ],
+          "pass_criteria": "Duplicate assignment handled.",
+          "expected_evidence": "Evidence: E-CODE-013; pass when: Duplicate assignment handled."
+        }
+      ],
+      "depends_on": [
+        {
+          "task_id": "P3-03",
+          "type": "TECHNICAL",
+          "reason": "توجد مهمة",
+          "completion_condition": "P3-03 done"
+        },
+        {
+          "task_id": "P3-06",
+          "type": "TECHNICAL",
+          "reason": "توجد إدارة عمال",
+          "completion_condition": "P3-06 done"
+        }
+      ],
+      "parallel_classification": "PARALLEL_CONDITIONAL",
+      "parallel_conditions": [
+        "Do not edit task_details_page.dart; provide task_workers_section.dart for Tech Lead integration after P3-08."
+      ],
+      "completion_evidence_refs": [],
+      "verified_acceptance_criterion_ids": [],
+      "conflict_domains": [
+        "execution-ui",
+        "execution-data"
+      ],
+      "risk_ids": [],
+      "status": "NOT_STARTED",
+      "owner_role": "Flutter Engineer",
+      "size": "M",
+      "owned_paths": [
+        "lib/features/execution/presentation/pages/assign_workers_page.dart",
+        "lib/features/execution/presentation/widgets/task_workers_section.dart",
+        "lib/features/execution/presentation/cubit/**",
+        "lib/features/execution/data/**",
+        "test/features/execution/**"
+      ],
+      "exclusions": [
+        "Advances and transaction ledger",
+        "Automatic wage calculation unless separately approved"
+      ],
+      "inputs": [
+        "REQ-010",
+        "P3-03 mission task flow",
+        "P3-06 worker CRUD",
+        "assignment schema constraints"
+      ],
+      "prerequisites": [
+        "P3-03 and P3-06 are accepted; basic area and earned-amount semantics are defined."
+      ],
+      "completion_condition": "AC-017 and AC-103 pass assignment, editing/removal, duplicate rejection, and persistence after reload.",
+      "effort": {
+        "estimated_range": "2-4 engineer-days",
+        "confidence": "LOW",
+        "basis": "Relative estimate only; team velocity, capacity, and external wait times are not yet known."
+      }
+    },
+    {
+      "task_id": "P3-08",
+      "phase_id": "P3",
+      "title": "Task status/quantity validation hardening",
+      "problem": "تحديث الحالة/الكميات بلا تحقق حدود واضح.",
+      "objective": "إضافة تحقق وحدود ورسائل خطأ.",
+      "deliverables": [
+        "Task quantity/status validation with actionable errors.",
+        "boundary and regression tests."
+      ],
+      "scope": {
+        "included": [
+          "Task status/quantity validation hardening"
+        ],
+        "excluded": [
+          "Unrelated refactors"
+        ]
+      },
+      "requirement_ids": [
+        "REQ-011",
+        "REQ-015"
+      ],
+      "acceptance_criteria": [
+        {
+          "criterion_id": "AC-104",
+          "statement": "الكميات السالبة/غير الصحيحة مرفوضة ورسائل الخطأ واضحة.",
+          "requirement_ids": [
+            "REQ-011",
+            "REQ-015"
+          ],
+          "verification_method": "test",
+          "verification_procedure": "Validation tests pass.",
+          "evidence_artifacts": [
+            "E-CODE-009"
+          ],
+          "pass_criteria": "Validation tests pass.",
+          "expected_evidence": "Evidence: E-CODE-009; pass when: Validation tests pass."
+        }
+      ],
+      "depends_on": [
+        {
+          "task_id": "P3-03",
+          "type": "TECHNICAL",
+          "reason": "يبنى على flow",
+          "completion_condition": "P3-03 done"
+        }
+      ],
+      "parallel_classification": "PARALLEL_CONDITIONAL",
+      "parallel_conditions": [
+        "Coordinate shared files per wave merge order",
+        "Run module verification before integration"
+      ],
+      "completion_evidence_refs": [],
+      "verified_acceptance_criterion_ids": [],
+      "conflict_domains": [
+        "execution-ui",
+        "validation"
+      ],
+      "risk_ids": [],
+      "status": "NOT_STARTED",
+      "owner_role": "Flutter Engineer",
+      "size": "S",
+      "owned_paths": [
+        "lib/features/execution/presentation/pages/task_details_page.dart",
+        "lib/features/execution/presentation/cubit/**",
+        "lib/features/execution/domain/usecases/**",
+        "test/features/execution/**"
+      ],
+      "exclusions": [
+        "New task states beyond DEC-003",
+        "Unrelated execution redesign"
+      ],
+      "inputs": [
+        "REQ-011",
+        "REQ-015",
+        "P3-03 task creation contract",
+        "current quantity constraints"
+      ],
+      "prerequisites": [
+        "P3-03 task flow and accepted quantity semantics are available."
+      ],
+      "completion_condition": "AC-104 passes zero, negative, over-delivery, malformed, and valid boundary cases with actionable errors.",
+      "effort": {
+        "estimated_range": "1-2 engineer-days",
+        "confidence": "LOW",
+        "basis": "Relative estimate only; team velocity, capacity, and external wait times are not yet known."
+      }
+    },
+    {
+      "task_id": "P3-09",
+      "phase_id": "P3",
+      "title": "Manual mosque route ordering and visit numbering",
+      "problem": "Feature 08 declares manual route ordering and automatic numbering, but no persisted route-order workflow is planned.",
+      "objective": "Allow a user to order mosque visits within a campaign and persist contiguous visit numbers without map/GPS integration.",
+      "deliverables": [
+        "Route-order control in the campaign mosque-task list with persisted order.",
+        "SQLite migration and rollback behavior for route sequence data.",
+        "Widget/integration tests for reorder, insertion, deletion, reload, and migration."
+      ],
+      "scope": {
+        "included": [
+          "Manual drag/reorder of mosque visits within one campaign",
+          "Stable persistence and automatic contiguous numbering",
+          "Migration from current SQLite v13 schema"
+        ],
+        "excluded": [
+          "Google Maps, GPS navigation, route optimization, external map APIs"
+        ]
+      },
+      "requirement_ids": [
+        "REQ-024",
+        "REQ-015"
+      ],
+      "acceptance_criteria": [
+        {
+          "criterion_id": "AC-113",
+          "statement": "يمكن إعادة ترتيب زيارات المساجد يدويًا داخل الحملة ويحفظ الترتيب بعد إعادة فتح التطبيق.",
+          "requirement_ids": [
+            "REQ-024"
+          ],
+          "verification_method": "integration",
+          "verification_procedure": "أنشئ ثلاث زيارات، أعد ترتيبها، أعد تحميل الشاشة والتطبيق، ثم تحقق من بقاء نفس الترتيب.",
+          "evidence_artifacts": [
+            "E-ROUTE-001"
+          ],
+          "pass_criteria": "الترتيب محفوظ لكل حملة ولا يتسرب إلى حملة أخرى.",
+          "expected_evidence": "اختبار integration مع ترتيب قبل/بعد وسجل قاعدة بيانات fixture."
+        },
+        {
+          "criterion_id": "AC-114",
+          "statement": "تظل أرقام الزيارة متصلة وفريدة بعد الإضافة والحذف وإعادة الترتيب؛ migration من v13 لا يفقد سجلات المهام.",
+          "requirement_ids": [
+            "REQ-024",
+            "REQ-015"
+          ],
+          "verification_method": "integration",
+          "verification_procedure": "اختبر insertion/deletion/reorder وmigration على v13 fixture مع مقارنة عدد السجلات وrollback.",
+          "evidence_artifacts": [
+            "E-ROUTE-001"
+          ],
+          "pass_criteria": "الأرقام 1..N فريدة لكل حملة، وسجلات v13 محفوظة؛ يفشل الترحيل بأمان عند fixture غير صالح.",
+          "expected_evidence": "Migration and route-order test report مع نتائج المقارنة والrollback."
+        }
+      ],
+      "depends_on": [
+        {
+          "task_id": "P0-02",
+          "type": "APPROVAL",
+          "reason": "DEC-007 approves route ordering in MVP.",
+          "completion_condition": "DEC-007 is APPROVED and Q-003 is RESOLVED."
+        },
+        {
+          "task_id": "P3-03",
+          "type": "TECHNICAL",
+          "reason": "Route order is applied to persisted mosque visits.",
+          "completion_condition": "P3-03 task creation contract is accepted."
+        },
+        {
+          "task_id": "P3-05",
+          "type": "TECHNICAL",
+          "reason": "The route selects existing mosque records.",
+          "completion_condition": "P3-05 mosque CRUD contract is accepted."
+        }
+      ],
+      "parallel_classification": "SEQUENTIAL_REQUIRED",
+      "parallel_conditions": [],
+      "completion_evidence_refs": [],
+      "verified_acceptance_criterion_ids": [],
+      "conflict_domains": [
+        "mission-task-data",
+        "route-order-ui",
+        "sqlite-schema"
+      ],
+      "owned_paths": [
+        "lib/features/execution/presentation/pages/mission_tasks_page.dart",
+        "lib/features/execution/presentation/widgets/route_order_section.dart",
+        "lib/features/execution/data/**",
+        "lib/features/execution/domain/**",
+        "lib/core/database/sqlite_service.dart",
+        "test/features/execution/**"
+      ],
+      "owner_role": "Flutter Engineer",
+      "exclusions": [
+        "Google Maps/GPS integration",
+        "Automated route optimization"
+      ],
+      "inputs": [
+        "REQ-024",
+        "REQ-015",
+        "DEC-007",
+        "P3-03 task flow",
+        "P3-05 mosque data",
+        "SQLite v13 schema"
+      ],
+      "prerequisites": [
+        "P0-02 is complete",
+        "P3-03 and P3-05 are accepted",
+        "Migration fixture from v13 is available."
+      ],
+      "completion_condition": "AC-113 and AC-114 pass for isolated campaigns, contiguous numbering, v13 migration, and rollback behavior.",
+      "effort": {
+        "size": "M",
+        "estimated_range": "3-5 engineer-days",
+        "confidence": "LOW",
+        "basis": "Relative estimate; current mission-task schema and UI interactions need implementation discovery."
+      },
+      "risk_ids": [
+        "RISK-001"
+      ],
+      "status": "NOT_STARTED",
+      "size": "M"
+    },
+    {
+      "task_id": "P5-01",
+      "phase_id": "P5",
+      "title": "Security/data safety tests and manual scenarios",
+      "problem": "إصلاحات P0 بلا أدلة تحقق.",
+      "objective": "اختبار القفل والنسخ/الاستعادة.",
+      "deliverables": [
+        "Automated security/backup suites and signed manual checklist.",
+        "current command and scenario evidence."
+      ],
+      "scope": {
+        "included": [
+          "Security/data safety tests and manual scenarios"
+        ],
+        "excluded": [
+          "Unrelated refactors"
+        ]
+      },
+      "requirement_ids": [
+        "REQ-001",
+        "REQ-002",
+        "REQ-004",
+        "REQ-016",
+        "REQ-017",
+        "REQ-021"
+      ],
+      "acceptance_criteria": [
+        {
+          "criterion_id": "AC-027",
+          "statement": "اختبارات آلية للمسارات الحرجة المنفذة تمر.",
+          "requirement_ids": [
+            "REQ-021"
+          ],
+          "verification_method": "test",
+          "verification_procedure": "flutter test passes for targeted suites.",
+          "evidence_artifacts": [
+            "E-TEST-001"
+          ],
+          "pass_criteria": "flutter test passes for targeted suites.",
+          "expected_evidence": "Evidence: E-TEST-001; pass when: flutter test passes for targeted suites."
+        },
+        {
+          "criterion_id": "AC-028",
+          "statement": "سيناريوهات SCN-001..006 و039..043 موثقة.",
+          "requirement_ids": [
+            "REQ-001",
+            "REQ-002",
+            "REQ-004",
+            "REQ-016"
+          ],
+          "verification_method": "manual",
+          "verification_procedure": "Manual checklist with pass/fail evidence.",
+          "evidence_artifacts": [
+            "E-MANUAL-001"
+          ],
+          "pass_criteria": "Manual checklist with pass/fail evidence.",
+          "expected_evidence": "Evidence: E-MANUAL-001; pass when: Manual checklist with pass/fail evidence."
+        }
+      ],
+      "depends_on": [
+        {
+          "task_id": "P1-01",
+          "type": "TECHNICAL",
+          "reason": "feature exists (normalized from VERIFICATION)",
+          "completion_condition": "P1-01 done"
+        },
+        {
+          "task_id": "P1-02",
+          "type": "TECHNICAL",
+          "reason": "feature exists (normalized from VERIFICATION)",
+          "completion_condition": "P1-02 done"
+        },
+        {
+          "task_id": "P1-03",
+          "type": "TECHNICAL",
+          "reason": "feature exists (normalized from VERIFICATION)",
+          "completion_condition": "P1-03 done"
+        },
+        {
+          "task_id": "P1-04",
+          "type": "TECHNICAL",
+          "reason": "feature exists (normalized from VERIFICATION)",
+          "completion_condition": "P1-04 done"
+        },
+        {
+          "task_id": "P2-03",
+          "type": "TECHNICAL",
+          "reason": "settings effective (normalized from VERIFICATION)",
+          "completion_condition": "P2-03 done"
+        }
+      ],
+      "parallel_classification": "PARALLEL_CONDITIONAL",
+      "parallel_conditions": [
+        "يمكن موازاة مع P5-02 إذا لم تتشارك fixtures"
+      ],
+      "completion_evidence_refs": [],
+      "verified_acceptance_criterion_ids": [],
+      "conflict_domains": [
+        "tests",
+        "auth",
+        "backup"
+      ],
+      "risk_ids": [],
+      "status": "NOT_STARTED",
+      "owner_role": "QA Engineer",
+      "size": "M",
+      "owned_paths": [
+        "test/features/auth/**",
+        "test/features/control/**",
+        "docs/plans/functional_remediation_2026-12-27/evidence/**"
+      ],
+      "exclusions": [
+        "Unimplemented or formally deferred features",
+        "Performance/load testing"
+      ],
+      "inputs": [
+        "REQ-001",
+        "REQ-002",
+        "REQ-004",
+        "REQ-016",
+        "REQ-021",
+        "P1-01..P1-04",
+        "P2-03"
+      ],
+      "prerequisites": [
+        "The covered implementation tasks are accepted and test fixtures are isolated."
+      ],
+      "completion_condition": "AC-027 and AC-028 pass with command logs and a signed device checklist for the approved in-scope security and backup flows.",
+      "effort": {
+        "estimated_range": "2-4 engineer-days",
+        "confidence": "LOW",
+        "basis": "Relative estimate only; team velocity, capacity, and external wait times are not yet known."
+      }
+    },
+    {
+      "task_id": "P5-02",
+      "phase_id": "P5",
+      "title": "CRUD/flow regression tests",
+      "problem": "لا توجد شبكة أمان للتدفقات الأساسية.",
+      "objective": "إضافة اختبارات CRUD والمشتريات والمهام.",
+      "deliverables": [
+        "CRUD regression suites linked to the in-scope acceptance criteria.",
+        "test run report with deferred cases listed separately."
+      ],
+      "scope": {
+        "included": [
+          "CRUD/flow regression tests"
+        ],
+        "excluded": [
+          "Unrelated refactors"
+        ]
+      },
+      "requirement_ids": [
+        "REQ-003",
+        "REQ-005",
+        "REQ-006",
+        "REQ-008",
+        "REQ-009",
+        "REQ-010",
+        "REQ-011",
+        "REQ-015",
+        "REQ-021",
+        "REQ-024"
+      ],
+      "acceptance_criteria": [
+        {
+          "criterion_id": "AC-105",
+          "statement": "اختبارات CRUD/التنفيذ الأساسية، بما فيها ترتيب زيارات المساجد وترقيمها، تمر.",
+          "requirement_ids": [
+            "REQ-003",
+            "REQ-005",
+            "REQ-006",
+            "REQ-008",
+            "REQ-009",
+            "REQ-010",
+            "REQ-011",
+            "REQ-015",
+            "REQ-021",
+            "REQ-024"
+          ],
+          "verification_method": "test",
+          "verification_procedure": "شغّل suites للحملات والمساجد والمهام وترتيب المسار والمشتريات والموارد.",
+          "evidence_artifacts": [
+            "E-TEST-002"
+          ],
+          "pass_criteria": "نجاح كل suites المرتبطة بالمعايير AC-010..AC-114 دون فقد بيانات أو تكرار ترتيب.",
+          "expected_evidence": "Test run log linked to each in-scope acceptance criterion, including route-order migration tests."
+        }
+      ],
+      "depends_on": [
+        {
+          "task_id": "P2-01",
+          "type": "TECHNICAL",
+          "reason": "purchases fixed (normalized from VERIFICATION)",
+          "completion_condition": "P2-01 done"
+        },
+        {
+          "task_id": "P2-02",
+          "type": "TECHNICAL",
+          "reason": "summary fixed (normalized from VERIFICATION)",
+          "completion_condition": "P2-02 done"
+        },
+        {
+          "task_id": "P3-01",
+          "type": "TECHNICAL",
+          "reason": "dashboard fixed (normalized from VERIFICATION)",
+          "completion_condition": "P3-01 done"
+        },
+        {
+          "task_id": "P3-02",
+          "type": "TECHNICAL",
+          "reason": "missions CRUD (normalized from VERIFICATION)",
+          "completion_condition": "P3-02 done"
+        },
+        {
+          "task_id": "P3-03",
+          "type": "TECHNICAL",
+          "reason": "tasks flow (normalized from VERIFICATION)",
+          "completion_condition": "P3-03 done"
+        },
+        {
+          "task_id": "P3-05",
+          "type": "TECHNICAL",
+          "reason": "mosques CRUD (normalized from VERIFICATION)",
+          "completion_condition": "P3-05 done"
+        },
+        {
+          "task_id": "P3-06",
+          "type": "TECHNICAL",
+          "reason": "resources CRUD (normalized from VERIFICATION)",
+          "completion_condition": "P3-06 done"
+        },
+        {
+          "task_id": "P3-07",
+          "type": "TECHNICAL",
+          "reason": "assignment (normalized from VERIFICATION)",
+          "completion_condition": "P3-07 done"
+        },
+        {
+          "task_id": "P3-08",
+          "type": "TECHNICAL",
+          "reason": "validation (normalized from VERIFICATION)",
+          "completion_condition": "P3-08 done"
+        },
+        {
+          "task_id": "P3-09",
+          "type": "TECHNICAL",
+          "reason": "Route ordering is part of the in-scope mosque execution flow.",
+          "completion_condition": "P3-09 AC-113 and AC-114 are accepted."
+        }
+      ],
+      "parallel_classification": "PARALLEL_CONDITIONAL",
+      "parallel_conditions": [
+        "يمكن موازاة مع P5-01"
+      ],
+      "completion_evidence_refs": [],
+      "verified_acceptance_criterion_ids": [],
+      "conflict_domains": [
+        "tests",
+        "crud-flows"
+      ],
+      "risk_ids": [],
+      "status": "NOT_STARTED",
+      "owner_role": "QA Engineer",
+      "size": "L",
+      "owned_paths": [
+        "test/features/campaigns/**",
+        "test/features/human_resources/**",
+        "test/features/execution/**",
+        "test/features/finances/**",
+        "test/features/control/**"
+      ],
+      "exclusions": [
+        "Deferred P4 flows",
+        "Unrelated test framework migration"
+      ],
+      "inputs": [
+        "REQ-003",
+        "REQ-005",
+        "REQ-006",
+        "REQ-008",
+        "REQ-009",
+        "REQ-010",
+        "REQ-011",
+        "P2-01..P3-08"
+      ],
+      "prerequisites": [
+        "All implementation tasks referenced by this regression suite are accepted."
+      ],
+      "completion_condition": "AC-105 passes in a clean test run and the report enumerates each covered criterion and any excluded deferred flow.",
+      "effort": {
+        "estimated_range": "4-7 engineer-days",
+        "confidence": "LOW",
+        "basis": "Relative estimate only; team velocity, capacity, and external wait times are not yet known."
+      }
+    },
+    {
+      "task_id": "P5-03",
+      "phase_id": "P5",
+      "title": "Device verification for backup and settings",
+      "problem": "ميزات الجهاز لم تتحقق فعليًا.",
+      "objective": "تحقق Android فعلي للنسخ/المشاركة/تبديل اللغة/القفل (بدون وسائط/إشعارات مؤجلة).",
+      "deliverables": [
+        "Android backup/settings device checklist and run log.",
+        "device/OS/build identity and observed results."
+      ],
+      "scope": {
+        "included": [
+          "backup share/open",
+          "language switch",
+          "lock behavior"
+        ],
+        "excluded": [
+          "Unrelated refactors"
+        ]
+      },
+      "requirement_ids": [
+        "REQ-001",
+        "REQ-002",
+        "REQ-016",
+        "REQ-017",
+        "REQ-021"
+      ],
+      "acceptance_criteria": [
+        {
+          "criterion_id": "AC-106",
+          "statement": "التحقق على جهاز Android للنسخ الاحتياطي/المشاركة/الاستعادة واختيار الملف موثق.",
+          "requirement_ids": [
+            "REQ-016",
+            "REQ-021"
+          ],
+          "verification_method": "manual",
+          "verification_procedure": "Run backup/share/restore picker flow on Android device/emulator.",
+          "evidence_artifacts": [
+            "E-DEVICE-003"
+          ],
+          "pass_criteria": "Backup file can be shared/exported and restore file picker works.",
+          "expected_evidence": "Evidence: E-DEVICE-003; pass when: device evidence captured."
+        },
+        {
+          "criterion_id": "AC-110",
+          "statement": "التحقق على جهاز Android لسلوك القفل وتبديل اللغة (ar/en) موثق.",
+          "requirement_ids": [
+            "REQ-001",
+            "REQ-002",
+            "REQ-017",
+            "REQ-021"
+          ],
+          "verification_method": "manual",
+          "verification_procedure": "Verify lock on launch/idle and language switching on device.",
+          "evidence_artifacts": [
+            "E-DEVICE-003"
+          ],
+          "pass_criteria": "Lock and language switch behave as configured.",
+          "expected_evidence": "Evidence: E-DEVICE-003; pass when: device evidence captured."
+        }
+      ],
+      "depends_on": [
+        {
+          "task_id": "P1-02",
+          "type": "TECHNICAL",
+          "reason": "lock flow exists",
+          "completion_condition": "P1-02 done"
+        },
+        {
+          "task_id": "P1-03",
+          "type": "TECHNICAL",
+          "reason": "backup/share flow exists",
+          "completion_condition": "P1-03 done"
+        },
+        {
+          "task_id": "P2-03",
+          "type": "TECHNICAL",
+          "reason": "language setting applied",
+          "completion_condition": "P2-03 done"
+        }
+      ],
+      "parallel_classification": "SEQUENTIAL_REQUIRED",
+      "parallel_conditions": [],
+      "completion_evidence_refs": [],
+      "verified_acceptance_criterion_ids": [],
+      "conflict_domains": [
+        "android-device",
+        "permissions"
+      ],
+      "risk_ids": [
+        "RISK-005"
+      ],
+      "status": "NOT_STARTED",
+      "owner_role": "QA Engineer",
+      "size": "M",
+      "owned_paths": [
+        "docs/plans/functional_remediation_2026-12-27/evidence/android-device-checklist.md",
+        "docs/plans/functional_remediation_2026-12-27/evidence/device-logs/**"
+      ],
+      "exclusions": [
+        "Media capture and automatic notifications (DEC-005)",
+        "Map/GPS integration; route ordering is covered by P5-02"
+      ],
+      "inputs": [
+        "REQ-001",
+        "REQ-002",
+        "REQ-016",
+        "REQ-017",
+        "REQ-021",
+        "P1-02",
+        "P1-03",
+        "P2-03"
+      ],
+      "prerequisites": [
+        "P1-02, P1-03, and P2-03 are accepted; supported Android device/emulator is available."
+      ],
+      "completion_condition": "AC-106 and AC-110 pass with device model, OS version, build revision, steps, results, and failure logs recorded.",
+      "effort": {
+        "estimated_range": "2-4 engineer-days",
+        "confidence": "LOW",
+        "basis": "Relative estimate only; team velocity, capacity, and external wait times are not yet known."
+      }
+    },
+    {
+      "task_id": "P6-01",
+      "phase_id": "P6",
+      "title": "Static analysis and release checklist",
+      "problem": "لا يوجد دليل build/analyze نهائي.",
+      "objective": "تشغيل analyze/test وتوثيق readiness.",
+      "deliverables": [
+        "Static-analysis/test verification log and release checklist.",
+        "explicit residual blockers and release decision."
+      ],
+      "scope": {
+        "included": [
+          "Static analysis and release checklist"
+        ],
+        "excluded": [
+          "Unrelated refactors"
+        ]
+      },
+      "requirement_ids": [
+        "REQ-015",
+        "REQ-021"
+      ],
+      "acceptance_criteria": [
+        {
+          "criterion_id": "AC-107",
+          "statement": "flutter analyze وflutter test يمران أو العوائق موثقة بدقة.",
+          "requirement_ids": [
+            "REQ-015",
+            "REQ-021"
+          ],
+          "verification_method": "command",
+          "verification_procedure": "Command output attached.",
+          "evidence_artifacts": [
+            "E-TEST-003"
+          ],
+          "pass_criteria": "Command output attached.",
+          "expected_evidence": "Evidence: E-TEST-003; pass when: Command output attached."
+        }
+      ],
+      "depends_on": [
+        {
+          "task_id": "P5-01",
+          "type": "TECHNICAL",
+          "reason": "tests exist (normalized from VERIFICATION)",
+          "completion_condition": "P5-01 done"
+        },
+        {
+          "task_id": "P5-02",
+          "type": "TECHNICAL",
+          "reason": "tests exist (normalized from VERIFICATION)",
+          "completion_condition": "P5-02 done"
+        },
+        {
+          "task_id": "P5-03",
+          "type": "TECHNICAL",
+          "reason": "device checks done (normalized from VERIFICATION)",
+          "completion_condition": "P5-03 done"
+        }
+      ],
+      "parallel_classification": "SEQUENTIAL_REQUIRED",
+      "parallel_conditions": [],
+      "completion_evidence_refs": [],
+      "verified_acceptance_criterion_ids": [],
+      "conflict_domains": [
+        "repo"
+      ],
+      "risk_ids": [],
+      "status": "NOT_STARTED",
+      "owner_role": "Tech Lead",
+      "size": "S",
+      "owned_paths": [
+        "docs/plans/functional_remediation_2026-12-27/evidence/verification-log.md",
+        "docs/plans/functional_remediation_2026-12-27/evidence/release-checklist.md"
+      ],
+      "exclusions": [
+        "Store publication",
+        "Unrelated CI/CD changes"
+      ],
+      "inputs": [
+        "REQ-015",
+        "REQ-021",
+        "P5-01",
+        "P5-02",
+        "P5-03"
+      ],
+      "prerequisites": [
+        "All in-scope implementation and verification tasks are accepted; migration fixture is available."
+      ],
+      "completion_condition": "AC-107 passes and verification-log.md records exact command, tool version, exit code, and any environment limitation.",
+      "effort": {
+        "estimated_range": "1-2 engineer-days",
+        "confidence": "LOW",
+        "basis": "Relative estimate only; team velocity, capacity, and external wait times are not yet known."
+      }
+    },
+    {
+      "task_id": "P6-02",
+      "phase_id": "P6",
+      "title": "README/runbook and migration notes",
+      "problem": "README افتراضي ولا يشرح التشغيل/النسخ الاحتياطي.",
+      "objective": "تحديث التوثيق.",
+      "deliverables": [
+        "Current README and operator runbook.",
+        "migration and backup/restore recovery notes."
+      ],
+      "scope": {
+        "included": [
+          "README/runbook and migration notes"
+        ],
+        "excluded": [
+          "Unrelated refactors"
+        ]
+      },
+      "requirement_ids": [
+        "REQ-022"
+      ],
+      "acceptance_criteria": [
+        {
+          "criterion_id": "AC-029",
+          "statement": "README/runbook يشرح التشغيل والبناء والنسخ/الاستعادة والقيود.",
+          "requirement_ids": [
+            "REQ-022"
+          ],
+          "verification_method": "review",
+          "verification_procedure": "README updated and reviewed.",
+          "evidence_artifacts": [
+            "E-DOC-001"
+          ],
+          "pass_criteria": "README updated and reviewed.",
+          "expected_evidence": "Evidence: E-DOC-001; pass when: README updated and reviewed."
+        }
+      ],
+      "depends_on": [
+        {
+          "task_id": "P6-01",
+          "type": "TECHNICAL",
+          "reason": "النتائج النهائية معروفة (normalized from DOCS)",
+          "completion_condition": "P6-01 done"
+        }
+      ],
+      "parallel_classification": "SEQUENTIAL_REQUIRED",
+      "parallel_conditions": [],
+      "completion_evidence_refs": [],
+      "verified_acceptance_criterion_ids": [],
+      "conflict_domains": [
+        "docs"
+      ],
+      "risk_ids": [],
+      "status": "NOT_STARTED",
+      "owner_role": "Tech Lead",
+      "size": "S",
+      "owned_paths": [
+        "README.md",
+        "docs/runbook.md",
+        "docs/plans/functional_remediation_2026-12-27/evidence/migration-notes.md"
+      ],
+      "exclusions": [
+        "User-facing feature implementation",
+        "Store release operations"
+      ],
+      "inputs": [
+        "REQ-022",
+        "P6-01 verification results",
+        "approved backup/restore behavior",
+        "migration notes"
+      ],
+      "prerequisites": [
+        "P6-01 results and all release limitations are available."
+      ],
+      "completion_condition": "AC-029 passes a cold-start review by a developer unfamiliar with the repository, including backup, restore, reset, and migration recovery steps.",
+      "effort": {
+        "estimated_range": "1-2 engineer-days",
+        "confidence": "LOW",
+        "basis": "Relative estimate only; team velocity, capacity, and external wait times are not yet known."
+      }
+    }
+  ],
+  "schedule_waves": [
+    {
+      "wave_id": "WAVE-000",
+      "objective": "Baseline code study",
+      "task_ids": [
+        "P0-01"
+      ],
+      "execution_mode": "SINGLE",
+      "entry_criteria": [
+        "Audit report available"
+      ],
+      "exit_criteria": [
+        "Baseline map complete"
+      ]
+    },
+    {
+      "wave_id": "WAVE-001",
+      "objective": "Product decisions",
+      "task_ids": [
+        "P0-02"
+      ],
+      "execution_mode": "SINGLE",
+      "entry_criteria": [
+        "P0-01 complete"
+      ],
+      "exit_criteria": [
+        "DEC-001..006 recorded"
+      ]
+    },
+    {
+      "wave_id": "WAVE-002",
+      "objective": "Independent starters",
+      "task_ids": [
+        "P1-01",
+        "P1-03",
+        "P2-01",
+        "P3-05",
+        "P3-06"
+      ],
+      "execution_mode": "PARALLEL",
+      "entry_criteria": [
+        "P0-01 complete",
+        "Q-001 resolved for P1-01",
+        "Q-002 resolved for P1-03"
+      ],
+      "exit_criteria": [
+        "Starters reviewed"
+      ],
+      "integration_owner": "Tech Lead",
+      "parallel_assessment": {
+        "status": "REVIEWED",
+        "reviewed_at": "2026-12-27T00:00:00Z",
+        "reviewed_by": "planner",
+        "decision_basis": "Tasks touch different feature modules/files; shared pubspec/app shell changes must be coordinated.",
+        "shared_components": [
+          "pubspec.yaml",
+          "lib/app.dart",
+          "lib/init_dependencies.dart"
+        ],
+        "shared_file_ownership": [
+          "lib/core/database/sqlite_service.dart only P2-01"
+        ],
+        "shared_contracts": [
+          "settings contract",
+          "backup contract"
+        ],
+        "integration_points": [
+          "app bootstrap",
+          "DI registration"
+        ],
+        "merge_order": [
+          "P2-01",
+          "P1-03",
+          "P1-01",
+          "P3-05",
+          "P3-06"
+        ],
+        "verification_scope": [
+          "module tests per task",
+          "integration smoke after merge"
+        ],
+        "reviewed_domains": [
+          "modules",
+          "paths",
+          "data",
+          "contracts",
+          "configuration",
+          "integration",
+          "shared_resources"
+        ],
+        "conflict_resolution": "Merge by declared order; rebase and rerun module tests; escalate on shared schema/app shell conflicts."
+      }
+    },
+    {
+      "wave_id": "WAVE-003",
+      "objective": "Dependent safety and purchase fixes",
+      "task_ids": [
+        "P1-02",
+        "P1-04",
+        "P2-02"
+      ],
+      "execution_mode": "PARALLEL",
+      "entry_criteria": [
+        "Dependencies complete"
+      ],
+      "exit_criteria": [
+        "Safety flows ready"
+      ],
+      "integration_owner": "Tech Lead",
+      "parallel_assessment": {
+        "status": "REVIEWED",
+        "reviewed_at": "2026-12-27T00:00:00Z",
+        "reviewed_by": "planner",
+        "decision_basis": "Different feature areas but P1-02 touches app shell and P2-02 touches purchases UI.",
+        "shared_components": [
+          "settings UI",
+          "app shell"
+        ],
+        "shared_file_ownership": [
+          "settings_page.dart coordinated"
+        ],
+        "shared_contracts": [
+          "settings/auth contract"
+        ],
+        "integration_points": [
+          "app lock",
+          "restore flow"
+        ],
+        "merge_order": [
+          "P1-04",
+          "P2-02",
+          "P1-02"
+        ],
+        "verification_scope": [
+          "auth tests",
+          "backup restore test",
+          "purchases test"
+        ],
+        "reviewed_domains": [
+          "modules",
+          "paths",
+          "data",
+          "contracts",
+          "configuration",
+          "integration",
+          "shared_resources"
+        ],
+        "conflict_resolution": "Merge by declared order; rebase and rerun module tests; escalate on shared schema/app shell conflicts."
+      }
+    },
+    {
+      "wave_id": "WAVE-004",
+      "objective": "Settings and dashboard",
+      "task_ids": [
+        "P2-03",
+        "P3-01"
+      ],
+      "execution_mode": "PARALLEL",
+      "entry_criteria": [
+        "P1-02 and P0-02 decisions complete"
+      ],
+      "exit_criteria": [
+        "Core shell and KPIs ready"
+      ],
+      "integration_owner": "Tech Lead",
+      "parallel_assessment": {
+        "status": "REVIEWED",
+        "reviewed_at": "2026-12-27T00:00:00Z",
+        "reviewed_by": "planner",
+        "decision_basis": "P2-03 touches app shell/settings; P3-01 touches dashboard/statistics. Coordinate app.dart.",
+        "shared_components": [
+          "app.dart",
+          "dashboard shell"
+        ],
+        "shared_file_ownership": [
+          "app.dart single owner"
+        ],
+        "shared_contracts": [
+          "settings model"
+        ],
+        "integration_points": [
+          "theme/locale application"
+        ],
+        "merge_order": [
+          "P2-03",
+          "P3-01"
+        ],
+        "verification_scope": [
+          "settings tests",
+          "dashboard tests"
+        ],
+        "reviewed_domains": [
+          "modules",
+          "paths",
+          "data",
+          "contracts",
+          "configuration",
+          "integration",
+          "shared_resources"
+        ],
+        "conflict_resolution": "Merge by declared order; rebase and rerun module tests; escalate on shared schema/app shell conflicts."
+      }
+    },
+    {
+      "wave_id": "WAVE-005",
+      "objective": "Mission CRUD",
+      "task_ids": [
+        "P3-02"
+      ],
+      "execution_mode": "SINGLE",
+      "entry_criteria": [
+        "P3-01 and P0-02 complete"
+      ],
+      "exit_criteria": [
+        "Mission and mosque CRUD ready"
+      ]
+    },
+    {
+      "wave_id": "WAVE-006",
+      "objective": "Mission task creation",
+      "task_ids": [
+        "P3-03"
+      ],
+      "execution_mode": "SINGLE",
+      "entry_criteria": [
+        "P3-02 and P3-05 complete"
+      ],
+      "exit_criteria": [
+        "Execution/supporting MVP flows ready"
+      ]
+    },
+    {
+      "wave_id": "WAVE-007",
+      "objective": "Persisted route ordering and visit numbering",
+      "task_ids": [
+        "P3-09"
+      ],
+      "execution_mode": "SINGLE",
+      "max_concurrency": 1,
+      "integration_owner": "Tech Lead",
+      "entry_criteria": [
+        "P3-03 and P3-05 accepted",
+        "DEC-007 approved"
+      ],
+      "exit_criteria": [
+        "AC-113 and AC-114 pass, including v13 migration and rollback checks"
+      ]
+    },
+    {
+      "wave_id": "WAVE-008",
+      "objective": "Assignments and task validation",
+      "task_ids": [
+        "P3-07",
+        "P3-08"
+      ],
+      "execution_mode": "PARALLEL",
+      "entry_criteria": [
+        "WAVE-006 dependencies complete"
+      ],
+      "exit_criteria": [
+        "Scoped features complete or deferred"
+      ],
+      "integration_owner": "Tech Lead",
+      "parallel_assessment": {
+        "status": "REVIEWED",
+        "reviewed_at": "2026-12-27T00:00:00Z",
+        "reviewed_by": "planner",
+        "decision_basis": "Different modules; P3-07/P3-08 both touch execution task flows so merge order required.",
+        "shared_components": [
+          "execution task pages"
+        ],
+        "shared_file_ownership": [
+          "task_details_page.dart coordinated"
+        ],
+        "shared_contracts": [
+          "task worker/transaction contracts"
+        ],
+        "integration_points": [
+          "task details"
+        ],
+        "merge_order": [
+          "P3-08",
+          "P3-07"
+        ],
+        "verification_scope": [
+          "execution tests",
+          "finance tests"
+        ],
+        "reviewed_domains": [
+          "modules",
+          "paths",
+          "data",
+          "contracts",
+          "configuration",
+          "integration",
+          "shared_resources"
+        ],
+        "conflict_resolution": "Merge by declared order; rebase and rerun module tests; escalate on shared schema/app shell conflicts."
+      }
+    },
+    {
+      "wave_id": "WAVE-009",
+      "objective": "Automated regression verification",
+      "task_ids": [
+        "P5-01",
+        "P5-02"
+      ],
+      "execution_mode": "PARALLEL",
+      "entry_criteria": [
+        "Implementation complete"
+      ],
+      "exit_criteria": [
+        "Automated evidence captured"
+      ],
+      "integration_owner": "QA Engineer",
+      "parallel_assessment": {
+        "status": "REVIEWED",
+        "reviewed_at": "2026-12-27T00:00:00Z",
+        "reviewed_by": "planner",
+        "decision_basis": "Test suites may share fixtures but can be split.",
+        "shared_components": [
+          "test fixtures"
+        ],
+        "shared_file_ownership": [
+          "test/ coordinated"
+        ],
+        "shared_contracts": [
+          "test helpers"
+        ],
+        "integration_points": [
+          "CI/local test run"
+        ],
+        "merge_order": [
+          "P5-01",
+          "P5-02"
+        ],
+        "verification_scope": [
+          "flutter test"
+        ],
+        "reviewed_domains": [
+          "modules",
+          "paths",
+          "data",
+          "contracts",
+          "configuration",
+          "integration",
+          "shared_resources"
+        ],
+        "conflict_resolution": "Merge by declared order; rebase and rerun module tests; escalate on shared schema/app shell conflicts."
+      }
+    },
+    {
+      "wave_id": "WAVE-010",
+      "objective": "Device verification for backup and settings",
+      "task_ids": [
+        "P5-03"
+      ],
+      "execution_mode": "SINGLE",
+      "entry_criteria": [
+        "P5-01/P5-02 complete"
+      ],
+      "exit_criteria": [
+        "Device evidence captured"
+      ]
+    },
+    {
+      "wave_id": "WAVE-011",
+      "objective": "Static analysis and release checklist",
+      "task_ids": [
+        "P6-01"
+      ],
+      "execution_mode": "SINGLE",
+      "entry_criteria": [
+        "P5-03 complete"
+      ],
+      "exit_criteria": [
+        "Analyze/test logs captured"
+      ]
+    },
+    {
+      "wave_id": "WAVE-012",
+      "objective": "README and runbook",
+      "task_ids": [
+        "P6-02"
+      ],
+      "execution_mode": "SINGLE",
+      "entry_criteria": [
+        "P6-01 complete"
+      ],
+      "exit_criteria": [
+        "Docs updated"
+      ]
+    }
+  ],
+  "decisions": [
+    {
+      "decision_id": "DEC-001",
+      "status": "APPROVED",
+      "statement": "ريال يمني YER افتراضي (حسب docs). توحيد الإعداد الافتراضي والواجهات والعرض على YER.",
+      "impact": "REQ-005/017/012, P2-02,P3-01",
+      "owner_role": "Product Owner",
+      "approval_reference": "docs/plans/functional_remediation_2026-12-27/decisions.md#DEC-001"
+    },
+    {
+      "decision_id": "DEC-002",
+      "status": "APPROVED",
+      "statement": "عربي + إنجليزي بشكل فعلي. تفعيل تبديل اللغة فعليًا واختبار الشاشات.",
+      "impact": "REQ-017, P2-03",
+      "owner_role": "Product Owner",
+      "approval_reference": "docs/plans/functional_remediation_2026-12-27/decisions.md#DEC-002"
+    },
+    {
+      "decision_id": "DEC-003",
+      "status": "APPROVED",
+      "statement": "تطبيق 8 حالات كما في docs (يتطلب تحديث enum/DB/UI/migration).",
+      "impact": "REQ-006/011, P3-02",
+      "owner_role": "Product Owner + Tech Lead",
+      "approval_reference": "docs/plans/functional_remediation_2026-12-27/decisions.md#DEC-003"
+    },
+    {
+      "decision_id": "DEC-004",
+      "status": "APPROVED",
+      "statement": "استخدام \"قيد التنفيذ\" بدل \"متأخر\" مؤقتًا لتصحيح المؤشر المضلل بدون إضافة حقول تاريخ.",
+      "impact": "REQ-003/019, P3-01,P4-05",
+      "owner_role": "Product Owner",
+      "approval_reference": "docs/plans/functional_remediation_2026-12-27/decisions.md#DEC-004"
+    },
+    {
+      "decision_id": "DEC-005",
+      "status": "APPROVED",
+      "statement": "MVP أساسي: قفل + CRUD أساسي (حملات/مساجد/عمال/ناقلين/مهام/مشتريات) + نسخ/استعادة آمنة + إعدادات فعالة. تأجيل التقارير/التبرعات/المعاملات/العلامة المائية والتوثيق المتقدم للوسائط/إشعارات التوليد التلقائي.",
+      "impact": "REQ-012/013/020, P4",
+      "owner_role": "Product Owner",
+      "approval_reference": "docs/plans/functional_remediation_2026-12-27/decisions.md#DEC-005"
+    },
+    {
+      "decision_id": "DEC-006",
+      "status": "APPROVED",
+      "statement": "اختيار ملف + تأكيد + نسخة أمان تلقائية قبل الاستبدال (موصى به).",
+      "impact": "REQ-004/015, P1-04",
+      "owner_role": "Product Owner + Tech Lead",
+      "approval_reference": "docs/plans/functional_remediation_2026-12-27/decisions.md#DEC-006"
+    },
+    {
+      "decision_id": "DEC-007",
+      "status": "APPROVED",
+      "statement": "إدراج ترتيب المساجد/الزيارات يدويًا وترقيمها تلقائيًا ضمن MVP؛ تكامل الخرائط وGPS يبقيان خارج النطاق الحالي.",
+      "impact": "REQ-024, P3-09, P5-02, WAVE-007.",
+      "owner_role": "Product Owner",
+      "approval_reference": "docs/plans/functional_remediation_2026-12-27/decisions.md#DEC-007"
+    }
+  ],
+  "assumptions": [
+    {
+      "assumption_id": "A-001",
+      "statement": "المستخدم المستهدف مشرف ميداني واحد على جهاز واحد بدون backend.",
+      "risk_if_false": "قد يلزم auth/RBAC/multi-user sync.",
+      "owner_role": "Product Owner",
+      "validation_task_id": "P0-02"
+    },
+    {
+      "assumption_id": "A-002",
+      "statement": "إصلاحات سلامة البيانات والدخول لها أولوية أعلى من التقارير المتقدمة.",
+      "risk_if_false": "إعادة ترتيب roadmap.",
+      "owner_role": "Product Owner",
+      "validation_task_id": "P0-02"
+    },
+    {
+      "assumption_id": "A-003",
+      "statement": "الطبقات domain/data الحالية قابلة لإعادة الاستخدام لمعظم CRUD.",
+      "risk_if_false": "زيادة حجم إعادة التصميم في P3/P4.",
+      "owner_role": "Tech Lead",
+      "validation_task_id": "P0-01"
+    }
+  ],
+  "open_questions": [
+    {
+      "question_id": "Q-001",
+      "question": "ما آلية إعداد كلمة المرور لأول تشغيل وما سياسة reset؟ [RESOLVED: إعداد كلمة المرور عند أول تشغيل + إجراء reset موثق (موصى به).]",
+      "impact": "Blocks AC-001 final behavior",
+      "owner_role": "Product Owner",
+      "status": "RESOLVED",
+      "decision_trigger": "Before tasks depending on this decision start",
+      "answer": "إعداد كلمة المرور عند أول تشغيل + إجراء reset موثق (موصى به).",
+      "approval_reference": "docs/plans/functional_remediation_2026-12-27/decisions.md#Q-001"
+    },
+    {
+      "question_id": "Q-002",
+      "question": "هل يمكن إضافة file_picker/share_plus لدعم backup/restore UX؟ [RESOLVED: السماح بـ file_picker و share_plus للنسخ/الاستعادة/المشاركة.]",
+      "impact": "Blocks AC-005/AC-006 implementation detail",
+      "owner_role": "Tech Lead",
+      "status": "RESOLVED",
+      "decision_trigger": "Before tasks depending on this decision start",
+      "answer": "السماح بـ file_picker و share_plus للنسخ/الاستعادة/المشاركة.",
+      "approval_reference": "docs/plans/functional_remediation_2026-12-27/decisions.md#Q-002"
+    },
+    {
+      "question_id": "Q-003",
+      "question": "هل يشمل MVP ترتيبًا يدويًا للمساجد/الزيارات وترقيم المسار أم يؤجل؟",
+      "impact": "يحدد نطاق REQ-024 ومرحلة التنفيذ والموجة ومعيار القبول.",
+      "owner_role": "Product Owner",
+      "status": "RESOLVED",
+      "decision_trigger": "Resolved before route-order task execution.",
+      "answer": "يشمل MVP ترتيب المساجد/الزيارات يدويًا وترقيمها تلقائيًا؛ لا يشمل تكامل الخرائط أو GPS.",
+      "approval_reference": "docs/plans/functional_remediation_2026-12-27/decisions.md#Q-003"
+    }
+  ],
+  "risks": [
+    {
+      "risk_id": "RISK-001",
+      "description": "فقدان بيانات أثناء restore/migration.",
+      "category": "DATA",
+      "assessment_status": "ASSESSED",
+      "factors": {
+        "impact": 5,
+        "reversibility": 4,
+        "data_sensitivity": 3,
+        "scope": 2,
+        "uncertainty": 3,
+        "concurrency_external_effects": 4
+      },
+      "weighted_score": 3.6,
+      "level": "CRITICAL",
+      "mitigations": [
+        "نسخة أمان قبل الاستبدال واختبار على نسخة DB."
+      ],
+      "owner": "Tech Lead",
+      "reviewed_at": "2026-12-27T00:00:00Z",
+      "limitations": [
+        "Static assessment only"
+      ],
+      "hard_escalation_triggers": [
+        "production_data_deletion"
+      ],
+      "contingency": "Stop restore/migration on any validation, backup, swap, or reopen failure; preserve the active database and recover from the verified safety copy before resuming.",
+      "residual_risk": "HIGH until a representative restore and rollback have passed independent verification.",
+      "factor_rationale": {
+        "impact": "Assessed against the stated user/workflow consequence.",
+        "reversibility": "Assessed against the documented backup, rollback, or forward-fix path.",
+        "data_sensitivity": "Assessed against local operational and financial records stored by the app.",
+        "scope": "Assessed against the number of affected modules and platform boundaries.",
+        "uncertainty": "Assessed against unverified code paths, decisions, and runtime behavior.",
+        "concurrency_external_effects": "Assessed against shared files, database writes, and external/device effects."
+      }
+    },
+    {
+      "risk_id": "RISK-002",
+      "description": "بيانات مشتريات قديمة تتعارض مع migration لنوع المادة.",
+      "category": "DATA",
+      "assessment_status": "ASSESSED",
+      "factors": {
+        "impact": 4,
+        "reversibility": 3,
+        "data_sensitivity": 2,
+        "scope": 2,
+        "uncertainty": 4,
+        "concurrency_external_effects": 3
+      },
+      "weighted_score": 3.0,
+      "level": "HIGH",
+      "mitigations": [
+        "migration mapping and backup before upgrade."
+      ],
+      "owner": "Tech Lead",
+      "reviewed_at": "2026-12-27T00:00:00Z",
+      "limitations": [
+        "Static assessment only"
+      ],
+      "hard_escalation_triggers": [],
+      "contingency": "Abort migration on an unmapped material value; preserve the v13 database and restore the pre-migration copy.",
+      "residual_risk": "MEDIUM after mapping tests and a successful rollback test.",
+      "factor_rationale": {
+        "impact": "Assessed against the stated user/workflow consequence.",
+        "reversibility": "Assessed against the documented backup, rollback, or forward-fix path.",
+        "data_sensitivity": "Assessed against local operational and financial records stored by the app.",
+        "scope": "Assessed against the number of affected modules and platform boundaries.",
+        "uncertainty": "Assessed against unverified code paths, decisions, and runtime behavior.",
+        "concurrency_external_effects": "Assessed against shared files, database writes, and external/device effects."
+      }
+    },
+    {
+      "risk_id": "RISK-003",
+      "description": "تأخر قرارات المنتج يوقف P4 وبعض تفاصيل P2/P3.",
+      "category": "TECHNICAL",
+      "assessment_status": "ASSESSED",
+      "factors": {
+        "impact": 3,
+        "reversibility": 2,
+        "data_sensitivity": 4,
+        "scope": 2,
+        "uncertainty": 4,
+        "concurrency_external_effects": 2
+      },
+      "weighted_score": 2.87,
+      "level": "HIGH",
+      "mitigations": [
+        "تنفيذ P1-P3 المستقل وتأجيل P4 بقرار رسمي."
+      ],
+      "owner": "Product Owner",
+      "reviewed_at": "2026-12-27T00:00:00Z",
+      "limitations": [
+        "Static assessment only"
+      ],
+      "hard_escalation_triggers": [],
+      "contingency": "Freeze only tasks dependent on the unresolved decision; proceed with independent tasks and escalate to Product Owner at the decision trigger.",
+      "residual_risk": "LOW after DEC-007 is recorded and dependent scope is replanned.",
+      "factor_rationale": {
+        "impact": "Assessed against the stated user/workflow consequence.",
+        "reversibility": "Assessed against the documented backup, rollback, or forward-fix path.",
+        "data_sensitivity": "Assessed against local operational and financial records stored by the app.",
+        "scope": "Assessed against the number of affected modules and platform boundaries.",
+        "uncertainty": "Assessed against unverified code paths, decisions, and runtime behavior.",
+        "concurrency_external_effects": "Assessed against shared files, database writes, and external/device effects."
+      }
+    },
+    {
+      "risk_id": "RISK-004",
+      "description": "ازدواج dashboard/routes يسبب regressions في التنقل.",
+      "category": "TECHNICAL",
+      "assessment_status": "ASSESSED",
+      "factors": {
+        "impact": 3,
+        "reversibility": 2,
+        "data_sensitivity": 3,
+        "scope": 2,
+        "uncertainty": 3,
+        "concurrency_external_effects": 3
+      },
+      "weighted_score": 2.67,
+      "level": "HIGH",
+      "mitigations": [
+        "توحيد shell واحد واختبارات تنقل."
+      ],
+      "owner": "Tech Lead",
+      "reviewed_at": "2026-12-27T00:00:00Z",
+      "limitations": [
+        "Static assessment only"
+      ],
+      "hard_escalation_triggers": [],
+      "contingency": "Keep one canonical dashboard entry point; revert the integration change and rerun navigation tests if regression appears.",
+      "residual_risk": "MEDIUM until the consolidated dashboard passes regression tests.",
+      "factor_rationale": {
+        "impact": "Assessed against the stated user/workflow consequence.",
+        "reversibility": "Assessed against the documented backup, rollback, or forward-fix path.",
+        "data_sensitivity": "Assessed against local operational and financial records stored by the app.",
+        "scope": "Assessed against the number of affected modules and platform boundaries.",
+        "uncertainty": "Assessed against unverified code paths, decisions, and runtime behavior.",
+        "concurrency_external_effects": "Assessed against shared files, database writes, and external/device effects."
+      }
+    },
+    {
+      "risk_id": "RISK-005",
+      "description": "صلاحيات Android تمنع media/share/notifications.",
+      "category": "TECHNICAL",
+      "assessment_status": "ASSESSED",
+      "factors": {
+        "impact": 3,
+        "reversibility": 2,
+        "data_sensitivity": 3,
+        "scope": 2,
+        "uncertainty": 3,
+        "concurrency_external_effects": 4
+      },
+      "weighted_score": 2.8,
+      "level": "HIGH",
+      "mitigations": [
+        "تحقق device مبكر وتوثيق صلاحيات."
+      ],
+      "owner": "Mobile Engineer",
+      "reviewed_at": "2026-12-27T00:00:00Z",
+      "limitations": [
+        "Static assessment only"
+      ],
+      "hard_escalation_triggers": [],
+      "contingency": "Do not claim the device flow succeeded; block the affected platform path and document supported alternatives until permission behavior is fixed.",
+      "residual_risk": "MEDIUM until device checks pass on the supported Android matrix.",
+      "factor_rationale": {
+        "impact": "Assessed against the stated user/workflow consequence.",
+        "reversibility": "Assessed against the documented backup, rollback, or forward-fix path.",
+        "data_sensitivity": "Assessed against local operational and financial records stored by the app.",
+        "scope": "Assessed against the number of affected modules and platform boundaries.",
+        "uncertainty": "Assessed against unverified code paths, decisions, and runtime behavior.",
+        "concurrency_external_effects": "Assessed against shared files, database writes, and external/device effects."
+      }
+    },
+    {
+      "risk_id": "RISK-006",
+      "description": "غياب الاختبارات الحالية يسمح بانحدارات.",
+      "category": "TECHNICAL",
+      "assessment_status": "ASSESSED",
+      "factors": {
+        "impact": 4,
+        "reversibility": 3,
+        "data_sensitivity": 2,
+        "scope": 2,
+        "uncertainty": 3,
+        "concurrency_external_effects": 4
+      },
+      "weighted_score": 3.0,
+      "level": "HIGH",
+      "mitigations": [
+        "إضافة اختبارات قبل الإغلاق."
+      ],
+      "owner": "Tech Lead",
+      "reviewed_at": "2026-12-27T00:00:00Z",
+      "limitations": [
+        "Static assessment only"
+      ],
+      "hard_escalation_triggers": [],
+      "contingency": "Stop merge/release on a failed required suite; retain the exact test log and require the task owner to fix or explicitly disposition it.",
+      "residual_risk": "MEDIUM until critical workflow regression coverage is stable.",
+      "factor_rationale": {
+        "impact": "Assessed against the stated user/workflow consequence.",
+        "reversibility": "Assessed against the documented backup, rollback, or forward-fix path.",
+        "data_sensitivity": "Assessed against local operational and financial records stored by the app.",
+        "scope": "Assessed against the number of affected modules and platform boundaries.",
+        "uncertainty": "Assessed against unverified code paths, decisions, and runtime behavior.",
+        "concurrency_external_effects": "Assessed against shared files, database writes, and external/device effects."
+      }
+    }
+  ],
+  "change_log": [
+    {
+      "version": "1.0.0",
+      "date": "2026-12-27",
+      "summary": "Initial plan from functional audit and code-level baseline.",
+      "impacted_ids": [
+        "ALL"
+      ]
+    },
+    {
+      "version": "1.1.0",
+      "date": "2026-12-27",
+      "summary": "Resolved open decisions/questions per user answers; scoped MVP baseline for execution.",
+      "impacted_ids": [
+        "DEC-001",
+        "DEC-002",
+        "DEC-003",
+        "DEC-004",
+        "DEC-005",
+        "DEC-006",
+        "Q-001",
+        "Q-002",
+        "REQ-012",
+        "REQ-013",
+        "REQ-019",
+        "REQ-020",
+        "REQ-007",
+        "P4-01",
+        "P4-02",
+        "P4-03",
+        "P4-04",
+        "P4-05",
+        "P4-06",
+        "PG8"
+      ]
+    },
+    {
+      "version": "1.2.0",
+      "date": "2026-12-27",
+      "summary": "Audit remediation: clarified canonical status, task contracts, evidence links, risk controls, and explicit unresolved route-planning scope.",
+      "impacted_ids": [
+        "ALL",
+        "REQ-024",
+        "DEC-007",
+        "Q-003",
+        "PG0-PG8"
+      ]
+    },
+    {
+      "version": "1.3.0",
+      "date": "2026-12-27",
+      "summary": "Product Owner decision: include manual route ordering and numbering in MVP; add P3-09, migration acceptance, and verification wave.",
+      "impacted_ids": [
+        "REQ-024",
+        "DEC-007",
+        "Q-003",
+        "P3-09",
+        "P5-02",
+        "WAVE-007..WAVE-012",
+        "PG0-PG8"
+      ]
+    }
+  ],
+  "planning_readiness_gates": [
+    {
+      "gate_id": "PG0",
+      "status": "NOT_RUN",
+      "checked_at": null,
+      "reviewer": null,
+      "evidence_refs": [],
+      "decision_basis": "Product scope decisions are resolved; this gate must be independently re-evaluated against v1.3.0 before baseline approval.",
+      "blockers": [],
+      "limitations": [
+        "No runtime execution"
+      ]
+    },
+    {
+      "gate_id": "PG1",
+      "status": "NOT_RUN",
+      "checked_at": null,
+      "reviewer": null,
+      "evidence_refs": [],
+      "decision_basis": "Product scope decisions are resolved; this gate must be independently re-evaluated against v1.3.0 before baseline approval.",
+      "blockers": [],
+      "limitations": [
+        "Static only"
+      ]
+    },
+    {
+      "gate_id": "PG2",
+      "status": "NOT_RUN",
+      "checked_at": null,
+      "reviewer": null,
+      "evidence_refs": [],
+      "decision_basis": "Product scope decisions are resolved; this gate must be independently re-evaluated against v1.3.0 before baseline approval.",
+      "blockers": [],
+      "limitations": [
+        "Product decisions open"
+      ]
+    },
+    {
+      "gate_id": "PG3",
+      "status": "NOT_RUN",
+      "checked_at": null,
+      "reviewer": null,
+      "evidence_refs": [],
+      "decision_basis": "Product scope decisions are resolved; this gate must be independently re-evaluated against v1.3.0 before baseline approval.",
+      "blockers": [],
+      "limitations": [
+        "Some ACs pending implementation evidence"
+      ]
+    },
+    {
+      "gate_id": "PG4",
+      "status": "NOT_RUN",
+      "checked_at": null,
+      "reviewer": null,
+      "evidence_refs": [],
+      "decision_basis": "Product scope decisions are resolved; this gate must be independently re-evaluated against v1.3.0 before baseline approval.",
+      "blockers": [],
+      "limitations": [
+        "Estimates provisional"
+      ]
+    },
+    {
+      "gate_id": "PG5",
+      "status": "NOT_RUN",
+      "checked_at": null,
+      "reviewer": null,
+      "evidence_refs": [],
+      "decision_basis": "Product scope decisions are resolved; this gate must be independently re-evaluated against v1.3.0 before baseline approval.",
+      "blockers": [],
+      "limitations": [
+        "No runtime probability data"
+      ]
+    },
+    {
+      "gate_id": "PG6",
+      "status": "NOT_RUN",
+      "checked_at": null,
+      "reviewer": null,
+      "evidence_refs": [],
+      "decision_basis": "Product scope decisions are resolved; this gate must be independently re-evaluated against v1.3.0 before baseline approval.",
+      "blockers": [],
+      "limitations": []
+    },
+    {
+      "gate_id": "PG7",
+      "status": "NOT_RUN",
+      "checked_at": null,
+      "reviewer": null,
+      "evidence_refs": [],
+      "decision_basis": "Product scope decisions are resolved; this gate must be independently re-evaluated against v1.3.0 before baseline approval.",
+      "blockers": [],
+      "limitations": [
+        "No implementation/verification evidence yet; this PASS is for plan readiness only, not execution closure."
+      ]
+    },
+    {
+      "gate_id": "PG8",
+      "status": "NOT_RUN",
+      "checked_at": null,
+      "reviewer": null,
+      "evidence_refs": [],
+      "decision_basis": "Product scope decisions are resolved; this gate must be independently re-evaluated against v1.3.0 before baseline approval.",
+      "blockers": [],
+      "limitations": [
+        "Execution/verification evidence pending (PG7)."
+      ]
+    }
+  ],
+  "evidence_registry": [
+    {
+      "evidence_id": "E-PLAN-001",
+      "evidence_type": "FILE",
+      "locator": "code-baseline.md",
+      "command": null,
+      "created_at": "2026-12-27T00:00:00Z",
+      "produced_by": "planner/static-audit",
+      "environment": "local-static-review",
+      "code_revision": "38194460e2e11f47565095269b6d5f7c8ef443ede6421df0b68fc994a8e2358a",
+      "status": "CURRENT",
+      "result": "PASS",
+      "requirement_ids": [
+        "REQ-023"
+      ],
+      "acceptance_criterion_ids": [
+        "AC-100",
+        "AC-101"
+      ],
+      "task_ids": [
+        "P0-01"
+      ],
+      "planning_gate_ids": [
+        "PG0",
+        "PG1",
+        "PG2",
+        "PG3",
+        "PG4",
+        "PG5",
+        "PG7",
+        "PG8"
+      ],
+      "limitations": [
+        "Current planning artifact; static review only; not runtime or migration verification."
+      ]
+    },
+    {
+      "evidence_id": "E-PLAN-002",
+      "evidence_type": "FILE",
+      "locator": "decisions.md",
+      "command": null,
+      "created_at": "2026-12-27T00:00:00Z",
+      "produced_by": "planner/static-audit",
+      "environment": "local-static-review",
+      "code_revision": "90cfd4391828d6d784742fa9ca8b66a55252df15d2c3606de3bc2f4e93c05edf",
+      "status": "CURRENT",
+      "result": "PASS",
+      "requirement_ids": [
+        "REQ-012",
+        "REQ-020",
+        "REQ-023"
+      ],
+      "acceptance_criterion_ids": [
+        "AC-030",
+        "AC-111"
+      ],
+      "task_ids": [
+        "P0-02"
+      ],
+      "planning_gate_ids": [
+        "PG0",
+        "PG2",
+        "PG6",
+        "PG8"
+      ],
+      "limitations": [
+        "Decision record inspected; implementation and independent baseline-gate review remain pending."
+      ]
+    },
+    {
+      "evidence_id": "E-PLAN-003",
+      "evidence_type": "FILE",
+      "locator": "docs/plans/functional_remediation_2026-12-27/decisions.md",
+      "command": null,
+      "created_at": "2026-12-27T00:00:00Z",
+      "produced_by": "planner/static-audit",
+      "environment": "local-static-review",
+      "code_revision": null,
+      "status": "INCOMPLETE",
+      "result": "NOT_RUN",
+      "requirement_ids": [
+        "REQ-012"
+      ],
+      "acceptance_criterion_ids": [],
+      "task_ids": [],
+      "planning_gate_ids": [
+        "PG6"
+      ],
+      "limitations": [
+        "Pending"
+      ]
+    },
+    {
+      "evidence_id": "E-PLAN-004",
+      "evidence_type": "FILE",
+      "locator": "docs/plans/functional_remediation_2026-12-27/decisions.md",
+      "command": null,
+      "created_at": "2026-12-27T00:00:00Z",
+      "produced_by": "planner/static-audit",
+      "environment": "local-static-review",
+      "code_revision": null,
+      "status": "INCOMPLETE",
+      "result": "NOT_RUN",
+      "requirement_ids": [
+        "REQ-020"
+      ],
+      "acceptance_criterion_ids": [],
+      "task_ids": [],
+      "planning_gate_ids": [
+        "PG6"
+      ],
+      "limitations": [
+        "Pending"
+      ]
+    },
+    {
+      "evidence_id": "E-CODE-001",
+      "evidence_type": "FILE",
+      "locator": "lib/",
+      "command": null,
+      "created_at": "2026-12-27T00:00:00Z",
+      "produced_by": "planner/static-audit",
+      "environment": "local-static-review",
+      "code_revision": null,
+      "status": "INCOMPLETE",
+      "result": "NOT_RUN",
+      "requirement_ids": [
+        "REQ-001"
+      ],
+      "acceptance_criterion_ids": [],
+      "task_ids": [
+        "P1-01"
+      ],
+      "planning_gate_ids": [
+        "PG7"
+      ],
+      "limitations": [
+        "Not implemented"
+      ]
+    },
+    {
+      "evidence_id": "E-CODE-002",
+      "evidence_type": "FILE",
+      "locator": "lib/",
+      "command": null,
+      "created_at": "2026-12-27T00:00:00Z",
+      "produced_by": "planner/static-audit",
+      "environment": "local-static-review",
+      "code_revision": null,
+      "status": "INCOMPLETE",
+      "result": "NOT_RUN",
+      "requirement_ids": [
+        "REQ-001",
+        "REQ-002",
+        "REQ-018"
+      ],
+      "acceptance_criterion_ids": [],
+      "task_ids": [
+        "P1-02"
+      ],
+      "planning_gate_ids": [
+        "PG7"
+      ],
+      "limitations": [
+        "Not implemented"
+      ]
+    },
+    {
+      "evidence_id": "E-CODE-003",
+      "evidence_type": "FILE",
+      "locator": "lib/features/control/",
+      "command": null,
+      "created_at": "2026-12-27T00:00:00Z",
+      "produced_by": "planner/static-audit",
+      "environment": "local-static-review",
+      "code_revision": null,
+      "status": "INCOMPLETE",
+      "result": "NOT_RUN",
+      "requirement_ids": [
+        "REQ-004",
+        "REQ-016"
+      ],
+      "acceptance_criterion_ids": [],
+      "task_ids": [
+        "P1-03"
+      ],
+      "planning_gate_ids": [
+        "PG7"
+      ],
+      "limitations": [
+        "Not implemented"
+      ]
+    },
+    {
+      "evidence_id": "E-CODE-004",
+      "evidence_type": "FILE",
+      "locator": "lib/features/control/",
+      "command": null,
+      "created_at": "2026-12-27T00:00:00Z",
+      "produced_by": "planner/static-audit",
+      "environment": "local-static-review",
+      "code_revision": null,
+      "status": "INCOMPLETE",
+      "result": "NOT_RUN",
+      "requirement_ids": [
+        "REQ-004",
+        "REQ-015"
+      ],
+      "acceptance_criterion_ids": [],
+      "task_ids": [
+        "P1-04"
+      ],
+      "planning_gate_ids": [
+        "PG7"
+      ],
+      "limitations": [
+        "Not implemented"
+      ]
+    },
+    {
+      "evidence_id": "E-CODE-005",
+      "evidence_type": "FILE",
+      "locator": "lib/features/finances/",
+      "command": null,
+      "created_at": "2026-12-27T00:00:00Z",
+      "produced_by": "planner/static-audit",
+      "environment": "local-static-review",
+      "code_revision": null,
+      "status": "INCOMPLETE",
+      "result": "NOT_RUN",
+      "requirement_ids": [
+        "REQ-005",
+        "REQ-014",
+        "REQ-015"
+      ],
+      "acceptance_criterion_ids": [],
+      "task_ids": [
+        "P2-01",
+        "P2-02"
+      ],
+      "planning_gate_ids": [
+        "PG7"
+      ],
+      "limitations": [
+        "Not implemented"
+      ]
+    },
+    {
+      "evidence_id": "E-CODE-006",
+      "evidence_type": "FILE",
+      "locator": "lib/app.dart",
+      "command": null,
+      "created_at": "2026-12-27T00:00:00Z",
+      "produced_by": "planner/static-audit",
+      "environment": "local-static-review",
+      "code_revision": null,
+      "status": "INCOMPLETE",
+      "result": "NOT_RUN",
+      "requirement_ids": [
+        "REQ-002",
+        "REQ-017",
+        "REQ-018"
+      ],
+      "acceptance_criterion_ids": [],
+      "task_ids": [
+        "P2-03"
+      ],
+      "planning_gate_ids": [
+        "PG7"
+      ],
+      "limitations": [
+        "Not implemented"
+      ]
+    },
+    {
+      "evidence_id": "E-CODE-007",
+      "evidence_type": "FILE",
+      "locator": "lib/features/execution/presentation/pages/dashboard_page.dart",
+      "command": null,
+      "created_at": "2026-12-27T00:00:00Z",
+      "produced_by": "planner/static-audit",
+      "environment": "local-static-review",
+      "code_revision": null,
+      "status": "INCOMPLETE",
+      "result": "NOT_RUN",
+      "requirement_ids": [
+        "REQ-003"
+      ],
+      "acceptance_criterion_ids": [],
+      "task_ids": [
+        "P3-01"
+      ],
+      "planning_gate_ids": [
+        "PG7"
+      ],
+      "limitations": [
+        "Not implemented"
+      ]
+    },
+    {
+      "evidence_id": "E-CODE-008",
+      "evidence_type": "FILE",
+      "locator": "lib/features/campaigns/presentation/",
+      "command": null,
+      "created_at": "2026-12-27T00:00:00Z",
+      "produced_by": "planner/static-audit",
+      "environment": "local-static-review",
+      "code_revision": null,
+      "status": "INCOMPLETE",
+      "result": "NOT_RUN",
+      "requirement_ids": [
+        "REQ-006",
+        "REQ-007"
+      ],
+      "acceptance_criterion_ids": [],
+      "task_ids": [
+        "P3-02"
+      ],
+      "planning_gate_ids": [
+        "PG7"
+      ],
+      "limitations": [
+        "Not implemented"
+      ]
+    },
+    {
+      "evidence_id": "E-CODE-009",
+      "evidence_type": "FILE",
+      "locator": "lib/features/execution/",
+      "command": null,
+      "created_at": "2026-12-27T00:00:00Z",
+      "produced_by": "planner/static-audit",
+      "environment": "local-static-review",
+      "code_revision": null,
+      "status": "INCOMPLETE",
+      "result": "NOT_RUN",
+      "requirement_ids": [
+        "REQ-006",
+        "REQ-011",
+        "REQ-015"
+      ],
+      "acceptance_criterion_ids": [],
+      "task_ids": [
+        "P3-03",
+        "P3-08"
+      ],
+      "planning_gate_ids": [
+        "PG7"
+      ],
+      "limitations": [
+        "Not implemented"
+      ]
+    },
+    {
+      "evidence_id": "E-CODE-010",
+      "evidence_type": "FILE",
+      "locator": "lib/features/campaigns/",
+      "command": null,
+      "created_at": "2026-12-27T00:00:00Z",
+      "produced_by": "planner/static-audit",
+      "environment": "local-static-review",
+      "code_revision": null,
+      "status": "INCOMPLETE",
+      "result": "NOT_RUN",
+      "requirement_ids": [
+        "REQ-007",
+        "REQ-012"
+      ],
+      "acceptance_criterion_ids": [],
+      "task_ids": [],
+      "planning_gate_ids": [
+        "PG7"
+      ],
+      "limitations": [
+        "Not implemented"
+      ]
+    },
+    {
+      "evidence_id": "E-CODE-011",
+      "evidence_type": "FILE",
+      "locator": "lib/features/human_resources/presentation/pages/mosques_page.dart",
+      "command": null,
+      "created_at": "2026-12-27T00:00:00Z",
+      "produced_by": "planner/static-audit",
+      "environment": "local-static-review",
+      "code_revision": null,
+      "status": "INCOMPLETE",
+      "result": "NOT_RUN",
+      "requirement_ids": [
+        "REQ-008"
+      ],
+      "acceptance_criterion_ids": [],
+      "task_ids": [
+        "P3-05"
+      ],
+      "planning_gate_ids": [
+        "PG7"
+      ],
+      "limitations": [
+        "Not implemented"
+      ]
+    },
+    {
+      "evidence_id": "E-CODE-012",
+      "evidence_type": "FILE",
+      "locator": "lib/features/human_resources/",
+      "command": null,
+      "created_at": "2026-12-27T00:00:00Z",
+      "produced_by": "planner/static-audit",
+      "environment": "local-static-review",
+      "code_revision": null,
+      "status": "INCOMPLETE",
+      "result": "NOT_RUN",
+      "requirement_ids": [
+        "REQ-009"
+      ],
+      "acceptance_criterion_ids": [],
+      "task_ids": [
+        "P3-06"
+      ],
+      "planning_gate_ids": [
+        "PG7"
+      ],
+      "limitations": [
+        "Not implemented"
+      ]
+    },
+    {
+      "evidence_id": "E-CODE-013",
+      "evidence_type": "FILE",
+      "locator": "lib/features/execution/",
+      "command": null,
+      "created_at": "2026-12-27T00:00:00Z",
+      "produced_by": "planner/static-audit",
+      "environment": "local-static-review",
+      "code_revision": null,
+      "status": "INCOMPLETE",
+      "result": "NOT_RUN",
+      "requirement_ids": [
+        "REQ-010"
+      ],
+      "acceptance_criterion_ids": [],
+      "task_ids": [
+        "P3-07"
+      ],
+      "planning_gate_ids": [
+        "PG7"
+      ],
+      "limitations": [
+        "Not implemented"
+      ]
+    },
+    {
+      "evidence_id": "E-CODE-014",
+      "evidence_type": "FILE",
+      "locator": "lib/features/campaigns/",
+      "command": null,
+      "created_at": "2026-12-27T00:00:00Z",
+      "produced_by": "planner/static-audit",
+      "environment": "local-static-review",
+      "code_revision": null,
+      "status": "INCOMPLETE",
+      "result": "NOT_RUN",
+      "requirement_ids": [
+        "REQ-012",
+        "REQ-007"
+      ],
+      "acceptance_criterion_ids": [],
+      "task_ids": [],
+      "planning_gate_ids": [
+        "PG7"
+      ],
+      "limitations": [
+        "Not implemented"
+      ]
+    },
+    {
+      "evidence_id": "E-CODE-015",
+      "evidence_type": "FILE",
+      "locator": "lib/features/finances/",
+      "command": null,
+      "created_at": "2026-12-27T00:00:00Z",
+      "produced_by": "planner/static-audit",
+      "environment": "local-static-review",
+      "code_revision": null,
+      "status": "INCOMPLETE",
+      "result": "NOT_RUN",
+      "requirement_ids": [
+        "REQ-010",
+        "REQ-012"
+      ],
+      "acceptance_criterion_ids": [],
+      "task_ids": [],
+      "planning_gate_ids": [
+        "PG7"
+      ],
+      "limitations": [
+        "Not implemented"
+      ]
+    },
+    {
+      "evidence_id": "E-CODE-016",
+      "evidence_type": "FILE",
+      "locator": "lib/features/control/",
+      "command": null,
+      "created_at": "2026-12-27T00:00:00Z",
+      "produced_by": "planner/static-audit",
+      "environment": "local-static-review",
+      "code_revision": null,
+      "status": "INCOMPLETE",
+      "result": "NOT_RUN",
+      "requirement_ids": [
+        "REQ-019",
+        "REQ-018"
+      ],
+      "acceptance_criterion_ids": [],
+      "task_ids": [],
+      "planning_gate_ids": [
+        "PG7"
+      ],
+      "limitations": [
+        "Not implemented"
+      ]
+    },
+    {
+      "evidence_id": "E-TEST-001",
+      "evidence_type": "TEST_REPORT",
+      "locator": "test/",
+      "command": null,
+      "created_at": "2026-12-27T00:00:00Z",
+      "produced_by": "planner/static-audit",
+      "environment": "local-static-review",
+      "code_revision": null,
+      "status": "INCOMPLETE",
+      "result": "NOT_RUN",
+      "requirement_ids": [
+        "REQ-021",
+        "REQ-001",
+        "REQ-004"
+      ],
+      "acceptance_criterion_ids": [],
+      "task_ids": [
+        "P5-01"
+      ],
+      "planning_gate_ids": [
+        "PG7",
+        "PG8"
+      ],
+      "limitations": [
+        "Not run"
+      ]
+    },
+    {
+      "evidence_id": "E-TEST-002",
+      "evidence_type": "TEST_REPORT",
+      "locator": "test/",
+      "command": null,
+      "created_at": "2026-12-27T00:00:00Z",
+      "produced_by": "planner/static-audit",
+      "environment": "local-static-review",
+      "code_revision": null,
+      "status": "INCOMPLETE",
+      "result": "NOT_RUN",
+      "requirement_ids": [
+        "REQ-021",
+        "REQ-006",
+        "REQ-008",
+        "REQ-009",
+        "REQ-011"
+      ],
+      "acceptance_criterion_ids": [],
+      "task_ids": [
+        "P5-02"
+      ],
+      "planning_gate_ids": [
+        "PG7",
+        "PG8"
+      ],
+      "limitations": [
+        "Not run"
+      ]
+    },
+    {
+      "evidence_id": "E-TEST-003",
+      "evidence_type": "COMMAND_OUTPUT",
+      "locator": "docs/plans/functional_remediation_2026-12-27/verification-log.md",
+      "command": null,
+      "created_at": "2026-12-27T00:00:00Z",
+      "produced_by": "planner/static-audit",
+      "environment": "local-static-review",
+      "code_revision": null,
+      "status": "INCOMPLETE",
+      "result": "NOT_RUN",
+      "requirement_ids": [
+        "REQ-021",
+        "REQ-015"
+      ],
+      "acceptance_criterion_ids": [],
+      "task_ids": [
+        "P6-01"
+      ],
+      "planning_gate_ids": [
+        "PG7",
+        "PG8"
+      ],
+      "limitations": [
+        "Not run"
+      ]
+    },
+    {
+      "evidence_id": "E-DEVICE-001",
+      "evidence_type": "OTHER",
+      "locator": "docs/plans/functional_remediation_2026-12-27/verification-log.md",
+      "command": null,
+      "created_at": "2026-12-27T00:00:00Z",
+      "produced_by": "planner/static-audit",
+      "environment": "local-static-review",
+      "code_revision": null,
+      "status": "INCOMPLETE",
+      "result": "NOT_RUN",
+      "requirement_ids": [
+        "REQ-016"
+      ],
+      "acceptance_criterion_ids": [],
+      "task_ids": [
+        "P5-03"
+      ],
+      "planning_gate_ids": [
+        "PG7"
+      ],
+      "limitations": [
+        "Device needed"
+      ]
+    },
+    {
+      "evidence_id": "E-DEVICE-002",
+      "evidence_type": "OTHER",
+      "locator": "docs/plans/functional_remediation_2026-12-27/verification-log.md",
+      "command": null,
+      "created_at": "2026-12-27T00:00:00Z",
+      "produced_by": "planner/static-audit",
+      "environment": "local-static-review",
+      "code_revision": null,
+      "status": "INCOMPLETE",
+      "result": "NOT_RUN",
+      "requirement_ids": [
+        "REQ-013"
+      ],
+      "acceptance_criterion_ids": [],
+      "task_ids": [
+        "P5-03"
+      ],
+      "planning_gate_ids": [
+        "PG7"
+      ],
+      "limitations": [
+        "Device needed"
+      ]
+    },
+    {
+      "evidence_id": "E-DEVICE-003",
+      "evidence_type": "OTHER",
+      "locator": "docs/plans/functional_remediation_2026-12-27/verification-log.md",
+      "command": null,
+      "created_at": "2026-12-27T00:00:00Z",
+      "produced_by": "planner/static-audit",
+      "environment": "local-static-review",
+      "code_revision": null,
+      "status": "INCOMPLETE",
+      "result": "NOT_RUN",
+      "requirement_ids": [
+        "REQ-013",
+        "REQ-016",
+        "REQ-019"
+      ],
+      "acceptance_criterion_ids": [],
+      "task_ids": [
+        "P5-03"
+      ],
+      "planning_gate_ids": [
+        "PG7"
+      ],
+      "limitations": [
+        "Device needed"
+      ]
+    },
+    {
+      "evidence_id": "E-MANUAL-001",
+      "evidence_type": "OTHER",
+      "locator": "docs/plans/functional_remediation_2026-12-27/verification-log.md",
+      "command": null,
+      "created_at": "2026-12-27T00:00:00Z",
+      "produced_by": "planner/static-audit",
+      "environment": "local-static-review",
+      "code_revision": null,
+      "status": "INCOMPLETE",
+      "result": "NOT_RUN",
+      "requirement_ids": [
+        "REQ-001",
+        "REQ-002",
+        "REQ-004"
+      ],
+      "acceptance_criterion_ids": [],
+      "task_ids": [
+        "P5-01"
+      ],
+      "planning_gate_ids": [
+        "PG7"
+      ],
+      "limitations": [
+        "Pending execution"
+      ]
+    },
+    {
+      "evidence_id": "E-DOC-001",
+      "evidence_type": "FILE",
+      "locator": "README.md",
+      "command": null,
+      "created_at": "2026-12-27T00:00:00Z",
+      "produced_by": "planner/static-audit",
+      "environment": "local-static-review",
+      "code_revision": null,
+      "status": "INCOMPLETE",
+      "result": "NOT_RUN",
+      "requirement_ids": [
+        "REQ-022"
+      ],
+      "acceptance_criterion_ids": [],
+      "task_ids": [
+        "P6-02"
+      ],
+      "planning_gate_ids": [
+        "PG8"
+      ],
+      "limitations": [
+        "Not updated"
+      ]
+    },
+    {
+      "evidence_id": "E-ROUTE-001",
+      "evidence_type": "TEST_REPORT",
+      "locator": "evidence/route-order-test-report.md",
+      "command": null,
+      "created_at": "2026-12-27T04:10:18Z",
+      "produced_by": "P3-09 / P5-02 (planned)",
+      "environment": "Android/SQLite integration test (planned)",
+      "code_revision": null,
+      "status": "INCOMPLETE",
+      "result": "NOT_RUN",
+      "requirement_ids": [
+        "REQ-024",
+        "REQ-015"
+      ],
+      "acceptance_criterion_ids": [
+        "AC-113",
+        "AC-114",
+        "AC-105"
+      ],
+      "task_ids": [
+        "P3-09",
+        "P5-02"
+      ],
+      "planning_gate_ids": [
+        "PG6",
+        "PG7"
+      ],
+      "limitations": [
+        "Planned evidence only; it is not a passed test result."
+      ]
+    }
+  ]
+}

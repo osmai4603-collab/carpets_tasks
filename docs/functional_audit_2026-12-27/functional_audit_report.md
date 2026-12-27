@@ -182,6 +182,7 @@
 ## 8. Findings
 
 ### FND-001 — لا توجد حماية دخول/قفل تلقائي رغم وجود مفاتيح ونصوص إعداد
+
 - **Classification:** Functional gap
 - **Severity:** Critical
 - **Confidence:** High
@@ -195,6 +196,7 @@
 - **Decision owner or dependency:** مالك المنتج/الأمن الوظيفي.
 
 ### FND-002 — استعادة النسخة الاحتياطية تعتمد مسارًا ثابتًا وغير قابل للاختيار
+
 - **Classification:** Confirmed defect (static) / functional gap
 - **Severity:** Critical
 - **Confidence:** High
@@ -208,6 +210,7 @@
 - **Decision owner or dependency:** مالك المنتج؛ قرار UX لاختيار الملف.
 
 ### FND-003 — تعارض نوع مادة الشراء بين واجهة المستخدم وقيد قاعدة البيانات
+
 - **Classification:** Confirmed defect (static)
 - **Severity:** High
 - **Confidence:** High
@@ -221,6 +224,7 @@
 - **Decision owner or dependency:** مالك المنتج لتسمية المواد المعتمدة.
 
 ### FND-004 — قدرات CRUD حرجة معلنة غير مكتملة من واجهة المستخدم
+
 - **Classification:** Functional gap
 - **Severity:** High
 - **Confidence:** High
@@ -234,6 +238,7 @@
 - **Decision owner or dependency:** مالك المنتج.
 
 ### FND-005 — الإعدادات تُحفظ لكن لا تُطبّق على سلوك التطبيق
+
 - **Classification:** Functional gap
 - **Severity:** High
 - **Confidence:** High
@@ -247,6 +252,7 @@
 - **Decision owner or dependency:** قرار منتج حول اللغات/العملات المدعومة فعليًا.
 
 ### FND-006 — النسخ الاحتياطي المحلي لا يحقق متطلب "تصدير/مشاركة/اختيار ملف" المعلن
+
 - **Classification:** Functional gap
 - **Severity:** High
 - **Confidence:** Medium
@@ -260,6 +266,7 @@
 - **Decision owner or dependency:** سياسة التخزين على Android.
 
 ### FND-007 — الإشعارات وظيفة عرض فقط بدون توليد/جدولة
+
 - **Classification:** Functional gap
 - **Severity:** High
 - **Confidence:** Medium
@@ -273,6 +280,7 @@
 - **Decision owner or dependency:** مالك المنتج لتحديد قواعد التذكير.
 
 ### FND-008 — تدفق التوثيق الإعلامي ليس كاميرا/معرض/علامة مائية فعليًا
+
 - **Classification:** Functional gap
 - **Severity:** Medium
 - **Confidence:** High
@@ -286,6 +294,7 @@
 - **Decision owner or dependency:** متطلبات أذونات Android والتخزين.
 
 ### FND-009 — بيانات لوحة/قوائم تحتوي قيمًا ثابتة أو مضللة
+
 - **Classification:** Unverified risk / confirmed misleading behavior (static)
 - **Severity:** Medium
 - **Confidence:** Medium
@@ -299,6 +308,7 @@
 - **Decision owner or dependency:** تعريف KPI.
 
 ### FND-010 — عدم وجود مسارات وظيفية للتقارير/التكاليف/التبرعات/المعاملات رغم وجود schema/usecases
+
 - **Classification:** Functional gap
 - **Severity:** High
 - **Confidence:** High
@@ -312,6 +322,7 @@
 - **Decision owner or dependency:** مالك المنتج.
 
 ### FND-011 — التغطية الاختبارية شبه معدومة وغير منفذة
+
 - **Classification:** Traceability gap / unverified risk
 - **Severity:** Medium
 - **Confidence:** High
@@ -325,6 +336,7 @@
 - **Decision owner or dependency:** فريق التطوير.
 
 ### FND-012 — README والهوية التشغيلية غير مكتملة
+
 - **Classification:** Informational
 - **Severity:** Low
 - **Confidence:** High
@@ -338,6 +350,7 @@
 - **Decision owner or dependency:** فريق التطوير.
 
 ### FND-013 — غياب توحيد العملة/اللغة مقابل الإعدادات والبيانات
+
 - **Classification:** Requirement gap / functional gap
 - **Severity:** Medium
 - **Confidence:** Medium
@@ -351,6 +364,7 @@
 - **Decision owner or dependency:** قرار منتج.
 
 ### FND-014 — حالة "inProgress" تُحسب كمتأخر في الإحصاءات
+
 - **Classification:** Confirmed defect (static logic)
 - **Severity:** Medium
 - **Confidence:** Medium
@@ -364,6 +378,7 @@
 - **Decision owner or dependency:** تعريف KPI.
 
 ### FND-015 — usecases/مكونات ميتة وعدم اتصال كامل للوظائف
+
 - **Classification:** Informational
 - **Severity:** Low
 - **Confidence:** High
@@ -480,6 +495,7 @@
 **Verdict:** `Not Functionally Ready`
 
 **Rationale and exact scope boundary:**
+
 - **Demonstrably supported capabilities (static evidence only):** CAP-003/04/05/06/08/10/11 أجزاء عرض/تحرير محدودة (قوائم، تحديث حالة مهمة، تعيين عامل، إضافة مسجد/عامل/مشتريات، قراءة/حذف إشعارات، حفظ إعدادات، نسخ ملف DB).
 - **Partially supported capabilities:** CAP-002,CAP-003,CAP-004,CAP-005,CAP-006,CAP-007,CAP-008,CAP-010,CAP-011.
 - **Implemented but not verified:** CAP-002 جزئيًا وأي سلوك CRUD/DB ظهر في المصدر (لا دليل تشغيل).

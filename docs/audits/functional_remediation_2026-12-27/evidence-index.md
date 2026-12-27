@@ -1,0 +1,15 @@
+# فهرس الأدلة
+
+البصمات أدناه تخص ملفات المصدر التي فُحصت وقت المراجعة. الأدلة من نوع `ARTIFACT_ID` تشير إلى ملفات الخطة داخل مساحة العمل؛ سجل validator محفوظ محليًا تحت `evidence/`.
+
+| Evidence ID | المصدر | النوع | الحالة/النتيجة | SHA-256 / revision | Findings | حدود الدليل |
+|---|---|---|---|---|---|---|
+| EV-PLAN-JSON | `docs/plans/functional_remediation_2026-12-27/execution-plan.json` | PLAN_MANIFEST | CURRENT / INFORMATIONAL | `3a9d9cff334ec04fca85ecba7a23e8a3648b4d34c081447046188c194d8cadaf` | EPA-F-001, EPA-F-002, EPA-F-003, EPA-F-004, EPA-F-005, EPA-F-006 | Read-only desk review; source bytes hashed at review time; no runtime validation. |
+| EV-PLAN-NARRATIVE | `docs/plans/functional_remediation_2026-12-27/execution-plan.md` | PLAN_NARRATIVE | CURRENT / FAIL | `c912e00e92bb4d3114418751822335a1e7023330d1de8032683a6a9a61972be2` | EPA-F-001, EPA-F-002, EPA-F-005, EPA-F-006 | Read-only desk review; source bytes hashed at review time; no runtime validation. |
+| EV-PHASE-README | `docs/plans/functional_remediation_2026-12-27/phases/README.md` | PHASE_INDEX | CURRENT / FAIL | `974a533008387ac50aad22f1ba099207f98d7358bedd22d225eebae4a87a4136` | EPA-F-001 | Read-only desk review; source bytes hashed at review time; no runtime validation. |
+| EV-PHASES | `docs/plans/functional_remediation_2026-12-27/phases/*.md` | PHASE_ARTIFACT_SET | CURRENT / INFORMATIONAL | `801854db3a179a8bf5418cafa80c62383ae3fd899d207a515ea7abd31821ba68` | EPA-F-004, EPA-F-005 | Read-only desk review; source bytes hashed at review time; no runtime validation. |
+| EV-DECISIONS | `docs/plans/functional_remediation_2026-12-27/decisions.md` | DECISION_LOG | CURRENT / INFORMATIONAL | `a1be86ade9a6e52aea8dd577e1ba0bc9e99e35d3f809c4a9cc7b89365cc8ed40` | EPA-F-002, EPA-F-003 | Read-only desk review; source bytes hashed at review time; no runtime validation. |
+| EV-FEATURE-SPEC | `docs/features.md` | PRODUCT_SPECIFICATION | CURRENT / INFORMATIONAL | `a6c78f612811bc834fb994b19bbba4ad9f8318fd0b6a3ba13da5992b7cde51fa` | EPA-F-002 | Read-only desk review; source bytes hashed at review time; no runtime validation. |
+| EV-FUNCTIONAL-AUDIT | `docs/functional_audit_2026-12-27/functional_audit_report.md` | SOURCE_AUDIT | CURRENT / INFORMATIONAL | `ce26d37752ee485eee43a6a88939542ddeb8a5a10ca4b5ba16248352cd202cae` | EPA-F-002 | Read-only desk review; source bytes hashed at review time; no runtime validation. |
+| EV-RISK-MATRIX | `.agent/skills/execution-plan-engineering-v3.2.0/execution-plan-engineering/templates/risk-assessment-matrix.md` | RISK_STANDARD | CURRENT / INFORMATIONAL | `1bc819c5f54061ab15a395e69b92dfb2001e1c988f8b26feddc46001e6a66fc0` | EPA-F-006 | Read-only desk review; source bytes hashed at review time; no runtime validation. |
+| EV-PLAN-VALIDATOR | `plan-validator-output.txt` | COMMAND_OUTPUT | CURRENT / FAIL | `aa9ce775a0fcad782bdc0fd67a5309d966f166bed2185433f63096c54baf895a` | EPA-F-003, EPA-F-004 | Exact planner validator output; manifest validation only, not a semantic audit of source requirements. |
