@@ -36,6 +36,43 @@ class MissionTaskEntity extends Equatable {
     required this.isDeleted,
   });
 
+  MissionTaskEntity copyWith({
+    int? id,
+    int? missionId,
+    int? mosqueId,
+    String? priority,
+    double? carpetArea,
+    double? insulationArea,
+    int? glueCount,
+    double? deliveredCarpetArea,
+    double? deliveredInsulationArea,
+    int? deliveredGlueCount,
+    int? taskNumber,
+    MissionTaskStatus? taskStatus,
+    DateTime? createdAt,
+    DateTime? updatedAt,
+    bool? isDeleted,
+  }) {
+    return MissionTaskEntity(
+      id: id ?? this.id,
+      missionId: missionId ?? this.missionId,
+      mosqueId: mosqueId ?? this.mosqueId,
+      priority: priority ?? this.priority,
+      carpetArea: carpetArea ?? this.carpetArea,
+      insulationArea: insulationArea ?? this.insulationArea,
+      glueCount: glueCount ?? this.glueCount,
+      deliveredCarpetArea: deliveredCarpetArea ?? this.deliveredCarpetArea,
+      deliveredInsulationArea:
+          deliveredInsulationArea ?? this.deliveredInsulationArea,
+      deliveredGlueCount: deliveredGlueCount ?? this.deliveredGlueCount,
+      taskNumber: taskNumber ?? this.taskNumber,
+      taskStatus: taskStatus ?? this.taskStatus,
+      createdAt: createdAt ?? this.createdAt,
+      updatedAt: updatedAt ?? this.updatedAt,
+      isDeleted: isDeleted ?? this.isDeleted,
+    );
+  }
+
   @override
   List<Object?> get props => [
     id,

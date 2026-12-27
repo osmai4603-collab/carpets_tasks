@@ -3,6 +3,7 @@ import 'package:fpdart/fpdart.dart';
 
 import '../../data/datasources/execution_local_datasource.dart';
 import '../../data/models/media_model.dart';
+import '../../data/models/mission_task_model.dart';
 import '../../data/models/mission_task_worker_model.dart';
 import '../../domain/entities/media_entity.dart';
 import '../../domain/entities/mission_task_entity.dart';
@@ -17,7 +18,7 @@ class ExecutionRepositoryImpl implements ExecutionRepository {
   @override
   Future<Either<Failure, List<MissionTaskEntity>>> getMissionTasks(
     int missionId, {
-    int limit = 20,
+    int? limit = 20,
     int offset = 0,
   }) async {
     try {
@@ -29,6 +30,45 @@ class ExecutionRepositoryImpl implements ExecutionRepository {
       return Right(tasks);
     } catch (e) {
       return Left(DatabaseFailure('Failed to load mission tasks: $e'));
+    }
+  }
+
+  @override
+  Future<Either<Failure, void>> reorderMissionTasks(
+    int missionId,
+    List<int> orderedTaskIds,
+  ) async {
+    try {
+      await localDataSource.reorderMissionTasks(missionId, orderedTaskIds);
+      return const Right(null);
+    } catch (e) {
+      return Left(DatabaseFailure('Failed to reorder mission tasks: $e'));
+    }
+  }
+
+  @override
+  Future<Either<Failure, MissionTaskEntity>> createMissionTask(
+    MissionTaskEntity missionTask,
+  ) async {
+    try {
+      final created = await localDataSource.createMissionTask(
+        _toMissionTaskModel(missionTask),
+      );
+      return Right(created);
+    } catch (e) {
+      return Left(DatabaseFailure('Failed to create mission task: $e'));
+    }
+  }
+
+  @override
+  Future<Either<Failure, void>> updateMissionTask(
+    MissionTaskEntity missionTask,
+  ) async {
+    try {
+      await localDataSource.updateMissionTask(_toMissionTaskModel(missionTask));
+      return const Right(null);
+    } catch (e) {
+      return Left(DatabaseFailure('Failed to update mission task: $e'));
     }
   }
 
@@ -173,5 +213,25 @@ class ExecutionRepositoryImpl implements ExecutionRepository {
     } catch (e) {
       return Left(DatabaseFailure('Failed to delete media: $e'));
     }
+  }
+
+  MissionTaskModel _toMissionTaskModel(MissionTaskEntity task) {
+    return MissionTaskModel(
+      id: task.id,
+      missionId: task.missionId,
+      mosqueId: task.mosqueId,
+      priority: task.priority,
+      carpetArea: task.carpetArea,
+      insulationArea: task.insulationArea,
+      glueCount: task.glueCount,
+      deliveredCarpetArea: task.deliveredCarpetArea,
+      deliveredInsulationArea: task.deliveredInsulationArea,
+      deliveredGlueCount: task.deliveredGlueCount,
+      taskNumber: task.taskNumber,
+      taskStatus: task.taskStatus,
+      createdAt: task.createdAt,
+      updatedAt: task.updatedAt,
+      isDeleted: task.isDeleted,
+    );
   }
 }

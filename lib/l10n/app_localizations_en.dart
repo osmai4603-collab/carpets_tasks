@@ -348,6 +348,27 @@ class AppLocalizationsEn extends AppLocalizations {
   String get taskNumberLabel => 'Task Sequence Number';
 
   @override
+  String get addMissionTaskTitle => 'Add Mosque Visit';
+
+  @override
+  String get editMissionTaskTitle => 'Edit Mosque Visit';
+
+  @override
+  String get updateDeliveredQuantitiesTitle => 'Update delivered quantities';
+
+  @override
+  String get invalidNonNegativeNumber =>
+      'Enter a number greater than or equal to zero';
+
+  @override
+  String get invalidNonNegativeInteger =>
+      'Enter a whole number greater than or equal to zero';
+
+  @override
+  String get noMosquesForMissionMessage =>
+      'Add a mosque before creating a visit';
+
+  @override
   String get assignedWorkersLabel => 'Assigned Workers';
 
   @override
@@ -918,6 +939,38 @@ class AppLocalizationsEn extends AppLocalizations {
   String get campaignsListTitle => 'Campaigns List';
 
   @override
+  String get addCampaignButton => 'Add campaign';
+
+  @override
+  String get campaignTitleLabel => 'Campaign name';
+
+  @override
+  String get campaignDescriptionLabel => 'Campaign description';
+
+  @override
+  String get campaignBudgetLabel => 'Total budget';
+
+  @override
+  String get campaignTitleRequired => 'Campaign name is required';
+
+  @override
+  String get campaignBudgetInvalid => 'Enter a valid non-negative budget';
+
+  @override
+  String get editCampaignTooltip => 'Edit campaign';
+
+  @override
+  String get deleteCampaignTooltip => 'Delete campaign';
+
+  @override
+  String get deleteCampaignTitle => 'Delete campaign';
+
+  @override
+  String deleteCampaignConfirmation(Object name) {
+    return 'Delete campaign “$name”?';
+  }
+
+  @override
   String get campaignsDescription =>
       'Track and manage ongoing and planned mosque carpeting campaigns to ensure the highest standards of quality and service for the houses of God.';
 
@@ -1137,6 +1190,15 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get totalDelayedTasksLabel => 'Delayed Tasks';
+
+  @override
+  String get totalInProgressTasksLabel => 'Tasks In Progress';
+
+  @override
+  String get reloadStatisticsLabel => 'Reload statistics';
+
+  @override
+  String get currencyYER => 'YER';
 
   @override
   String get totalBudgetLabel => 'Total Budget';

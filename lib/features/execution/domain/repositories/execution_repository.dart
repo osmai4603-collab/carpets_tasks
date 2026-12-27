@@ -9,9 +9,19 @@ abstract class ExecutionRepository {
   // Mission Tasks
   Future<Either<Failure, List<MissionTaskEntity>>> getMissionTasks(
     int missionId, {
-    int limit = 20,
+    int? limit = 20,
     int offset = 0,
   });
+  Future<Either<Failure, void>> reorderMissionTasks(
+    int missionId,
+    List<int> orderedTaskIds,
+  );
+  Future<Either<Failure, MissionTaskEntity>> createMissionTask(
+    MissionTaskEntity missionTask,
+  );
+  Future<Either<Failure, void>> updateMissionTask(
+    MissionTaskEntity missionTask,
+  );
   Future<Either<Failure, MissionTaskEntity>> getMissionTaskDetails(int taskId);
   Future<Either<Failure, void>> updateMissionTaskStatus(
     int taskId,

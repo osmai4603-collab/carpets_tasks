@@ -155,7 +155,7 @@ class _AddTransporterPageState extends State<AddTransporterPage> {
                       ),
                       Spacing.verticalSpaceMedium,
                       DropdownButtonFormField<TransporterTypeEnum>(
-                        value: _selectedType,
+                        initialValue: _selectedType,
                         decoration: InputDecoration(
                           labelText: localization.transporterTypeLabel,
                         ),

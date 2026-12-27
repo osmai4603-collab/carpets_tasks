@@ -770,6 +770,42 @@ abstract class AppLocalizations {
   /// **'رقم المهمة المتسلسل'**
   String get taskNumberLabel;
 
+  /// No description provided for @addMissionTaskTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'إضافة زيارة مسجد'**
+  String get addMissionTaskTitle;
+
+  /// No description provided for @editMissionTaskTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'تعديل زيارة المسجد'**
+  String get editMissionTaskTitle;
+
+  /// No description provided for @updateDeliveredQuantitiesTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'تحديث الكميات المستلمة'**
+  String get updateDeliveredQuantitiesTitle;
+
+  /// No description provided for @invalidNonNegativeNumber.
+  ///
+  /// In ar, this message translates to:
+  /// **'أدخل رقمًا أكبر من أو يساوي صفرًا'**
+  String get invalidNonNegativeNumber;
+
+  /// No description provided for @invalidNonNegativeInteger.
+  ///
+  /// In ar, this message translates to:
+  /// **'أدخل عددًا صحيحًا أكبر من أو يساوي صفرًا'**
+  String get invalidNonNegativeInteger;
+
+  /// No description provided for @noMosquesForMissionMessage.
+  ///
+  /// In ar, this message translates to:
+  /// **'أضف مسجدًا قبل إنشاء زيارة'**
+  String get noMosquesForMissionMessage;
+
   /// No description provided for @assignedWorkersLabel.
   ///
   /// In ar, this message translates to:
@@ -1874,6 +1910,66 @@ abstract class AppLocalizations {
   /// **'قائمة الحملات'**
   String get campaignsListTitle;
 
+  /// No description provided for @addCampaignButton.
+  ///
+  /// In ar, this message translates to:
+  /// **'إضافة حملة'**
+  String get addCampaignButton;
+
+  /// No description provided for @campaignTitleLabel.
+  ///
+  /// In ar, this message translates to:
+  /// **'اسم الحملة'**
+  String get campaignTitleLabel;
+
+  /// No description provided for @campaignDescriptionLabel.
+  ///
+  /// In ar, this message translates to:
+  /// **'وصف الحملة'**
+  String get campaignDescriptionLabel;
+
+  /// No description provided for @campaignBudgetLabel.
+  ///
+  /// In ar, this message translates to:
+  /// **'الميزانية الإجمالية'**
+  String get campaignBudgetLabel;
+
+  /// No description provided for @campaignTitleRequired.
+  ///
+  /// In ar, this message translates to:
+  /// **'اسم الحملة مطلوب'**
+  String get campaignTitleRequired;
+
+  /// No description provided for @campaignBudgetInvalid.
+  ///
+  /// In ar, this message translates to:
+  /// **'أدخل ميزانية صحيحة غير سالبة'**
+  String get campaignBudgetInvalid;
+
+  /// No description provided for @editCampaignTooltip.
+  ///
+  /// In ar, this message translates to:
+  /// **'تعديل الحملة'**
+  String get editCampaignTooltip;
+
+  /// No description provided for @deleteCampaignTooltip.
+  ///
+  /// In ar, this message translates to:
+  /// **'حذف الحملة'**
+  String get deleteCampaignTooltip;
+
+  /// No description provided for @deleteCampaignTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'حذف الحملة'**
+  String get deleteCampaignTitle;
+
+  /// No description provided for @deleteCampaignConfirmation.
+  ///
+  /// In ar, this message translates to:
+  /// **'هل تريد حذف الحملة «{name}»؟'**
+  String deleteCampaignConfirmation(Object name);
+
   /// No description provided for @campaignsDescription.
   ///
   /// In ar, this message translates to:
@@ -2305,6 +2401,24 @@ abstract class AppLocalizations {
   /// In ar, this message translates to:
   /// **'المهام المتأخرة'**
   String get totalDelayedTasksLabel;
+
+  /// No description provided for @totalInProgressTasksLabel.
+  ///
+  /// In ar, this message translates to:
+  /// **'المهام قيد التنفيذ'**
+  String get totalInProgressTasksLabel;
+
+  /// No description provided for @reloadStatisticsLabel.
+  ///
+  /// In ar, this message translates to:
+  /// **'إعادة تحميل الإحصاءات'**
+  String get reloadStatisticsLabel;
+
+  /// No description provided for @currencyYER.
+  ///
+  /// In ar, this message translates to:
+  /// **'YER'**
+  String get currencyYER;
 
   /// No description provided for @totalBudgetLabel.
   ///

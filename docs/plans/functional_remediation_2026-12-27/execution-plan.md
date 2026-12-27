@@ -168,7 +168,7 @@
 | REQ-005 | FND-003 | Purchase save/edit/list stable | P2 / P2-01,P2-02 | AC-007,AC-008 | PLANNED |
 | REQ-006 | FND-004 | Mission CRUD UI | P3 / P3-02,P3-03 | AC-012,AC-013 | PLANNED |
 | REQ-007 | FND-004/010 | Mission fields/donor linkage subset | P3,P4 / P3-02,P3-04,P4-01 | AC-014 | PLANNED |
-| REQ-008 | FND-004 | Mosques CRUD | P3 / P3-05 | AC-015 | PLANNED |
+| REQ-008 | FND-004 | Mosques CRUD | P3 / P3-05 | AC-015 | VERIFIED |
 | REQ-009 | FND-004 | Workers/transporters CRUD | P3 / P3-06 | AC-016 | PLANNED |
 | REQ-010 | FND-004/010 | Assignment + payment basics | P3,P4 / P3-07,P4-02 | AC-017,AC-018 | PLANNED |
 | REQ-011 | BL-008 | Task status/quantities verified | P3,P5 / P3-08,P5-02 | AC-019 | PLANNED |
@@ -208,7 +208,7 @@
 | المعرف | `P0-01` |
 | المرحلة | `P0` |
 | الأولوية | Must |
-| الحالة | NOT_STARTED |
+| الحالة | DONE |
 | المالك | Tech Lead / Flutter Engineer |
 | المدة/الحجم | M (0.5-1 day) |
 | المتطلبات | REQ-023 (enabler context for all) |
@@ -439,7 +439,7 @@
 | المعرف | `P3-01` |
 | المرحلة | `P3` |
 | الأولوية | Must |
-| الحالة | NOT_STARTED |
+| الحالة | DONE |
 | المالك | Flutter Engineer |
 | المدة/الحجم | M |
 | المتطلبات | REQ-003,REQ-017 |
@@ -452,7 +452,8 @@
 - **معايير القبول:**
   - AC-010: لا توجد قيم ثابتة مضللة في بطاقات النظرة العامة.
   - AC-011: تعريف delayed/pending/inProgress مطابق للقرار ويظهر بشكل صحيح.
-- **التحقق:** unit tests للإحصاءات + widget test.
+- **التحقق:** اختبارات SQLite للإحصاءات، widget test لبطاقات KPIs، واختبار إحالة مدخل dashboard القديم إلى shell المعتمد؛ 12 اختبارًا مركزًا نجح.
+- **الأدلة:** `E-CODE-007`, `E-TEST-009`; معايير `AC-010` و`AC-011` محققة.
 
 #### P3-02 — Mission create/edit form and status workflow
 
@@ -468,22 +469,23 @@
 
 - **المشكلة/الفجوة:** لا UI لإنشاء/تعديل/حذف/تغيير حالة حملة.
 - **الهدف:** إكمال CRUD حملة أساسي.
-- **النطاق المشمول:** `missions_page.dart`, صفحة/حوار نموذج حملة جديد، `MissionsCubit`, usecases موجودة.
+- **النطاق المشمول:** `missions_page.dart`, حوار نموذج حملة جديد/تعديل، الحذف المنطقي، `MissionsCubit`, usecases موجودة، حالات سير العمل الثماني مع الحفاظ على `canceled` للتوافق.
 - **التبعيات:** P0-02 (DEC-003), P3-01.
 - **المخرجات:** نموذج حملة + تغيير حالة.
 - **معايير القبول:**
   - AC-012: إنشاء حملة جديدة يظهر في القائمة ويُحفظ محليًا.
   - AC-013: تعديل/حذف/تغيير حالة حملة يعمل ويُحدث UI.
-- **التحقق:** widget/integration tests.
+  - AC-109: الحالات الثماني تظهر وتُحفظ؛ تبقى السجلات القديمة بحالة `canceled` محفوظة.
+- **التحقق:** widget/migration/SQLite integration tests؛ 8 اختبارات مركزة ناجحة.
 
-#### P3-03 — Mission details and mission-task creation flow
+#### P3-03 — Mission task creation flow
 
 | الحقل | القيمة |
 | --- | --- |
 | المعرف | `P3-03` |
 | المرحلة | `P3` |
 | الأولوية | Must |
-| الحالة | NOT_STARTED |
+| الحالة | DONE |
 | المالك | Flutter Engineer |
 | المدة/الحجم | L |
 | المتطلبات | REQ-006,REQ-011 |
@@ -492,10 +494,10 @@
 - **الهدف:** تمكين إضافة/تعديل مهمة مسجد مرتبطة بالحملة والمسجد.
 - **النطاق المشمول:** `mission_tasks_page.dart`, execution usecases/data source/repo, mosques selector.
 - **التبعيات:** P3-02, P3-05.
-- **المخرجات:** Mission task CRUD UI minimal.
+- **المخرجات:** تدفق إنشاء/تعديل مهمة مرتبطة بحملة ومسجد، وتحديث الحالة والكميات مع التحقق.
 - **معايير القبول:**
-  - AC-019A: يمكن إنشاء مهمة مسجد لحملة محددة واختيار مسجد/كميات مطلوبة.
-- **التحقق:** integration test.
+  - AC-019: إنشاء المهمة وتعديلها وتحديث حالتها وكمياتها يعمل، وترفض القيم الحدية غير الصالحة دون تغيير البيانات.
+- **التحقق:** 9 اختبارات مركزة ناجحة؛ التفاصيل في [verification-log.md](verification-log.md#p3-03--2026-12-28).
 
 #### P3-04 — Mission-donor linkage MVP
 
@@ -525,7 +527,7 @@
 | المعرف | `P3-05` |
 | المرحلة | `P3` |
 | الأولوية | Must |
-| الحالة | NOT_STARTED |
+| الحالة | DONE |
 | المالك | Flutter Engineer |
 | المدة/الحجم | M |
 | المتطلبات | REQ-008 |
@@ -537,7 +539,7 @@
 - **المخرجات:** CRUD كامل للمساجد.
 - **معايير القبول:**
   - AC-015: إضافة/تعديل/حذف مسجد ينعكس على القائمة والبحث.
-- **التحقق:** widget test.
+- **التحقق:** اجتازت اختبارات الواجهة وCubit وقاعدة SQLite الإضافة/التعديل/الحذف/البحث؛ يرفض التخزين حذف مسجد له مهام مرتبطة ويحافظ على المهمة والمسجد.
 
 #### P3-06 — Workers and transporters CRUD completion
 

@@ -2,7 +2,7 @@
 
 ## بيانات المرحلة
 
-- **Plan ID:** `PLAN-CARPETS-FUNCTIONAL-REMEDIATION` v1.3.0
+- **Plan ID:** `PLAN-CARPETS-FUNCTIONAL-REMEDIATION` v1.4.3
 - **Phase ID:** `P5`
 - **الهدف:** إثبات السلوك بالأدلة.
 - **بوابة الإغلاق/DoD:** QA/Tech lead review
@@ -18,7 +18,7 @@
 | الحقل | القيمة |
 | --- | --- |
 | المعرف | `P5-01` |
-| الحالة | `NOT_STARTED` |
+| الحالة | `IN_PROGRESS` |
 | المالك | `QA Engineer` |
 | الحجم | `M` |
 | موجة التنفيذ | `WAVE-009` |
@@ -58,7 +58,7 @@
 
 - Risk details, calibrated factors, owner, contingency, and residual risk are maintained in the canonical `execution-plan.json` risk register; use the linked RISK IDs below.
 - Risk IDs: لا يوجد
-- Evidence: implementation evidence is pending; planned evidence is not a test result.
+- اجتازت المجموعة الآلية الموسعة 30 اختبارًا بالتشغيل التسلسلي؛ AC-027 متحقق. قائمة الجهاز موثقة لكنها غير منفذة/غير موقعة لحماية بيانات التطبيق المثبت على الهاتف؛ AC-028 ما زال معلقًا. انظر `evidence/p5-01-test-report.md` و`evidence/p5-01-manual-checklist.md`.
 
 ### P5-02 — CRUD/flow regression tests
 
@@ -116,7 +116,7 @@
 | الحقل | القيمة |
 | --- | --- |
 | المعرف | `P5-03` |
-| الحالة | `NOT_STARTED` |
+| الحالة | `BLOCKED` |
 | المالك | `QA Engineer` |
 | الحجم | `M` |
 | موجة التنفيذ | `WAVE-010` |
@@ -127,6 +127,7 @@
 - **النطاق المشمول:** backup export/share/restore picker; language switch; lock behavior.
 - **النطاق المستبعد:** التقاط الوسائط وتوليد الإشعارات وتكامل الخرائط/GPS؛ ترتيب المسار اليدوي يتحقق ضمن P5-02 آليًا، لا ضمن هذا التحقق على الجهاز.
 - **المخرجات:** سجل device checklist يذكر الجهاز/إصدار النظام/بصمة البناء والخطوات والنتائج.
+- **حالة التنفيذ:** قائمة [P5-03 للجهاز](../evidence/android-device-checklist.md) وسجل [محاولة التحقق](../evidence/device-logs/2026-12-28-p5-03.md) أُنشئا. التحقق اليدوي محجوب حاليًا لعدم توفر جهاز/محاكي Android أو APK قابل للتثبيت؛ لم يُسجل أي معيار قبول كناجح.
 - **المتطلبات:** REQ-001, REQ-002, REQ-016, REQ-017, REQ-021
   - `REQ-001` (SECURITY/MUST/IN_SCOPE): توفير حماية دخول بكلمة مرور/PIN مع إعداد وتغيير محلي.
   - `REQ-002` (FUNCTIONAL/MUST/IN_SCOPE): تطبيق قفل تلقائي بعد مدة خمول قابلة للضبط.

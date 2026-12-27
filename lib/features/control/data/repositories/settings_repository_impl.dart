@@ -28,8 +28,10 @@ class SettingsRepositoryImpl implements SettingsRepository {
       final model = AppSettingsModel(
         currency: settings.currency,
         theme: settings.theme,
+        locale: settings.locale,
         notificationsEnabled: settings.notificationsEnabled,
         isAutoLockEnabled: settings.isAutoLockEnabled,
+        autoLockDurationMinutes: settings.autoLockDurationMinutes,
       );
       await _localDataSource.updateSettings(model);
       return const Right(null);

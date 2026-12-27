@@ -26,7 +26,7 @@ final class SqliteService {
   factory SqliteService() => instance;
 
   static Database? _database;
-  static const int _version = 14;
+  static const int _version = 16;
   static const String _dbName = 'carpets_tasks.db';
 
   Future<Database> get database async {
@@ -83,9 +83,7 @@ final class SqliteService {
           'PRAGMA table_info("$table")',
         );
         final actualColumns = {
-          for (final column in candidate.select(
-            'PRAGMA table_info("$table")',
-          ))
+          for (final column in candidate.select('PRAGMA table_info("$table")'))
             column['name'] as String: column,
         };
         for (final expectedColumn in expectedColumns) {
@@ -133,7 +131,10 @@ final class SqliteService {
     try {
       final original = File(databasePath);
       if (!await original.exists()) {
-        throw FileSystemException('Current database file not found', databasePath);
+        throw FileSystemException(
+          'Current database file not found',
+          databasePath,
+        );
       }
       await original.rename(rollbackPath);
       originalMoved = true;
@@ -219,12 +220,17 @@ final class SqliteService {
 
     final currentVersion = db.userVersion;
 
-    if (currentVersion == 0) {
-      _onCreate(db);
-      db.userVersion = _version;
-    } else if (currentVersion < _version) {
-      _onUpgrade(db, currentVersion, _version);
-      db.userVersion = _version;
+    try {
+      if (currentVersion == 0) {
+        _onCreate(db);
+        db.userVersion = _version;
+      } else if (currentVersion < _version) {
+        _onUpgrade(db, currentVersion, _version);
+        db.userVersion = _version;
+      }
+    } catch (_) {
+      db.close();
+      rethrow;
     }
 
     return db;
@@ -247,6 +253,7 @@ final class SqliteService {
     _createNotificationsTable(db);
     _createMissionDonorsTable(db);
     _createIndexes(db);
+    _createMissionTaskRouteOrderObjects(db);
   }
 
   void _createDonorsTable(Database db) {
@@ -335,13 +342,17 @@ final class SqliteService {
   }
 
   void _createMissionsTable(Database db) {
+    _createMissionsTableNamed(db, MissionsTable().tableName);
+  }
+
+  static void _createMissionsTableNamed(Database db, String tableName) {
     final table = MissionsTable();
     db.execute('''
-      CREATE TABLE IF NOT EXISTS ${table.tableName} (
+      CREATE TABLE IF NOT EXISTS $tableName (
         ${table.id} INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL,
         ${table.title} TEXT NOT NULL,
         ${table.description} TEXT,
-        ${table.status} TEXT NOT NULL DEFAULT 'pendingApproval' CHECK(${table.status} IN ('pendingApproval', 'approved', 'purchasing', 'executing', 'settling', 'completed', 'canceled')),
+        ${table.status} TEXT NOT NULL DEFAULT 'pendingApproval' CHECK(${table.status} IN ('surveying', 'estimating', 'pendingApproval', 'approved', 'purchasing', 'executing', 'settling', 'completed', 'canceled')),
         ${table.installationPricePerMeter} REAL NOT NULL DEFAULT 0 CHECK(${table.installationPricePerMeter} >= 0),
         ${table.totalBudget} REAL CHECK(${table.totalBudget} >= 0),
         ${table.receivedAmount} REAL CHECK(${table.receivedAmount} >= 0),
@@ -826,6 +837,222 @@ final class SqliteService {
 
     if (oldVersion < 14) {
       migratePurchaseMaterialTypes(db);
+    }
+    if (oldVersion < 15) {
+      migrateMissionStatusWorkflow(db);
+    }
+    if (oldVersion < 16) {
+      migrateMissionTaskRouteOrder(db);
+    }
+  }
+
+  /// Normalizes visit numbers and installs route-order maintenance from v15 onward.
+  static void migrateMissionTaskRouteOrder(Database db) {
+    final tableExists = db.select(
+      "SELECT 1 FROM sqlite_master WHERE type = 'table' AND name = 'mission_tasks'",
+    );
+    if (tableExists.isEmpty) {
+      throw StateError('Route-order migration requires mission_tasks');
+    }
+
+    db.execute('BEGIN IMMEDIATE');
+    try {
+      final originalCount =
+          db
+                  .select('SELECT COUNT(*) AS count FROM mission_tasks')
+                  .first['count']
+              as int;
+      final columns = db
+          .select('PRAGMA table_info(mission_tasks)')
+          .map((row) => row['name'] as String)
+          .toSet();
+      const requiredColumns = {'id', 'mission_id', 'task_number', 'is_deleted'};
+      final missingColumns = requiredColumns.difference(columns);
+      if (missingColumns.isNotEmpty) {
+        throw StateError(
+          'Route-order migration is missing columns: '
+          '${missingColumns.join(', ')}',
+        );
+      }
+
+      final activeTasks = db.select('''
+        SELECT id, mission_id
+        FROM mission_tasks
+        WHERE is_deleted = 0
+        ORDER BY mission_id,
+          CASE WHEN task_number IS NULL THEN 1 ELSE 0 END,
+          task_number,
+          id
+      ''');
+      var previousMissionId = -1;
+      var nextTaskNumber = 0;
+      final updateTaskNumber = db.prepare(
+        'UPDATE mission_tasks SET task_number = ? WHERE id = ?',
+      );
+      try {
+        for (final task in activeTasks) {
+          final missionId = task['mission_id'] as int;
+          if (missionId != previousMissionId) {
+            previousMissionId = missionId;
+            nextTaskNumber = 0;
+          }
+          nextTaskNumber++;
+          updateTaskNumber.execute([nextTaskNumber, task['id']]);
+        }
+      } finally {
+        updateTaskNumber.close();
+      }
+
+      _createMissionTaskRouteOrderObjects(db);
+
+      final migratedCount =
+          db
+                  .select('SELECT COUNT(*) AS count FROM mission_tasks')
+                  .first['count']
+              as int;
+      if (migratedCount != originalCount) {
+        throw StateError('Route-order migration changed the task count');
+      }
+      final invalidSequences = db.select('''
+        SELECT mission_id
+        FROM mission_tasks
+        WHERE is_deleted = 0
+        GROUP BY mission_id
+        HAVING MIN(task_number) != 1 OR MAX(task_number) != COUNT(*)
+      ''');
+      if (invalidSequences.isNotEmpty) {
+        throw StateError('Route-order migration produced an invalid sequence');
+      }
+      if (db.select('PRAGMA foreign_key_check').isNotEmpty) {
+        throw StateError('Route-order migration found foreign-key violations');
+      }
+
+      db.execute('COMMIT');
+    } catch (error, stackTrace) {
+      try {
+        db.execute('ROLLBACK');
+      } catch (rollbackError) {
+        Error.throwWithStackTrace(
+          StateError(
+            'Route-order migration failed ($error); '
+            'rollback failed ($rollbackError).',
+          ),
+          stackTrace,
+        );
+      }
+      Error.throwWithStackTrace(error, stackTrace);
+    }
+  }
+
+  static void _createMissionTaskRouteOrderObjects(Database db) {
+    db.execute('''
+      CREATE UNIQUE INDEX IF NOT EXISTS idx_mission_tasks_mission_task_number
+      ON mission_tasks(mission_id, task_number)
+      WHERE is_deleted = 0
+    ''');
+    db.execute('''
+      CREATE TRIGGER IF NOT EXISTS trg_mission_tasks_append_route_number
+      AFTER INSERT ON mission_tasks
+      WHEN NEW.is_deleted = 0
+      BEGIN
+        UPDATE mission_tasks
+        SET task_number = COALESCE(
+          (SELECT MAX(task_number) FROM mission_tasks
+           WHERE mission_id = NEW.mission_id
+             AND is_deleted = 0
+             AND id != NEW.id),
+          0
+        ) + 1
+        WHERE id = NEW.id;
+      END
+    ''');
+    db.execute('''
+      CREATE TRIGGER IF NOT EXISTS trg_mission_tasks_compact_route_on_delete
+      AFTER DELETE ON mission_tasks
+      WHEN OLD.is_deleted = 0 AND OLD.task_number IS NOT NULL
+      BEGIN
+        UPDATE mission_tasks
+        SET task_number = -task_number
+        WHERE mission_id = OLD.mission_id
+          AND is_deleted = 0
+          AND task_number > OLD.task_number;
+        UPDATE mission_tasks
+        SET task_number = -task_number - 1
+        WHERE mission_id = OLD.mission_id
+          AND is_deleted = 0
+          AND task_number < 0;
+      END
+    ''');
+    db.execute('''
+      CREATE TRIGGER IF NOT EXISTS trg_mission_tasks_compact_route_on_soft_delete
+      AFTER UPDATE OF is_deleted ON mission_tasks
+      WHEN OLD.is_deleted = 0
+        AND NEW.is_deleted != 0
+        AND NEW.task_number IS NOT NULL
+      BEGIN
+        UPDATE mission_tasks
+        SET task_number = -task_number
+        WHERE mission_id = NEW.mission_id
+          AND is_deleted = 0
+          AND task_number > NEW.task_number;
+        UPDATE mission_tasks
+        SET task_number = -task_number - 1
+        WHERE mission_id = NEW.mission_id
+          AND is_deleted = 0
+          AND task_number < 0;
+      END
+    ''');
+  }
+
+  /// Rebuilds missions with the approved workflow states while retaining all
+  /// existing rows, including the legacy `canceled` state.
+  static void migrateMissionStatusWorkflow(Database db) {
+    final foreignKeysEnabled =
+        db.select('PRAGMA foreign_keys').first.values.first == 1;
+    if (foreignKeysEnabled) {
+      db.execute('PRAGMA foreign_keys = OFF');
+    }
+
+    db.execute('BEGIN IMMEDIATE');
+    try {
+      final table = MissionsTable();
+      const replacementTable = 'missions_v15';
+      db.execute('DROP TABLE IF EXISTS $replacementTable');
+      _createMissionsTableNamed(db, replacementTable);
+      db.execute('''
+        INSERT INTO $replacementTable (
+          ${table.id}, ${table.title}, ${table.description}, ${table.status},
+          ${table.installationPricePerMeter}, ${table.totalBudget},
+          ${table.receivedAmount}, ${table.startDate}, ${table.endDate},
+          ${table.createdAt}, ${table.updatedAt}, ${table.isDeleted}
+        )
+        SELECT
+          ${table.id}, ${table.title}, ${table.description}, ${table.status},
+          ${table.installationPricePerMeter}, ${table.totalBudget},
+          ${table.receivedAmount}, ${table.startDate}, ${table.endDate},
+          ${table.createdAt}, ${table.updatedAt}, ${table.isDeleted}
+        FROM ${table.tableName}
+      ''');
+      db.execute('DROP TABLE ${table.tableName}');
+      db.execute('ALTER TABLE $replacementTable RENAME TO ${table.tableName}');
+      db.execute('COMMIT');
+    } catch (error, stackTrace) {
+      try {
+        db.execute('ROLLBACK');
+      } catch (rollbackError) {
+        Error.throwWithStackTrace(
+          StateError(
+            'Mission status migration failed ($error); '
+            'rollback failed ($rollbackError).',
+          ),
+          stackTrace,
+        );
+      }
+      Error.throwWithStackTrace(error, stackTrace);
+    } finally {
+      if (foreignKeysEnabled) {
+        db.execute('PRAGMA foreign_keys = ON');
+      }
     }
   }
 

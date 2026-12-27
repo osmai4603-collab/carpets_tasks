@@ -6,11 +6,9 @@ sealed class AppLocale {
   const AppLocale._();
 
   static const Locale ar = Locale('ar');
-  static const Locale en = Locale(
-    'en',
-  ); // نتركه كخيار مستقبلي برغم أن الخطة الحالية تدعم العربية فقط
+  static const Locale en = Locale('en');
 
-  static const List<Locale> supportedLocales = [ar];
+  static const List<Locale> supportedLocales = [ar, en];
 
   static const List<LocalizationsDelegate> localizationsDelegates = [
     AppLocalizations.delegate,

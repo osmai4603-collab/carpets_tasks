@@ -29,7 +29,7 @@ void main() {
     campaignsCount: 5,
     completedTasksCount: 15,
     pendingTasksCount: 10,
-    delayedTasksCount: 2,
+    inProgressTasksCount: 2,
     totalBudget: 150000.0,
     totalExpenses: 80000.0,
     remainingBudget: 70000.0,

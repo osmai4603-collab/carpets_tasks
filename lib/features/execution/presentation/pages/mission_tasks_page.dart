@@ -4,7 +4,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import '../../../../core/constants/app_icons.dart';
 import '../../../../core/constants/app_radius.dart';
-import '../../../../core/constants/app_sizes.dart';
 import '../../../../core/constants/app_spacing.dart';
 import '../../../../core/enums/mosque_task_status.dart';
 import '../../../../init_dependencies.dart';
@@ -13,6 +12,7 @@ import '../../../human_resources/presentation/cubit/mosques_state.dart';
 import '../../domain/entities/mission_task_entity.dart';
 import '../cubit/mission_tasks_cubit.dart';
 import '../cubit/mission_tasks_state.dart';
+import '../widgets/route_order_section.dart';
 import 'task_details_page.dart';
 
 class MissionTasksPage extends StatelessWidget {
@@ -20,10 +20,10 @@ class MissionTasksPage extends StatelessWidget {
   final String campaignName;
 
   const MissionTasksPage({
-    Key? key,
+    super.key,
     required this.missionId,
     required this.campaignName,
-  }) : super(key: key);
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -31,7 +31,8 @@ class MissionTasksPage extends StatelessWidget {
       providers: [
         BlocProvider<MissionTasksCubit>(
           create: (context) =>
-              sl<MissionTasksCubit>()..fetchMissionTasks(missionId),
+              sl<MissionTasksCubit>()
+                ..fetchMissionTasks(missionId, limit: null),
         ),
         BlocProvider<MosquesCubit>(
           create: (context) => sl<MosquesCubit>()..loadMosques(),
@@ -80,6 +81,23 @@ class _MissionTasksViewState extends State<MissionTasksView> {
           onPressed: () => Navigator.of(context).pop(),
         ),
       ),
+      floatingActionButton: BlocBuilder<MosquesCubit, MosquesState>(
+        builder: (context, state) => FloatingActionButton.extended(
+          onPressed: () {
+            if (state.mosques.isEmpty) {
+              ScaffoldMessenger.of(context).showSnackBar(
+                SnackBar(
+                  content: Text(localization.noMosquesForMissionMessage),
+                ),
+              );
+              return;
+            }
+            _showMissionTaskForm(context, state.mosques);
+          },
+          icon: const Icon(Icons.add),
+          label: Text(localization.addButton),
+        ),
+      ),
       body: BlocListener<MissionTasksCubit, MissionTasksState>(
         listener: (context, state) {
           if (state is MissionTaskOperationSuccess) {
@@ -91,6 +109,7 @@ class _MissionTasksViewState extends State<MissionTasksView> {
             );
             context.read<MissionTasksCubit>().fetchMissionTasks(
               widget.missionId,
+              limit: null,
             );
           } else if (state is MissionTasksError) {
             ScaffoldMessenger.of(context).showSnackBar(
@@ -311,35 +330,54 @@ class _MissionTasksViewState extends State<MissionTasksView> {
                           );
                         }
 
+                        Widget buildTaskCard(MissionTaskEntity task) {
+                          final mosque = mosquesState.mosques.firstWhere(
+                            (m) => m.id == task.mosqueId,
+                            orElse: () => MosqueEntity(
+                              id: task.mosqueId,
+                              name: 'مسجد ميداني',
+                              district: 'الحي العام',
+                              city: 'صنعاء',
+                              imamName: 'احمد ناصر الراعي',
+                              imamPhone: '+967 774228355',
+                              createdAt: DateTime.now(),
+                              updatedAt: DateTime.now(),
+                            ),
+                          );
+                          return _buildTaskCard(
+                            context,
+                            task,
+                            mosque,
+                            mosquesState.mosques,
+                            colors,
+                            localization,
+                          );
+                        }
+
+                        if (_activeSegmentIndex == 0) {
+                          return RouteOrderSection(
+                            tasks: allTasks,
+                            itemBuilder: (_, task) => buildTaskCard(task),
+                            onReorder: (orderedTaskIds) {
+                              context
+                                  .read<MissionTasksCubit>()
+                                  .reorderMissionTasks(
+                                    widget.missionId,
+                                    orderedTaskIds,
+                                    successMessage:
+                                        localization.savedSuccessfully,
+                                  );
+                            },
+                          );
+                        }
+
                         return ListView.builder(
                           padding: const EdgeInsets.symmetric(
                             horizontal: Spacing.medium,
                           ),
                           itemCount: filteredTasks.length,
-                          itemBuilder: (context, index) {
-                            final task = filteredTasks[index];
-                            final mosque = mosquesState.mosques.firstWhere(
-                              (m) => m.id == task.mosqueId,
-                              orElse: () => MosqueEntity(
-                                id: task.mosqueId,
-                                name: 'مسجد ميداني',
-                                district: 'الحي العام',
-                                city: 'صنعاء',
-                                imamName: 'احمد ناصر الراعي',
-                                imamPhone: '+967 774228355',
-                                createdAt: DateTime.now(),
-                                updatedAt: DateTime.now(),
-                              ),
-                            );
-
-                            return _buildTaskCard(
-                              context,
-                              task,
-                              mosque,
-                              colors,
-                              localization,
-                            );
-                          },
+                          itemBuilder: (context, index) =>
+                              buildTaskCard(filteredTasks[index]),
                         );
                       }
                       return const SizedBox.shrink();
@@ -417,6 +455,7 @@ class _MissionTasksViewState extends State<MissionTasksView> {
     BuildContext context,
     MissionTaskEntity task,
     MosqueEntity mosque,
+    List<MosqueEntity> mosques,
     ColorScheme colors,
     AppLocalizations localization,
   ) {
@@ -474,9 +513,10 @@ class _MissionTasksViewState extends State<MissionTasksView> {
                 ),
               ),
             );
-            if (mounted) {
+            if (context.mounted) {
               context.read<MissionTasksCubit>().fetchMissionTasks(
                 widget.missionId,
+                limit: null,
               );
             }
           },
@@ -498,6 +538,12 @@ class _MissionTasksViewState extends State<MissionTasksView> {
                           color: colors.onSurface,
                         ),
                       ),
+                    ),
+                    IconButton(
+                      tooltip: localization.editButton,
+                      onPressed: () =>
+                          _showMissionTaskForm(context, mosques, task: task),
+                      icon: const Icon(Icons.edit_outlined, size: 19),
                     ),
                     Container(
                       padding: const EdgeInsets.symmetric(
@@ -602,6 +648,7 @@ class _MissionTasksViewState extends State<MissionTasksView> {
                           context.read<MissionTasksCubit>().updateTaskStatus(
                             task.id,
                             newValue,
+                            successMessage: localization.savedSuccessfully,
                           );
                         }
                       },
@@ -627,6 +674,236 @@ class _MissionTasksViewState extends State<MissionTasksView> {
           ),
         ),
       ),
+    );
+  }
+
+  Future<void> _showMissionTaskForm(
+    BuildContext context,
+    List<MosqueEntity> mosques, {
+    MissionTaskEntity? task,
+  }) {
+    return showDialog<void>(
+      context: context,
+      builder: (_) => MissionTaskFormDialog(
+        missionId: widget.missionId,
+        mosques: mosques,
+        task: task,
+        onSave: (missionTask) {
+          final localization = AppLocalizations.of(context);
+          final cubit = context.read<MissionTasksCubit>();
+          return task == null
+              ? cubit.createMissionTask(
+                  missionTask,
+                  successMessage: localization.savedSuccessfully,
+                )
+              : cubit.updateMissionTask(
+                  missionTask,
+                  successMessage: localization.savedSuccessfully,
+                );
+        },
+      ),
+    );
+  }
+}
+
+class MissionTaskFormDialog extends StatefulWidget {
+  final int missionId;
+  final List<MosqueEntity> mosques;
+  final MissionTaskEntity? task;
+  final Future<bool> Function(MissionTaskEntity task) onSave;
+
+  const MissionTaskFormDialog({
+    super.key,
+    required this.missionId,
+    required this.mosques,
+    required this.onSave,
+    this.task,
+  });
+
+  @override
+  State<MissionTaskFormDialog> createState() => _MissionTaskFormDialogState();
+}
+
+class _MissionTaskFormDialogState extends State<MissionTaskFormDialog> {
+  final _formKey = GlobalKey<FormState>();
+  late final TextEditingController _carpetAreaController;
+  late final TextEditingController _insulationAreaController;
+  late final TextEditingController _glueCountController;
+  late int? _selectedMosqueId;
+  late String _priority;
+  bool _saving = false;
+
+  @override
+  void initState() {
+    super.initState();
+    final task = widget.task;
+    _selectedMosqueId =
+        task?.mosqueId ??
+        (widget.mosques.isEmpty ? null : widget.mosques.first.id);
+    _priority = task?.priority ?? 'normal';
+    _carpetAreaController = TextEditingController(
+      text: (task?.carpetArea ?? 0).toString(),
+    );
+    _insulationAreaController = TextEditingController(
+      text: (task?.insulationArea ?? 0).toString(),
+    );
+    _glueCountController = TextEditingController(
+      text: (task?.glueCount ?? 0).toString(),
+    );
+  }
+
+  @override
+  void dispose() {
+    _carpetAreaController.dispose();
+    _insulationAreaController.dispose();
+    _glueCountController.dispose();
+    super.dispose();
+  }
+
+  Future<void> _save() async {
+    if (_saving || !_formKey.currentState!.validate()) return;
+    final task = widget.task;
+    final now = DateTime.now();
+    final missionTask = MissionTaskEntity(
+      id: task?.id ?? 0,
+      missionId: widget.missionId,
+      mosqueId: _selectedMosqueId!,
+      priority: _priority,
+      carpetArea: double.parse(_carpetAreaController.text.trim()),
+      insulationArea: double.parse(_insulationAreaController.text.trim()),
+      glueCount: int.parse(_glueCountController.text.trim()),
+      deliveredCarpetArea: task?.deliveredCarpetArea ?? 0,
+      deliveredInsulationArea: task?.deliveredInsulationArea ?? 0,
+      deliveredGlueCount: task?.deliveredGlueCount ?? 0,
+      taskNumber: task?.taskNumber ?? 0,
+      taskStatus: task?.taskStatus ?? MissionTaskStatus.pending,
+      createdAt: task?.createdAt ?? now,
+      updatedAt: now,
+      isDeleted: false,
+    );
+
+    setState(() => _saving = true);
+    final saved = await widget.onSave(missionTask);
+    if (saved && mounted) {
+      Navigator.of(context).pop();
+    } else if (mounted) {
+      setState(() => _saving = false);
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final localization = AppLocalizations.of(context);
+    final isEditing = widget.task != null;
+
+    return AlertDialog(
+      title: Text(
+        isEditing
+            ? localization.editMissionTaskTitle
+            : localization.addMissionTaskTitle,
+      ),
+      content: Form(
+        key: _formKey,
+        child: SingleChildScrollView(
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              DropdownButtonFormField<int>(
+                initialValue: _selectedMosqueId,
+                decoration: InputDecoration(
+                  labelText: localization.mosqueNameLabel,
+                ),
+                items: widget.mosques
+                    .map(
+                      (mosque) => DropdownMenuItem<int>(
+                        value: mosque.id,
+                        child: Text(mosque.name),
+                      ),
+                    )
+                    .toList(),
+                onChanged: (id) => setState(() => _selectedMosqueId = id),
+                validator: (id) => id == null ? localization.noDataFound : null,
+              ),
+              DropdownButtonFormField<String>(
+                initialValue: _priority,
+                decoration: InputDecoration(
+                  labelText: localization.priorityLabel,
+                ),
+                items: [
+                  DropdownMenuItem(
+                    value: 'normal',
+                    child: Text(localization.priorityNormal),
+                  ),
+                  DropdownMenuItem(
+                    value: 'important',
+                    child: Text(localization.priorityImportant),
+                  ),
+                ],
+                onChanged: (value) {
+                  if (value != null) setState(() => _priority = value);
+                },
+              ),
+              _nonNegativeDoubleField(
+                controller: _carpetAreaController,
+                label: localization.carpetAreaLabel,
+                errorText: localization.invalidNonNegativeNumber,
+              ),
+              _nonNegativeDoubleField(
+                controller: _insulationAreaController,
+                label: localization.insulationAreaLabel,
+                errorText: localization.invalidNonNegativeNumber,
+              ),
+              TextFormField(
+                controller: _glueCountController,
+                keyboardType: TextInputType.number,
+                decoration: InputDecoration(
+                  labelText: localization.glueCountLabel,
+                ),
+                validator: (value) {
+                  final count = int.tryParse(value?.trim() ?? '');
+                  return count == null || count < 0
+                      ? localization.invalidNonNegativeInteger
+                      : null;
+                },
+              ),
+            ],
+          ),
+        ),
+      ),
+      actions: [
+        TextButton(
+          onPressed: _saving ? null : () => Navigator.of(context).pop(),
+          child: Text(localization.cancelButton),
+        ),
+        FilledButton(
+          onPressed: _saving ? null : _save,
+          child: _saving
+              ? const SizedBox(
+                  width: 18,
+                  height: 18,
+                  child: CircularProgressIndicator(strokeWidth: 2),
+                )
+              : Text(localization.saveButton),
+        ),
+      ],
+    );
+  }
+
+  TextFormField _nonNegativeDoubleField({
+    required TextEditingController controller,
+    required String label,
+    required String errorText,
+  }) {
+    return TextFormField(
+      controller: controller,
+      keyboardType: const TextInputType.numberWithOptions(decimal: true),
+      decoration: InputDecoration(labelText: label),
+      validator: (value) {
+        final number = double.tryParse(value?.trim() ?? '');
+        return number == null || !number.isFinite || number < 0
+            ? errorText
+            : null;
+      },
     );
   }
 }

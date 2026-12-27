@@ -8,14 +8,8 @@ final class MissionsTable {
   final String id = 'id';
   final String title = 'title';
   final String description = 'description';
-  /// حالات المهمة المتاحة (MissionStatusEnum):
-  /// - `pendingApproval`: قيد الموافقة
-  /// - `approved`: تمت الموافقة
-  /// - `purchasing`: قيد الشراء
-  /// - `executing`: قيد التنفيذ
-  /// - `settling`: قيد التسوية
-  /// - `completed`: مكتملة
-  /// - `canceled`: ملغاة
+
+  /// قيم سير العمل الثماني، إضافة إلى `canceled` للتوافق مع البيانات القديمة.
   final String status = 'status';
   final String installationPricePerMeter = 'installation_price_per_meter';
   final String totalBudget = 'total_budget';

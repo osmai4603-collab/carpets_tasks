@@ -4,7 +4,7 @@ class StatisticsEntity extends Equatable {
   final int campaignsCount;
   final int completedTasksCount;
   final int pendingTasksCount;
-  final int delayedTasksCount;
+  final int inProgressTasksCount;
   final double totalBudget;
   final double totalExpenses;
   final double remainingBudget;
@@ -13,7 +13,7 @@ class StatisticsEntity extends Equatable {
     required this.campaignsCount,
     required this.completedTasksCount,
     required this.pendingTasksCount,
-    required this.delayedTasksCount,
+    required this.inProgressTasksCount,
     required this.totalBudget,
     required this.totalExpenses,
     required this.remainingBudget,
@@ -24,7 +24,7 @@ class StatisticsEntity extends Equatable {
         campaignsCount,
         completedTasksCount,
         pendingTasksCount,
-        delayedTasksCount,
+        inProgressTasksCount,
         totalBudget,
         totalExpenses,
         remainingBudget,

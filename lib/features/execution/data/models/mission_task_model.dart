@@ -60,6 +60,7 @@ class MissionTaskModel extends MissionTaskEntity {
     };
   }
 
+  @override
   MissionTaskModel copyWith({
     int? id,
     int? missionId,

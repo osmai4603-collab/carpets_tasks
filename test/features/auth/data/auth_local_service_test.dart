@@ -27,6 +27,7 @@ void main() {
     final auth = const AuthLocalService();
     await auth.setupPassword('old password');
     final before = PrefsService.appPassword;
+    final beforeSalt = (jsonDecode(before!) as Map<String, dynamic>)['salt'];
 
     expect(
       await auth.changePassword(
@@ -44,10 +45,28 @@ void main() {
       ),
       isTrue,
     );
-    expect(PrefsService.appPassword, isNot(before));
+    final after = PrefsService.appPassword!;
+    final afterSalt = (jsonDecode(after) as Map<String, dynamic>)['salt'];
+    expect(after, isNot(before));
+    expect(afterSalt, isNot(beforeSalt));
     expect(auth.verifyPassword('old password'), isFalse);
     expect(auth.verifyPassword('new password'), isTrue);
   });
+
+  test(
+    'legacy plaintext password is rejected and replaced by a verifier',
+    () async {
+      await PrefsService.setAppPasswordVerifier('legacy plaintext');
+      final auth = const AuthLocalService();
+
+      expect(auth.hasPassword, isFalse);
+      expect(auth.verifyPassword('legacy plaintext'), isFalse);
+
+      expect(await auth.setupPassword('new secure password'), isTrue);
+      expect(auth.verifyPassword('new secure password'), isTrue);
+      expect(PrefsService.appPassword, isNot(contains('new secure password')));
+    },
+  );
 
   test('verifier is salted, versioned JSON without plaintext', () async {
     final auth = const AuthLocalService();

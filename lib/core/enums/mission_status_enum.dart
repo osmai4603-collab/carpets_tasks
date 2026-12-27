@@ -3,6 +3,8 @@ import 'package:carpets_tasks/l10n/app_localizations.dart';
 
 sealed class MissionStatusEnum extends AppEnum {
   const MissionStatusEnum();
+  static const surveying = SurveyingMissionStatus._();
+  static const estimating = EstimatingMissionStatus._();
   static const pendingApproval = PendingApprovalMissionStatus._();
   static const approved = ApprovedMissionStatus._();
   static const purchasing = PurchasingMissionStatus._();
@@ -12,6 +14,8 @@ sealed class MissionStatusEnum extends AppEnum {
   static const canceled = CanceledMissionStatus._();
 
   static List<MissionStatusEnum> get values => [
+    surveying,
+    estimating,
     pendingApproval,
     approved,
     purchasing,
@@ -19,6 +23,17 @@ sealed class MissionStatusEnum extends AppEnum {
     settling,
     completed,
     canceled,
+  ];
+
+  static List<MissionStatusEnum> get approvedWorkflowValues => [
+    surveying,
+    estimating,
+    pendingApproval,
+    approved,
+    purchasing,
+    executing,
+    settling,
+    completed,
   ];
 
   static MissionStatusEnum of(String name) {
@@ -29,6 +44,34 @@ sealed class MissionStatusEnum extends AppEnum {
   }
 }
 
+final class SurveyingMissionStatus extends MissionStatusEnum {
+  const SurveyingMissionStatus._();
+
+  @override
+  String get name => 'surveying';
+
+  @override
+  int get index => 0;
+
+  @override
+  String displayName(AppLocalizations localization) =>
+      localization.statusSurveying;
+}
+
+final class EstimatingMissionStatus extends MissionStatusEnum {
+  const EstimatingMissionStatus._();
+
+  @override
+  String get name => 'estimating';
+
+  @override
+  int get index => 1;
+
+  @override
+  String displayName(AppLocalizations localization) =>
+      localization.statusEstimating;
+}
+
 final class PendingApprovalMissionStatus extends MissionStatusEnum {
   const PendingApprovalMissionStatus._();
 
@@ -36,7 +79,7 @@ final class PendingApprovalMissionStatus extends MissionStatusEnum {
   String get name => 'pendingApproval';
 
   @override
-  int get index => 0;
+  int get index => 2;
 
   @override
   String displayName(AppLocalizations localization) =>
@@ -50,7 +93,7 @@ final class ApprovedMissionStatus extends MissionStatusEnum {
   String get name => 'approved';
 
   @override
-  int get index => 1;
+  int get index => 3;
 
   @override
   String displayName(AppLocalizations localization) =>
@@ -64,7 +107,7 @@ final class PurchasingMissionStatus extends MissionStatusEnum {
   String get name => 'purchasing';
 
   @override
-  int get index => 2;
+  int get index => 4;
 
   @override
   String displayName(AppLocalizations localization) =>
@@ -78,7 +121,7 @@ final class ExecutingMissionStatus extends MissionStatusEnum {
   String get name => 'executing';
 
   @override
-  int get index => 3;
+  int get index => 5;
 
   @override
   String displayName(AppLocalizations localization) =>
@@ -92,7 +135,7 @@ final class SettlingMissionStatus extends MissionStatusEnum {
   String get name => 'settling';
 
   @override
-  int get index => 4;
+  int get index => 6;
 
   @override
   String displayName(AppLocalizations localization) =>
@@ -106,7 +149,7 @@ final class CompletedMissionStatus extends MissionStatusEnum {
   String get name => 'completed';
 
   @override
-  int get index => 5;
+  int get index => 7;
 
   @override
   String displayName(AppLocalizations localization) =>
@@ -120,7 +163,7 @@ final class CanceledMissionStatus extends MissionStatusEnum {
   String get name => 'canceled';
 
   @override
-  int get index => 6;
+  int get index => 8;
 
   @override
   String displayName(AppLocalizations localization) =>

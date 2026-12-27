@@ -12,10 +12,12 @@ class AuthGate extends StatefulWidget {
     super.key,
     required this.child,
     this.idleTimeout,
+    this.settingsListenable,
   });
 
   final Widget child;
   final Duration? idleTimeout;
+  final Listenable? settingsListenable;
 
   @override
   State<AuthGate> createState() => _AuthGateState();
@@ -36,15 +38,32 @@ class _AuthGateState extends State<AuthGate> with WidgetsBindingObserver {
   void initState() {
     super.initState();
     WidgetsBinding.instance.addObserver(this);
+    widget.settingsListenable?.addListener(_handleSettingsChanged);
+  }
+
+  @override
+  void didUpdateWidget(covariant AuthGate oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (oldWidget.settingsListenable != widget.settingsListenable) {
+      oldWidget.settingsListenable?.removeListener(_handleSettingsChanged);
+      widget.settingsListenable?.addListener(_handleSettingsChanged);
+    }
   }
 
   @override
   void dispose() {
+    widget.settingsListenable?.removeListener(_handleSettingsChanged);
     WidgetsBinding.instance.removeObserver(this);
     _idleTimer?.cancel();
     _passwordController.dispose();
     _confirmController.dispose();
     super.dispose();
+  }
+
+  void _handleSettingsChanged() {
+    if (_authenticated) {
+      _scheduleIdleLock();
+    }
   }
 
   @override
@@ -164,9 +183,7 @@ class _AuthGateState extends State<AuthGate> with WidgetsBindingObserver {
                   decoration: InputDecoration(
                     labelText: hasPassword ? 'Password' : 'New password',
                   ),
-                  onSubmitted: (_) => hasPassword
-                      ? _login()
-                      : _setup(),
+                  onSubmitted: (_) => hasPassword ? _login() : _setup(),
                 ),
                 if (!hasPassword) ...[
                   const SizedBox(height: 12),

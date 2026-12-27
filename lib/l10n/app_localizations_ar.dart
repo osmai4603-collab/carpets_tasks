@@ -348,6 +348,25 @@ class AppLocalizationsAr extends AppLocalizations {
   String get taskNumberLabel => 'رقم المهمة المتسلسل';
 
   @override
+  String get addMissionTaskTitle => 'إضافة زيارة مسجد';
+
+  @override
+  String get editMissionTaskTitle => 'تعديل زيارة المسجد';
+
+  @override
+  String get updateDeliveredQuantitiesTitle => 'تحديث الكميات المستلمة';
+
+  @override
+  String get invalidNonNegativeNumber => 'أدخل رقمًا أكبر من أو يساوي صفرًا';
+
+  @override
+  String get invalidNonNegativeInteger =>
+      'أدخل عددًا صحيحًا أكبر من أو يساوي صفرًا';
+
+  @override
+  String get noMosquesForMissionMessage => 'أضف مسجدًا قبل إنشاء زيارة';
+
+  @override
   String get assignedWorkersLabel => 'المفرشون المعينون';
 
   @override
@@ -914,6 +933,38 @@ class AppLocalizationsAr extends AppLocalizations {
   String get campaignsListTitle => 'قائمة الحملات';
 
   @override
+  String get addCampaignButton => 'إضافة حملة';
+
+  @override
+  String get campaignTitleLabel => 'اسم الحملة';
+
+  @override
+  String get campaignDescriptionLabel => 'وصف الحملة';
+
+  @override
+  String get campaignBudgetLabel => 'الميزانية الإجمالية';
+
+  @override
+  String get campaignTitleRequired => 'اسم الحملة مطلوب';
+
+  @override
+  String get campaignBudgetInvalid => 'أدخل ميزانية صحيحة غير سالبة';
+
+  @override
+  String get editCampaignTooltip => 'تعديل الحملة';
+
+  @override
+  String get deleteCampaignTooltip => 'حذف الحملة';
+
+  @override
+  String get deleteCampaignTitle => 'حذف الحملة';
+
+  @override
+  String deleteCampaignConfirmation(Object name) {
+    return 'هل تريد حذف الحملة «$name»؟';
+  }
+
+  @override
   String get campaignsDescription =>
       'تتبع وإدارة حملات فرش المساجد الجارية والمخطط لها لضمان أعلى معايير الجودة والخدمة لبيوت الله.';
 
@@ -1133,6 +1184,15 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get totalDelayedTasksLabel => 'المهام المتأخرة';
+
+  @override
+  String get totalInProgressTasksLabel => 'المهام قيد التنفيذ';
+
+  @override
+  String get reloadStatisticsLabel => 'إعادة تحميل الإحصاءات';
+
+  @override
+  String get currencyYER => 'YER';
 
   @override
   String get totalBudgetLabel => 'إجمالي الميزانية';

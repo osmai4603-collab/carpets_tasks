@@ -135,7 +135,7 @@ erDiagram
 | `is_deleted` | `INTEGER` | `NOT NULL` | مؤشر الحذف المنطقي |
 
 *   **القيم المقبولة للحالة (`status`):**
-    `pendingApproval` (بانتظار الموافقة) - `approved` (معتمدة) - `purchasing` (مرحلة الشراء) - `executing` (مرحلة التنفيذ) - `settling` (مرحلة التسوية والتدقيق المالي) - `completed` (مكتملة) - `canceled` (ملغاة).
+    الحالات الثماني لسير العمل: `surveying` (معاينة) - `estimating` (تقدير تكلفة) - `pendingApproval` (بانتظار الموافقة) - `approved` (معتمدة) - `purchasing` (مرحلة الشراء) - `executing` (مرحلة التنفيذ) - `settling` (مرحلة التسوية والتدقيق المالي) - `completed` (مكتملة). وتبقى `canceled` (ملغاة) مدعومة للحفاظ على السجلات القديمة.
 
 ---
 

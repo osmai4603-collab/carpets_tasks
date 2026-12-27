@@ -2,12 +2,12 @@
 
 ## بيانات المرحلة
 
-- **Plan ID:** `PLAN-CARPETS-FUNCTIONAL-REMEDIATION` v1.3.0
+- **Plan ID:** `PLAN-CARPETS-FUNCTIONAL-REMEDIATION` v1.4.1
 - **Phase ID:** `P2`
 - **الهدف:** توحيد العقود وتفعيل الإعدادات.
 - **بوابة الإغلاق/DoD:** Tech review
 - **معيار الدخول:** P0-01 baseline
-- **معيار الخروج:** AC-007..AC-009,AC-023,AC-024 pass
+- **معيار الخروج:** AC-007..AC-009,AC-023,AC-024,AC-108,AC-115 pass
 - **المتطلبات ضمن النطاق:** REQ-002, REQ-005, REQ-014, REQ-015, REQ-017, REQ-018
 - **خارج النطاق:** Full redesign
 
@@ -18,7 +18,7 @@
 | الحقل | القيمة |
 | --- | --- |
 | المعرف | `P2-01` |
-| الحالة | `NOT_STARTED` |
+| الحالة | `DONE` |
 | المالك | `Flutter Engineer` |
 | الحجم | `M` |
 | موجة التنفيذ | `WAVE-002` |
@@ -54,7 +54,7 @@
 
 - Risk details, calibrated factors, owner, contingency, and residual risk are maintained in the canonical `execution-plan.json` risk register; use the linked RISK IDs below.
 - Risk IDs: RISK-002
-- Evidence: implementation evidence is pending; planned evidence is not a test result.
+- Evidence: E-CODE-005, E-TEST-004, E-TEST-005; AC-007/008/112 passed per [verification-log.md](../verification-log.md).
 
 ### P2-02 — Purchases UX consistency and summary recalculation
 
@@ -98,14 +98,14 @@
 | الحقل | القيمة |
 | --- | --- |
 | المعرف | `P2-03` |
-| الحالة | `NOT_STARTED` |
+| الحالة | `DONE` |
 | المالك | `Flutter Engineer` |
 | الحجم | `M` |
 | موجة التنفيذ | `WAVE-004` |
 | التوازي | `PARALLEL_CONDITIONAL` |
 
 - **المشكلة:** الإعدادات محفوظة ولا تُطبق.
-- **الهدف:** تطبيق الإعدادات المدعومة فعليًا (theme + تبديل اللغة عربي/إنجليزي + عملة YER + إشعارات/قفل).
+- **الهدف:** تطبيق الإعدادات المدعومة فعليًا (theme + تبديل اللغة عربي/إنجليزي + عملة YER + إشعارات/قفل)، مع مدة قفل 5 أو 15 دقيقة (الافتراضي 5).
 - **النطاق المشمول:** Settings model/application wiring
 - **النطاق المستبعد:** Unrelated refactors
 - **المخرجات:** ربط theme/locale/settings بالتطبيق مع اختبارات التغيير الحي وإعادة التشغيل.
@@ -130,9 +130,12 @@
 - `AC-108` (REQ-017) — تغيير اللغة بين العربية والإنجليزية ينعكس فعليًا على واجهة التطبيق.
   - تحقق: `test` | إجراء: Switch language setting and verify locale-dependent UI.
   - أدلة: E-CODE-006 | نجاح: UI switches between ar/en after setting change.
+- `AC-115` (REQ-002) — يمكن اختيار مدة قفل تلقائي 5 أو 15 دقيقة؛ الافتراضي 5 دقائق، ويطبق الاختيار ويستمر بعد إعادة التشغيل.
+  - تحقق: `test` | إجراء: Save each supported duration, reload settings, and verify the idle-lock timeout.
+  - أدلة: E-CODE-006, E-TEST-006 | نجاح: both options persist and the selected duration controls the lock.
 
 **المخاطر/الأدلة:**
 
 - Risk details, calibrated factors, owner, contingency, and residual risk are maintained in the canonical `execution-plan.json` risk register; use the linked RISK IDs below.
-- Risk IDs: لا يوجد
-- Evidence: implementation evidence is pending; planned evidence is not a test result.
+- Risk IDs: RISK-004, RISK-006
+- Evidence: E-CODE-006, E-TEST-006; AC-023/024/108/115 passed in focused settings and auto-lock tests. The unsupported notifications control is hidden; duration options are persisted and applied.

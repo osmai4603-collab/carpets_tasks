@@ -27,9 +27,14 @@ Future<void> initExecutionDependencies() async {
 
   // Use Cases
   sl.registerLazySingleton(() => GetMissionTasksUseCase(sl()));
+  sl.registerLazySingleton(() => ReorderMissionTasksUseCase(sl()));
+  sl.registerLazySingleton(() => CreateMissionTaskUseCase(sl()));
+  sl.registerLazySingleton(() => UpdateMissionTaskUseCase(sl()));
   sl.registerLazySingleton(() => GetMissionTaskDetailsUseCase(sl()));
   sl.registerLazySingleton(() => UpdateMissionTaskStatusUseCase(sl()));
-  sl.registerLazySingleton(() => UpdateMissionTaskDeliveredQuantitiesUseCase(sl()));
+  sl.registerLazySingleton(
+    () => UpdateMissionTaskDeliveredQuantitiesUseCase(sl()),
+  );
 
   sl.registerLazySingleton(() => GetTaskWorkersUseCase(sl()));
   sl.registerLazySingleton(() => AssignWorkerToTaskUseCase(sl()));
@@ -43,6 +48,9 @@ Future<void> initExecutionDependencies() async {
   sl.registerFactory(
     () => MissionTasksCubit(
       getMissionTasksUseCase: sl(),
+      reorderMissionTasksUseCase: sl(),
+      createMissionTaskUseCase: sl(),
+      updateMissionTaskUseCase: sl(),
       getMissionTaskDetailsUseCase: sl(),
       updateMissionTaskStatusUseCase: sl(),
       updateMissionTaskDeliveredQuantitiesUseCase: sl(),

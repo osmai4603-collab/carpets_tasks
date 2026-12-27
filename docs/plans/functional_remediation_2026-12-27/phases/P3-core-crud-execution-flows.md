@@ -2,7 +2,7 @@
 
 ## بيانات المرحلة
 
-- **Plan ID:** `PLAN-CARPETS-FUNCTIONAL-REMEDIATION` v1.3.0
+- **Plan ID:** `PLAN-CARPETS-FUNCTIONAL-REMEDIATION` v1.4.1
 - **Phase ID:** `P3`
 - **الهدف:** إكمال التدفقات الأساسية الناقصة.
 - **بوابة الإغلاق/DoD:** Product+QA review
@@ -18,7 +18,7 @@
 | الحقل | القيمة |
 | --- | --- |
 | المعرف | `P3-01` |
-| الحالة | `NOT_STARTED` |
+| الحالة | `DONE` |
 | المالك | `Flutter Engineer` |
 | الحجم | `M` |
 | موجة التنفيذ | `WAVE-004` |
@@ -42,23 +42,23 @@
 
 - `AC-010` (REQ-003) — لا توجد قيم KPI ثابتة مضللة في الواجهة الرئيسية.
   - تحقق: `test` | إجراء: Dashboard cards reflect repository data.
-  - أدلة: E-CODE-007 | نجاح: Dashboard cards reflect repository data.
+  - أدلة: E-CODE-007, E-TEST-009 | نجاح: بطاقات لوحة التحكم تعرض بيانات الإحصاءات المحمّلة من المستودع.
 - `AC-011` (REQ-003) — تعريف delayed/pending/inProgress مطابق للقرار.
   - تحقق: `test` | إجراء: Statistics query and labels match approved definition.
-  - أدلة: E-CODE-007 | نجاح: Statistics query and labels match approved definition.
+  - أدلة: E-CODE-007, E-TEST-009 | نجاح: حالات المهام المحفوظة وتسمياتها تطابق DEC-004.
 
 **المخاطر/الأدلة:**
 
 - Risk details, calibrated factors, owner, contingency, and residual risk are maintained in the canonical `execution-plan.json` risk register; use the linked RISK IDs below.
 - Risk IDs: لا يوجد
-- Evidence: implementation evidence is pending; planned evidence is not a test result.
+- Evidence: implementation evidence is recorded in `execution-plan.json`; 12 focused tests passed. No Android device-level verification was performed.
 
 ### P3-02 — Mission create/edit form and status workflow
 
 | الحقل | القيمة |
 | --- | --- |
 | المعرف | `P3-02` |
-| الحالة | `NOT_STARTED` |
+| الحالة | `DONE` |
 | المالك | `Flutter Engineer` |
 | الحجم | `L` |
 | موجة التنفيذ | `WAVE-005` |
@@ -66,9 +66,9 @@
 
 - **المشكلة:** لا يوجد CRUD UI للحملات وحالات المهمة الحالية 7 بينما القرار يعتمد 8 حالات.
 - **الهدف:** إكمال CRUD حملة أساسي وتطبيق نموذج 8 حالات كما في docs مع ترحيل/توافق بيانات.
-- **النطاق المشمول:** Mission create/edit form and status workflow; تحديث MissionStatus enum/DB CHECK/UI labels/migration لدعم 8 حالات
+- **النطاق المشمول:** Mission create/edit/delete form and status workflow; تحديث MissionStatus enum/DB CHECK/UI labels/migration لدعم الحالات الثماني وحفظ `canceled` للتوافق.
 - **النطاق المستبعد:** Unrelated refactors
-- **المخرجات:** CRUD للحملات ونموذج الحالات الثماني مع خطة migration واختبارات انتقال الحالات.
+- **المخرجات:** CRUD للحملات ونموذج الحالات الثماني مع ترحيل يحفظ `canceled` واختبارات انتقال الحالات.
 - **المتطلبات:** REQ-006, REQ-007
   - `REQ-006` (FUNCTIONAL/MUST/IN_SCOPE): تمكين CRUD وتغيير حالة الحملات من واجهة المستخدم.
   - `REQ-007` (FUNCTIONAL/SHOULD/IN_SCOPE): دعم حقول الحملة الأساسية (الاسم/الوصف/الميزانية/الحالة) ضمن MVP؛ ربط المتبرعين مؤجل.
@@ -82,26 +82,28 @@
 
 - `AC-012` (REQ-006) — إنشاء حملة جديدة يظهر في القائمة ويُحفظ.
   - تحقق: `test` | إجراء: Create mission flow persists and lists item.
-  - أدلة: E-CODE-008 | نجاح: Create mission flow persists and lists item.
+  - أدلة: E-CODE-008, E-TEST-010, E-TEST-011 | نجاح: Create mission flow persists and lists item.
 - `AC-013` (REQ-006, REQ-007) — تعديل/حذف/تغيير حالة حملة يعمل.
   - تحقق: `test` | إجراء: Edit/delete/status update reflected in UI.
-  - أدلة: E-CODE-008 | نجاح: Edit/delete/status update reflected in UI.
+  - أدلة: E-CODE-008, E-TEST-010, E-TEST-011 | نجاح: Edit/delete/status update reflected in UI.
 - `AC-109` (REQ-006) — نموذج حالات الحملة يدعم 8 الحالات المعتمدة ويعرضها/ينتقل بينها وفق القرار.
   - تحقق: `test` | إجراء: Verify status enum/DB/UI/migration for 8 states.
-  - أدلة: E-CODE-008 | نجاح: All 8 approved statuses are available and persisted.
+  - أدلة: E-CODE-008, E-TEST-010 | نجاح: All 8 approved statuses are available and persisted; legacy `canceled` records remain readable and writable.
+
+**التحقق:** AC-012, AC-013, AC-109 اجتازت الاختبارات المركزة؛ تفاصيل التشغيل في [verification-log.md](../verification-log.md#p3-02--2026-12-28).
 
 **المخاطر/الأدلة:**
 
 - Risk details, calibrated factors, owner, contingency, and residual risk are maintained in the canonical `execution-plan.json` risk register; use the linked RISK IDs below.
 - Risk IDs: لا يوجد
-- Evidence: implementation evidence is pending; planned evidence is not a test result.
+- Evidence: `E-CODE-008`, `E-TEST-010`; implementation and focused tests passed.
 
 ### P3-03 — Mission task creation flow
 
 | الحقل | القيمة |
 | --- | --- |
 | المعرف | `P3-03` |
-| الحالة | `NOT_STARTED` |
+| الحالة | `DONE` |
 | المالك | `Flutter Engineer` |
 | الحجم | `L` |
 | موجة التنفيذ | `WAVE-006` |
@@ -111,7 +113,7 @@
 - **الهدف:** إضافة إنشاء/تعديل مهمة مسجد مرتبط بالحملة والمسجد.
 - **النطاق المشمول:** Mission task creation flow
 - **النطاق المستبعد:** ترتيب الزيارات، ويغطيه P3-09 منفصلًا؛ خرائط/GPS.
-- **المخرجات:** تدفق إنشاء مهمة مسجد مرتبطة بحملة ومسجد، مع اختبارات القيم والحدود.
+- **المخرجات:** تدفق إنشاء/تعديل مهمة مسجد مرتبطة بحملة ومسجد، وتحديث الحالة والكميات مع التحقق.
 - **المتطلبات:** REQ-006, REQ-011
   - `REQ-006` (FUNCTIONAL/MUST/IN_SCOPE): تمكين CRUD وتغيير حالة الحملات من واجهة المستخدم.
   - `REQ-011` (FUNCTIONAL/MUST/IN_SCOPE): دعم تحديث حالة مهمة المسجد والكميات المسلمة مع تحقق.
@@ -124,21 +126,21 @@
 **معايير القبول:**
 
 - `AC-019` (REQ-006, REQ-011) — إنشاء مهمة مسجد وتحديث حالتها/كمياتها يعمل ضمن التحقق.
-  - تحقق: `test` | إجراء: Task create + status + delivered quantities flow passes.
-  - أدلة: E-CODE-009 | نجاح: Task create + status + delivered quantities flow passes.
+  - تحقق: `test` | إجراء: إنشاء/تعديل مهمة، تحديث الحالة والكميات، ورفض القيم غير الصالحة مع الحفاظ على البيانات.
+  - أدلة: E-CODE-009, E-TEST-013 | نجاح: 9 اختبارات مركزة ناجحة؛ تدفق التخزين الفعلي في SQLite يحفظ القيم الصالحة ويرفض القيم الحدية.
 
 **المخاطر/الأدلة:**
 
 - Risk details, calibrated factors, owner, contingency, and residual risk are maintained in the canonical `execution-plan.json` risk register; use the linked RISK IDs below.
 - Risk IDs: لا يوجد
-- Evidence: implementation evidence is pending; planned evidence is not a test result.
+- Evidence: `E-CODE-009`, `E-TEST-013`; implementation, focused tests, and analysis passed. Android device verification was not performed.
 
 ### P3-05 — Mosques CRUD completion
 
 | الحقل | القيمة |
 | --- | --- |
 | المعرف | `P3-05` |
-| الحالة | `NOT_STARTED` |
+| الحالة | `DONE` |
 | المالك | `Flutter Engineer` |
 | الحجم | `M` |
 | موجة التنفيذ | `WAVE-002` |
@@ -166,14 +168,14 @@
 
 - Risk details, calibrated factors, owner, contingency, and residual risk are maintained in the canonical `execution-plan.json` risk register; use the linked RISK IDs below.
 - Risk IDs: لا يوجد
-- Evidence: implementation evidence is pending; planned evidence is not a test result.
+- Evidence: Mosque CRUD widget/cubit tests and SQLite persistence tests pass; deleting a mosque with linked mission tasks is rejected and both records are retained. Android device verification was not performed.
 
 ### P3-06 — Workers and transporters CRUD completion
 
 | الحقل | القيمة |
 | --- | --- |
 | المعرف | `P3-06` |
-| الحالة | `NOT_STARTED` |
+| الحالة | `DONE` |
 | المالك | `Flutter Engineer` |
 | الحجم | `M` |
 | موجة التنفيذ | `WAVE-002` |
@@ -201,14 +203,14 @@
 
 - Risk details, calibrated factors, owner, contingency, and residual risk are maintained in the canonical `execution-plan.json` risk register; use the linked RISK IDs below.
 - Risk IDs: لا يوجد
-- Evidence: implementation evidence is pending; planned evidence is not a test result.
+- Evidence: `E-CODE-012`, `E-TEST-008`; worker/transporter form, Cubit CRUD, and resources-page tests passed.
 
 ### P3-09 — Manual mosque route ordering and visit numbering
 
 | الحقل | القيمة |
 | --- | --- |
 | المعرف | `P3-09` |
-| الحالة | `NOT_STARTED` |
+| الحالة | `DONE` |
 | المالك | `Flutter Engineer` |
 | الحجم | `M` |
 | موجة التنفيذ | `WAVE-007` |
@@ -216,7 +218,7 @@
 
 - **المشكلة:** الميزة 08 تعلن ترتيب زيارات المساجد وترقيمها، لكن لا يوجد تدفق محفوظ أو واجهة ترتيب.
 - **الهدف:** تمكين المستخدم من ترتيب زيارات المساجد يدويًا داخل الحملة مع حفظ الترتيب وإعادة ترقيمه تلقائيًا.
-- **النطاق المشمول:** إعادة ترتيب زيارات الحملة يدويًا؛ حفظ ترتيب فريد لكل حملة؛ ترحيل SQLite من v13.
+- **النطاق المشمول:** إعادة ترتيب زيارات الحملة يدويًا؛ حفظ ترتيب فريد لكل حملة؛ الترحيل من قاعدة v15 الحالية مع الحفاظ على بيانات v13 القديمة.
 - **النطاق المستبعد:** تكامل الخرائط وGPS وتحسين المسار تلقائيًا.
 - **المخرجات:** widget لترتيب الزيارات، عقد reorder محلي، migration للترتيب، واختبارات widget/integration.
 - **المتطلبات:** REQ-024, REQ-015.
@@ -233,7 +235,7 @@
   - تحقق: `integration` | إجراء: قارن fixture قبل/بعد migration واختبر الإضافة/الحذف وفشل الترحيل.
   - دليل: E-ROUTE-001.
 
-**المخاطر/الأدلة:** RISK-001 في سجل المخاطر المركزي؛ سجل الاختبارات E-ROUTE-001 مخطط ولم ينفذ بعد.
+**المخاطر/الأدلة:** RISK-001 في سجل المخاطر المركزي؛ نجحت اختبارات AC-113/114 الموثقة في [E-ROUTE-001](../evidence/route-order-test-report.md). لم يُجر تحقق Android يدوي، ولا يغلق ذلك P5-02 أو AC-105.
 
 ### P3-07 — Task worker assignment management
 

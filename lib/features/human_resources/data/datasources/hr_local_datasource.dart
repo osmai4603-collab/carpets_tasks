@@ -3,6 +3,7 @@ import 'package:carpets_tasks/core/errors/exception.dart';
 import 'package:carpets_tasks/core/tables/workers_table.dart';
 import 'package:carpets_tasks/core/tables/transporters_table.dart';
 import 'package:carpets_tasks/core/tables/mosques_table.dart';
+import 'package:carpets_tasks/core/tables/mission_tasks_table.dart';
 import 'package:carpets_tasks/features/human_resources/data/models/worker_model.dart';
 import 'package:carpets_tasks/features/human_resources/data/models/transporter_model.dart';
 import 'package:carpets_tasks/features/human_resources/data/models/mosque_model.dart';
@@ -131,7 +132,9 @@ class HrLocalDataSourceImpl implements HrLocalDataSource {
   Future<void> updateTransporter(TransporterModel transporter) async {
     try {
       if (transporter.id == null) {
-        throw const DatabaseException('Transporter ID cannot be null for update');
+        throw const DatabaseException(
+          'Transporter ID cannot be null for update',
+        );
       }
       final data = transporter.toMap();
       data.remove('id');
@@ -214,6 +217,16 @@ class HrLocalDataSourceImpl implements HrLocalDataSource {
   @override
   Future<void> deleteMosque(int id) async {
     try {
+      final linkedTasks = await _sqliteService.query(
+        table: MissionTasksTable().tableName,
+        where: {MissionTasksTable().mosqueId: id},
+        includeDeleted: true,
+      );
+      if (linkedTasks.isNotEmpty) {
+        throw const DatabaseException(
+          'Cannot delete a mosque linked to mission tasks',
+        );
+      }
       await _sqliteService.update(
         table: MosquesTable().tableName,
         data: {

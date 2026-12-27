@@ -12,7 +12,7 @@
 - **Entity**: `MissionEntity`
   - id, title, description?, donorId, status, installationPricePerMeter
   - totalBudget?, receivedAmount?, startDate?, endDate?, createdAt
-- **Enum**: `MissionStatus` (surveying, estimating, pendingApproval, approved, purchasing, executing, settling, completed)
+- **Enum**: `MissionStatus` (surveying, estimating, pendingApproval, approved, purchasing, executing, settling, completed); legacy `canceled` records remain supported.
 - **Repository**: `MissionRepository` (CRUD + getByDonor + updateStatus)
 - **Use Cases**: CRUD + GetByDonor + UpdateStatus + GetMissionSummary
 

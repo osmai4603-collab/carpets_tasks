@@ -3,6 +3,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter/services.dart';
 import 'package:share_plus/share_plus.dart';
 
+import '../../../../app.dart';
 import '../../../../core/constants/app_icons.dart';
 import '../../../../core/constants/app_radius.dart';
 import '../../../../core/constants/app_spacing.dart';
@@ -38,9 +39,13 @@ class SettingsView extends StatelessWidget {
         ),
       );
     } on PlatformException {
-      _showShareError(context);
+      if (context.mounted) {
+        _showShareError(context);
+      }
     } on MissingPluginException {
-      _showShareError(context);
+      if (context.mounted) {
+        _showShareError(context);
+      }
     }
   }
 
@@ -107,6 +112,9 @@ class SettingsView extends StatelessWidget {
       ),
       body: BlocConsumer<SettingsCubit, SettingsState>(
         listener: (context, state) {
+          if (state is SettingsLoaded) {
+            AppSettingsScope.of(context).apply(state.settings);
+          }
           if (state is SettingsError) {
             ScaffoldMessenger.of(context).showSnackBar(
               SnackBar(
@@ -211,7 +219,13 @@ class SettingsView extends StatelessWidget {
             ListTile(
               leading: Icon(AppIcons.theme, color: colors.primary),
               title: const Text('المظهر (الثيم)'),
-              subtitle: Text(settings.theme == 'dark' ? 'داكن' : 'فاتح'),
+              subtitle: Text(
+                settings.theme == 'dark'
+                    ? 'داكن'
+                    : settings.theme == 'system'
+                    ? 'تلقائي'
+                    : 'فاتح',
+              ),
               trailing: DropdownButton<String>(
                 value: settings.theme,
                 underline: const SizedBox(),
@@ -226,8 +240,11 @@ class SettingsView extends StatelessWidget {
                       AppSettingsEntity(
                         currency: settings.currency,
                         theme: val,
+                        locale: settings.locale,
                         notificationsEnabled: settings.notificationsEnabled,
                         isAutoLockEnabled: settings.isAutoLockEnabled,
+                        autoLockDurationMinutes:
+                            settings.autoLockDurationMinutes,
                       ),
                     );
                   }
@@ -238,23 +255,45 @@ class SettingsView extends StatelessWidget {
             ListTile(
               leading: Icon(AppIcons.language, color: colors.primary),
               title: Text(localization.interfaceLanguageLabel),
-              subtitle: Text(localization.arabicSaudiLabel),
-              trailing: Icon(
-                AppIcons.arrowForward,
-                size: 16,
-                color: colors.onSurfaceVariant,
+              subtitle: Text(
+                settings.locale == 'en'
+                    ? 'English'
+                    : localization.arabicSaudiLabel,
+              ),
+              trailing: DropdownButton<String>(
+                value: settings.locale,
+                underline: const SizedBox(),
+                items: const [
+                  DropdownMenuItem(value: 'ar', child: Text('العربية')),
+                  DropdownMenuItem(value: 'en', child: Text('English')),
+                ],
+                onChanged: (val) {
+                  if (val != null) {
+                    context.read<SettingsCubit>().updateSettings(
+                      AppSettingsEntity(
+                        currency: 'YER',
+                        theme: settings.theme,
+                        locale: val,
+                        notificationsEnabled: settings.notificationsEnabled,
+                        isAutoLockEnabled: settings.isAutoLockEnabled,
+                        autoLockDurationMinutes:
+                            settings.autoLockDurationMinutes,
+                      ),
+                    );
+                  }
+                },
               ),
             ),
             const Divider(height: 1),
             ListTile(
               leading: Icon(AppIcons.currency, color: colors.primary),
               title: Text(localization.defaultCurrencyLabel),
-              subtitle: Text(localization.sarCurrencyLabel),
-              trailing: Icon(
-                AppIcons.arrowForward,
-                size: 16,
-                color: colors.onSurfaceVariant,
+              subtitle: Text(
+                settings.locale == 'en'
+                    ? 'Yemeni Rial (YER)'
+                    : 'ريال يمني (YER)',
               ),
+              trailing: const SizedBox.shrink(),
             ),
           ],
         ),
@@ -266,22 +305,6 @@ class SettingsView extends StatelessWidget {
           colors,
           children: [
             SwitchListTile(
-              secondary: Icon(AppIcons.notifications, color: colors.primary),
-              title: const Text('تنبيهات الجوال والإشعارات'),
-              value: settings.notificationsEnabled,
-              onChanged: (val) {
-                context.read<SettingsCubit>().updateSettings(
-                  AppSettingsEntity(
-                    currency: settings.currency,
-                    theme: settings.theme,
-                    notificationsEnabled: val,
-                    isAutoLockEnabled: settings.isAutoLockEnabled,
-                  ),
-                );
-              },
-            ),
-            const Divider(height: 1),
-            SwitchListTile(
               secondary: Icon(AppIcons.security, color: colors.primary),
               title: const Text('قفل أمان تلقائي للمحفظة'),
               value: settings.isAutoLockEnabled,
@@ -290,11 +313,49 @@ class SettingsView extends StatelessWidget {
                   AppSettingsEntity(
                     currency: settings.currency,
                     theme: settings.theme,
+                    locale: settings.locale,
                     notificationsEnabled: settings.notificationsEnabled,
                     isAutoLockEnabled: val,
+                    autoLockDurationMinutes: settings.autoLockDurationMinutes,
                   ),
                 );
               },
+            ),
+            const Divider(height: 1),
+            ListTile(
+              leading: Icon(AppIcons.security, color: colors.primary),
+              title: Text(localization.autoLockDuration),
+              trailing: DropdownButton<int>(
+                value: settings.autoLockDurationMinutes,
+                underline: const SizedBox(),
+                items: [
+                  DropdownMenuItem(
+                    value: 5,
+                    child: Text(localization.autoLock5Min),
+                  ),
+                  DropdownMenuItem(
+                    value: 15,
+                    child: Text(localization.autoLock15Min),
+                  ),
+                ],
+                onChanged: settings.isAutoLockEnabled
+                    ? (value) {
+                        if (value != null) {
+                          context.read<SettingsCubit>().updateSettings(
+                            AppSettingsEntity(
+                              currency: settings.currency,
+                              theme: settings.theme,
+                              locale: settings.locale,
+                              notificationsEnabled:
+                                  settings.notificationsEnabled,
+                              isAutoLockEnabled: settings.isAutoLockEnabled,
+                              autoLockDurationMinutes: value,
+                            ),
+                          );
+                        }
+                      }
+                    : null,
+              ),
             ),
             const Divider(height: 1),
             ListTile(

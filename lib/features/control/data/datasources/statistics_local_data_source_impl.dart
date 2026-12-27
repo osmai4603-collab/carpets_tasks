@@ -17,21 +17,21 @@ class StatisticsLocalDataSourceImpl implements StatisticsLocalDataSource {
     );
     final campaignsCount = (campaignsCountResult.first['count'] as num?)?.toInt() ?? 0;
 
-    // 2. Tasks Count (Completed, Pending, Delayed)
+    // 2. Tasks Count by their persisted status.
     final tasksResult = db.select('''
       SELECT 
         SUM(CASE WHEN task_status = 'completed' THEN 1 ELSE 0 END) as completed_tasks,
         SUM(CASE WHEN task_status = 'pending' THEN 1 ELSE 0 END) as pending_tasks,
-        SUM(CASE WHEN task_status = 'inProgress' THEN 1 ELSE 0 END) as delayed_tasks
+        SUM(CASE WHEN task_status = 'inProgress' THEN 1 ELSE 0 END) as in_progress_tasks
       FROM mission_tasks 
       WHERE is_deleted = 0
     ''');
 
-    // Note: Temporarily mapped 'inProgress' to 'delayed' or just as a placeholder since there is no 'delayed' status.
     final completedTasksCount =
         (tasksResult.first['completed_tasks'] as num?)?.toInt() ?? 0;
     final pendingTasksCount = (tasksResult.first['pending_tasks'] as num?)?.toInt() ?? 0;
-    final delayedTasksCount = (tasksResult.first['delayed_tasks'] as num?)?.toInt() ?? 0;
+    final inProgressTasksCount =
+        (tasksResult.first['in_progress_tasks'] as num?)?.toInt() ?? 0;
 
     // 3. Total Budget
     final budgetResult = db.select(
@@ -70,7 +70,7 @@ class StatisticsLocalDataSourceImpl implements StatisticsLocalDataSource {
       campaignsCount: campaignsCount,
       completedTasksCount: completedTasksCount,
       pendingTasksCount: pendingTasksCount,
-      delayedTasksCount: delayedTasksCount,
+      inProgressTasksCount: inProgressTasksCount,
       totalBudget: totalBudget,
       totalExpenses: totalExpenses,
       remainingBudget: remainingBudget,

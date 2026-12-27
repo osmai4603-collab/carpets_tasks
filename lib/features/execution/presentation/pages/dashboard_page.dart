@@ -5,6 +5,7 @@ import '../../../../core/constants/app_icons.dart';
 import '../../../../core/constants/app_radius.dart';
 import '../../../../core/constants/app_spacing.dart';
 import '../../../../init_dependencies.dart';
+import '../../../control/presentation/cubit/dashboard_cubit.dart';
 import '../../../campaigns/domain/entities/mission_entity.dart';
 import '../../../campaigns/presentation/cubit/missions_cubit.dart';
 import '../../../campaigns/presentation/cubit/missions_state.dart';
@@ -12,11 +13,11 @@ import '../../../campaigns/presentation/pages/missions_page.dart';
 import '../../../human_resources/presentation/cubit/mosques_cubit.dart';
 import '../../../human_resources/presentation/cubit/transporters_cubit.dart';
 import '../../../human_resources/presentation/cubit/workers_cubit.dart';
-import '../../../human_resources/presentation/cubit/workers_state.dart';
 import '../../../human_resources/presentation/pages/mosques_page.dart';
 import '../../../human_resources/presentation/pages/resources_page.dart';
 import '../../../control/presentation/pages/settings_page.dart';
 import '../../../control/presentation/pages/notifications_page.dart';
+import '../widgets/dashboard_statistics_section.dart';
 import 'mission_tasks_page.dart';
 
 class DashboardPage extends StatefulWidget {
@@ -59,8 +60,7 @@ class _DashboardPageState extends State<DashboardPage> {
 
   @override
   Widget build(BuildContext context) {
-    final colors = Theme.of(context).colorScheme;
-    final localization = AppLocalizations.of(context)!;
+    final localization = AppLocalizations.of(context);
 
     return Scaffold(
       body: _pages[_currentIndex],
@@ -116,7 +116,7 @@ class DashboardOverviewTab extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final colors = Theme.of(context).colorScheme;
-    final localization = AppLocalizations.of(context)!;
+    final localization = AppLocalizations.of(context);
 
     return MultiBlocProvider(
       providers: [
@@ -125,6 +125,9 @@ class DashboardOverviewTab extends StatelessWidget {
         ),
         BlocProvider<WorkersCubit>(
           create: (context) => sl<WorkersCubit>()..loadWorkers(),
+        ),
+        BlocProvider<DashboardCubit>(
+          create: (context) => sl<DashboardCubit>()..loadStatistics(),
         ),
       ],
       child: Scaffold(
@@ -142,9 +145,7 @@ class DashboardOverviewTab extends StatelessWidget {
               tooltip: localization.generalSettingsTitle,
               icon: const Icon(AppIcons.settings),
               onPressed: () => Navigator.of(context).push(
-                MaterialPageRoute<void>(
-                  builder: (_) => const SettingsPage(),
-                ),
+                MaterialPageRoute<void>(builder: (_) => const SettingsPage()),
               ),
             ),
           ],
@@ -203,9 +204,9 @@ class DashboardOverviewTab extends StatelessWidget {
               ),
               Spacing.verticalSpaceMedium,
 
-              // Quick Statistics
+              // Statistics are sourced from the persisted campaign and task data.
               Text(
-                'إحصائيات سريعة',
+                localization.executiveDashboardTitle,
                 style: TextStyle(
                   fontSize: 16,
                   fontWeight: FontWeight.bold,
@@ -213,46 +214,7 @@ class DashboardOverviewTab extends StatelessWidget {
                 ),
               ),
               Spacing.verticalSpaceSmall,
-              Row(
-                children: [
-                  Expanded(
-                    child: BlocBuilder<MissionsCubit, MissionsState>(
-                      builder: (context, state) {
-                        int campaignsCount = 0;
-                        if (state is MissionsLoaded) {
-                          campaignsCount = state.missions.length;
-                        }
-                        return _buildStatCard(
-                          colors,
-                          AppIcons.materials,
-                          'الحملات النشطة',
-                          campaignsCount.toString(),
-                        );
-                      },
-                    ),
-                  ),
-                  Spacing.horizontalSpaceMedium,
-                  Expanded(
-                    child: BlocBuilder<WorkersCubit, WorkersState>(
-                      builder: (context, state) {
-                        int workersCount = 0;
-                        if (state.status == WorkersStatus.success ||
-                            state.status == WorkersStatus.addSuccess ||
-                            state.status == WorkersStatus.updateSuccess ||
-                            state.status == WorkersStatus.deleteSuccess) {
-                          workersCount = state.workers.length;
-                        }
-                        return _buildStatCard(
-                          colors,
-                          AppIcons.person,
-                          'الفنيين والعمال',
-                          workersCount.toString(),
-                        );
-                      },
-                    ),
-                  ),
-                ],
-              ),
+              const DashboardStatisticsSection(),
               Spacing.verticalSpaceMedium,
 
               // Active Campaigns / Missions Section
@@ -337,57 +299,13 @@ class DashboardOverviewTab extends StatelessWidget {
     );
   }
 
-  Widget _buildStatCard(
-    ColorScheme colors,
-    IconData icon,
-    String title,
-    String value,
-  ) {
-    return Container(
-      padding: Spacing.mediumPadding,
-      decoration: BoxDecoration(
-        color: colors.surface,
-        borderRadius: AppRadius.mediumBorderRadius,
-        boxShadow: [
-          BoxShadow(
-            color: Colors.black.withValues(alpha: 0.01),
-            blurRadius: 10,
-            offset: const Offset(0, 4),
-          ),
-        ],
-      ),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Container(
-            padding: Spacing.smallPadding,
-            decoration: BoxDecoration(
-              color: colors.primary.withValues(alpha: 0.08),
-              shape: BoxShape.circle,
-            ),
-            child: Icon(icon, color: colors.primary, size: 20),
-          ),
-          Spacing.verticalSpaceMedium,
-          Text(title, style: const TextStyle(color: Colors.grey, fontSize: 11)),
-          Spacing.verticalSpaceTiny,
-          Text(
-            value,
-            style: TextStyle(
-              fontSize: 22,
-              fontWeight: FontWeight.bold,
-              color: colors.onSurface,
-            ),
-          ),
-        ],
-      ),
-    );
-  }
-
   Widget _buildCampaignCard(
     BuildContext context,
     MissionEntity mission,
     ColorScheme colors,
   ) {
+    final localization = AppLocalizations.of(context);
+
     return Container(
       margin: const EdgeInsets.only(bottom: Spacing.medium),
       decoration: BoxDecoration(
@@ -474,7 +392,9 @@ class DashboardOverviewTab extends StatelessWidget {
                     Icon(AppIcons.costs, size: 14, color: colors.secondary),
                     Spacing.horizontalSpaceTiny,
                     Text(
-                      'سعر التركيب: ${mission.installationPricePerMeter.toInt()} ر.س/م²',
+                      '${localization.installationPricePerMeter}: '
+                      '${mission.installationPricePerMeter.toInt()} '
+                      '${localization.currencyYER}/m²',
                       style: const TextStyle(color: Colors.grey, fontSize: 12),
                     ),
                     const Spacer(),

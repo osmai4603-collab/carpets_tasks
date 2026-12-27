@@ -20,9 +20,55 @@ class GetMissionTasksUseCase {
   }
 }
 
+class ReorderMissionTasksUseCase {
+  final ExecutionRepository repository;
+
+  ReorderMissionTasksUseCase(this.repository);
+
+  Future<Either<Failure, void>> call(ReorderMissionTasksParams params) {
+    return repository.reorderMissionTasks(
+      params.missionId,
+      params.orderedTaskIds,
+    );
+  }
+}
+
+class CreateMissionTaskUseCase {
+  final ExecutionRepository repository;
+
+  CreateMissionTaskUseCase(this.repository);
+
+  Future<Either<Failure, MissionTaskEntity>> call(MissionTaskEntity task) {
+    return repository.createMissionTask(task);
+  }
+}
+
+class UpdateMissionTaskUseCase {
+  final ExecutionRepository repository;
+
+  UpdateMissionTaskUseCase(this.repository);
+
+  Future<Either<Failure, void>> call(MissionTaskEntity task) {
+    return repository.updateMissionTask(task);
+  }
+}
+
+class ReorderMissionTasksParams extends Equatable {
+  final int missionId;
+  final List<int> orderedTaskIds;
+
+  const ReorderMissionTasksParams({
+    required this.missionId,
+    required this.orderedTaskIds,
+  });
+
+  @override
+  List<Object?> get props => [missionId, orderedTaskIds];
+}
+
 class GetMissionTasksParams extends Equatable {
   final int missionId;
-  final int limit;
+  final int? limit;
   final int offset;
 
   const GetMissionTasksParams({

@@ -1,21 +1,34 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
+import '../../../../core/enums/mosque_task_status.dart';
+import '../../domain/entities/mission_task_entity.dart';
 import '../../domain/usecases/mission_task_usecases.dart';
 import 'mission_tasks_state.dart';
 
 class MissionTasksCubit extends Cubit<MissionTasksState> {
   final GetMissionTasksUseCase getMissionTasksUseCase;
+  final ReorderMissionTasksUseCase reorderMissionTasksUseCase;
+  final CreateMissionTaskUseCase createMissionTaskUseCase;
+  final UpdateMissionTaskUseCase updateMissionTaskUseCase;
   final GetMissionTaskDetailsUseCase getMissionTaskDetailsUseCase;
   final UpdateMissionTaskStatusUseCase updateMissionTaskStatusUseCase;
-  final UpdateMissionTaskDeliveredQuantitiesUseCase updateMissionTaskDeliveredQuantitiesUseCase;
+  final UpdateMissionTaskDeliveredQuantitiesUseCase
+  updateMissionTaskDeliveredQuantitiesUseCase;
 
   MissionTasksCubit({
     required this.getMissionTasksUseCase,
+    required this.reorderMissionTasksUseCase,
+    required this.createMissionTaskUseCase,
+    required this.updateMissionTaskUseCase,
     required this.getMissionTaskDetailsUseCase,
     required this.updateMissionTaskStatusUseCase,
     required this.updateMissionTaskDeliveredQuantitiesUseCase,
   }) : super(MissionTasksInitial());
 
-  Future<void> fetchMissionTasks(int missionId, {int limit = 20, int offset = 0}) async {
+  Future<void> fetchMissionTasks(
+    int missionId, {
+    int? limit = 20,
+    int offset = 0,
+  }) async {
     emit(MissionTasksLoading());
     final result = await getMissionTasksUseCase(
       GetMissionTasksParams(missionId: missionId, limit: limit, offset: offset),
@@ -26,19 +39,108 @@ class MissionTasksCubit extends Cubit<MissionTasksState> {
     );
   }
 
-  Future<void> updateTaskStatus(int taskId, String status) async {
+  Future<void> reorderMissionTasks(
+    int missionId,
+    List<int> orderedTaskIds, {
+    required String successMessage,
+  }) async {
+    emit(MissionTasksLoading());
+    final result = await reorderMissionTasksUseCase(
+      ReorderMissionTasksParams(
+        missionId: missionId,
+        orderedTaskIds: orderedTaskIds,
+      ),
+    );
+    result.fold(
+      (failure) => emit(MissionTasksError(message: failure.message)),
+      (_) => emit(MissionTaskOperationSuccess(message: successMessage)),
+    );
+  }
+
+  Future<bool> createMissionTask(
+    MissionTaskEntity task, {
+    required String successMessage,
+  }) async {
+    if (!_hasValidTaskValues(task)) {
+      emit(const MissionTasksError(message: 'Mission task values are invalid'));
+      return false;
+    }
+    final result = await createMissionTaskUseCase(task);
+    return result.fold(
+      (failure) {
+        emit(MissionTasksError(message: failure.message));
+        return false;
+      },
+      (_) {
+        emit(MissionTaskOperationSuccess(message: successMessage));
+        return true;
+      },
+    );
+  }
+
+  Future<bool> updateMissionTask(
+    MissionTaskEntity task, {
+    required String successMessage,
+  }) async {
+    if (task.id <= 0 || !_hasValidTaskValues(task)) {
+      emit(const MissionTasksError(message: 'Mission task values are invalid'));
+      return false;
+    }
+    final result = await updateMissionTaskUseCase(task);
+    return result.fold(
+      (failure) {
+        emit(MissionTasksError(message: failure.message));
+        return false;
+      },
+      (_) {
+        emit(MissionTaskOperationSuccess(message: successMessage));
+        return true;
+      },
+    );
+  }
+
+  Future<bool> updateTaskStatus(
+    int taskId,
+    String status, {
+    required String successMessage,
+  }) async {
+    if (!MissionTaskStatus.values.any((value) => value.name == status)) {
+      emit(const MissionTasksError(message: 'Mission task status is invalid'));
+      return false;
+    }
     emit(MissionTasksLoading());
     final result = await updateMissionTaskStatusUseCase(
       UpdateMissionTaskStatusParams(taskId: taskId, status: status),
     );
-    result.fold(
-      (failure) => emit(MissionTasksError(message: failure.message)),
-      (_) => emit(const MissionTaskOperationSuccess(message: 'Task status updated successfully')),
+    return result.fold(
+      (failure) {
+        emit(MissionTasksError(message: failure.message));
+        return false;
+      },
+      (_) {
+        emit(MissionTaskOperationSuccess(message: successMessage));
+        return true;
+      },
     );
   }
 
-  Future<void> updateTaskDeliveredQuantities(
-      int taskId, double carpetArea, double insulationArea, int glueCount) async {
+  Future<bool> updateTaskDeliveredQuantities(
+    int taskId,
+    double carpetArea,
+    double insulationArea,
+    int glueCount, {
+    required String successMessage,
+  }) async {
+    if (!_isValidQuantity(carpetArea) ||
+        !_isValidQuantity(insulationArea) ||
+        glueCount < 0) {
+      emit(
+        const MissionTasksError(
+          message: 'Delivered quantities must be non-negative values',
+        ),
+      );
+      return false;
+    }
     emit(MissionTasksLoading());
     final result = await updateMissionTaskDeliveredQuantitiesUseCase(
       UpdateMissionTaskDeliveredQuantitiesParams(
@@ -48,9 +150,29 @@ class MissionTasksCubit extends Cubit<MissionTasksState> {
         glueCount: glueCount,
       ),
     );
-    result.fold(
-      (failure) => emit(MissionTasksError(message: failure.message)),
-      (_) => emit(const MissionTaskOperationSuccess(message: 'Quantities updated successfully')),
+    return result.fold(
+      (failure) {
+        emit(MissionTasksError(message: failure.message));
+        return false;
+      },
+      (_) {
+        emit(MissionTaskOperationSuccess(message: successMessage));
+        return true;
+      },
     );
   }
+
+  bool _hasValidTaskValues(MissionTaskEntity task) {
+    return task.missionId > 0 &&
+        task.mosqueId > 0 &&
+        (task.priority == 'important' || task.priority == 'normal') &&
+        _isValidQuantity(task.carpetArea) &&
+        _isValidQuantity(task.insulationArea) &&
+        task.glueCount >= 0 &&
+        _isValidQuantity(task.deliveredCarpetArea) &&
+        _isValidQuantity(task.deliveredInsulationArea) &&
+        task.deliveredGlueCount >= 0;
+  }
+
+  bool _isValidQuantity(double value) => value.isFinite && value >= 0;
 }

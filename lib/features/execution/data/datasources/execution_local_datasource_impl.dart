@@ -1,4 +1,5 @@
 import '../../../../core/database/sqlite_service.dart';
+import '../../../../core/enums/mosque_task_status.dart';
 import '../../../../core/tables/media_table.dart';
 import '../../../../core/tables/mission_task_workers_table.dart';
 import '../../../../core/tables/mission_tasks_table.dart';
@@ -11,21 +12,150 @@ class ExecutionLocalDataSourceImpl implements ExecutionLocalDataSource {
   final SqliteService _sqliteService;
 
   ExecutionLocalDataSourceImpl({required SqliteService sqliteService})
-      : _sqliteService = sqliteService;
+    : _sqliteService = sqliteService;
 
   @override
   Future<List<MissionTaskModel>> getMissionTasks(
     int missionId, {
-    int limit = 20,
+    int? limit = 20,
     int offset = 0,
   }) async {
     final db = await _sqliteService.database;
     final table = MissionTasksTable();
+    final pagination = limit == null ? 'LIMIT -1 OFFSET ?' : 'LIMIT ? OFFSET ?';
+    final parameters = limit == null
+        ? [missionId, offset]
+        : [missionId, limit, offset];
     final result = db.select(
-      'SELECT * FROM ${table.tableName} WHERE ${table.missionId} = ? AND ${table.isDeleted} = 0 ORDER BY ${table.createdAt} DESC LIMIT ? OFFSET ?',
-      [missionId, limit, offset],
+      'SELECT * FROM ${table.tableName} WHERE ${table.missionId} = ? AND ${table.isDeleted} = 0 ORDER BY ${table.taskNumber}, ${table.id} $pagination',
+      parameters,
     );
     return result.map((json) => MissionTaskModel.fromJson(json)).toList();
+  }
+
+  @override
+  Future<void> reorderMissionTasks(
+    int missionId,
+    List<int> orderedTaskIds,
+  ) async {
+    final db = await _sqliteService.database;
+    db.execute('BEGIN IMMEDIATE');
+    try {
+      final table = MissionTasksTable();
+      final activeTasks = db.select(
+        'SELECT ${table.id} FROM ${table.tableName} '
+        'WHERE ${table.missionId} = ? AND ${table.isDeleted} = 0 '
+        'ORDER BY ${table.taskNumber}, ${table.id}',
+        [missionId],
+      );
+      final activeTaskIds = activeTasks
+          .map((row) => row[table.id] as int)
+          .toList();
+      if (orderedTaskIds.length != activeTaskIds.length ||
+          orderedTaskIds.toSet().length != orderedTaskIds.length ||
+          !orderedTaskIds.toSet().containsAll(activeTaskIds)) {
+        throw ArgumentError(
+          'Reorder must include every active task in the campaign exactly once',
+        );
+      }
+
+      db.execute(
+        'UPDATE ${table.tableName} SET ${table.taskNumber} = -${table.taskNumber} '
+        'WHERE ${table.missionId} = ? AND ${table.isDeleted} = 0',
+        [missionId],
+      );
+      final updateTaskNumber = db.prepare(
+        'UPDATE ${table.tableName} SET ${table.taskNumber} = ? '
+        'WHERE ${table.id} = ? AND ${table.missionId} = ? '
+        'AND ${table.isDeleted} = 0',
+      );
+      try {
+        for (var index = 0; index < orderedTaskIds.length; index++) {
+          updateTaskNumber.execute([
+            index + 1,
+            orderedTaskIds[index],
+            missionId,
+          ]);
+        }
+      } finally {
+        updateTaskNumber.close();
+      }
+      db.execute('COMMIT');
+    } catch (error, stackTrace) {
+      try {
+        db.execute('ROLLBACK');
+      } catch (rollbackError) {
+        Error.throwWithStackTrace(
+          StateError(
+            'Mission task reorder failed ($error); '
+            'rollback failed ($rollbackError).',
+          ),
+          stackTrace,
+        );
+      }
+      Error.throwWithStackTrace(error, stackTrace);
+    }
+  }
+
+  @override
+  Future<MissionTaskModel> createMissionTask(
+    MissionTaskModel missionTask,
+  ) async {
+    _validateMissionTask(missionTask);
+    final table = MissionTasksTable();
+    final values = missionTask.toJson()..remove(table.id);
+    final id = await _sqliteService.insert(
+      table: table.tableName,
+      data: values,
+    );
+    final db = await _sqliteService.database;
+    final insertedTask = db.select(
+      'SELECT ${table.taskNumber} FROM ${table.tableName} '
+      'WHERE ${table.id} = ?',
+      [id],
+    );
+    if (insertedTask.isEmpty) {
+      throw StateError('Inserted mission task could not be reloaded');
+    }
+    return missionTask.copyWith(
+      id: id,
+      taskNumber: insertedTask.single[table.taskNumber] as int,
+    );
+  }
+
+  @override
+  Future<void> updateMissionTask(MissionTaskModel missionTask) async {
+    _validateMissionTask(missionTask);
+    final db = await _sqliteService.database;
+    final table = MissionTasksTable();
+    final existingTask = db.select(
+      'SELECT ${table.id} FROM ${table.tableName} '
+      'WHERE ${table.id} = ? AND ${table.missionId} = ? '
+      'AND ${table.isDeleted} = 0',
+      [missionTask.id, missionTask.missionId],
+    );
+    if (existingTask.isEmpty) {
+      throw StateError('Mission task not found in this campaign');
+    }
+
+    db.execute(
+      'UPDATE ${table.tableName} SET '
+      '${table.mosqueId} = ?, ${table.priority} = ?, '
+      '${table.carpetArea} = ?, ${table.insulationArea} = ?, '
+      '${table.glueCount} = ?, ${table.updatedAt} = ? '
+      'WHERE ${table.id} = ? AND ${table.missionId} = ? '
+      'AND ${table.isDeleted} = 0',
+      [
+        missionTask.mosqueId,
+        missionTask.priority,
+        missionTask.carpetArea,
+        missionTask.insulationArea,
+        missionTask.glueCount,
+        missionTask.updatedAt.toIso8601String(),
+        missionTask.id,
+        missionTask.missionId,
+      ],
+    );
   }
 
   @override
@@ -45,14 +175,31 @@ class ExecutionLocalDataSourceImpl implements ExecutionLocalDataSource {
 
   @override
   Future<void> updateMissionTaskStatus(int taskId, String status) async {
+    if (!MissionTaskStatus.values.any(
+      (taskStatus) => taskStatus.name == status,
+    )) {
+      throw ArgumentError.value(
+        status,
+        'status',
+        'Unknown mission task status',
+      );
+    }
+
+    final db = await _sqliteService.database;
     final table = MissionTasksTable();
-    await _sqliteService.update(
-      table: table.tableName,
-      data: {
-        table.taskStatus: status,
-        table.updatedAt: DateTime.now().toLocal().toString(),
-      },
-      where: {table.id: taskId},
+    final existingTask = db.select(
+      'SELECT ${table.id} FROM ${table.tableName} '
+      'WHERE ${table.id} = ? AND ${table.isDeleted} = 0',
+      [taskId],
+    );
+    if (existingTask.isEmpty) {
+      throw StateError('Mission task not found');
+    }
+
+    db.execute(
+      'UPDATE ${table.tableName} SET ${table.taskStatus} = ?, '
+      '${table.updatedAt} = ? WHERE ${table.id} = ? AND ${table.isDeleted} = 0',
+      [status, DateTime.now().toIso8601String(), taskId],
     );
   }
 
@@ -63,17 +210,96 @@ class ExecutionLocalDataSourceImpl implements ExecutionLocalDataSource {
     double insulationArea,
     int glueCount,
   ) async {
-    final table = MissionTasksTable();
-    await _sqliteService.update(
-      table: table.tableName,
-      data: {
-        table.deliveredCarpetArea: carpetArea,
-        table.deliveredInsulationArea: insulationArea,
-        table.deliveredGlueCount: glueCount,
-        table.updatedAt: DateTime.now().toLocal().toString(),
-      },
-      where: {table.id: taskId},
+    _validateQuantities(
+      carpetArea: carpetArea,
+      insulationArea: insulationArea,
+      glueCount: glueCount,
+      prefix: 'delivered',
     );
+
+    final db = await _sqliteService.database;
+    final table = MissionTasksTable();
+    final existingTask = db.select(
+      'SELECT ${table.id} FROM ${table.tableName} '
+      'WHERE ${table.id} = ? AND ${table.isDeleted} = 0',
+      [taskId],
+    );
+    if (existingTask.isEmpty) {
+      throw StateError('Mission task not found');
+    }
+
+    db.execute(
+      'UPDATE ${table.tableName} SET ${table.deliveredCarpetArea} = ?, '
+      '${table.deliveredInsulationArea} = ?, ${table.deliveredGlueCount} = ?, '
+      '${table.updatedAt} = ? WHERE ${table.id} = ? AND ${table.isDeleted} = 0',
+      [
+        carpetArea,
+        insulationArea,
+        glueCount,
+        DateTime.now().toIso8601String(),
+        taskId,
+      ],
+    );
+  }
+
+  void _validateMissionTask(MissionTaskModel task) {
+    _validateQuantities(
+      carpetArea: task.carpetArea,
+      insulationArea: task.insulationArea,
+      glueCount: task.glueCount,
+      prefix: 'required',
+    );
+    _validateQuantities(
+      carpetArea: task.deliveredCarpetArea,
+      insulationArea: task.deliveredInsulationArea,
+      glueCount: task.deliveredGlueCount,
+      prefix: 'delivered',
+    );
+    if (task.priority != 'normal' && task.priority != 'important') {
+      throw ArgumentError.value(
+        task.priority,
+        'priority',
+        'Unknown mission task priority',
+      );
+    }
+    if (!MissionTaskStatus.values.any(
+      (status) => status.name == task.taskStatus.name,
+    )) {
+      throw ArgumentError.value(
+        task.taskStatus,
+        'taskStatus',
+        'Unknown mission task status',
+      );
+    }
+  }
+
+  void _validateQuantities({
+    required double carpetArea,
+    required double insulationArea,
+    required int glueCount,
+    required String prefix,
+  }) {
+    if (!carpetArea.isFinite || carpetArea < 0) {
+      throw ArgumentError.value(
+        carpetArea,
+        '${prefix}CarpetArea',
+        'Must be a finite non-negative number',
+      );
+    }
+    if (!insulationArea.isFinite || insulationArea < 0) {
+      throw ArgumentError.value(
+        insulationArea,
+        '${prefix}InsulationArea',
+        'Must be a finite non-negative number',
+      );
+    }
+    if (glueCount < 0) {
+      throw ArgumentError.value(
+        glueCount,
+        '${prefix}GlueCount',
+        'Must be a non-negative integer',
+      );
+    }
   }
 
   @override
@@ -99,10 +325,7 @@ class ExecutionLocalDataSourceImpl implements ExecutionLocalDataSource {
     final map = workerModel.toJson();
     map.remove('id'); // Remove id to let DB auto-generate
 
-    final id = await _sqliteService.insert(
-      table: table.tableName,
-      data: map,
-    );
+    final id = await _sqliteService.insert(table: table.tableName, data: map);
     return workerModel.copyWith(id: id);
   }
 
@@ -140,10 +363,7 @@ class ExecutionLocalDataSourceImpl implements ExecutionLocalDataSource {
     final map = mediaModel.toJson();
     map.remove('id');
 
-    final id = await _sqliteService.insert(
-      table: table.tableName,
-      data: map,
-    );
+    final id = await _sqliteService.insert(table: table.tableName, data: map);
     return mediaModel.copyWith(id: id);
   }
 

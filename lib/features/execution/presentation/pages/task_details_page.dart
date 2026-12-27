@@ -59,11 +59,11 @@ class TaskDetailsView extends StatefulWidget {
   final String mosqueDistrict;
 
   const TaskDetailsView({
-    Key? key,
+    super.key,
     required this.task,
     required this.mosqueName,
     required this.mosqueDistrict,
-  }) : super(key: key);
+  });
 
   @override
   State<TaskDetailsView> createState() => _TaskDetailsViewState();
@@ -80,7 +80,7 @@ class _TaskDetailsViewState extends State<TaskDetailsView> {
 
   @override
   Widget build(BuildContext context) {
-    final localization = AppLocalizations.of(context)!;
+    final localization = AppLocalizations.of(context);
     final colors = Theme.of(context).colorScheme;
 
     // Calculate progress percent
@@ -365,12 +365,10 @@ class _TaskDetailsViewState extends State<TaskDetailsView> {
                                 ),
                               ),
                             );
-                            if (result == true) {
-                              if (mounted) {
-                                context
-                                    .read<TaskWorkersCubit>()
-                                    .fetchTaskWorkers(_currentTask.id);
-                              }
+                            if (result == true && context.mounted) {
+                              context.read<TaskWorkersCubit>().fetchTaskWorkers(
+                                _currentTask.id,
+                              );
                             }
                           },
                           icon: const Icon(AppIcons.add, size: 16),
@@ -544,30 +542,33 @@ class _TaskDetailsViewState extends State<TaskDetailsView> {
                     Spacing.horizontalSpaceMedium,
                     Expanded(
                       child: ElevatedButton(
-                        onPressed: () {
-                          context.read<MissionTasksCubit>().updateTaskStatus(
+                        onPressed: () async {
+                          final cubit = context.read<MissionTasksCubit>();
+                          final quantitiesSaved = await cubit
+                              .updateTaskDeliveredQuantities(
+                                _currentTask.id,
+                                _currentTask.carpetArea,
+                                _currentTask.insulationArea,
+                                _currentTask.glueCount,
+                                successMessage: localization.savedSuccessfully,
+                              );
+                          if (!quantitiesSaved || !mounted) return;
+
+                          final statusSaved = await cubit.updateTaskStatus(
                             _currentTask.id,
                             MissionTaskStatus.completed.name,
+                            successMessage: localization.savedSuccessfully,
                           );
+                          if (!statusSaved || !mounted) return;
+
                           setState(() {
-                            _currentTask = MissionTaskEntity(
-                              id: _currentTask.id,
-                              missionId: _currentTask.missionId,
-                              mosqueId: _currentTask.mosqueId,
-                              priority: _currentTask.priority,
-                              carpetArea: _currentTask.carpetArea,
-                              insulationArea: _currentTask.insulationArea,
-                              glueCount: _currentTask.glueCount,
-                              deliveredCarpetArea: _currentTask
-                                  .carpetArea, // auto complete quantities
+                            _currentTask = _currentTask.copyWith(
+                              deliveredCarpetArea: _currentTask.carpetArea,
                               deliveredInsulationArea:
                                   _currentTask.insulationArea,
                               deliveredGlueCount: _currentTask.glueCount,
-                              taskNumber: _currentTask.taskNumber,
                               taskStatus: MissionTaskStatus.completed,
-                              createdAt: _currentTask.createdAt,
                               updatedAt: DateTime.now(),
-                              isDeleted: _currentTask.isDeleted,
                             );
                           });
                         },
@@ -672,116 +673,169 @@ class _TaskDetailsViewState extends State<TaskDetailsView> {
   }
 
   void _showUpdateQuantitiesDialog(BuildContext context) {
-    final colors = Theme.of(context).colorScheme;
-    final localization = AppLocalizations.of(context)!;
-    final carpetController = TextEditingController(
-      text: _currentTask.deliveredCarpetArea.toString(),
-    );
-    final insulationController = TextEditingController(
-      text: _currentTask.deliveredInsulationArea.toString(),
-    );
-    final glueController = TextEditingController(
-      text: _currentTask.deliveredGlueCount.toString(),
-    );
-
-    showDialog(
+    final cubit = context.read<MissionTasksCubit>();
+    final localization = AppLocalizations.of(context);
+    showDialog<void>(
       context: context,
-      builder: (dialContext) {
-        return AlertDialog(
-          shape: RoundedRectangleBorder(
-            borderRadius: AppRadius.mediumBorderRadius,
-          ),
-          title: Text(
-            'تحديث الكميات الفعلية',
-            style: TextStyle(
-              color: colors.primary,
-              fontWeight: FontWeight.bold,
-            ),
-          ),
-          content: Column(
+      builder: (_) => DeliveredQuantitiesDialog(
+        task: _currentTask,
+        onSave: (carpet, insulation, glue) async {
+          final saved = await cubit.updateTaskDeliveredQuantities(
+            _currentTask.id,
+            carpet,
+            insulation,
+            glue,
+            successMessage: localization.savedSuccessfully,
+          );
+          if (saved && mounted) {
+            setState(() {
+              _currentTask = _currentTask.copyWith(
+                deliveredCarpetArea: carpet,
+                deliveredInsulationArea: insulation,
+                deliveredGlueCount: glue,
+                updatedAt: DateTime.now(),
+              );
+            });
+          }
+          return saved;
+        },
+      ),
+    );
+  }
+}
+
+class DeliveredQuantitiesDialog extends StatefulWidget {
+  final MissionTaskEntity task;
+  final Future<bool> Function(double carpet, double insulation, int glue)
+  onSave;
+
+  const DeliveredQuantitiesDialog({
+    super.key,
+    required this.task,
+    required this.onSave,
+  });
+
+  @override
+  State<DeliveredQuantitiesDialog> createState() =>
+      _DeliveredQuantitiesDialogState();
+}
+
+class _DeliveredQuantitiesDialogState extends State<DeliveredQuantitiesDialog> {
+  final _formKey = GlobalKey<FormState>();
+  late final TextEditingController _carpetController;
+  late final TextEditingController _insulationController;
+  late final TextEditingController _glueController;
+  bool _saving = false;
+
+  @override
+  void initState() {
+    super.initState();
+    _carpetController = TextEditingController(
+      text: widget.task.deliveredCarpetArea.toString(),
+    );
+    _insulationController = TextEditingController(
+      text: widget.task.deliveredInsulationArea.toString(),
+    );
+    _glueController = TextEditingController(
+      text: widget.task.deliveredGlueCount.toString(),
+    );
+  }
+
+  @override
+  void dispose() {
+    _carpetController.dispose();
+    _insulationController.dispose();
+    _glueController.dispose();
+    super.dispose();
+  }
+
+  Future<void> _save() async {
+    if (_saving || !_formKey.currentState!.validate()) return;
+    setState(() => _saving = true);
+    final saved = await widget.onSave(
+      double.parse(_carpetController.text.trim()),
+      double.parse(_insulationController.text.trim()),
+      int.parse(_glueController.text.trim()),
+    );
+    if (!mounted) return;
+    if (saved) {
+      Navigator.of(context).pop();
+    } else {
+      setState(() => _saving = false);
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final localization = AppLocalizations.of(context);
+    return AlertDialog(
+      title: Text(localization.updateDeliveredQuantitiesTitle),
+      content: Form(
+        key: _formKey,
+        child: SingleChildScrollView(
+          child: Column(
             mainAxisSize: MainAxisSize.min,
             children: [
-              TextField(
-                controller: carpetController,
-                keyboardType: const TextInputType.numberWithOptions(
-                  decimal: true,
-                ),
-                decoration: const InputDecoration(
-                  labelText: 'السجاد المنجز (م²)',
-                ),
+              _nonNegativeDoubleField(
+                controller: _carpetController,
+                label: localization.deliveredCarpetLabel,
+                errorText: localization.invalidNonNegativeNumber,
               ),
-              Spacing.verticalSpaceSmall,
-              TextField(
-                controller: insulationController,
-                keyboardType: const TextInputType.numberWithOptions(
-                  decimal: true,
-                ),
-                decoration: const InputDecoration(
-                  labelText: 'اللباد المركب (م²)',
-                ),
+              _nonNegativeDoubleField(
+                controller: _insulationController,
+                label: localization.deliveredInsulationLabel,
+                errorText: localization.invalidNonNegativeNumber,
               ),
-              Spacing.verticalSpaceSmall,
-              TextField(
-                controller: glueController,
+              TextFormField(
+                controller: _glueController,
                 keyboardType: TextInputType.number,
-                decoration: const InputDecoration(
-                  labelText: 'علب الصمغ المستهلكة',
+                decoration: InputDecoration(
+                  labelText: localization.deliveredGlueLabel,
                 ),
+                validator: (value) {
+                  final count = int.tryParse(value?.trim() ?? '');
+                  return count == null || count < 0
+                      ? localization.invalidNonNegativeInteger
+                      : null;
+                },
               ),
             ],
           ),
-          actions: [
-            TextButton(
-              onPressed: () => Navigator.of(dialContext).pop(),
-              child: Text(
-                localization.cancel,
-                style: const TextStyle(color: Colors.grey),
-              ),
-            ),
-            ElevatedButton(
-              onPressed: () {
-                final carpet = double.tryParse(carpetController.text) ?? 0.0;
-                final insulation =
-                    double.tryParse(insulationController.text) ?? 0.0;
-                final glue = int.tryParse(glueController.text) ?? 0;
+        ),
+      ),
+      actions: [
+        TextButton(
+          onPressed: _saving ? null : () => Navigator.of(context).pop(),
+          child: Text(localization.cancel),
+        ),
+        FilledButton(
+          onPressed: _saving ? null : _save,
+          child: _saving
+              ? const SizedBox(
+                  width: 18,
+                  height: 18,
+                  child: CircularProgressIndicator(strokeWidth: 2),
+                )
+              : Text(localization.confirm),
+        ),
+      ],
+    );
+  }
 
-                context.read<MissionTasksCubit>().updateTaskDeliveredQuantities(
-                  _currentTask.id,
-                  carpet,
-                  insulation,
-                  glue,
-                );
-
-                setState(() {
-                  _currentTask = MissionTaskEntity(
-                    id: _currentTask.id,
-                    missionId: _currentTask.missionId,
-                    mosqueId: _currentTask.mosqueId,
-                    priority: _currentTask.priority,
-                    carpetArea: _currentTask.carpetArea,
-                    insulationArea: _currentTask.insulationArea,
-                    glueCount: _currentTask.glueCount,
-                    deliveredCarpetArea: carpet,
-                    deliveredInsulationArea: insulation,
-                    deliveredGlueCount: glue,
-                    taskNumber: _currentTask.taskNumber,
-                    taskStatus: _currentTask.taskStatus,
-                    createdAt: _currentTask.createdAt,
-                    updatedAt: DateTime.now(),
-                    isDeleted: _currentTask.isDeleted,
-                  );
-                });
-
-                Navigator.of(dialContext).pop();
-              },
-              style: ElevatedButton.styleFrom(backgroundColor: colors.primary),
-              child: Text(
-                localization.confirm,
-                style: const TextStyle(color: Colors.white),
-              ),
-            ),
-          ],
-        );
+  TextFormField _nonNegativeDoubleField({
+    required TextEditingController controller,
+    required String label,
+    required String errorText,
+  }) {
+    return TextFormField(
+      controller: controller,
+      keyboardType: const TextInputType.numberWithOptions(decimal: true),
+      decoration: InputDecoration(labelText: label),
+      validator: (value) {
+        final number = double.tryParse(value?.trim() ?? '');
+        return number == null || !number.isFinite || number < 0
+            ? errorText
+            : null;
       },
     );
   }

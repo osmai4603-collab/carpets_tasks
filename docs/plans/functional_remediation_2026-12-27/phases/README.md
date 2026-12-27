@@ -1,6 +1,6 @@
 # مراحل خطة التنفيذ
 
-الخطة: `PLAN-CARPETS-FUNCTIONAL-REMEDIATION` v1.3.0 — الحالة: `READY_WITH_OPEN_ITEMS`
+الخطة: `PLAN-CARPETS-FUNCTIONAL-REMEDIATION` v1.4.1 — الحالة: `READY_WITH_OPEN_ITEMS`
 
 المرجع التنفيذي الوحيد هو [`../execution-plan.json`](../execution-plan.json). الفهرس العام والملخص في [`../README.md`](../README.md). لا تعتبر هذه الملفات تصريحًا بالتنفيذ المتوازي.
 

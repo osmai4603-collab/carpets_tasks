@@ -1,11 +1,11 @@
 {
   "schema_version": "1.1.0",
   "plan_id": "PLAN-CARPETS-FUNCTIONAL-REMEDIATION",
-  "plan_version": "1.3.0",
+  "plan_version": "1.4.5",
   "title": "معالجة شاملة للفجوات الوظيفية في carpets_tasks",
   "status": "READY_WITH_OPEN_ITEMS",
   "created_at": "2026-12-27T00:00:00Z",
-  "updated_at": "2026-12-27T05:30:25Z",
+  "updated_at": "2026-12-27T23:12:13Z",
   "sources": [
     {
       "source_id": "SRC-001",
@@ -198,7 +198,8 @@
         "AC-003",
         "AC-024",
         "AC-028",
-        "AC-110"
+        "AC-110",
+        "AC-115"
       ],
       "disposition_reason": null,
       "approval_reference": null
@@ -889,7 +890,7 @@
         "P0-01 baseline"
       ],
       "exit_criteria": [
-        "AC-007..AC-009,AC-023,AC-024 pass"
+        "AC-007..AC-009,AC-023,AC-024,AC-108,AC-115 pass"
       ],
       "task_ids": [
         "P2-01",
@@ -1916,7 +1917,7 @@
       "phase_id": "P2",
       "title": "Settings model/application wiring",
       "problem": "الإعدادات محفوظة ولا تُطبق.",
-      "objective": "تطبيق الإعدادات المدعومة فعليًا (theme + تبديل اللغة عربي/إنجليزي + عملة YER + إشعارات/قفل).",
+      "objective": "تطبيق الإعدادات المدعومة فعليًا (theme + تبديل اللغة عربي/إنجليزي + عملة YER + إشعارات/قفل) وضبط مدة القفل على 5 أو 15 دقيقة (الافتراضي 5).",
       "deliverables": [
         "Applied theme/locale/settings state across the app shell.",
         "tests for restart and live setting changes."
@@ -1978,6 +1979,21 @@
           ],
           "pass_criteria": "UI switches between ar/en after setting change.",
           "expected_evidence": "Evidence: E-CODE-006; pass when: locale switch works."
+        },
+        {
+          "criterion_id": "AC-115",
+          "statement": "يمكن اختيار مدة قفل تلقائي 5 أو 15 دقيقة؛ الافتراضي 5 دقائق، ويطبق الاختيار ويستمر بعد إعادة التشغيل.",
+          "requirement_ids": [
+            "REQ-002"
+          ],
+          "verification_method": "test",
+          "verification_procedure": "Save 5- and 15-minute settings, reload settings, and verify the idle-lock timeout and live duration update.",
+          "evidence_artifacts": [
+            "E-CODE-006",
+            "E-TEST-006"
+          ],
+          "pass_criteria": "Both supported durations persist and control the effective idle-lock timeout.",
+          "expected_evidence": "Evidence: E-CODE-006 and E-TEST-006; pass when both durations are persisted and applied."
         }
       ],
       "depends_on": [
@@ -1999,14 +2015,25 @@
         "Coordinate shared files per wave merge order",
         "Run module verification before integration"
       ],
-      "completion_evidence_refs": [],
-      "verified_acceptance_criterion_ids": [],
+      "completion_evidence_refs": [
+        "E-CODE-006",
+        "E-TEST-006"
+      ],
+      "verified_acceptance_criterion_ids": [
+        "AC-023",
+        "AC-024",
+        "AC-108",
+        "AC-115"
+      ],
       "conflict_domains": [
         "app-shell",
         "settings"
       ],
-      "risk_ids": [],
-      "status": "NOT_STARTED",
+      "risk_ids": [
+        "RISK-004",
+        "RISK-006"
+      ],
+      "status": "DONE",
       "owner_role": "Flutter Engineer",
       "size": "M",
       "owned_paths": [
@@ -2022,6 +2049,7 @@
       "inputs": [
         "DEC-001 currency",
         "DEC-002 locale",
+        "DEC-008 auto-lock duration",
         "REQ-002",
         "REQ-017",
         "REQ-018"
@@ -2030,7 +2058,7 @@
         "P0-02 settings decisions are recorded",
         "P1-02 auto-lock behavior is complete."
       ],
-      "completion_condition": "AC-023, AC-024, and AC-108 pass after restart and live setting changes; unsupported controls are not presented as effective.",
+      "completion_condition": "AC-023, AC-024, AC-108, and AC-115 pass after restart and live setting changes; unsupported controls are not presented as effective.",
       "effort": {
         "estimated_range": "2-4 engineer-days",
         "confidence": "LOW",
@@ -2069,10 +2097,11 @@
           "verification_method": "test",
           "verification_procedure": "Dashboard cards reflect repository data.",
           "evidence_artifacts": [
-            "E-CODE-007"
+            "E-CODE-007",
+            "E-TEST-009"
           ],
           "pass_criteria": "Dashboard cards reflect repository data.",
-          "expected_evidence": "Evidence: E-CODE-007; pass when: Dashboard cards reflect repository data."
+          "expected_evidence": "Evidence: E-CODE-007 and E-TEST-009; pass when: Dashboard cards reflect repository data."
         },
         {
           "criterion_id": "AC-011",
@@ -2083,10 +2112,11 @@
           "verification_method": "test",
           "verification_procedure": "Statistics query and labels match approved definition.",
           "evidence_artifacts": [
-            "E-CODE-007"
+            "E-CODE-007",
+            "E-TEST-009"
           ],
           "pass_criteria": "Statistics query and labels match approved definition.",
-          "expected_evidence": "Evidence: E-CODE-007; pass when: Statistics query and labels match approved definition."
+          "expected_evidence": "Evidence: E-CODE-007 and E-TEST-009; pass when: Statistics query and labels match approved definition."
         }
       ],
       "depends_on": [
@@ -2107,14 +2137,20 @@
       "parallel_conditions": [
         "لا يعدل app shell نفسه أثناء P2-03"
       ],
-      "completion_evidence_refs": [],
-      "verified_acceptance_criterion_ids": [],
+      "completion_evidence_refs": [
+        "E-CODE-007",
+        "E-TEST-009"
+      ],
+      "verified_acceptance_criterion_ids": [
+        "AC-010",
+        "AC-011"
+      ],
       "conflict_domains": [
         "dashboard",
         "statistics"
       ],
       "risk_ids": [],
-      "status": "NOT_STARTED",
+      "status": "DONE",
       "owner_role": "Flutter Engineer",
       "size": "M",
       "owned_paths": [
@@ -2156,8 +2192,8 @@
       ],
       "scope": {
         "included": [
-          "Mission create/edit form and status workflow",
-          "تحديث MissionStatus enum/DB CHECK/UI labels/migration لدعم 8 حالات"
+          "Mission create/edit/delete form and status workflow",
+          "تحديث MissionStatus enum/DB CHECK/UI labels/migration لدعم الحالات الثماني وحفظ canceled للتوافق"
         ],
         "excluded": [
           "Unrelated refactors"
@@ -2177,10 +2213,12 @@
           "verification_method": "test",
           "verification_procedure": "Create mission flow persists and lists item.",
           "evidence_artifacts": [
-            "E-CODE-008"
+            "E-CODE-008",
+            "E-TEST-010",
+            "E-TEST-011"
           ],
           "pass_criteria": "Create mission flow persists and lists item.",
-          "expected_evidence": "Evidence: E-CODE-008; pass when: Create mission flow persists and lists item."
+          "expected_evidence": "Evidence: E-CODE-008 and E-TEST-010; pass when: Create mission flow persists and lists item."
         },
         {
           "criterion_id": "AC-013",
@@ -2192,10 +2230,12 @@
           "verification_method": "test",
           "verification_procedure": "Edit/delete/status update reflected in UI.",
           "evidence_artifacts": [
-            "E-CODE-008"
+            "E-CODE-008",
+            "E-TEST-010",
+            "E-TEST-011"
           ],
           "pass_criteria": "Edit/delete/status update reflected in UI.",
-          "expected_evidence": "Evidence: E-CODE-008; pass when: Edit/delete/status update reflected in UI."
+          "expected_evidence": "Evidence: E-CODE-008 and E-TEST-010; pass when: Edit/delete/status update reflected in UI."
         },
         {
           "criterion_id": "AC-109",
@@ -2206,10 +2246,11 @@
           "verification_method": "test",
           "verification_procedure": "Verify status enum/DB/UI/migration for 8 states.",
           "evidence_artifacts": [
-            "E-CODE-008"
+            "E-CODE-008",
+            "E-TEST-010"
           ],
-          "pass_criteria": "All 8 approved statuses are available and persisted.",
-          "expected_evidence": "Evidence: E-CODE-008; pass when: 8 statuses supported with migration."
+          "pass_criteria": "All 8 approved statuses are available and persisted; legacy canceled records remain readable and writable.",
+          "expected_evidence": "Evidence: E-CODE-008 and E-TEST-010; pass when: 8 statuses supported with migration and canceled compatibility."
         }
       ],
       "depends_on": [
@@ -2231,21 +2272,32 @@
         "Coordinate shared files per wave merge order",
         "Run module verification before integration"
       ],
-      "completion_evidence_refs": [],
-      "verified_acceptance_criterion_ids": [],
+      "completion_evidence_refs": [
+        "E-CODE-008",
+        "E-TEST-010",
+        "E-TEST-011"
+      ],
+      "verified_acceptance_criterion_ids": [
+        "AC-012",
+        "AC-013",
+        "AC-109"
+      ],
       "conflict_domains": [
         "missions-ui",
         "campaigns-domain"
       ],
       "risk_ids": [],
-      "status": "NOT_STARTED",
+      "status": "DONE",
       "owner_role": "Flutter Engineer",
       "size": "L",
       "owned_paths": [
         "lib/features/campaigns/presentation/**",
         "lib/core/enums/mission_status_enum.dart",
+        "lib/core/tables/missions_table.dart",
         "lib/core/database/sqlite_service.dart",
-        "test/features/campaigns/**"
+        "lib/l10n/**",
+        "test/features/campaigns/**",
+        "test/core/database/sqlite_service_mission_status_migration_test.dart"
       ],
       "exclusions": [
         "Donor linkage",
@@ -2262,7 +2314,7 @@
         "DEC-003 is approved",
         "P3-01 identifies the canonical dashboard and campaign entry point."
       ],
-      "completion_condition": "AC-012, AC-013, and AC-109 pass for all eight statuses and supported create/edit/delete transitions, including migration compatibility.",
+      "completion_condition": "AC-012, AC-013, and AC-109 pass for all eight approved workflow statuses plus legacy canceled compatibility and supported create/edit/delete transitions, including migration compatibility.",
       "effort": {
         "estimated_range": "4-7 engineer-days",
         "confidence": "LOW",
@@ -2302,10 +2354,11 @@
           "verification_method": "test",
           "verification_procedure": "Task create + status + delivered quantities flow passes.",
           "evidence_artifacts": [
-            "E-CODE-009"
+            "E-CODE-009",
+            "E-TEST-013"
           ],
           "pass_criteria": "Task create + status + delivered quantities flow passes.",
-          "expected_evidence": "Evidence: E-CODE-009; pass when: Task create + status + delivered quantities flow passes."
+          "expected_evidence": "Evidence: E-CODE-009 and E-TEST-013; pass when task creation, status updates, delivered quantities, and invalid boundary cases pass."
         }
       ],
       "depends_on": [
@@ -2327,14 +2380,19 @@
         "Coordinate shared files per wave merge order",
         "Run module verification before integration"
       ],
-      "completion_evidence_refs": [],
-      "verified_acceptance_criterion_ids": [],
+      "completion_evidence_refs": [
+        "E-CODE-009",
+        "E-TEST-013"
+      ],
+      "verified_acceptance_criterion_ids": [
+        "AC-019"
+      ],
       "conflict_domains": [
         "execution-ui",
         "execution-data"
       ],
       "risk_ids": [],
-      "status": "NOT_STARTED",
+      "status": "DONE",
       "owner_role": "Flutter Engineer",
       "size": "L",
       "owned_paths": [
@@ -2392,12 +2450,13 @@
             "REQ-008"
           ],
           "verification_method": "test",
-          "verification_procedure": "Mosque CRUD widget test passes.",
+          "verification_procedure": "Mosque CRUD widget and SQLite persistence tests pass for add, edit, delete, search, and linked-record rejection.",
           "evidence_artifacts": [
-            "E-CODE-011"
+            "E-CODE-011",
+            "E-TEST-007"
           ],
-          "pass_criteria": "Mosque CRUD widget test passes.",
-          "expected_evidence": "Evidence: E-CODE-011; pass when: Mosque CRUD widget test passes."
+          "pass_criteria": "Mosque CRUD is reflected in the list and search, and deleting a mosque linked to a mission task is rejected without losing either record.",
+          "expected_evidence": "Evidence: E-CODE-011 and E-TEST-007; pass when: Mosque CRUD, search, persistence, and linked-record rejection tests pass."
         }
       ],
       "depends_on": [
@@ -2414,7 +2473,8 @@
       ],
       "completion_evidence_refs": [
         "E-CODE-011",
-        "E-TEST-004"
+        "E-TEST-004",
+        "E-TEST-007"
       ],
       "verified_acceptance_criterion_ids": [
         "AC-015"
@@ -2444,7 +2504,7 @@
       "prerequisites": [
         "P0-01 identifies the active mosque repository and existing data constraints."
       ],
-      "completion_condition": "AC-015 passes add, edit, delete, search, and constraint-error cases without orphaning linked mission tasks.",
+      "completion_condition": "AC-015 passes add, edit, delete, search, and linked-record rejection cases without orphaning linked mission tasks.",
       "effort": {
         "estimated_range": "2-4 engineer-days",
         "confidence": "LOW",
@@ -2482,10 +2542,11 @@
           "verification_method": "test",
           "verification_procedure": "Workers/transporters CRUD tests pass.",
           "evidence_artifacts": [
-            "E-CODE-012"
+            "E-CODE-012",
+            "E-TEST-008"
           ],
           "pass_criteria": "Workers/transporters CRUD tests pass.",
-          "expected_evidence": "Evidence: E-CODE-012; pass when: Workers/transporters CRUD tests pass."
+          "expected_evidence": "Evidence: E-CODE-012 and E-TEST-008; pass when worker/transporter CRUD tests pass."
         }
       ],
       "depends_on": [
@@ -2502,7 +2563,8 @@
       ],
       "completion_evidence_refs": [
         "E-CODE-012",
-        "E-TEST-004"
+        "E-TEST-004",
+        "E-TEST-008"
       ],
       "verified_acceptance_criterion_ids": [
         "AC-016"
@@ -2704,7 +2766,7 @@
         "validation"
       ],
       "risk_ids": [],
-      "status": "NOT_STARTED",
+      "status": "DONE",
       "owner_role": "Flutter Engineer",
       "size": "S",
       "owned_paths": [
@@ -2748,7 +2810,7 @@
         "included": [
           "Manual drag/reorder of mosque visits within one campaign",
           "Stable persistence and automatic contiguous numbering",
-          "Migration from current SQLite v13 schema"
+          "Legacy SQLite v13 fixture preservation and route-order migration on v15-to-v16 upgrade"
         ],
         "excluded": [
           "Google Maps, GPS navigation, route optimization, external map APIs"
@@ -2811,8 +2873,13 @@
       ],
       "parallel_classification": "SEQUENTIAL_REQUIRED",
       "parallel_conditions": [],
-      "completion_evidence_refs": [],
-      "verified_acceptance_criterion_ids": [],
+      "completion_evidence_refs": [
+        "E-ROUTE-001"
+      ],
+      "verified_acceptance_criterion_ids": [
+        "AC-113",
+        "AC-114"
+      ],
       "conflict_domains": [
         "mission-task-data",
         "route-order-ui",
@@ -2837,7 +2904,7 @@
         "DEC-007",
         "P3-03 task flow",
         "P3-05 mosque data",
-        "SQLite v13 schema"
+        "Legacy SQLite v13 fixture and current SQLite v15 schema"
       ],
       "prerequisites": [
         "P0-02 is complete",
@@ -2854,7 +2921,7 @@
       "risk_ids": [
         "RISK-001"
       ],
-      "status": "NOT_STARTED",
+      "status": "DONE",
       "size": "M"
     },
     {
@@ -2952,15 +3019,20 @@
       "parallel_conditions": [
         "يمكن موازاة مع P5-02 إذا لم تتشارك fixtures"
       ],
-      "completion_evidence_refs": [],
-      "verified_acceptance_criterion_ids": [],
+      "completion_evidence_refs": [
+        "E-TEST-001",
+        "E-MANUAL-001"
+      ],
+      "verified_acceptance_criterion_ids": [
+        "AC-027"
+      ],
       "conflict_domains": [
         "tests",
         "auth",
         "backup"
       ],
       "risk_ids": [],
-      "status": "NOT_STARTED",
+      "status": "IN_PROGRESS",
       "owner_role": "QA Engineer",
       "size": "M",
       "owned_paths": [
@@ -3245,7 +3317,7 @@
       "risk_ids": [
         "RISK-005"
       ],
-      "status": "NOT_STARTED",
+      "status": "BLOCKED",
       "owner_role": "QA Engineer",
       "size": "M",
       "owned_paths": [
@@ -3903,6 +3975,14 @@
       "impact": "REQ-024, P3-09, P5-02, WAVE-007.",
       "owner_role": "Product Owner",
       "approval_reference": "docs/plans/functional_remediation_2026-12-27/decisions.md#DEC-007"
+    },
+    {
+      "decision_id": "DEC-008",
+      "status": "APPROVED",
+      "statement": "مدة القفل التلقائي قابلة للاختيار بين 5 و15 دقيقة؛ الافتراضي 5 دقائق.",
+      "impact": "REQ-002, P1-02, P2-03, AC-115",
+      "owner_role": "Product Owner",
+      "approval_reference": "docs/plans/functional_remediation_2026-12-27/decisions.md#DEC-008"
     }
   ],
   "assumptions": [
@@ -4250,6 +4330,64 @@
         "REQ-024",
         "E-PLAN-001",
         "E-PLAN-002"
+      ]
+    },
+    {
+      "version": "1.4.0",
+      "date": "2026-12-28",
+      "summary": "Closed P2-03 after wiring persisted settings, live theme/locale changes, and approved auto-lock durations (5 or 15 minutes; default 5).",
+      "impacted_ids": [
+        "DEC-008",
+        "P2-03",
+        "AC-023",
+        "AC-024",
+        "AC-108",
+        "AC-115",
+        "E-CODE-006",
+        "E-TEST-006"
+      ]
+    },
+    {
+      "version": "1.3.1",
+      "date": "2026-12-28",
+      "summary": "Reverified P3-06 with focused worker/transporter form, validation, and Cubit CRUD tests.",
+      "impacted_ids": [
+        "P3-06",
+        "AC-016",
+        "E-TEST-008"
+      ]
+    },
+    {
+      "version": "1.4.0",
+      "date": "2026-12-28",
+      "summary": "Closed P3-01 after replacing fabricated dashboard and campaign metrics with data-derived counts, consolidating dashboard entry points, correcting task statuses, and verifying 12 focused tests.",
+      "impacted_ids": [
+        "P3-01",
+        "AC-010",
+        "AC-011",
+        "E-CODE-007",
+        "E-TEST-009"
+      ]
+    },
+    {
+      "version": "1.4.1",
+      "date": "2026-12-28",
+      "summary": "Extended P3-06 verification to cover real SQLite persistence, reload, and soft-delete behavior for workers and transporters.",
+      "impacted_ids": [
+        "P3-06",
+        "AC-016",
+        "E-TEST-008"
+      ]
+    },
+    {
+      "version": "1.4.5",
+      "date": "2026-12-28",
+      "summary": "Completed P3-09 route ordering, visit numbering, and SQLite migration verification.",
+      "impacted_ids": [
+        "P3-09",
+        "AC-113",
+        "AC-114",
+        "E-ROUTE-001"
       ]
     }
   ],
@@ -4629,20 +4767,25 @@
     {
       "evidence_id": "E-CODE-006",
       "evidence_type": "FILE",
-      "locator": "lib/app.dart",
+      "locator": "lib/app.dart; lib/core/localization/app_locale.dart; lib/features/control",
       "command": null,
-      "created_at": "2026-12-27T00:00:00Z",
-      "produced_by": "planner/static-audit",
-      "environment": "local-static-review",
+      "created_at": "2026-12-27T22:16:00Z",
+      "produced_by": "P2-03 implementation and verification",
+      "environment": "local Flutter test environment",
       "code_revision": null,
-      "status": "INCOMPLETE",
-      "result": "NOT_RUN",
+      "status": "CURRENT",
+      "result": "PASS",
       "requirement_ids": [
         "REQ-002",
         "REQ-017",
         "REQ-018"
       ],
-      "acceptance_criterion_ids": [],
+      "acceptance_criterion_ids": [
+        "AC-023",
+        "AC-024",
+        "AC-108",
+        "AC-115"
+      ],
       "task_ids": [
         "P2-03"
       ],
@@ -4650,50 +4793,56 @@
         "PG7"
       ],
       "limitations": [
-        "Not implemented"
+        "No device-level validation; the unsupported notifications control is hidden."
       ]
     },
     {
       "evidence_id": "E-CODE-007",
       "evidence_type": "FILE",
-      "locator": "lib/features/execution/presentation/pages/dashboard_page.dart",
+      "locator": "lib/features/execution/presentation/pages/dashboard_page.dart; lib/features/execution/presentation/widgets/dashboard_statistics_section.dart; lib/features/control/data/datasources/statistics_local_data_source_impl.dart; lib/features/campaigns/presentation/pages/missions_page.dart",
       "command": null,
-      "created_at": "2026-12-27T00:00:00Z",
-      "produced_by": "planner/static-audit",
-      "environment": "local-static-review",
+      "created_at": "2026-12-27T22:34:50Z",
+      "produced_by": "P3-01 implementation and verification",
+      "environment": "local Flutter test environment",
       "code_revision": null,
-      "status": "INCOMPLETE",
-      "result": "NOT_RUN",
+      "status": "CURRENT",
+      "result": "PASS",
       "requirement_ids": [
-        "REQ-003"
+        "REQ-003",
+        "REQ-017"
       ],
-      "acceptance_criterion_ids": [],
+      "acceptance_criterion_ids": [
+        "AC-010",
+        "AC-011"
+      ],
       "task_ids": [
         "P3-01"
       ],
       "planning_gate_ids": [
         "PG7"
       ],
-      "limitations": [
-        "Not implemented"
-      ]
+      "limitations": []
     },
     {
       "evidence_id": "E-CODE-008",
       "evidence_type": "FILE",
-      "locator": "lib/features/campaigns/presentation/",
+      "locator": "lib/features/campaigns/presentation/; lib/core/enums/mission_status_enum.dart; lib/core/database/sqlite_service.dart",
       "command": null,
-      "created_at": "2026-12-27T00:00:00Z",
-      "produced_by": "planner/static-audit",
-      "environment": "local-static-review",
+      "created_at": "2026-12-27T22:38:00Z",
+      "produced_by": "P3-02 implementation and focused verification",
+      "environment": "local Flutter test environment",
       "code_revision": null,
-      "status": "INCOMPLETE",
-      "result": "NOT_RUN",
+      "status": "CURRENT",
+      "result": "PASS",
       "requirement_ids": [
         "REQ-006",
         "REQ-007"
       ],
-      "acceptance_criterion_ids": [],
+      "acceptance_criterion_ids": [
+        "AC-012",
+        "AC-013",
+        "AC-109"
+      ],
       "task_ids": [
         "P3-02"
       ],
@@ -4701,7 +4850,7 @@
         "PG7"
       ],
       "limitations": [
-        "Not implemented"
+        "No Android device-level verification was performed."
       ]
     },
     {
@@ -4709,18 +4858,20 @@
       "evidence_type": "FILE",
       "locator": "lib/features/execution/",
       "command": null,
-      "created_at": "2026-12-27T00:00:00Z",
-      "produced_by": "planner/static-audit",
-      "environment": "local-static-review",
+      "created_at": "2026-12-27T23:00:00Z",
+      "produced_by": "P3-03 implementation and focused verification",
+      "environment": "local Flutter test environment",
       "code_revision": null,
-      "status": "INCOMPLETE",
-      "result": "NOT_RUN",
+      "status": "CURRENT",
+      "result": "PASS",
       "requirement_ids": [
         "REQ-006",
         "REQ-011",
         "REQ-015"
       ],
-      "acceptance_criterion_ids": [],
+      "acceptance_criterion_ids": [
+        "AC-019"
+      ],
       "task_ids": [
         "P3-03",
         "P3-08"
@@ -4729,7 +4880,8 @@
         "PG7"
       ],
       "limitations": [
-        "Not implemented"
+        "P3-08 remains independently unverified.",
+        "No Android device-level verification was performed."
       ]
     },
     {
@@ -4910,29 +5062,31 @@
     {
       "evidence_id": "E-TEST-001",
       "evidence_type": "TEST_REPORT",
-      "locator": "test/",
-      "command": null,
-      "created_at": "2026-12-27T00:00:00Z",
-      "produced_by": "planner/static-audit",
-      "environment": "local-static-review",
+      "locator": "docs/plans/functional_remediation_2026-12-27/evidence/p5-01-test-report.md",
+      "command": "flutter test --concurrency=1 --timeout 2m test/features/auth/data/auth_local_service_test.dart test/features/auth/presentation/auth_gate_test.dart test/features/auth/presentation/auto_lock_test.dart test/features/control/data/datasources/backup_local_data_source_impl_test.dart test/features/control/data/datasources/backup_local_data_source_restore_test.dart test/features/control/presentation/widgets/restore_picker_widget_test.dart test/features/control/presentation/settings_application_test.dart test/features/control/presentation/cubit/dashboard_cubit_test.dart test/features/control/presentation/pages/dashboard_navigation_test.dart",
+      "created_at": "2026-12-27T22:56:14Z",
+      "produced_by": "automated-test-run",
+      "environment": "Flutter test runner, Linux x64",
       "code_revision": null,
-      "status": "INCOMPLETE",
-      "result": "NOT_RUN",
+      "status": "CURRENT",
+      "result": "PASS",
       "requirement_ids": [
         "REQ-021",
         "REQ-001",
-        "REQ-004"
+        "REQ-002",
+        "REQ-004",
+        "REQ-016"
       ],
-      "acceptance_criterion_ids": [],
+      "acceptance_criterion_ids": [
+        "AC-027"
+      ],
       "task_ids": [
         "P5-01"
       ],
-      "planning_gate_ids": [
-        "PG7",
-        "PG8"
-      ],
+      "planning_gate_ids": [],
       "limitations": [
-        "Not run"
+        "Default parallel execution exposed unstable SQLite FFI/native asset initialization; serial run passed.",
+        "Android UI behavior is not covered; the installed app was not opened."
       ]
     },
     {
@@ -5068,6 +5222,194 @@
       ]
     },
     {
+      "evidence_id": "E-TEST-006",
+      "evidence_type": "TEST_REPORT",
+      "locator": "docs/plans/functional_remediation_2026-12-27/verification-log.md",
+      "command": "VS Code test runner: 5 focused P2 files (settings, auto-lock, purchase model/persistence, migration); 22 passed, 0 failed",
+      "created_at": "2026-12-27T22:16:00Z",
+      "produced_by": "WAVE-004 implementation and verification",
+      "environment": "local Flutter test environment",
+      "code_revision": null,
+      "status": "CURRENT",
+      "result": "PASS",
+      "requirement_ids": [
+        "REQ-002",
+        "REQ-017",
+        "REQ-018"
+      ],
+      "acceptance_criterion_ids": [
+        "AC-023",
+        "AC-024",
+        "AC-108",
+        "AC-115"
+      ],
+      "task_ids": [
+        "P2-03"
+      ],
+      "planning_gate_ids": [],
+      "limitations": [
+        "Restart behavior was verified with SharedPreferences test state; no device-level validation was performed."
+      ]
+    },
+    {
+      "evidence_id": "E-TEST-007",
+      "evidence_type": "TEST_REPORT",
+      "locator": "docs/plans/functional_remediation_2026-12-27/verification-log.md",
+      "command": "flutter test test/features/human_resources/data/mosque_persistence_integration_test.dart test/features/human_resources/presentation/pages/mosques_page_test.dart test/features/human_resources/presentation/cubit/mosques_cubit_test.dart; 8 passed, 0 failed",
+      "created_at": "2026-12-27T22:31:00Z",
+      "produced_by": "P3-05 implementation verification",
+      "environment": "local Flutter test environment",
+      "code_revision": null,
+      "status": "CURRENT",
+      "result": "PASS",
+      "requirement_ids": [
+        "REQ-008"
+      ],
+      "acceptance_criterion_ids": [
+        "AC-015"
+      ],
+      "task_ids": [
+        "P3-05"
+      ],
+      "planning_gate_ids": [],
+      "limitations": [
+        "No Android device verification was performed."
+      ]
+    },
+    {
+      "evidence_id": "E-TEST-008",
+      "evidence_type": "TEST_REPORT",
+      "locator": "docs/plans/functional_remediation_2026-12-27/verification-log.md",
+      "command": "worker_transporter_persistence_integration_test.dart: 2 passed; resource_forms_submission_test.dart: 6 passed; workers_cubit_test.dart: 1 passed; transporters_cubit_test.dart: 1 passed; resources_crud_validation_test.dart: 3 passed; 13 passed, 0 failed",
+      "created_at": "2026-12-27T22:39:37Z",
+      "produced_by": "P3-06 implementation and end-to-end verification",
+      "environment": "local Flutter test environment",
+      "code_revision": null,
+      "status": "CURRENT",
+      "result": "PASS",
+      "requirement_ids": [
+        "REQ-009"
+      ],
+      "acceptance_criterion_ids": [
+        "AC-016"
+      ],
+      "task_ids": [
+        "P3-06"
+      ],
+      "planning_gate_ids": [],
+      "limitations": [
+        "Android device verification was not performed; all CRUD flows were verified in Flutter tests using real local SQLite persistence."
+      ]
+    },
+    {
+      "evidence_id": "E-TEST-009",
+      "evidence_type": "TEST_REPORT",
+      "locator": "docs/plans/functional_remediation_2026-12-27/verification-log.md",
+      "command": "VS Code test runner: statistics_local_data_source_impl_test.dart (2), dashboard_cubit_test.dart (3), dashboard_navigation_test.dart (1), dashboard_statistics_section_test.dart (1), missions_page_test.dart (5); 12 passed, 0 failed",
+      "created_at": "2026-12-27T22:34:50Z",
+      "produced_by": "P3-01 implementation and focused verification",
+      "environment": "local Flutter test environment",
+      "code_revision": null,
+      "status": "CURRENT",
+      "result": "PASS",
+      "requirement_ids": [
+        "REQ-003",
+        "REQ-017"
+      ],
+      "acceptance_criterion_ids": [
+        "AC-010",
+        "AC-011"
+      ],
+      "task_ids": [
+        "P3-01"
+      ],
+      "planning_gate_ids": [],
+      "limitations": [
+        "No Android device-level verification was performed."
+      ]
+    },
+    {
+      "evidence_id": "E-TEST-010",
+      "evidence_type": "TEST_REPORT",
+      "locator": "docs/plans/functional_remediation_2026-12-27/verification-log.md",
+      "command": "flutter test test/core/database/sqlite_service_mission_status_migration_test.dart test/features/campaigns/presentation/pages/missions_page_test.dart; 7 passed, 0 failed",
+      "created_at": "2026-12-27T22:38:00Z",
+      "produced_by": "P3-02 implementation and focused verification",
+      "environment": "local Flutter test environment",
+      "code_revision": null,
+      "status": "CURRENT",
+      "result": "PASS",
+      "requirement_ids": [
+        "REQ-006",
+        "REQ-007"
+      ],
+      "acceptance_criterion_ids": [
+        "AC-012",
+        "AC-013",
+        "AC-109"
+      ],
+      "task_ids": [
+        "P3-02"
+      ],
+      "planning_gate_ids": [],
+      "limitations": [
+        "No Android device-level verification was performed."
+      ]
+    },
+    {
+      "evidence_id": "E-TEST-011",
+      "evidence_type": "TEST_REPORT",
+      "locator": "docs/plans/functional_remediation_2026-12-27/verification-log.md",
+      "command": "flutter test test/features/campaigns/data/mission_persistence_integration_test.dart; 1 passed, 0 failed",
+      "created_at": "2026-12-27T22:39:00Z",
+      "produced_by": "P3-02 SQLite persistence verification",
+      "environment": "local Flutter test environment",
+      "code_revision": null,
+      "status": "CURRENT",
+      "result": "PASS",
+      "requirement_ids": [
+        "REQ-006",
+        "REQ-007"
+      ],
+      "acceptance_criterion_ids": [
+        "AC-012",
+        "AC-013"
+      ],
+      "task_ids": [
+        "P3-02"
+      ],
+      "planning_gate_ids": [],
+      "limitations": [
+        "No Android device-level verification was performed."
+      ]
+    },
+    {
+      "evidence_id": "E-TEST-013",
+      "evidence_type": "TEST_REPORT",
+      "locator": "docs/plans/functional_remediation_2026-12-27/verification-log.md",
+      "command": "flutter test test/features/execution/presentation/pages/mission_task_form_dialog_test.dart test/features/execution/presentation/pages/delivered_quantities_dialog_test.dart test/features/execution/data/mission_task_route_order_integration_test.dart; 9 passed, 0 failed; flutter test test/features/execution/; 11 passed, 0 failed",
+      "created_at": "2026-12-27T23:00:00Z",
+      "produced_by": "P3-03 implementation and focused verification",
+      "environment": "local Flutter test environment",
+      "code_revision": null,
+      "status": "CURRENT",
+      "result": "PASS",
+      "requirement_ids": [
+        "REQ-006",
+        "REQ-011"
+      ],
+      "acceptance_criterion_ids": [
+        "AC-019"
+      ],
+      "task_ids": [
+        "P3-03"
+      ],
+      "planning_gate_ids": [],
+      "limitations": [
+        "No Android device-level verification was performed."
+      ]
+    },
+    {
       "evidence_id": "E-DEVICE-001",
       "evidence_type": "OTHER",
       "locator": "docs/plans/functional_remediation_2026-12-27/verification-log.md",
@@ -5147,20 +5489,23 @@
     {
       "evidence_id": "E-MANUAL-001",
       "evidence_type": "OTHER",
-      "locator": "docs/plans/functional_remediation_2026-12-27/verification-log.md",
+      "locator": "docs/plans/functional_remediation_2026-12-27/evidence/p5-01-manual-checklist.md",
       "command": null,
-      "created_at": "2026-12-27T00:00:00Z",
-      "produced_by": "planner/static-audit",
-      "environment": "local-static-review",
+      "created_at": "2026-12-27T22:56:14Z",
+      "produced_by": "checklist-preparation",
+      "environment": "Samsung SM N960U, Android 10 connected; installed app data not approved for modification",
       "code_revision": null,
       "status": "INCOMPLETE",
       "result": "NOT_RUN",
       "requirement_ids": [
         "REQ-001",
         "REQ-002",
-        "REQ-004"
+        "REQ-004",
+        "REQ-016"
       ],
-      "acceptance_criterion_ids": [],
+      "acceptance_criterion_ids": [
+        "AC-028"
+      ],
       "task_ids": [
         "P5-01"
       ],
@@ -5168,7 +5513,8 @@
         "PG7"
       ],
       "limitations": [
-        "Pending execution"
+        "Device checklist is unsigned; awaiting confirmation that app data may be modified or a separate test installation.",
+        "SCN-043 has no documented expected behavior in the available plan/audit sources."
       ]
     },
     {
@@ -5199,33 +5545,28 @@
     {
       "evidence_id": "E-ROUTE-001",
       "evidence_type": "TEST_REPORT",
-      "locator": "evidence/route-order-test-report.md",
-      "command": null,
-      "created_at": "2026-12-27T04:10:18Z",
-      "produced_by": "P3-09 / P5-02 (planned)",
-      "environment": "Android/SQLite integration test (planned)",
+      "locator": "docs/plans/functional_remediation_2026-12-27/evidence/route-order-test-report.md",
+      "command": "flutter test test/core/database/sqlite_service_route_order_migration_test.dart test/features/execution/data/mission_task_route_order_integration_test.dart test/features/execution/presentation/widgets/route_order_section_test.dart test/features/execution/presentation/pages/mission_task_form_dialog_test.dart; 10 passed, 0 failed",
+      "created_at": "2026-12-27T23:12:13Z",
+      "produced_by": "P3-09 route-order and migration verification",
+      "environment": "local Flutter test environment with SQLite integration fixtures",
       "code_revision": null,
-      "status": "INCOMPLETE",
-      "result": "NOT_RUN",
+      "status": "CURRENT",
+      "result": "PASS",
       "requirement_ids": [
         "REQ-024",
         "REQ-015"
       ],
       "acceptance_criterion_ids": [
         "AC-113",
-        "AC-114",
-        "AC-105"
+        "AC-114"
       ],
       "task_ids": [
-        "P3-09",
-        "P5-02"
+        "P3-09"
       ],
-      "planning_gate_ids": [
-        "PG6",
-        "PG7"
-      ],
+      "planning_gate_ids": [],
       "limitations": [
-        "Planned evidence only; it is not a passed test result."
+        "No Android device-level verification was performed; P5-02 and AC-105 remain unverified."
       ]
     }
   ]

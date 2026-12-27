@@ -32,22 +32,20 @@ class _MissionsPageState extends State<MissionsPage> {
     });
   }
 
-  String _getRegion(String title) {
-    if (title.contains('الباحة')) return 'منطقة الباحة';
-    if (title.contains('مكة') || title.contains('الحرم')) return 'منطقة مكة المكرمة';
-    if (title.contains('الرياض')) return 'منطقة الرياض';
-    if (title.contains('المدينة')) return 'منطقة المدينة المنورة';
-    if (title.contains('عسير') || title.contains('أبها')) return 'منطقة عسير';
-    return 'المنطقة الغربية';
-  }
-
-  int _getMosqueCount(int id) {
-    // Elegant deterministic count of mosques per campaign for display
-    return (id * 3) % 7 + 3;
-  }
+  bool _isActiveMission(MissionEntity mission) =>
+      mission.status is SurveyingMissionStatus ||
+      mission.status is EstimatingMissionStatus ||
+      mission.status is ExecutingMissionStatus ||
+      mission.status is ApprovedMissionStatus ||
+      mission.status is PurchasingMissionStatus ||
+      mission.status is SettlingMissionStatus;
 
   Color _getStatusColor(MissionStatusEnum status, ColorScheme colors) {
-    if (status is PendingApprovalMissionStatus) {
+    if (status is SurveyingMissionStatus) {
+      return colors.tertiary;
+    } else if (status is EstimatingMissionStatus) {
+      return Colors.deepOrange;
+    } else if (status is PendingApprovalMissionStatus) {
       return Colors.orange;
     } else if (status is ApprovedMissionStatus) {
       return colors.secondary;
@@ -66,7 +64,7 @@ class _MissionsPageState extends State<MissionsPage> {
 
   @override
   Widget build(BuildContext context) {
-    final localization = AppLocalizations.of(context)!;
+    final localization = AppLocalizations.of(context);
     final colors = Theme.of(context).colorScheme;
 
     return Scaffold(
@@ -89,6 +87,12 @@ class _MissionsPageState extends State<MissionsPage> {
               )
             : null,
       ),
+      floatingActionButton: FloatingActionButton.extended(
+        key: const ValueKey('add-campaign-button'),
+        onPressed: () => _showMissionForm(),
+        icon: const Icon(Icons.add),
+        label: Text(localization.addCampaignButton),
+      ),
       body: Directionality(
         textDirection: TextDirection.rtl,
         child: Column(
@@ -104,35 +108,37 @@ class _MissionsPageState extends State<MissionsPage> {
               child: BlocBuilder<MissionsCubit, MissionsState>(
                 builder: (context, state) {
                   if (state is MissionsLoading) {
-                    return const Center(
-                      child: CircularProgressIndicator(),
-                    );
+                    return const Center(child: CircularProgressIndicator());
                   } else if (state is MissionsError) {
-                    return _buildErrorWidget(state.message, colors, localization);
+                    return _buildErrorWidget(
+                      state.message,
+                      colors,
+                      localization,
+                    );
                   } else if (state is MissionsLoaded) {
-                    var filteredMissions = state.missions.where((m) {
-                      // Apply Filter Segment
-                      if (_selectedFilterIndex == 1) {
-                        // Active Now
-                        return m.status is ExecutingMissionStatus ||
-                            m.status is ApprovedMissionStatus ||
-                            m.status is PurchasingMissionStatus ||
-                            m.status is SettlingMissionStatus;
-                      } else if (_selectedFilterIndex == 2) {
-                        // Planned
-                        return m.status is PendingApprovalMissionStatus;
-                      } else if (_selectedFilterIndex == 3) {
-                        // Completed
-                        return m.status is CompletedMissionStatus;
-                      }
-                      return true; // All
-                    }).where((m) {
-                      // Apply Search Query
-                      if (_searchQuery.isEmpty) return true;
-                      final query = _searchQuery.toLowerCase();
-                      return m.title.toLowerCase().contains(query) ||
-                          (m.description?.toLowerCase().contains(query) ?? false);
-                    }).toList();
+                    var filteredMissions = state.missions
+                        .where((m) {
+                          // Apply Filter Segment
+                          if (_selectedFilterIndex == 1) {
+                            return _isActiveMission(m);
+                          } else if (_selectedFilterIndex == 2) {
+                            // Planned
+                            return m.status is PendingApprovalMissionStatus;
+                          } else if (_selectedFilterIndex == 3) {
+                            // Completed
+                            return m.status is CompletedMissionStatus;
+                          }
+                          return true; // All
+                        })
+                        .where((m) {
+                          // Apply Search Query
+                          if (_searchQuery.isEmpty) return true;
+                          final query = _searchQuery.toLowerCase();
+                          return m.title.toLowerCase().contains(query) ||
+                              (m.description?.toLowerCase().contains(query) ??
+                                  false);
+                        })
+                        .toList();
 
                     // Apply Sort Order (by Title or ID)
                     filteredMissions.sort((a, b) {
@@ -150,11 +156,17 @@ class _MissionsPageState extends State<MissionsPage> {
                       },
                       color: colors.primary,
                       child: ListView.builder(
-                        padding: const EdgeInsets.symmetric(horizontal: Spacing.medium),
+                        padding: const EdgeInsets.symmetric(
+                          horizontal: Spacing.medium,
+                        ),
                         itemCount: filteredMissions.length,
                         itemBuilder: (context, index) {
                           final mission = filteredMissions[index];
-                          return _buildMissionCard(mission, localization, colors);
+                          return _buildMissionCard(
+                            mission,
+                            localization,
+                            colors,
+                          );
                         },
                       ),
                     );
@@ -169,141 +181,77 @@ class _MissionsPageState extends State<MissionsPage> {
     );
   }
 
-  Widget _buildResourceOverviewHeader(AppLocalizations localization, ColorScheme colors) {
-    const double totalContracted = 15400.0;
-    const double installed = 8200.0;
-    const double preparing = 7200.0;
+  Widget _buildResourceOverviewHeader(
+    AppLocalizations localization,
+    ColorScheme colors,
+  ) {
+    return BlocBuilder<MissionsCubit, MissionsState>(
+      builder: (context, state) {
+        if (state is MissionsLoading || state is MissionsInitial) {
+          return const SizedBox.shrink();
+        }
+        if (state is MissionsError) return const SizedBox.shrink();
+        if (state is! MissionsLoaded) return const SizedBox.shrink();
 
-    return Container(
-      width: double.infinity,
-      margin: Spacing.mediumPadding,
-      padding: Spacing.mediumPadding,
-      decoration: BoxDecoration(
-        color: colors.surface,
-        borderRadius: AppRadius.mediumBorderRadius,
-        boxShadow: [
-          BoxShadow(
-            color: colors.shadow.withValues(alpha: 0.04),
-            blurRadius: 12,
-            offset: const Offset(0, 4),
-          ),
-        ],
-      ),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Row(
-            children: [
-              Container(
-                padding: const EdgeInsets.all(Spacing.small),
-                decoration: BoxDecoration(
-                  color: colors.primary.withValues(alpha: 0.08),
-                  shape: BoxShape.circle,
-                ),
-                child: Icon(AppIcons.reports, color: colors.primary, size: AppSizes.iconMedium),
-              ),
-              Spacing.horizontalSpaceMedium,
-              Expanded(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text(
-                      localization.resourceOverview,
-                      style: AppTextTheme.titleMedium.copyWith(
-                        fontWeight: FontWeight.bold,
-                      ),
-                    ),
-                    Spacing.verticalSpaceTiny,
-                    Text(
-                      localization.resourceOverviewDesc,
-                      style: AppTextTheme.bodySmall.copyWith(
-                        color: colors.onSurfaceVariant.withValues(alpha: 0.8),
-                      ),
-                      maxLines: 2,
-                      overflow: TextOverflow.ellipsis,
-                    ),
-                  ],
-                ),
+        final missions = state.missions
+            .where((mission) => !mission.isDeleted)
+            .toList();
+        final activeMissionsCount = missions.where(_isActiveMission).length;
+
+        return Container(
+          width: double.infinity,
+          margin: Spacing.mediumPadding,
+          padding: Spacing.mediumPadding,
+          decoration: BoxDecoration(
+            color: colors.surface,
+            borderRadius: AppRadius.mediumBorderRadius,
+            boxShadow: [
+              BoxShadow(
+                color: colors.shadow.withValues(alpha: 0.04),
+                blurRadius: 12,
+                offset: const Offset(0, 4),
               ),
             ],
           ),
-          Spacing.verticalSpaceLarge,
-          Row(
-            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              _buildProgressMetric(
-                localization.installedArea,
-                '8,200',
-                colors.primary,
-                (installed / totalContracted),
+              Text(
+                localization.resourceOverview,
+                style: AppTextTheme.titleMedium.copyWith(
+                  fontWeight: FontWeight.bold,
+                ),
               ),
-              _buildProgressMetric(
-                localization.underPreparation,
-                '7,200',
-                colors.secondary,
-                (preparing / totalContracted),
-              ),
-            ],
-          ),
-          Spacing.verticalSpaceMedium,
-          // Premium Multi-segmented progress bar
-          ClipRRect(
-            borderRadius: AppRadius.borderRadiusMedium,
-            child: SizedBox(
-              height: 10,
-              child: Row(
+              Spacing.verticalSpaceMedium,
+              Row(
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
-                  Expanded(
-                    flex: installed.toInt(),
-                    child: Container(
-                      color: colors.primary,
-                    ),
+                  _buildSummaryMetric(
+                    localization.totalCampaignsLabel,
+                    missions.length.toString(),
+                    colors.primary,
                   ),
-                  Expanded(
-                    flex: preparing.toInt(),
-                    child: Container(
-                      color: colors.secondary,
-                    ),
+                  _buildSummaryMetric(
+                    localization.activeMissionsLabel,
+                    activeMissionsCount.toString(),
+                    colors.secondary,
                   ),
                 ],
               ),
-            ),
-          ),
-          Spacing.verticalSpaceTiny,
-          Row(
-            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-            children: [
-              Text(
-                'إجمالي التعاقد: 15,400 م²',
-                style: AppTextTheme.bodySmall.copyWith(
-                  fontWeight: FontWeight.bold,
-                  color: colors.onSurfaceVariant,
-                ),
-              ),
-              Text(
-                'نسبة الإنجاز الإجمالية: 53%',
-                style: AppTextTheme.bodySmall.copyWith(
-                  fontWeight: FontWeight.bold,
-                  color: colors.primary,
-                ),
-              ),
             ],
           ),
-        ],
-      ),
+        );
+      },
     );
   }
 
-  Widget _buildProgressMetric(String label, String value, Color color, double percentage) {
+  Widget _buildSummaryMetric(String label, String value, Color color) {
     return Row(
       children: [
         Container(
           width: 8,
           height: 8,
-          decoration: BoxDecoration(
-            color: color,
-            shape: BoxShape.circle,
-          ),
+          decoration: BoxDecoration(color: color, shape: BoxShape.circle),
         ),
         Spacing.horizontalSpaceSmall,
         Column(
@@ -314,7 +262,7 @@ class _MissionsPageState extends State<MissionsPage> {
               style: AppTextTheme.bodySmall.copyWith(color: Colors.grey),
             ),
             Text(
-              '$value م²',
+              value,
               style: AppTextTheme.titleMedium.copyWith(
                 fontWeight: FontWeight.bold,
                 color: color,
@@ -326,7 +274,10 @@ class _MissionsPageState extends State<MissionsPage> {
     );
   }
 
-  Widget _buildSearchAndFiltersRow(AppLocalizations localization, ColorScheme colors) {
+  Widget _buildSearchAndFiltersRow(
+    AppLocalizations localization,
+    ColorScheme colors,
+  ) {
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: Spacing.medium),
       margin: const EdgeInsets.only(bottom: Spacing.medium),
@@ -355,8 +306,13 @@ class _MissionsPageState extends State<MissionsPage> {
                     },
                     decoration: InputDecoration(
                       hintText: localization.searchMissionHint,
-                      hintStyle: AppTextTheme.bodyMedium.copyWith(color: Colors.grey),
-                      prefixIcon: Icon(AppIcons.search, color: colors.onSurfaceVariant),
+                      hintStyle: AppTextTheme.bodyMedium.copyWith(
+                        color: Colors.grey,
+                      ),
+                      prefixIcon: Icon(
+                        AppIcons.search,
+                        color: colors.onSurfaceVariant,
+                      ),
                       border: InputBorder.none,
                       contentPadding: const EdgeInsets.symmetric(vertical: 12),
                     ),
@@ -396,9 +352,24 @@ class _MissionsPageState extends State<MissionsPage> {
             child: Row(
               children: [
                 _buildFilterChip('الكل', _selectedFilterIndex == 0, 0, colors),
-                _buildFilterChip(localization.activeNow, _selectedFilterIndex == 1, 1, colors),
-                _buildFilterChip(localization.planned, _selectedFilterIndex == 2, 2, colors),
-                _buildFilterChip(localization.completed, _selectedFilterIndex == 3, 3, colors),
+                _buildFilterChip(
+                  localization.activeNow,
+                  _selectedFilterIndex == 1,
+                  1,
+                  colors,
+                ),
+                _buildFilterChip(
+                  localization.planned,
+                  _selectedFilterIndex == 2,
+                  2,
+                  colors,
+                ),
+                _buildFilterChip(
+                  localization.completed,
+                  _selectedFilterIndex == 3,
+                  3,
+                  colors,
+                ),
               ],
             ),
           ),
@@ -407,7 +378,12 @@ class _MissionsPageState extends State<MissionsPage> {
     );
   }
 
-  Widget _buildFilterChip(String text, bool isSelected, int index, ColorScheme colors) {
+  Widget _buildFilterChip(
+    String text,
+    bool isSelected,
+    int index,
+    ColorScheme colors,
+  ) {
     return GestureDetector(
       onTap: () {
         setState(() {
@@ -416,7 +392,10 @@ class _MissionsPageState extends State<MissionsPage> {
       },
       child: Container(
         margin: const EdgeInsets.only(left: Spacing.small),
-        padding: const EdgeInsets.symmetric(horizontal: Spacing.medium, vertical: 8),
+        padding: const EdgeInsets.symmetric(
+          horizontal: Spacing.medium,
+          vertical: 8,
+        ),
         decoration: BoxDecoration(
           color: isSelected ? colors.primary : colors.surface,
           borderRadius: AppRadius.borderRadiusLarge,
@@ -427,7 +406,9 @@ class _MissionsPageState extends State<MissionsPage> {
         child: Text(
           text,
           style: AppTextTheme.labelMedium.copyWith(
-            color: isSelected ? Colors.white : colors.onSurface.withValues(alpha: 0.7),
+            color: isSelected
+                ? Colors.white
+                : colors.onSurface.withValues(alpha: 0.7),
             fontWeight: FontWeight.bold,
           ),
         ),
@@ -435,14 +416,17 @@ class _MissionsPageState extends State<MissionsPage> {
     );
   }
 
-  Widget _buildMissionCard(MissionEntity mission, AppLocalizations localization, ColorScheme colors) {
+  Widget _buildMissionCard(
+    MissionEntity mission,
+    AppLocalizations localization,
+    ColorScheme colors,
+  ) {
     final statusColor = _getStatusColor(mission.status, colors);
     final statusText = mission.status.displayName(localization);
-    final region = _getRegion(mission.title);
-    final mosqueCount = _getMosqueCount(mission.id);
 
     // Calculate budget progress
-    final double budgetProgress = (mission.receivedAmount ?? 0.0) / (mission.totalBudget ?? 1.0);
+    final double budgetProgress =
+        (mission.receivedAmount ?? 0.0) / (mission.totalBudget ?? 1.0);
     final int progressPercent = (budgetProgress * 100).toInt().clamp(0, 100);
 
     return Container(
@@ -462,12 +446,7 @@ class _MissionsPageState extends State<MissionsPage> {
         borderRadius: AppRadius.mediumBorderRadius,
         child: Container(
           decoration: BoxDecoration(
-            border: Border(
-              right: BorderSide(
-                color: statusColor,
-                width: 4,
-              ),
-            ),
+            border: Border(right: BorderSide(color: statusColor, width: 4)),
           ),
           child: Padding(
             padding: Spacing.mediumPadding,
@@ -487,7 +466,10 @@ class _MissionsPageState extends State<MissionsPage> {
                       ),
                     ),
                     Container(
-                      padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
+                      padding: const EdgeInsets.symmetric(
+                        horizontal: 8,
+                        vertical: 4,
+                      ),
                       decoration: BoxDecoration(
                         color: statusColor.withValues(alpha: 0.08),
                         borderRadius: AppRadius.borderRadiusMedium,
@@ -504,7 +486,8 @@ class _MissionsPageState extends State<MissionsPage> {
                 ),
                 Spacing.verticalSpaceSmall,
                 // Description
-                if (mission.description != null && mission.description!.isNotEmpty) ...[
+                if (mission.description != null &&
+                    mission.description!.isNotEmpty) ...[
                   Text(
                     mission.description!,
                     style: AppTextTheme.bodyMedium.copyWith(
@@ -515,38 +498,6 @@ class _MissionsPageState extends State<MissionsPage> {
                   ),
                   Spacing.verticalSpaceMedium,
                 ],
-                // Info Section
-                Row(
-                  children: [
-                    Icon(AppIcons.location, color: colors.secondary, size: 16),
-                    Spacing.horizontalSpaceTiny,
-                    Text(
-                      '${localization.coverageArea}: ',
-                      style: AppTextTheme.bodySmall.copyWith(color: Colors.grey),
-                    ),
-                    Text(
-                      region,
-                      style: AppTextTheme.bodySmall.copyWith(
-                        fontWeight: FontWeight.bold,
-                        color: colors.onSurface,
-                      ),
-                    ),
-                    const Spacer(),
-                    Icon(AppIcons.mosque, color: colors.secondary, size: 16),
-                    Spacing.horizontalSpaceTiny,
-                    Text(
-                      '${localization.mosquesCountLabel}: ',
-                      style: AppTextTheme.bodySmall.copyWith(color: Colors.grey),
-                    ),
-                    Text(
-                      '$mosqueCount مساجد',
-                      style: AppTextTheme.bodySmall.copyWith(
-                        fontWeight: FontWeight.bold,
-                        color: colors.onSurface,
-                      ),
-                    ),
-                  ],
-                ),
                 Spacing.verticalSpaceMedium,
                 // Budget progress
                 Row(
@@ -554,13 +505,19 @@ class _MissionsPageState extends State<MissionsPage> {
                   children: [
                     Text(
                       localization.budgetProgress,
-                      style: AppTextTheme.bodySmall.copyWith(color: Colors.grey),
+                      style: AppTextTheme.bodySmall.copyWith(
+                        color: Colors.grey,
+                      ),
                     ),
                     Text(
-                      budgetProgress >= 1.0 ? localization.fundingComplete : '$progressPercent%',
+                      budgetProgress >= 1.0
+                          ? localization.fundingComplete
+                          : '$progressPercent%',
                       style: AppTextTheme.bodySmall.copyWith(
                         fontWeight: FontWeight.bold,
-                        color: budgetProgress >= 1.0 ? Colors.teal : colors.primary,
+                        color: budgetProgress >= 1.0
+                            ? Colors.teal
+                            : colors.primary,
                       ),
                     ),
                   ],
@@ -581,7 +538,11 @@ class _MissionsPageState extends State<MissionsPage> {
                   Spacing.verticalSpaceMedium,
                   Row(
                     children: [
-                      Icon(AppIcons.calendar, color: colors.onSurfaceVariant.withValues(alpha: 0.6), size: 14),
+                      Icon(
+                        AppIcons.calendar,
+                        color: colors.onSurfaceVariant.withValues(alpha: 0.6),
+                        size: 14,
+                      ),
                       Spacing.horizontalSpaceSmall,
                       Text(
                         'الفترة: ${mission.startDate ?? "?"}  إلى  ${mission.endDate ?? "?"}',
@@ -593,6 +554,23 @@ class _MissionsPageState extends State<MissionsPage> {
                   ),
                 ],
                 Spacing.verticalSpaceMedium,
+                Row(
+                  mainAxisAlignment: MainAxisAlignment.end,
+                  children: [
+                    IconButton(
+                      key: ValueKey('edit-campaign-${mission.id}'),
+                      tooltip: localization.editCampaignTooltip,
+                      onPressed: () => _showMissionForm(mission: mission),
+                      icon: const Icon(Icons.edit_outlined),
+                    ),
+                    IconButton(
+                      key: ValueKey('delete-campaign-${mission.id}'),
+                      tooltip: localization.deleteCampaignTooltip,
+                      onPressed: () => _confirmDeleteMission(mission),
+                      icon: Icon(Icons.delete_outline, color: colors.error),
+                    ),
+                  ],
+                ),
                 // Actions
                 ElevatedButton.icon(
                   onPressed: () {
@@ -611,7 +589,10 @@ class _MissionsPageState extends State<MissionsPage> {
                     backgroundColor: colors.primaryContainer,
                     foregroundColor: colors.onPrimaryContainer,
                     elevation: 0,
-                    minimumSize: const Size(double.infinity, AppSizes.smallButtonHeight),
+                    minimumSize: const Size(
+                      double.infinity,
+                      AppSizes.smallButtonHeight,
+                    ),
                     shape: RoundedRectangleBorder(
                       borderRadius: AppRadius.smllBorderRadius,
                     ),
@@ -623,6 +604,45 @@ class _MissionsPageState extends State<MissionsPage> {
         ),
       ),
     );
+  }
+
+  Future<void> _showMissionForm({MissionEntity? mission}) async {
+    final result = await showDialog<MissionEntity>(
+      context: context,
+      builder: (_) => MissionFormDialog(mission: mission),
+    );
+    if (!mounted || result == null) return;
+
+    final cubit = context.read<MissionsCubit>();
+    if (mission == null) {
+      await cubit.addMission(result);
+    } else {
+      await cubit.updateMission(result);
+    }
+  }
+
+  Future<void> _confirmDeleteMission(MissionEntity mission) async {
+    final localization = AppLocalizations.of(context);
+    final confirmed = await showDialog<bool>(
+      context: context,
+      builder: (dialogContext) => AlertDialog(
+        title: Text(localization.deleteCampaignTitle),
+        content: Text(localization.deleteCampaignConfirmation(mission.title)),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.of(dialogContext).pop(false),
+            child: Text(localization.cancelButton),
+          ),
+          FilledButton(
+            key: ValueKey('confirm-delete-campaign-${mission.id}'),
+            onPressed: () => Navigator.of(dialogContext).pop(true),
+            child: Text(localization.deleteButton),
+          ),
+        ],
+      ),
+    );
+    if (!mounted || confirmed != true) return;
+    await context.read<MissionsCubit>().deleteMission(mission.id);
   }
 
   Widget _buildEmptyWidget(AppLocalizations localization, ColorScheme colors) {
@@ -648,18 +668,18 @@ class _MissionsPageState extends State<MissionsPage> {
     );
   }
 
-  Widget _buildErrorWidget(String error, ColorScheme colors, AppLocalizations localization) {
+  Widget _buildErrorWidget(
+    String error,
+    ColorScheme colors,
+    AppLocalizations localization,
+  ) {
     return Center(
       child: Padding(
         padding: const EdgeInsets.all(Spacing.large),
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
-            Icon(
-              Icons.error_outline,
-              color: colors.error,
-              size: 48,
-            ),
+            Icon(Icons.error_outline, color: colors.error, size: 48),
             Spacing.verticalSpaceMedium,
             Text(
               error,
@@ -676,6 +696,165 @@ class _MissionsPageState extends State<MissionsPage> {
           ],
         ),
       ),
+    );
+  }
+}
+
+class MissionFormDialog extends StatefulWidget {
+  final MissionEntity? mission;
+
+  const MissionFormDialog({super.key, this.mission});
+
+  @override
+  State<MissionFormDialog> createState() => _MissionFormDialogState();
+}
+
+class _MissionFormDialogState extends State<MissionFormDialog> {
+  final _formKey = GlobalKey<FormState>();
+  late final TextEditingController _titleController;
+  late final TextEditingController _descriptionController;
+  late final TextEditingController _budgetController;
+  late MissionStatusEnum _status;
+
+  @override
+  void initState() {
+    super.initState();
+    final mission = widget.mission;
+    _titleController = TextEditingController(text: mission?.title ?? '');
+    _descriptionController = TextEditingController(
+      text: mission?.description ?? '',
+    );
+    _budgetController = TextEditingController(
+      text: mission?.totalBudget?.toString() ?? '',
+    );
+    _status = mission?.status ?? MissionStatusEnum.pendingApproval;
+  }
+
+  @override
+  void dispose() {
+    _titleController.dispose();
+    _descriptionController.dispose();
+    _budgetController.dispose();
+    super.dispose();
+  }
+
+  void _save() {
+    if (!_formKey.currentState!.validate()) return;
+
+    final mission = widget.mission;
+    final budgetText = _budgetController.text.trim();
+    final now = DateTime.now().toIso8601String();
+    Navigator.of(context).pop(
+      MissionEntity(
+        id: mission?.id ?? 0,
+        title: _titleController.text.trim(),
+        description: _descriptionController.text.trim().isEmpty
+            ? null
+            : _descriptionController.text.trim(),
+        status: _status,
+        installationPricePerMeter: mission?.installationPricePerMeter ?? 0,
+        totalBudget: budgetText.isEmpty ? null : double.parse(budgetText),
+        receivedAmount: mission?.receivedAmount,
+        startDate: mission?.startDate,
+        endDate: mission?.endDate,
+        createdAt: mission?.createdAt ?? now,
+        updatedAt: now,
+        isDeleted: false,
+      ),
+    );
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final localization = AppLocalizations.of(context);
+    final mission = widget.mission;
+
+    return AlertDialog(
+      title: Text(
+        mission == null
+            ? localization.addMissionTitle
+            : localization.editMissionTitle,
+      ),
+      content: Form(
+        key: _formKey,
+        child: SingleChildScrollView(
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              TextFormField(
+                key: const ValueKey('campaign-title-field'),
+                controller: _titleController,
+                autofocus: true,
+                textCapitalization: TextCapitalization.sentences,
+                decoration: InputDecoration(
+                  labelText: localization.campaignTitleLabel,
+                ),
+                validator: (value) => value == null || value.trim().isEmpty
+                    ? localization.campaignTitleRequired
+                    : null,
+              ),
+              TextFormField(
+                key: const ValueKey('campaign-description-field'),
+                controller: _descriptionController,
+                decoration: InputDecoration(
+                  labelText: localization.campaignDescriptionLabel,
+                ),
+                minLines: 1,
+                maxLines: 3,
+              ),
+              TextFormField(
+                key: const ValueKey('campaign-budget-field'),
+                controller: _budgetController,
+                decoration: InputDecoration(
+                  labelText: localization.campaignBudgetLabel,
+                ),
+                keyboardType: const TextInputType.numberWithOptions(
+                  decimal: true,
+                  signed: false,
+                ),
+                validator: (value) {
+                  final text = value?.trim() ?? '';
+                  if (text.isEmpty) return null;
+                  final budget = double.tryParse(text);
+                  if (budget == null || !budget.isFinite || budget < 0) {
+                    return localization.campaignBudgetInvalid;
+                  }
+                  return null;
+                },
+              ),
+              DropdownButtonFormField<MissionStatusEnum>(
+                key: const ValueKey('campaign-status-field'),
+                initialValue: _status,
+                decoration: InputDecoration(
+                  labelText: localization.statusLabel,
+                ),
+                items: MissionStatusEnum.values
+                    .map(
+                      (status) => DropdownMenuItem(
+                        value: status,
+                        child: Text(status.displayName(localization)),
+                      ),
+                    )
+                    .toList(),
+                onChanged: (status) {
+                  if (status != null) setState(() => _status = status);
+                },
+              ),
+            ],
+          ),
+        ),
+      ),
+      actions: [
+        TextButton(
+          onPressed: () => Navigator.of(context).pop(),
+          child: Text(localization.cancelButton),
+        ),
+        FilledButton(
+          key: const ValueKey('save-campaign-button'),
+          onPressed: _save,
+          child: Text(localization.saveButton),
+        ),
+      ],
     );
   }
 }
