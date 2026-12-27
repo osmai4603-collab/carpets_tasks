@@ -24,7 +24,7 @@ final class SqliteService {
   factory SqliteService() => instance;
 
   static Database? _database;
-  static const int _version = 13;
+  static const int _version = 14;
   static const String _dbName = 'carpets_tasks.db';
 
   Future<Database> get database async {
@@ -662,6 +662,106 @@ final class SqliteService {
         debugPrint('Failed to update indexes for mission_task_workers: $e');
       }
     }
+
+    if (oldVersion < 14) {
+      migratePurchaseMaterialTypes(db);
+    }
+  }
+
+  /// Migrates v13 purchase material values without coercing unknown legacy values.
+  /// The original rows are retained in a backup table and the database version
+  /// remains unchanged if this operation aborts.
+  static void migratePurchaseMaterialTypes(Database db) {
+    db.execute('BEGIN IMMEDIATE');
+    try {
+      db.execute('''
+        CREATE TABLE IF NOT EXISTS purchases_v13_backup AS
+        SELECT * FROM purchases
+      ''');
+      db.execute('''
+        CREATE TABLE IF NOT EXISTS purchases_material_type_migration (
+          legacy_value TEXT NOT NULL,
+          canonical_value TEXT NOT NULL,
+          PRIMARY KEY (legacy_value)
+        )
+      ''');
+
+      final unknown = db.select(
+        "SELECT DISTINCT material_type FROM purchases "
+        "WHERE material_type NOT IN ('carpet', 'سجاد', 'insulation', 'عازل', 'glue', 'غراء') "
+        "ORDER BY material_type",
+      );
+      if (unknown.isNotEmpty) {
+        final values = unknown
+            .map((row) => row['material_type']?.toString() ?? '<NULL>')
+            .join(', ');
+        throw StateError(
+          'Purchase material migration aborted; unmapped v13 values: $values',
+        );
+      }
+
+      db.execute(
+        "INSERT OR REPLACE INTO purchases_material_type_migration "
+        "(legacy_value, canonical_value) VALUES "
+        "('carpet', 'carpet'), ('سجاد', 'carpet'), "
+        "('insulation', 'insulation'), ('عازل', 'insulation'), "
+        "('glue', 'glue'), ('غراء', 'glue')",
+      );
+
+      db.execute('ALTER TABLE purchases RENAME TO purchases_v13_migration');
+      _createPurchasesTableFromDatabase(db);
+
+      db.execute('''
+        INSERT INTO purchases (
+          id, mission_id, material_type, quantity, unit_price, total_price,
+          supplier_name, notes, purchase_date, created_at, updated_at, is_deleted
+        )
+        SELECT
+          id, mission_id,
+          CASE material_type
+            WHEN 'سجاد' THEN 'carpet'
+            WHEN 'عازل' THEN 'insulation'
+            WHEN 'غراء' THEN 'glue'
+            ELSE material_type
+          END,
+          quantity, unit_price, total_price, supplier_name, notes,
+          purchase_date, created_at, updated_at, is_deleted
+        FROM purchases_v13_migration
+      ''');
+
+      db.execute('DROP TABLE purchases_v13_migration');
+      db.execute(
+        'CREATE INDEX IF NOT EXISTS idx_purchases_mission_id '
+        'ON purchases(mission_id)',
+      );
+      db.execute('COMMIT');
+    } catch (_) {
+      try {
+        db.execute('ROLLBACK');
+      } catch (_) {}
+      rethrow;
+    }
+  }
+
+  static void _createPurchasesTableFromDatabase(Database db) {
+    final table = PurchasesTable();
+    db.execute('''
+      CREATE TABLE ${table.tableName} (
+        ${table.id} INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL,
+        ${table.missionId} INTEGER NOT NULL,
+        ${table.materialType} TEXT NOT NULL CHECK(${table.materialType} IN ('carpet', 'insulation', 'glue')),
+        ${table.quantity} REAL NOT NULL CHECK(${table.quantity} > 0),
+        ${table.unitPrice} REAL NOT NULL CHECK(${table.unitPrice} >= 0),
+        ${table.totalPrice} REAL NOT NULL CHECK(${table.totalPrice} >= 0),
+        ${table.supplierName} TEXT,
+        ${table.notes} TEXT,
+        ${table.purchaseDate} TEXT NOT NULL DEFAULT (DATETIME('now', 'localtime')),
+        ${table.createdAt} TEXT NOT NULL DEFAULT (DATETIME('now', 'localtime')),
+        ${table.updatedAt} TEXT NOT NULL DEFAULT (DATETIME('now', 'localtime')),
+        ${table.isDeleted} INTEGER NOT NULL DEFAULT 0,
+        FOREIGN KEY (${table.missionId}) REFERENCES missions(id) ON DELETE CASCADE
+      )
+    ''');
   }
 
   Future<int> insert({

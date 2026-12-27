@@ -43,4 +43,7 @@ class PrefsService {
   // مخرجات مساعدة خاصة بالتطبيق
   static bool get isFirstRun => getBool(AppPrefs.isFirstRun) ?? true;
   static String? get appPassword => getString(AppPrefs.appPassword);
+
+  static Future<bool> setAppPasswordVerifier(String verifier) =>
+      setString(AppPrefs.appPassword, verifier);
 }

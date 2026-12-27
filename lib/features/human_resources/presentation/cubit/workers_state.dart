@@ -33,11 +33,12 @@ class WorkersState extends Equatable {
     List<WorkerEntity>? workers,
     WorkersStatus? status,
     String? errorMessage,
+    bool clearError = false,
   }) {
     return WorkersState(
       workers: workers ?? this.workers,
       status: status ?? this.status,
-      errorMessage: errorMessage ?? this.errorMessage,
+      errorMessage: clearError ? null : errorMessage ?? this.errorMessage,
     );
   }
 
@@ -49,7 +50,7 @@ class WorkersState extends Equatable {
     return copyWith(
       workers: workers,
       status: WorkersStatus.success,
-      errorMessage: null,
+      clearError: true,
     );
   }
 
@@ -64,7 +65,7 @@ class WorkersState extends Equatable {
     return copyWith(
       workers: [item, ...workers],
       status: WorkersStatus.addSuccess,
-      errorMessage: null,
+      clearError: true,
     );
   }
 
@@ -73,7 +74,7 @@ class WorkersState extends Equatable {
     return copyWith(
       workers: updatedList,
       status: WorkersStatus.updateSuccess,
-      errorMessage: null,
+      clearError: true,
     );
   }
 
@@ -82,7 +83,7 @@ class WorkersState extends Equatable {
     return copyWith(
       workers: updatedList,
       status: WorkersStatus.deleteSuccess,
-      errorMessage: null,
+      clearError: true,
     );
   }
 }

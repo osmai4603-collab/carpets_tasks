@@ -1,5 +1,4 @@
 import 'package:carpets_tasks/core/usecase/usecase.dart';
-import 'package:carpets_tasks/features/human_resources/data/models/mosque_model.dart';
 import 'package:carpets_tasks/features/human_resources/domain/entities/mosque_entity.dart';
 import 'package:carpets_tasks/features/human_resources/domain/usecases/mosque_usecases.dart';
 import 'package:carpets_tasks/features/human_resources/presentation/cubit/mosques_state.dart';

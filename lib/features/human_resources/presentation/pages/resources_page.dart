@@ -10,6 +10,7 @@ import 'package:carpets_tasks/features/human_resources/presentation/cubit/worker
 import 'package:carpets_tasks/features/human_resources/presentation/cubit/transporters_cubit.dart';
 import 'package:carpets_tasks/features/human_resources/presentation/cubit/transporters_state.dart';
 import 'package:carpets_tasks/features/human_resources/presentation/pages/add_worker_page.dart';
+import 'package:carpets_tasks/features/human_resources/presentation/pages/add_transporter_page.dart';
 import 'package:carpets_tasks/features/human_resources/domain/entities/worker_entity.dart';
 import 'package:carpets_tasks/features/human_resources/domain/entities/transporter_entity.dart';
 import 'package:flutter/material.dart';
@@ -114,18 +115,31 @@ class _ResourcesPageState extends State<ResourcesPage> {
               onPressed: () async {
                 final tabController = DefaultTabController.of(context);
                 if (tabController.index == 0) {
-                  // Go to AddWorkerPage
                   final result = await Navigator.push(
                     context,
                     MaterialPageRoute(
-                      builder: (_) => const AddWorkerPage(),
+                      builder: (_) => BlocProvider.value(
+                        value: context.read<WorkersCubit>(),
+                        child: const AddWorkerPage(),
+                      ),
                     ),
                   );
                   if (result == true && context.mounted) {
                     context.read<WorkersCubit>().loadWorkers();
                   }
                 } else if (tabController.index == 1) {
-                  // Future Transporter addition logic
+                  final result = await Navigator.push(
+                    context,
+                    MaterialPageRoute(
+                      builder: (_) => BlocProvider.value(
+                        value: context.read<TransportersCubit>(),
+                        child: const AddTransporterPage(),
+                      ),
+                    ),
+                  );
+                  if (result == true && context.mounted) {
+                    context.read<TransportersCubit>().loadTransporters();
+                  }
                 }
               },
               backgroundColor: colors.primary,
@@ -135,6 +149,92 @@ class _ResourcesPageState extends State<ResourcesPage> {
         ),
       ),
     );
+  }
+
+  Future<void> _editWorker(WorkerEntity worker) async {
+    final result = await Navigator.push(
+      context,
+      MaterialPageRoute(
+        builder: (_) => BlocProvider.value(
+          value: context.read<WorkersCubit>(),
+          child: AddWorkerPage(worker: worker),
+        ),
+      ),
+    );
+    if (result == true && mounted) {
+      context.read<WorkersCubit>().loadWorkers();
+    }
+  }
+
+  Future<void> _deleteWorker(
+    WorkerEntity worker,
+    AppLocalizations localization,
+  ) async {
+    final confirmed = await showDialog<bool>(
+      context: context,
+      builder: (dialogContext) => AlertDialog(
+        title: Text(localization.deleteWorkerTitle),
+        content: Text('${localization.deleteWorkerConfirm} ${worker.name}?'),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(dialogContext, false),
+            child: Text(localization.cancelButton),
+          ),
+          TextButton(
+            onPressed: () => Navigator.pop(dialogContext, true),
+            child: Text(localization.deleteButton),
+          ),
+        ],
+      ),
+    );
+    if (confirmed == true && worker.id != null && mounted) {
+      await context.read<WorkersCubit>().deleteWorker(worker.id!);
+    }
+  }
+
+  Future<void> _editTransporter(TransporterEntity transporter) async {
+    final result = await Navigator.push(
+      context,
+      MaterialPageRoute(
+        builder: (_) => BlocProvider.value(
+          value: context.read<TransportersCubit>(),
+          child: AddTransporterPage(transporter: transporter),
+        ),
+      ),
+    );
+    if (result == true && mounted) {
+      context.read<TransportersCubit>().loadTransporters();
+    }
+  }
+
+  Future<void> _deleteTransporter(
+    TransporterEntity transporter,
+    AppLocalizations localization,
+  ) async {
+    final confirmed = await showDialog<bool>(
+      context: context,
+      builder: (dialogContext) => AlertDialog(
+        title: Text(localization.deleteTransporterTitle),
+        content: Text(
+          '${localization.deleteTransporterConfirm} ${transporter.name}?',
+        ),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(dialogContext, false),
+            child: Text(localization.cancelButton),
+          ),
+          TextButton(
+            onPressed: () => Navigator.pop(dialogContext, true),
+            child: Text(localization.deleteButton),
+          ),
+        ],
+      ),
+    );
+    if (confirmed == true && transporter.id != null && mounted) {
+      await context
+          .read<TransportersCubit>()
+          .deleteTransporter(transporter.id!);
+    }
   }
 
   Widget _buildWorkersTab(AppLocalizations localization, ColorScheme colors) {
@@ -249,6 +349,16 @@ class _ResourcesPageState extends State<ResourcesPage> {
                     ),
                   ],
                 ),
+              ),
+              IconButton(
+                tooltip: localization.editButton,
+                icon: const Icon(AppIcons.edit),
+                onPressed: () => _editWorker(worker),
+              ),
+              IconButton(
+                tooltip: localization.deleteButton,
+                icon: Icon(AppIcons.delete, color: colors.error),
+                onPressed: () => _deleteWorker(worker, localization),
               ),
             ],
           ),
@@ -423,6 +533,16 @@ class _ResourcesPageState extends State<ResourcesPage> {
                     ),
                   ],
                 ),
+              ),
+              IconButton(
+                tooltip: localization.editButton,
+                icon: const Icon(AppIcons.edit),
+                onPressed: () => _editTransporter(transporter),
+              ),
+              IconButton(
+                tooltip: localization.deleteButton,
+                icon: Icon(AppIcons.delete, color: colors.error),
+                onPressed: () => _deleteTransporter(transporter, localization),
               ),
             ],
           ),
@@ -619,4 +739,3 @@ final List<Donor> mockDonors = [
     initials: 'أ.ع',
   ),
 ];
-

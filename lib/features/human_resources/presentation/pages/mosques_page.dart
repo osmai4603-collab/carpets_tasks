@@ -20,6 +20,11 @@ class MosquesPage extends StatefulWidget {
 
 class _MosquesPageState extends State<MosquesPage> {
   final _searchController = TextEditingController();
+  final _nameController = TextEditingController();
+  final _cityController = TextEditingController();
+  final _districtController = TextEditingController();
+  final _imamController = TextEditingController();
+  final _phoneController = TextEditingController();
   String _searchQuery = '';
 
   @override
@@ -38,6 +43,11 @@ class _MosquesPageState extends State<MosquesPage> {
   @override
   void dispose() {
     _searchController.dispose();
+    _nameController.dispose();
+    _cityController.dispose();
+    _districtController.dispose();
+    _imamController.dispose();
+    _phoneController.dispose();
     super.dispose();
   }
 
@@ -48,28 +58,28 @@ class _MosquesPageState extends State<MosquesPage> {
     }
   }
 
-  void _showAddMosqueDialog(
+  void _showMosqueDialog(
     BuildContext context,
     AppLocalizations localization,
-    ColorScheme colors,
-  ) {
-    final nameCtrl = TextEditingController();
-    final cityCtrl = TextEditingController();
-    final distCtrl = TextEditingController();
-    final imamCtrl = TextEditingController();
-    final phoneCtrl = TextEditingController();
+    ColorScheme colors, {
+    MosqueEntity? mosque,
+  }) {
+    _nameController.text = mosque?.name ?? '';
+    _cityController.text = mosque?.city ?? '';
+    _districtController.text = mosque?.district ?? '';
+    _imamController.text = mosque?.imamName ?? '';
+    _phoneController.text = mosque?.imamPhone ?? '';
     final formKey = GlobalKey<FormState>();
 
-    showDialog(
+    showDialog<void>(
       context: context,
       builder: (dialogContext) {
         return AlertDialog(
-          constraints: BoxConstraints(
-            maxWidth: 500,
-            minWidth: 400,
-          ),
+          constraints: BoxConstraints(maxWidth: 500, minWidth: 400),
           title: Text(
-            localization.addMosqueTitle,
+            mosque == null
+                ? localization.addMosqueTitle
+                : localization.editMosqueTitle,
             style: AppTextTheme.titleLarge.copyWith(color: colors.primary),
           ),
           content: SingleChildScrollView(
@@ -79,62 +89,57 @@ class _MosquesPageState extends State<MosquesPage> {
                 mainAxisSize: MainAxisSize.min,
                 children: [
                   TextFormField(
-                    controller: nameCtrl,
+                    controller: _nameController,
                     decoration: InputDecoration(
                       labelText: localization.mosqueNameLabel,
                       border: const OutlineInputBorder(),
                     ),
-                    validator: (value) =>
-                        value == null || value.trim().isEmpty
+                    validator: (value) => value == null || value.trim().isEmpty
                         ? localization.mosqueNameLabel
                         : null,
                   ),
                   Spacing.verticalSpaceMedium,
                   TextFormField(
-                    controller: cityCtrl,
+                    controller: _cityController,
                     decoration: InputDecoration(
                       labelText: localization.cityLabel,
                       border: const OutlineInputBorder(),
                     ),
-                    validator: (value) =>
-                        value == null || value.trim().isEmpty
+                    validator: (value) => value == null || value.trim().isEmpty
                         ? localization.cityLabel
                         : null,
                   ),
                   Spacing.verticalSpaceMedium,
                   TextFormField(
-                    controller: distCtrl,
+                    controller: _districtController,
                     decoration: InputDecoration(
                       labelText: localization.districtLabel,
                       border: const OutlineInputBorder(),
                     ),
-                    validator: (value) =>
-                        value == null || value.trim().isEmpty
+                    validator: (value) => value == null || value.trim().isEmpty
                         ? localization.districtLabel
                         : null,
                   ),
                   Spacing.verticalSpaceMedium,
                   TextFormField(
-                    controller: imamCtrl,
+                    controller: _imamController,
                     decoration: InputDecoration(
                       labelText: localization.imamNameLabel,
                       border: const OutlineInputBorder(),
                     ),
-                    validator: (value) =>
-                        value == null || value.trim().isEmpty
+                    validator: (value) => value == null || value.trim().isEmpty
                         ? localization.imamNameLabel
                         : null,
                   ),
                   Spacing.verticalSpaceMedium,
                   TextFormField(
-                    controller: phoneCtrl,
+                    controller: _phoneController,
                     decoration: InputDecoration(
                       labelText: localization.imamPhoneLabel,
                       border: const OutlineInputBorder(),
                     ),
                     keyboardType: TextInputType.phone,
-                    validator: (value) =>
-                        value == null || value.trim().isEmpty
+                    validator: (value) => value == null || value.trim().isEmpty
                         ? localization.imamPhoneLabel
                         : null,
                   ),
@@ -150,16 +155,26 @@ class _MosquesPageState extends State<MosquesPage> {
             ElevatedButton(
               onPressed: () {
                 if (formKey.currentState!.validate()) {
-                  final mosque = MosqueEntity(
-                    name: nameCtrl.text.trim(),
-                    city: cityCtrl.text.trim(),
-                    district: distCtrl.text.trim(),
-                    imamName: imamCtrl.text.trim(),
-                    imamPhone: phoneCtrl.text.trim(),
-                    createdAt: DateTime.now(),
-                    updatedAt: DateTime.now(),
+                  final now = DateTime.now();
+                  final updatedMosque = MosqueEntity(
+                    id: mosque?.id,
+                    name: _nameController.text.trim(),
+                    city: _cityController.text.trim(),
+                    district: _districtController.text.trim(),
+                    village: mosque?.village,
+                    latitude: mosque?.latitude,
+                    longitude: mosque?.longitude,
+                    imamName: _imamController.text.trim(),
+                    imamPhone: _phoneController.text.trim(),
+                    createdAt: mosque?.createdAt ?? now,
+                    updatedAt: now,
+                    isDeleted: mosque?.isDeleted ?? false,
                   );
-                  context.read<MosquesCubit>().addMosque(mosque);
+                  if (mosque == null) {
+                    context.read<MosquesCubit>().addMosque(updatedMosque);
+                  } else {
+                    context.read<MosquesCubit>().updateMosque(updatedMosque);
+                  }
                   Navigator.pop(dialogContext);
                 }
               },
@@ -175,9 +190,36 @@ class _MosquesPageState extends State<MosquesPage> {
     );
   }
 
+  Future<void> _confirmDeleteMosque(
+    BuildContext context,
+    AppLocalizations localization,
+    MosqueEntity mosque,
+  ) async {
+    final confirmed = await showDialog<bool>(
+      context: context,
+      builder: (dialogContext) => AlertDialog(
+        title: Text(localization.deleteButton),
+        content: Text(mosque.name),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(dialogContext, false),
+            child: Text(localization.cancelButton),
+          ),
+          TextButton(
+            onPressed: () => Navigator.pop(dialogContext, true),
+            child: Text(localization.deleteButton),
+          ),
+        ],
+      ),
+    );
+    if (confirmed == true && mosque.id != null && context.mounted) {
+      await context.read<MosquesCubit>().deleteMosque(mosque.id!);
+    }
+  }
+
   @override
   Widget build(BuildContext context) {
-    final localization = AppLocalizations.of(context)!;
+    final localization = AppLocalizations.of(context);
     final colors = Theme.of(context).colorScheme;
 
     return Scaffold(
@@ -241,19 +283,8 @@ class _MosquesPageState extends State<MosquesPage> {
           Expanded(
             child: BlocBuilder<MosquesCubit, MosquesState>(
               builder: (context, state) {
-                if (state.isLoading) {
+                if (state.isLoading && state.mosques.isEmpty) {
                   return const Center(child: CircularProgressIndicator());
-                }
-
-                if (state.isError) {
-                  return Center(
-                    child: Text(
-                      state.errorMessage ?? '',
-                      style: AppTextTheme.bodyMedium.copyWith(
-                        color: colors.error,
-                      ),
-                    ),
-                  );
                 }
 
                 var mosques = state.mosques;
@@ -268,23 +299,43 @@ class _MosquesPageState extends State<MosquesPage> {
                   }).toList();
                 }
 
-                if (mosques.isEmpty) {
-                  return Center(
-                    child: Text(
-                      localization.noDataBody,
-                      style: AppTextTheme.bodyMedium,
+                return Column(
+                  children: [
+                    if (state.isLoading) const LinearProgressIndicator(),
+                    if (state.isError)
+                      Padding(
+                        padding: Spacing.mediumPadding,
+                        child: Text(
+                          state.errorMessage ?? '',
+                          style: AppTextTheme.bodyMedium.copyWith(
+                            color: colors.error,
+                          ),
+                        ),
+                      ),
+                    Expanded(
+                      child: mosques.isEmpty
+                          ? Center(
+                              child: Text(
+                                localization.noDataBody,
+                                style: AppTextTheme.bodyMedium,
+                              ),
+                            )
+                          : ListView.separated(
+                              separatorBuilder: (_, index) =>
+                                  SizedBox(height: Spacing.medium),
+                              padding: Spacing.mediumPadding,
+                              itemCount: mosques.length,
+                              itemBuilder: (context, index) {
+                                final mosque = mosques[index];
+                                return _buildMosqueCard(
+                                  mosque,
+                                  localization,
+                                  colors,
+                                );
+                              },
+                            ),
                     ),
-                  );
-                }
-
-                return ListView.separated(
-                  separatorBuilder: (_, index) => SizedBox(height: Spacing.medium),
-                  padding: Spacing.mediumPadding,
-                  itemCount: mosques.length,
-                  itemBuilder: (context, index) {
-                    final mosque = mosques[index];
-                    return _buildMosqueCard(mosque, localization, colors);
-                  },
+                  ],
                 );
               },
             ),
@@ -292,7 +343,7 @@ class _MosquesPageState extends State<MosquesPage> {
         ],
       ),
       floatingActionButton: FloatingActionButton(
-        onPressed: () => _showAddMosqueDialog(context, localization, colors),
+        onPressed: () => _showMosqueDialog(context, localization, colors),
         backgroundColor: colors.primary,
         child: Icon(AppIcons.add, color: colors.onPrimary),
       ),
@@ -352,6 +403,24 @@ class _MosquesPageState extends State<MosquesPage> {
                     ),
                   ),
                 ),
+                if (mosque.id != null) ...[
+                  IconButton(
+                    tooltip: localization.editButton,
+                    icon: const Icon(AppIcons.edit),
+                    onPressed: () => _showMosqueDialog(
+                      context,
+                      localization,
+                      colors,
+                      mosque: mosque,
+                    ),
+                  ),
+                  IconButton(
+                    tooltip: localization.deleteButton,
+                    icon: const Icon(AppIcons.delete),
+                    onPressed: () =>
+                        _confirmDeleteMosque(context, localization, mosque),
+                  ),
+                ],
               ],
             ),
             Spacing.verticalSpaceMedium,

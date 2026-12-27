@@ -1,9 +1,10 @@
 import 'package:equatable/equatable.dart';
+import '../../../../core/enums/purchase_material_type.dart';
 
 class PurchaseEntity extends Equatable {
   final int? id;
   final int missionId;
-  final String materialType;
+  final PurchaseMaterialType materialType;
   final double quantity;
   final double unitPrice;
   final double totalPrice;
@@ -32,7 +33,7 @@ class PurchaseEntity extends Equatable {
   PurchaseEntity copyWith({
     int? id,
     int? missionId,
-    String? materialType,
+    PurchaseMaterialType? materialType,
     double? quantity,
     double? unitPrice,
     double? totalPrice,

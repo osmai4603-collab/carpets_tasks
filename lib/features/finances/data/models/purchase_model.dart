@@ -1,4 +1,5 @@
 import '../../domain/entities/purchase_entity.dart';
+import '../../../../core/enums/purchase_material_type.dart';
 
 class PurchaseModel extends PurchaseEntity {
   const PurchaseModel({
@@ -20,7 +21,7 @@ class PurchaseModel extends PurchaseEntity {
     return PurchaseModel(
       id: json['id'] as int?,
       missionId: json['mission_id'] as int,
-      materialType: json['material_type'] as String,
+      materialType: PurchaseMaterialType.of(json['material_type'] as String),
       quantity: (json['quantity'] as num).toDouble(),
       unitPrice: (json['unit_price'] as num).toDouble(),
       totalPrice: (json['total_price'] as num).toDouble(),
@@ -36,7 +37,7 @@ class PurchaseModel extends PurchaseEntity {
   Map<String, dynamic> toJson() {
     final map = <String, dynamic>{
       'mission_id': missionId,
-      'material_type': materialType,
+      'material_type': materialType.name,
       'quantity': quantity,
       'unit_price': unitPrice,
       'total_price': totalPrice,

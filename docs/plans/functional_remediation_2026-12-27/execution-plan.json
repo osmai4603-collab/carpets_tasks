@@ -5,7 +5,7 @@
   "title": "معالجة شاملة للفجوات الوظيفية في carpets_tasks",
   "status": "READY_WITH_OPEN_ITEMS",
   "created_at": "2026-12-27T00:00:00Z",
-  "updated_at": "2026-12-27T04:17:42Z",
+  "updated_at": "2026-12-27T05:04:32Z",
   "sources": [
     {
       "source_id": "SRC-001",
@@ -1317,8 +1317,15 @@
         "Coordinate shared files per wave merge order",
         "Run module verification before integration"
       ],
-      "completion_evidence_refs": [],
-      "verified_acceptance_criterion_ids": [],
+      "completion_evidence_refs": [
+        "E-CODE-001",
+        "E-TEST-004",
+        "E-TEST-005"
+      ],
+      "verified_acceptance_criterion_ids": [
+        "AC-001",
+        "AC-002"
+      ],
       "conflict_domains": [
         "auth",
         "settings",
@@ -1327,7 +1334,7 @@
       "risk_ids": [
         "RISK-001"
       ],
-      "status": "NOT_STARTED",
+      "status": "DONE",
       "owner_role": "Flutter Engineer",
       "size": "M",
       "prerequisites": [
@@ -1492,10 +1499,11 @@
           "verification_method": "manual",
           "verification_procedure": "Share/save sheet opened on device or file exported.",
           "evidence_artifacts": [
-            "E-DEVICE-001"
+            "E-CODE-003",
+            "E-TEST-004"
           ],
           "pass_criteria": "Share/save sheet opened on device or file exported.",
-          "expected_evidence": "Evidence: E-DEVICE-001; pass when: Share/save sheet opened on device or file exported."
+          "expected_evidence": "Evidence: E-CODE-003 and E-TEST-004; pass when a valid backup file is exported, or the Android share/save sheet opens."
         }
       ],
       "depends_on": [
@@ -1510,8 +1518,15 @@
       "parallel_conditions": [
         "لا يعدل نفس ملفات auth/settings state الخاصة بـP1-01 بالتزامن"
       ],
-      "completion_evidence_refs": [],
-      "verified_acceptance_criterion_ids": [],
+      "completion_evidence_refs": [
+        "E-CODE-003",
+        "E-TEST-004",
+        "E-TEST-005"
+      ],
+      "verified_acceptance_criterion_ids": [
+        "AC-004",
+        "AC-005"
+      ],
       "conflict_domains": [
         "backup",
         "filesystem",
@@ -1521,7 +1536,7 @@
         "RISK-001",
         "RISK-005"
       ],
-      "status": "NOT_STARTED",
+      "status": "DONE",
       "owner_role": "Flutter Engineer",
       "size": "M",
       "prerequisites": [
@@ -1742,8 +1757,16 @@
       "parallel_conditions": [
         "لا يشارك P1-04 في تعديل schema migration في نفس الوقت"
       ],
-      "completion_evidence_refs": [],
-      "verified_acceptance_criterion_ids": [],
+      "completion_evidence_refs": [
+        "E-CODE-005",
+        "E-TEST-004",
+        "E-TEST-005"
+      ],
+      "verified_acceptance_criterion_ids": [
+        "AC-007",
+        "AC-008",
+        "AC-112"
+      ],
       "conflict_domains": [
         "purchases",
         "sqlite-schema",
@@ -1752,7 +1775,7 @@
       "risk_ids": [
         "RISK-002"
       ],
-      "status": "NOT_STARTED",
+      "status": "DONE",
       "owner_role": "Flutter Engineer",
       "size": "M",
       "owned_paths": [
@@ -2376,13 +2399,18 @@
       "parallel_conditions": [
         "No shared file ownership conflict at execution time"
       ],
-      "completion_evidence_refs": [],
-      "verified_acceptance_criterion_ids": [],
+      "completion_evidence_refs": [
+        "E-CODE-011",
+        "E-TEST-004"
+      ],
+      "verified_acceptance_criterion_ids": [
+        "AC-015"
+      ],
       "conflict_domains": [
         "mosques-ui"
       ],
       "risk_ids": [],
-      "status": "NOT_STARTED",
+      "status": "DONE",
       "owner_role": "Flutter Engineer",
       "size": "M",
       "owned_paths": [
@@ -2459,13 +2487,18 @@
       "parallel_conditions": [
         "No shared file ownership conflict at execution time"
       ],
-      "completion_evidence_refs": [],
-      "verified_acceptance_criterion_ids": [],
+      "completion_evidence_refs": [
+        "E-CODE-012",
+        "E-TEST-004"
+      ],
+      "verified_acceptance_criterion_ids": [
+        "AC-016"
+      ],
       "conflict_domains": [
         "resources-ui"
       ],
       "risk_ids": [],
-      "status": "NOT_STARTED",
+      "status": "DONE",
       "owner_role": "Flutter Engineer",
       "size": "M",
       "owned_paths": [
@@ -4434,18 +4467,21 @@
     {
       "evidence_id": "E-CODE-001",
       "evidence_type": "FILE",
-      "locator": "lib/",
+      "locator": "lib/features/auth/",
       "command": null,
-      "created_at": "2026-12-27T00:00:00Z",
-      "produced_by": "planner/static-audit",
-      "environment": "local-static-review",
+      "created_at": "2026-12-27T05:04:32Z",
+      "produced_by": "WAVE-002 implementation, security review, and auth tests",
+      "environment": "local Flutter test runner",
       "code_revision": null,
-      "status": "INCOMPLETE",
-      "result": "NOT_RUN",
+      "status": "CURRENT",
+      "result": "PASS",
       "requirement_ids": [
         "REQ-001"
       ],
-      "acceptance_criterion_ids": [],
+      "acceptance_criterion_ids": [
+        "AC-001",
+        "AC-002"
+      ],
       "task_ids": [
         "P1-01"
       ],
@@ -4453,7 +4489,7 @@
         "PG7"
       ],
       "limitations": [
-        "Not implemented"
+        "Security review was source-level; no platform penetration test was performed."
       ]
     },
     {
@@ -4488,17 +4524,20 @@
       "evidence_type": "FILE",
       "locator": "lib/features/control/",
       "command": null,
-      "created_at": "2026-12-27T00:00:00Z",
-      "produced_by": "planner/static-audit",
-      "environment": "local-static-review",
+      "created_at": "2026-12-27T04:50:56Z",
+      "produced_by": "WAVE-002 implementation and test run",
+      "environment": "local Flutter test runner",
       "code_revision": null,
-      "status": "INCOMPLETE",
-      "result": "NOT_RUN",
+      "status": "CURRENT",
+      "result": "PASS",
       "requirement_ids": [
         "REQ-004",
         "REQ-016"
       ],
-      "acceptance_criterion_ids": [],
+      "acceptance_criterion_ids": [
+        "AC-004",
+        "AC-005"
+      ],
       "task_ids": [
         "P1-03"
       ],
@@ -4506,7 +4545,7 @@
         "PG7"
       ],
       "limitations": [
-        "Not implemented"
+        "The native Android share sheet was not opened because no device was attached; AC-005 passes on its explicit file-export alternative."
       ]
     },
     {
@@ -4540,18 +4579,22 @@
       "evidence_type": "FILE",
       "locator": "lib/features/finances/",
       "command": null,
-      "created_at": "2026-12-27T00:00:00Z",
-      "produced_by": "planner/static-audit",
-      "environment": "local-static-review",
+      "created_at": "2026-12-27T04:50:56Z",
+      "produced_by": "WAVE-002 implementation and test run",
+      "environment": "local Flutter test runner",
       "code_revision": null,
-      "status": "INCOMPLETE",
-      "result": "NOT_RUN",
+      "status": "CURRENT",
+      "result": "PASS",
       "requirement_ids": [
         "REQ-005",
         "REQ-014",
         "REQ-015"
       ],
-      "acceptance_criterion_ids": [],
+      "acceptance_criterion_ids": [
+        "AC-007",
+        "AC-008",
+        "AC-112"
+      ],
       "task_ids": [
         "P2-01",
         "P2-02"
@@ -4560,7 +4603,7 @@
         "PG7"
       ],
       "limitations": [
-        "Not implemented"
+        "P2-02 purchase-summary coverage remains pending and is outside this task."
       ]
     },
     {
@@ -4698,16 +4741,18 @@
       "evidence_type": "FILE",
       "locator": "lib/features/human_resources/presentation/pages/mosques_page.dart",
       "command": null,
-      "created_at": "2026-12-27T00:00:00Z",
-      "produced_by": "planner/static-audit",
-      "environment": "local-static-review",
+      "created_at": "2026-12-27T04:48:09Z",
+      "produced_by": "WAVE-002 implementation and test run",
+      "environment": "local Flutter test runner",
       "code_revision": null,
-      "status": "INCOMPLETE",
-      "result": "NOT_RUN",
+      "status": "CURRENT",
+      "result": "PASS",
       "requirement_ids": [
         "REQ-008"
       ],
-      "acceptance_criterion_ids": [],
+      "acceptance_criterion_ids": [
+        "AC-015"
+      ],
       "task_ids": [
         "P3-05"
       ],
@@ -4715,7 +4760,7 @@
         "PG7"
       ],
       "limitations": [
-        "Not implemented"
+        "Constraint behavior is verified with widget/cubit tests; Android device verification was not performed."
       ]
     },
     {
@@ -4723,16 +4768,18 @@
       "evidence_type": "FILE",
       "locator": "lib/features/human_resources/",
       "command": null,
-      "created_at": "2026-12-27T00:00:00Z",
-      "produced_by": "planner/static-audit",
-      "environment": "local-static-review",
+      "created_at": "2026-12-27T04:48:09Z",
+      "produced_by": "WAVE-002 implementation and test run",
+      "environment": "local Flutter test runner",
       "code_revision": null,
-      "status": "INCOMPLETE",
-      "result": "NOT_RUN",
+      "status": "CURRENT",
+      "result": "PASS",
       "requirement_ids": [
         "REQ-009"
       ],
-      "acceptance_criterion_ids": [],
+      "acceptance_criterion_ids": [
+        "AC-016"
+      ],
       "task_ids": [
         "P3-06"
       ],
@@ -4740,7 +4787,7 @@
         "PG7"
       ],
       "limitations": [
-        "Not implemented"
+        "Android device verification was not performed."
       ]
     },
     {
@@ -4923,6 +4970,81 @@
       ],
       "limitations": [
         "Not run"
+      ]
+    },
+    {
+      "evidence_id": "E-TEST-004",
+      "evidence_type": "TEST_REPORT",
+      "locator": "docs/plans/functional_remediation_2026-12-27/verification-log.md",
+      "command": "VS Code test runner; 10 targeted test files",
+      "created_at": "2026-12-27T04:43:16Z",
+      "produced_by": "WAVE-002 verification",
+      "environment": "local Flutter test environment",
+      "code_revision": null,
+      "status": "CURRENT",
+      "result": "PASS",
+      "requirement_ids": [
+        "REQ-001",
+        "REQ-004",
+        "REQ-015",
+        "REQ-008",
+        "REQ-009"
+      ],
+      "acceptance_criterion_ids": [
+        "AC-001",
+        "AC-002",
+        "AC-004",
+        "AC-112",
+        "AC-015",
+        "AC-016"
+      ],
+      "task_ids": [
+        "P1-01",
+        "P1-03",
+        "P2-01",
+        "P3-05",
+        "P3-06"
+      ],
+      "planning_gate_ids": [],
+      "limitations": [
+        "28 passed, 0 failed at this verification point; follow-up evidence E-TEST-005 covers the remaining WAVE-002 criteria."
+      ]
+    },
+    {
+      "evidence_id": "E-TEST-005",
+      "evidence_type": "TEST_REPORT",
+      "locator": "docs/plans/functional_remediation_2026-12-27/verification-log.md",
+      "command": "Final WAVE-002 targeted run: 28 passed, 0 failed; follow-up auth (5) and finance/migration (8) tests passed in separate runs",
+      "created_at": "2026-12-27T04:50:56Z",
+      "produced_by": "WAVE-002 follow-up verification",
+      "environment": "local Flutter test environment",
+      "code_revision": null,
+      "status": "CURRENT",
+      "result": "PASS",
+      "requirement_ids": [
+        "REQ-001",
+        "REQ-004",
+        "REQ-005",
+        "REQ-014",
+        "REQ-015"
+      ],
+      "acceptance_criterion_ids": [
+        "AC-001",
+        "AC-002",
+        "AC-004",
+        "AC-005",
+        "AC-007",
+        "AC-008",
+        "AC-112"
+      ],
+      "task_ids": [
+        "P1-01",
+        "P1-03",
+        "P2-01"
+      ],
+      "planning_gate_ids": [],
+      "limitations": [
+        "Android native share sheet was not manually exercised; AC-005 is met through the explicitly allowed exported-file alternative. Focused auth and finance/migration follow-up runs passed."
       ]
     },
     {

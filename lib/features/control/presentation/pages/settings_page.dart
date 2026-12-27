@@ -1,9 +1,12 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:flutter/services.dart';
+import 'package:share_plus/share_plus.dart';
 
 import '../../../../core/constants/app_icons.dart';
 import '../../../../core/constants/app_radius.dart';
 import '../../../../core/constants/app_spacing.dart';
+import '../../../../features/auth/presentation/pages/change_password_page.dart';
 import '../../../../init_dependencies.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../domain/entities/app_settings_entity.dart';
@@ -24,9 +27,76 @@ class SettingsPage extends StatelessWidget {
 class SettingsView extends StatelessWidget {
   const SettingsView({super.key});
 
+  Future<void> _shareBackup(BuildContext context, String filePath) async {
+    try {
+      await SharePlus.instance.share(
+        ShareParams(
+          files: [XFile(filePath)],
+          subject: 'Carpets Tasks SQLite backup',
+          text: 'قاعدة بيانات النسخة الاحتياطية',
+        ),
+      );
+    } on PlatformException {
+      _showShareError(context);
+    } on MissingPluginException {
+      _showShareError(context);
+    }
+  }
+
+  void _showShareError(BuildContext context) {
+    if (!context.mounted) {
+      return;
+    }
+    ScaffoldMessenger.of(context).showSnackBar(
+      const SnackBar(content: Text('تعذرت مشاركة النسخة الاحتياطية')),
+    );
+  }
+
+  Widget _buildBackupSuccessView(
+    BuildContext context,
+    BackupSuccess state,
+    AppLocalizations localization,
+    ColorScheme colors,
+  ) {
+    final fileName = state.filePath.split('/').last;
+    return Center(
+      child: Padding(
+        padding: Spacing.mediumPadding,
+        child: Column(
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: [
+            Icon(AppIcons.backup, size: 64, color: colors.primary),
+            Spacing.verticalSpaceMedium,
+            Text(
+              localization.backupSuccess,
+              style: Theme.of(context).textTheme.titleMedium,
+              textAlign: TextAlign.center,
+            ),
+            Spacing.verticalSpaceSmall,
+            Text(
+              fileName,
+              style: Theme.of(context).textTheme.bodySmall,
+              textAlign: TextAlign.center,
+            ),
+            Spacing.verticalSpaceMedium,
+            FilledButton.icon(
+              onPressed: () => _shareBackup(context, state.filePath),
+              icon: const Icon(Icons.share),
+              label: const Text('مشاركة / حفظ'),
+            ),
+            TextButton(
+              onPressed: () => context.read<SettingsCubit>().loadSettings(),
+              child: const Text('رجوع'),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
-    final localization = AppLocalizations.of(context)!;
+    final localization = AppLocalizations.of(context);
     final colors = Theme.of(context).colorScheme;
 
     return Scaffold(
@@ -44,11 +114,10 @@ class SettingsView extends StatelessWidget {
               ),
             );
           } else if (state is BackupSuccess) {
+            _shareBackup(context, state.filePath);
             ScaffoldMessenger.of(context).showSnackBar(
               SnackBar(
-                content: Text(
-                  '${localization.successLabel}: ${state.filePath}',
-                ),
+                content: Text(localization.backupSuccess),
                 backgroundColor: colors.primary,
               ),
             );
@@ -71,8 +140,7 @@ class SettingsView extends StatelessWidget {
               localization,
               colors,
             );
-          } else if (state is BackupInProgress ||
-              state is RestoreInProgress) {
+          } else if (state is BackupInProgress || state is RestoreInProgress) {
             return const Center(
               child: Column(
                 mainAxisAlignment: MainAxisAlignment.center,
@@ -82,6 +150,14 @@ class SettingsView extends StatelessWidget {
                   Text('جاري المعالجة... يرجى الانتظار'),
                 ],
               ),
+            );
+          }
+          if (state is BackupSuccess) {
+            return _buildBackupSuccessView(
+              context,
+              state,
+              localization,
+              colors,
             );
           }
 
@@ -218,6 +294,21 @@ class SettingsView extends StatelessWidget {
                   ),
                 );
               },
+            ),
+            const Divider(height: 1),
+            ListTile(
+              leading: Icon(AppIcons.security, color: colors.primary),
+              title: const Text('تغيير كلمة مرور التطبيق'),
+              trailing: Icon(
+                AppIcons.arrowForward,
+                size: 16,
+                color: colors.onSurfaceVariant,
+              ),
+              onTap: () => Navigator.of(context).push(
+                MaterialPageRoute<void>(
+                  builder: (_) => const ChangePasswordPage(),
+                ),
+              ),
             ),
           ],
         ),

@@ -1,5 +1,6 @@
 import 'package:carpets_tasks/core/usecase/usecase.dart';
 import 'package:carpets_tasks/features/human_resources/data/models/transporter_model.dart';
+import 'package:carpets_tasks/features/human_resources/domain/entities/transporter_entity.dart';
 import 'package:carpets_tasks/features/human_resources/domain/usecases/transporter_usecases.dart';
 import 'package:carpets_tasks/features/human_resources/presentation/cubit/transporters_state.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -26,22 +27,28 @@ class TransportersCubit extends Cubit<TransportersState> {
     final result = await _getTransportersUseCase(params: const NoParams());
     result.fold(
       (failure) => emit(state.toError(failure.message)),
-      (transporters) => emit(state.toSuccess(transporters)),
+      (transporters) => emit(
+        state.toSuccess(
+          transporters.where((transporter) => !transporter.isDeleted).toList(),
+        ),
+      ),
     );
   }
 
-  Future<void> addTransporter(TransporterModel transporter) async {
+  Future<void> addTransporter(TransporterEntity transporter) async {
     emit(state.toLoading());
     final result = await _addTransporterUseCase(
       params: TransporterParams(transporter: transporter),
     );
     result.fold((failure) => emit(state.toError(failure.message)), (id) {
-      final newTransporter = transporter.copyWith(id: id);
+      final newTransporter = transporter is TransporterModel
+          ? transporter.copyWith(id: id)
+          : TransporterModel.fromEntity(transporter).copyWith(id: id);
       emit(state.addItem(newTransporter));
     });
   }
 
-  Future<void> updateTransporter(TransporterModel transporter) async {
+  Future<void> updateTransporter(TransporterEntity transporter) async {
     emit(state.toLoading());
     final result = await _updateTransporterUseCase(
       params: TransporterParams(transporter: transporter),

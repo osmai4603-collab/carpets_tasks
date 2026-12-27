@@ -33,11 +33,12 @@ class TransportersState extends Equatable {
     List<TransporterEntity>? transporters,
     TransportersStatus? status,
     String? errorMessage,
+    bool clearError = false,
   }) {
     return TransportersState(
       transporters: transporters ?? this.transporters,
       status: status ?? this.status,
-      errorMessage: errorMessage ?? this.errorMessage,
+      errorMessage: clearError ? null : errorMessage ?? this.errorMessage,
     );
   }
 
@@ -49,7 +50,7 @@ class TransportersState extends Equatable {
     return copyWith(
       transporters: transporters,
       status: TransportersStatus.success,
-      errorMessage: null,
+      clearError: true,
     );
   }
 
@@ -64,7 +65,7 @@ class TransportersState extends Equatable {
     return copyWith(
       transporters: [item, ...transporters],
       status: TransportersStatus.addSuccess,
-      errorMessage: null,
+      clearError: true,
     );
   }
 
@@ -73,7 +74,7 @@ class TransportersState extends Equatable {
     return copyWith(
       transporters: updatedList,
       status: TransportersStatus.updateSuccess,
-      errorMessage: null,
+      clearError: true,
     );
   }
 
@@ -82,7 +83,7 @@ class TransportersState extends Equatable {
     return copyWith(
       transporters: updatedList,
       status: TransportersStatus.deleteSuccess,
-      errorMessage: null,
+      clearError: true,
     );
   }
 }

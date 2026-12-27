@@ -5,6 +5,7 @@ import 'package:intl/intl.dart' as intl;
 import '../../../../core/constants/app_icons.dart';
 import '../../../../core/constants/app_radius.dart';
 import '../../../../core/constants/app_spacing.dart';
+import '../../../../core/enums/purchase_material_type.dart';
 import '../../../../core/theme/app_text_theme.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../domain/entities/purchase_entity.dart';
@@ -23,18 +24,15 @@ class PurchaseFormPage extends StatefulWidget {
 class _PurchaseFormPageState extends State<PurchaseFormPage> {
   final _formKey = GlobalKey<FormState>();
 
-  late TextEditingController _materialTypeController;
   late TextEditingController _quantityController;
   late TextEditingController _unitPriceController;
   late TextEditingController _supplierNameController;
   late TextEditingController _notesController;
 
   DateTime _purchaseDate = DateTime.now();
-  String? _selectedMaterialType;
+  PurchaseMaterialType _selectedMaterialType = PurchaseMaterialType.carpet;
   double _totalPrice = 0.0;
   final _dateFormat = intl.DateFormat('yyyy-MM-dd', 'en');
-
-  final List<String> _predefinedMaterials = ['سجاد', 'عازل', 'غراء', 'أخرى'];
 
   @override
   void initState() {
@@ -42,16 +40,7 @@ class _PurchaseFormPageState extends State<PurchaseFormPage> {
 
     final purchase = widget.purchase;
     if (purchase != null) {
-      if (_predefinedMaterials.contains(purchase.materialType)) {
-        _selectedMaterialType = purchase.materialType;
-        _materialTypeController = TextEditingController();
-      } else {
-        _selectedMaterialType = 'أخرى';
-        _materialTypeController = TextEditingController(
-          text: purchase.materialType,
-        );
-      }
-
+      _selectedMaterialType = purchase.materialType;
       _quantityController = TextEditingController(
         text: purchase.quantity.toString(),
       );
@@ -65,8 +54,7 @@ class _PurchaseFormPageState extends State<PurchaseFormPage> {
       _purchaseDate = purchase.purchaseDate;
       _totalPrice = purchase.totalPrice;
     } else {
-      _selectedMaterialType = _predefinedMaterials.first;
-      _materialTypeController = TextEditingController();
+      _selectedMaterialType = PurchaseMaterialType.carpet;
       _quantityController = TextEditingController();
       _unitPriceController = TextEditingController();
       _supplierNameController = TextEditingController();
@@ -82,7 +70,6 @@ class _PurchaseFormPageState extends State<PurchaseFormPage> {
     _quantityController.removeListener(_calculateTotal);
     _unitPriceController.removeListener(_calculateTotal);
 
-    _materialTypeController.dispose();
     _quantityController.dispose();
     _unitPriceController.dispose();
     _supplierNameController.dispose();
@@ -98,21 +85,9 @@ class _PurchaseFormPageState extends State<PurchaseFormPage> {
     });
   }
 
-  void _savePurchase(AppLocalizations localization) {
+  Future<void> _savePurchase(AppLocalizations localization) async {
     if (_formKey.currentState!.validate()) {
-      final materialType = _selectedMaterialType == 'أخرى'
-          ? _materialTypeController.text.trim()
-          : _selectedMaterialType!;
-
-      if (materialType.isEmpty) {
-        ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(
-            content: Text(localization.fieldRequired),
-            backgroundColor: Theme.of(context).colorScheme.error,
-          ),
-        );
-        return;
-      }
+      final materialType = _selectedMaterialType;
 
       final qty = double.parse(_quantityController.text);
       final price = double.parse(_unitPriceController.text);
@@ -130,9 +105,9 @@ class _PurchaseFormPageState extends State<PurchaseFormPage> {
       );
 
       if (widget.purchase == null) {
-        context.read<PurchasesCubit>().addPurchase(newPurchase);
+        await context.read<PurchasesCubit>().addPurchase(newPurchase);
       } else {
-        context.read<PurchasesCubit>().updatePurchase(newPurchase);
+        await context.read<PurchasesCubit>().updatePurchase(newPurchase);
       }
 
       Navigator.of(context).pop();
@@ -204,19 +179,6 @@ class _PurchaseFormPageState extends State<PurchaseFormPage> {
                 _buildSectionTitle(localization.itemLabel, colors),
                 const SizedBox(height: Spacing.small),
                 _buildMaterialTypeSelector(localization, colors),
-
-                if (_selectedMaterialType == 'أخرى') ...[
-                  const SizedBox(height: Spacing.medium),
-                  _buildTextField(
-                    controller: _materialTypeController,
-                    label: localization.itemLabel,
-                    icon: AppIcons.materials,
-                    colors: colors,
-                    validator: (value) => value == null || value.trim().isEmpty
-                        ? localization.fieldRequired
-                        : null,
-                  ),
-                ],
 
                 const SizedBox(height: Spacing.large),
                 Row(
@@ -351,10 +313,10 @@ class _PurchaseFormPageState extends State<PurchaseFormPage> {
     return Wrap(
       spacing: Spacing.small,
       runSpacing: Spacing.small,
-      children: _predefinedMaterials.map((type) {
+      children: PurchaseMaterialType.values.map((type) {
         final isSelected = _selectedMaterialType == type;
         return ChoiceChip(
-          label: Text(type),
+          label: Text(type.displayName(localization)),
           selected: isSelected,
           onSelected: (selected) {
             if (selected) {

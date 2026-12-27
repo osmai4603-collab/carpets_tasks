@@ -26,7 +26,9 @@ class WorkersCubit extends Cubit<WorkersState> {
     final result = await _getWorkersUseCase(params: const NoParams());
     result.fold(
       (failure) => emit(state.toError(failure.message)),
-      (workers) => emit(state.toSuccess(workers)),
+      (workers) => emit(
+        state.toSuccess(workers.where((worker) => !worker.isDeleted).toList()),
+      ),
     );
   }
 

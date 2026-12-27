@@ -338,7 +338,7 @@ class _PurchasesListViewState extends State<PurchasesListView> {
               children: [
                 Expanded(
                   child: Text(
-                    purchase.materialType,
+                    purchase.materialType.displayName(localization),
                     style: AppTextTheme.titleMedium.copyWith(
                       color: colors.primary,
                       fontWeight: FontWeight.bold,
@@ -494,15 +494,15 @@ class _PurchasesListViewState extends State<PurchasesListView> {
             ),
           ),
           ElevatedButton(
-            onPressed: () {
+            onPressed: () async {
               Navigator.pop(dialogContext);
-              context.read<PurchasesCubit>().deletePurchase(
+              await context.read<PurchasesCubit>().deletePurchase(
                 purchase.id!,
                 purchase.missionId,
               );
-              context.read<FinancialSummaryCubit>().getMissionFinancialSummary(
-                purchase.missionId,
-              );
+              await context
+                  .read<FinancialSummaryCubit>()
+                  .getMissionFinancialSummary(purchase.missionId);
             },
             style: ElevatedButton.styleFrom(
               backgroundColor: colors.error,
