@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+
+<html dir="rtl" lang="ar"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>إضافة طلب شراء - نظام إدارة السجاد</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;600;700&amp;family=Work+Sans:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        body {
+            font-family: 'Work Sans', sans-serif;
+            background-color: #f8faf6;
+        }
+        .font-headline { font-family: 'Hanken Grotesk', sans-serif; }
+    </style>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "inverse-primary": "#96d3b8",
+                        "surface-dim": "#d8dbd7",
+                        "primary-fixed-dim": "#96d3b8",
+                        "surface": "#f8faf6",
+                        "secondary-fixed-dim": "#ffb95f",
+                        "secondary-fixed": "#ffddb8",
+                        "primary": "#003223",
+                        "on-secondary-container": "#684000",
+                        "error-container": "#ffdad6",
+                        "surface-variant": "#e1e3e0",
+                        "surface-container": "#eceeeb",
+                        "on-tertiary": "#ffffff",
+                        "on-surface-variant": "#404944",
+                        "on-error": "#ffffff",
+                        "tertiary": "#4b1c17",
+                        "outline-variant": "#bfc9c2",
+                        "on-background": "#191c1a",
+                        "on-surface": "#191c1a",
+                        "on-primary-fixed-variant": "#0f503c",
+                        "surface-container-highest": "#e1e3e0",
+                        "on-secondary-fixed-variant": "#653e00",
+                        "secondary-container": "#fea619",
+                        "primary-fixed": "#b2f0d4",
+                        "on-secondary": "#ffffff",
+                        "surface-bright": "#f8faf6",
+                        "secondary": "#855300",
+                        "on-primary": "#ffffff",
+                        "inverse-on-surface": "#eff1ee",
+                        "error": "#ba1a1a",
+                        "surface-tint": "#2d6953",
+                        "surface-container-high": "#e7e9e5",
+                        "on-tertiary-fixed-variant": "#6e3731",
+                        "on-tertiary-fixed": "#370d09",
+                        "surface-container-low": "#f2f4f1",
+                        "outline": "#707974",
+                        "on-secondary-fixed": "#2a1700",
+                        "inverse-surface": "#2e312f"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "spacing": {
+                        "unit": "8px",
+                        "margin-mobile": "16px",
+                        "container-max": "1280px",
+                        "margin-desktop": "64px",
+                        "gutter": "24px"
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-surface text-on-surface min-h-screen pb-24">
+<!-- Top App Bar -->
+<header class="bg-surface dark:bg-on-background flex flex-row-reverse justify-between items-center px-margin-mobile w-full h-14 sticky top-0 z-40">
+<div class="flex items-center gap-4">
+<button class="material-symbols-outlined text-on-surface-variant hover:bg-surface-container-high p-2 rounded-full transition-transform duration-150 active:scale-95">notifications</button>
+</div>
+<h1 class="font-headline-sm text-headline-sm-mobile font-headline font-bold text-primary dark:text-primary-fixed-dim">نظام إدارة السجاد</h1>
+<button class="material-symbols-outlined text-on-surface-variant hover:bg-surface-container-high p-2 rounded-full transition-transform duration-150 active:scale-95">menu</button>
+</header>
+<main class="max-w-container-max mx-auto px-4 md:px-margin-desktop py-8">
+<!-- Page Header -->
+<div class="mb-10 text-right">
+<h2 class="font-headline text-headline-lg text-primary mb-2">إضافة طلب شراء جديد</h2>
+<p class="text-on-surface-variant font-body-md">يرجى تعبئة كافة التفاصيل المطلوبة لتأمين المواد اللازمة.</p>
+</div>
+<form class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+<!-- Left Column: Form Details -->
+<div class="lg:col-span-8 space-y-6">
+<!-- Supplier & Type Selection Card -->
+<section class="bg-surface-container-low p-6 rounded-xl border border-outline-variant">
+<div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+<div class="flex flex-col gap-2">
+<label class="text-label-caps text-on-surface-variant uppercase tracking-wider font-semibold">اختيار المورد</label>
+<div class="relative">
+<select class="w-full bg-white border border-outline rounded-lg px-4 py-3 appearance-none focus:border-2 focus:border-primary outline-none transition-all">
+<option>اختر المورد المناسب...</option>
+<option>شركة النساجون العرب</option>
+<option>مصنع الصوف الذهبي</option>
+<option>شركة العزل الحديث</option>
+</select>
+<span class="material-symbols-outlined absolute left-3 top-3.5 pointer-events-none text-on-surface-variant">keyboard_arrow_down</span>
+</div>
+</div>
+<div class="flex flex-col gap-2">
+<label class="text-label-caps text-on-surface-variant uppercase tracking-wider font-semibold">نوع المادة</label>
+<div class="relative">
+<select class="w-full bg-white border border-outline rounded-lg px-4 py-3 appearance-none focus:border-2 focus:border-primary outline-none transition-all">
+<option>اختر نوع المادة...</option>
+<option>سجاد فاخر</option>
+<option>مواد عازلة</option>
+<option>خيوط صناعية</option>
+<option>أصباغ كيميائية</option>
+</select>
+<span class="material-symbols-outlined absolute left-3 top-3.5 pointer-events-none text-on-surface-variant">category</span>
+</div>
+</div>
+</div>
+</section>
+<!-- Quantity & Price Card -->
+<section class="bg-white p-6 rounded-xl border border-outline-variant shadow-sm relative overflow-hidden">
+<div class="absolute top-0 right-0 w-1 h-full bg-primary"></div>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+<div class="flex flex-col gap-2">
+<label class="text-label-caps text-on-surface-variant uppercase tracking-wider font-semibold">الكمية المطلوبة</label>
+<input class="w-full border border-outline-variant rounded-lg px-4 py-3 focus:border-2 focus:border-primary outline-none transition-all" placeholder="0.00" type="number"/>
+</div>
+<div class="flex flex-col gap-2">
+<label class="text-label-caps text-on-surface-variant uppercase tracking-wider font-semibold">سعر الوحدة</label>
+<div class="relative">
+<input class="w-full border border-outline-variant rounded-lg px-4 py-3 focus:border-2 focus:border-primary outline-none transition-all pl-12" placeholder="0.00" type="number"/>
+<span class="absolute left-4 top-3.5 text-on-surface-variant font-bold">SAR</span>
+</div>
+</div>
+<div class="flex flex-col gap-2">
+<label class="text-label-caps text-on-surface-variant uppercase tracking-wider font-semibold">تاريخ التوريد المتوقع</label>
+<div class="relative">
+<input class="w-full border border-outline-variant rounded-lg px-4 py-3 focus:border-2 focus:border-primary outline-none transition-all" type="date"/>
+<span class="material-symbols-outlined absolute left-3 top-3.5 pointer-events-none text-on-surface-variant">calendar_today</span>
+</div>
+</div>
+</div>
+</section>
+<!-- Notes Section -->
+<section class="bg-white p-6 rounded-xl border border-outline-variant">
+<div class="flex flex-col gap-2">
+<label class="text-label-caps text-on-surface-variant uppercase tracking-wider font-semibold">ملاحظات إضافية</label>
+<textarea class="w-full border border-outline-variant rounded-lg px-4 py-3 focus:border-2 focus:border-primary outline-none transition-all resize-none" placeholder="اكتب أي تعليمات خاصة بالتوريد أو مواصفات المادة هنا..." rows="4"></textarea>
+</div>
+</section>
+</div>
+<!-- Right Column: Summary & Actions -->
+<div class="lg:col-span-4 space-y-6">
+<div class="bg-primary text-white p-8 rounded-xl shadow-lg flex flex-col justify-between min-h-[300px]">
+<div>
+<h3 class="font-headline text-headline-lg-mobile mb-4 border-b border-primary-container pb-4">ملخص الطلب</h3>
+<div class="space-y-4">
+<div class="flex justify-between items-center">
+<span class="text-inverse-primary text-body-sm">إجمالي المواد</span>
+<span class="font-bold">0 وحدة</span>
+</div>
+<div class="flex justify-between items-center">
+<span class="text-inverse-primary text-body-sm">القيمة التقديرية</span>
+<span class="font-bold text-secondary-fixed">0.00 ر.س</span>
+</div>
+</div>
+</div>
+<button class="w-full bg-secondary-container text-on-secondary-container font-bold py-4 rounded-full flex items-center justify-center gap-2 hover:bg-secondary-fixed transition-colors border-b-4 border-secondary shadow-lg active:scale-95 transform" type="submit">
+<span class="material-symbols-outlined">save</span>
+                        حفظ وإرسال الطلب
+                    </button>
+</div>
+<!-- Visual Asset / Context Card -->
+<div class="rounded-xl overflow-hidden border border-outline-variant h-64 relative group">
+<img class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" data-alt="A professional warehouse interior showcasing rolls of premium carpets and industrial materials. The lighting is bright and clean, emphasizing a high-end corporate management atmosphere. The scene captures the essence of digital craftsmanship with sharp focus and a sophisticated emerald and white color palette, reflecting stability and executive-level authority in supply chain management." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBvPWuF5nxrGUKk6xTN5ao95VI8d0i0IuFi6z3EioIz8bh4i_cfzqpv2gB5Ni7WfUfMAhKiF6IDIryG03FJNNsjq1mZc1KEXAGEhGvzqvhbZDVsQEqZeG2oKkkjYZubauY4yrIoc96h_1TeL7e5PI-wzdCtHh926ejKk6p6Y11EJgRGsacwrEZGLychrUm1iu1Xy5X1FulkyGqhDu3XjP6VPVnsWwfG4j877XP3qlU9OsRsmY1sn_DtgnFb0QkTq-yzJGtxvROX8Qhq"/>
+<div class="absolute inset-0 bg-gradient-to-t from-primary/80 to-transparent flex flex-col justify-end p-6">
+<p class="text-white font-bold text-body-md">إدارة المخزون الذكية</p>
+<p class="text-primary-fixed-dim text-body-sm">تأكد من توافق الكميات مع احتياجات الورشة.</p>
+</div>
+</div>
+</div>
+</form>
+</main>
+<!-- Bottom Navigation Bar (Mobile Only) -->
+<nav class="md:hidden fixed bottom-0 w-full z-50 flex flex-row-reverse justify-around items-center h-16 px-4 bg-surface-container dark:bg-surface-container-lowest border-t border-outline-variant">
+<div class="flex flex-col items-center justify-center text-on-surface-variant">
+<span class="material-symbols-outlined">dashboard</span>
+<span class="text-label-md-mobile">الرئيسية</span>
+</div>
+<div class="flex flex-col items-center justify-center bg-secondary-container text-on-secondary-container rounded-full px-5 py-1">
+<span class="material-symbols-outlined">task_alt</span>
+<span class="text-label-md-mobile">المهام</span>
+</div>
+<div class="flex flex-col items-center justify-center text-on-surface-variant">
+<span class="material-symbols-outlined">account_balance_wallet</span>
+<span class="text-label-md-mobile">المالية</span>
+</div>
+<div class="flex flex-col items-center justify-center text-on-surface-variant">
+<span class="material-symbols-outlined">more_horiz</span>
+<span class="text-label-md-mobile">المزيد</span>
+</div>
+</nav>
+</body></html>

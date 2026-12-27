@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+
+<html dir="rtl" lang="ar"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;600;700&amp;family=Work+Sans:wght@400;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "surface": "#f8faf6",
+                    "primary-fixed-dim": "#96d3b8",
+                    "tertiary-fixed-dim": "#ffb4aa",
+                    "on-surface-variant": "#404944",
+                    "tertiary-fixed": "#ffdad5",
+                    "surface-container": "#eceeeb",
+                    "secondary-fixed-dim": "#ffb95f",
+                    "on-tertiary-fixed": "#370d09",
+                    "surface-tint": "#2d6953",
+                    "background": "#f8faf6",
+                    "surface-bright": "#f8faf6",
+                    "outline-variant": "#bfc9c2",
+                    "on-primary-fixed": "#002116",
+                    "tertiary-container": "#66312b",
+                    "secondary": "#855300",
+                    "surface-dim": "#d8dbd7",
+                    "on-primary": "#ffffff",
+                    "surface-container-highest": "#e1e3e0",
+                    "outline": "#707974",
+                    "error-container": "#ffdad6",
+                    "on-tertiary-fixed-variant": "#6e3731",
+                    "inverse-on-surface": "#eff1ee",
+                    "inverse-primary": "#96d3b8",
+                    "on-secondary-fixed-variant": "#653e00",
+                    "surface-variant": "#e1e3e0",
+                    "on-secondary-fixed": "#2a1700",
+                    "surface-container-high": "#e7e9e5",
+                    "on-primary-container": "#7db99f",
+                    "inverse-surface": "#2e312f",
+                    "tertiary": "#4b1c17",
+                    "primary-fixed": "#b2f0d4",
+                    "on-secondary-container": "#684000",
+                    "surface-container-low": "#f2f4f1",
+                    "on-primary-fixed-variant": "#0f503c",
+                    "on-error": "#ffffff",
+                    "primary": "#003223",
+                    "surface-container-lowest": "#ffffff",
+                    "on-surface": "#191c1a",
+                    "secondary-container": "#fea619",
+                    "on-tertiary-container": "#e49a90",
+                    "on-background": "#191c1a",
+                    "secondary-fixed": "#ffddb8",
+                    "on-tertiary": "#ffffff",
+                    "on-error-container": "#93000a",
+                    "on-secondary": "#ffffff",
+                    "primary-container": "#044a36",
+                    "error": "#ba1a1a"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.125rem",
+                    "lg": "0.25rem",
+                    "xl": "0.5rem",
+                    "full": "0.75rem"
+            },
+            "spacing": {
+                    "margin-desktop": "64px",
+                    "container-max": "1280px",
+                    "margin-mobile": "16px",
+                    "unit": "8px",
+                    "gutter": "24px"
+            },
+            "fontFamily": {
+                    "body-sm": ["Work Sans"],
+                    "label-caps": ["Work Sans"],
+                    "headline-lg-mobile": ["Hanken Grotesk"],
+                    "headline-lg": ["Hanken Grotesk"],
+                    "display-lg": ["Hanken Grotesk"],
+                    "body-md": ["Work Sans"]
+            },
+            "fontSize": {
+                    "body-sm": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                    "label-caps": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "600"}],
+                    "headline-lg-mobile": ["28px", {"lineHeight": "36px", "fontWeight": "600"}],
+                    "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                    "display-lg": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        body {
+            background-color: #f8faf6;
+            color: #191c1a;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="min-h-screen font-body-md text-body-md">
+<!-- TopAppBar -->
+<header class="bg-surface sticky top-0 z-40 border-b border-outline-variant flex flex-row-reverse justify-between items-center w-full px-margin-mobile h-16">
+<div class="flex items-center gap-4">
+<button class="active:scale-95 transition-transform duration-200 text-on-surface-variant">
+<span class="material-symbols-outlined" data-icon="arrow_forward">arrow_forward</span>
+</button>
+<h1 class="font-headline-lg-mobile text-headline-lg-mobile font-bold text-primary">إضافة مهمة جديدة</h1>
+</div>
+<div class="flex items-center">
+<button class="active:scale-95 transition-transform duration-200 text-on-surface-variant">
+<span class="material-symbols-outlined" data-icon="notifications">notifications</span>
+</button>
+</div>
+</header>
+<main class="max-w-container-max mx-auto px-margin-mobile py-8 md:px-margin-desktop">
+<div class="max-w-2xl mx-auto">
+<form class="space-y-6">
+<!-- Mission Title -->
+<div class="flex flex-col gap-2">
+<label class="font-label-caps text-label-caps text-on-surface-variant uppercase">عنوان المهمة (إلزامي)</label>
+<input class="w-full bg-transparent border border-outline-variant focus:border-primary focus:ring-0 rounded-lg p-4 transition-all duration-200 text-body-md" placeholder="أدخل اسم المهمة أو المشروع..." required="" type="text"/>
+</div>
+<!-- Description -->
+<div class="flex flex-col gap-2">
+<label class="font-label-caps text-label-caps text-on-surface-variant uppercase">الوصف (اختياري)</label>
+<textarea class="w-full bg-transparent border border-outline-variant focus:border-primary focus:ring-0 rounded-lg p-4 transition-all duration-200 text-body-md resize-none" placeholder="تفاصيل إضافية حول المهمة..." rows="4"></textarea>
+</div>
+<!-- Donor Selection -->
+<div class="flex flex-col gap-2">
+<label class="font-label-caps text-label-caps text-on-surface-variant uppercase">اختيار المتبرع</label>
+<div class="relative">
+<select class="w-full appearance-none bg-transparent border border-outline-variant focus:border-primary focus:ring-0 rounded-lg p-4 pr-10 text-body-md">
+<option value="">اختر المتبرع من القائمة</option>
+<option value="1">فاعل خير (1)</option>
+<option value="2">مؤسسة البركة الخيرية</option>
+<option value="3">صندوق رعاية المساجد</option>
+</select>
+<div class="absolute inset-y-0 right-0 flex items-center pr-3 pointer-events-none text-on-surface-variant">
+<span class="material-symbols-outlined" data-icon="person">person</span>
+</div>
+</div>
+</div>
+<!-- Grid for Financials -->
+<div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+<!-- Carpet Price -->
+<div class="flex flex-col gap-2">
+<label class="font-label-caps text-label-caps text-on-surface-variant uppercase">سعر المتر للسجاد (إلزامي)</label>
+<div class="relative">
+<input class="w-full bg-transparent border border-outline-variant focus:border-primary focus:ring-0 rounded-lg p-4 pr-10 text-body-md" placeholder="0.00" required="" type="number"/>
+<div class="absolute inset-y-0 right-0 flex items-center pr-3 pointer-events-none text-on-surface-variant">
+<span class="material-symbols-outlined" data-icon="payments">payments</span>
+</div>
+</div>
+</div>
+<!-- Currency Selection -->
+<div class="flex flex-col gap-2">
+<label class="font-label-caps text-label-caps text-on-surface-variant uppercase">العملة</label>
+<select class="w-full bg-transparent border border-outline-variant focus:border-primary focus:ring-0 rounded-lg p-4 text-body-md">
+<option value="YER">ريال يمني</option>
+<option value="SAR">ريال سعودي</option>
+<option value="USD">دولار</option>
+</select>
+</div>
+</div>
+<!-- Totals -->
+<div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+<!-- Total Amount -->
+<div class="flex flex-col gap-2">
+<label class="font-label-caps text-label-caps text-on-surface-variant uppercase">المبلغ الإجمالي (اختياري)</label>
+<div class="relative">
+<input class="w-full bg-transparent border border-outline-variant focus:border-primary focus:ring-0 rounded-lg p-4 pr-10 text-body-md" placeholder="0.00" type="number"/>
+<div class="absolute inset-y-0 right-0 flex items-center pr-3 pointer-events-none text-on-surface-variant">
+<span class="material-symbols-outlined" data-icon="account_balance_wallet">account_balance_wallet</span>
+</div>
+</div>
+</div>
+<!-- Received Amount -->
+<div class="flex flex-col gap-2">
+<label class="font-label-caps text-label-caps text-on-surface-variant uppercase">المبلغ المستلم (اختياري)</label>
+<div class="relative">
+<input class="w-full bg-transparent border border-outline-variant focus:border-primary focus:ring-0 rounded-lg p-4 pr-10 text-body-md" placeholder="0.00" type="number"/>
+<div class="absolute inset-y-0 right-0 flex items-center pr-3 pointer-events-none text-on-surface-variant">
+<span class="material-symbols-outlined" data-icon="download_done">download_done</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Start Date -->
+<div class="flex flex-col gap-2">
+<label class="font-label-caps text-label-caps text-on-surface-variant uppercase">تاريخ البدء</label>
+<div class="relative">
+<input class="w-full bg-transparent border border-outline-variant focus:border-primary focus:ring-0 rounded-lg p-4 text-body-md" type="date"/>
+</div>
+</div>
+<!-- Action Button -->
+<div class="pt-8 pb-12">
+<button class="w-full bg-primary text-on-primary font-bold py-4 rounded-xl flex items-center justify-center gap-3 active:scale-95 transition-all duration-200 shadow-lg border-b-2 border-secondary" type="submit">
+<span class="material-symbols-outlined" data-icon="save">save</span>
+                        حفظ المهمة
+                    </button>
+</div>
+</form>
+</div>
+</main>
+<!-- Visual Accent Element -->
+<div class="fixed bottom-0 right-0 p-8 pointer-events-none opacity-10 hidden md:block">
+<span class="material-symbols-outlined" data-icon="mosque" style="font-size: 120px;">mosque</span>
+</div>
+</body></html>

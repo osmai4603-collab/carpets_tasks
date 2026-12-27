@@ -1,0 +1,632 @@
+import 'package:carpets_tasks/features/human_resources/domain/entities/mosque_entity.dart';
+import 'package:carpets_tasks/l10n/app_localizations.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import '../../../../core/constants/app_icons.dart';
+import '../../../../core/constants/app_radius.dart';
+import '../../../../core/constants/app_sizes.dart';
+import '../../../../core/constants/app_spacing.dart';
+import '../../../../core/enums/mosque_task_status.dart';
+import '../../../../init_dependencies.dart';
+import '../../../human_resources/presentation/cubit/mosques_cubit.dart';
+import '../../../human_resources/presentation/cubit/mosques_state.dart';
+import '../../domain/entities/mission_task_entity.dart';
+import '../cubit/mission_tasks_cubit.dart';
+import '../cubit/mission_tasks_state.dart';
+import 'task_details_page.dart';
+
+class MissionTasksPage extends StatelessWidget {
+  final int missionId;
+  final String campaignName;
+
+  const MissionTasksPage({
+    Key? key,
+    required this.missionId,
+    required this.campaignName,
+  }) : super(key: key);
+
+  @override
+  Widget build(BuildContext context) {
+    return MultiBlocProvider(
+      providers: [
+        BlocProvider<MissionTasksCubit>(
+          create: (context) =>
+              sl<MissionTasksCubit>()..fetchMissionTasks(missionId),
+        ),
+        BlocProvider<MosquesCubit>(
+          create: (context) => sl<MosquesCubit>()..loadMosques(),
+        ),
+      ],
+      child: MissionTasksView(missionId: missionId, campaignName: campaignName),
+    );
+  }
+}
+
+class MissionTasksView extends StatefulWidget {
+  final int missionId;
+  final String campaignName;
+
+  const MissionTasksView({
+    super.key,
+    required this.missionId,
+    required this.campaignName,
+  });
+
+  @override
+  State<MissionTasksView> createState() => _MissionTasksViewState();
+}
+
+class _MissionTasksViewState extends State<MissionTasksView> {
+  int _activeSegmentIndex =
+      0; // 0: All, 1: Pending, 2: In Progress, 3: Completed
+
+  @override
+  Widget build(BuildContext context) {
+    final localization = AppLocalizations.of(context);
+    final colors = Theme.of(context).colorScheme;
+
+    return Scaffold(
+      backgroundColor: colors.surfaceVariant.withOpacity(0.3),
+      appBar: AppBar(
+        title: Text(
+          localization.missionTasksTitle,
+          style: TextStyle(color: colors.primary, fontWeight: FontWeight.bold),
+        ),
+        backgroundColor: colors.surface,
+        elevation: 0,
+        centerTitle: true,
+        leading: IconButton(
+          icon: const Icon(AppIcons.back, color: Colors.black),
+          onPressed: () => Navigator.of(context).pop(),
+        ),
+      ),
+      body: BlocListener<MissionTasksCubit, MissionTasksState>(
+        listener: (context, state) {
+          if (state is MissionTaskOperationSuccess) {
+            ScaffoldMessenger.of(context).showSnackBar(
+              SnackBar(
+                content: Text(state.message),
+                backgroundColor: colors.primary,
+              ),
+            );
+            context.read<MissionTasksCubit>().fetchMissionTasks(
+              widget.missionId,
+            );
+          } else if (state is MissionTasksError) {
+            ScaffoldMessenger.of(context).showSnackBar(
+              SnackBar(
+                content: Text(state.message),
+                backgroundColor: colors.error,
+              ),
+            );
+          }
+        },
+        child: Column(
+          children: [
+            // Campaign Info Header
+            Container(
+              width: double.infinity,
+              margin: Spacing.mediumPadding,
+              padding: Spacing.mediumPadding,
+              decoration: BoxDecoration(
+                gradient: LinearGradient(
+                  colors: [colors.primary, colors.secondary],
+                  begin: Alignment.topLeft,
+                  end: Alignment.bottomRight,
+                ),
+                borderRadius: AppRadius.largeBorderRadius,
+                boxShadow: [
+                  BoxShadow(
+                    color: colors.primary.withOpacity(0.1),
+                    blurRadius: 10,
+                    offset: const Offset(0, 4),
+                  ),
+                ],
+              ),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    'الحملة الحالية',
+                    style: TextStyle(
+                      color: Colors.white.withOpacity(0.8),
+                      fontSize: 12,
+                      fontWeight: FontWeight.w500,
+                    ),
+                  ),
+                  Spacing.verticalSpaceTiny,
+                  Text(
+                    widget.campaignName,
+                    style: const TextStyle(
+                      color: Colors.white,
+                      fontSize: 18,
+                      fontWeight: FontWeight.bold,
+                    ),
+                  ),
+                  Spacing.verticalSpaceSmall,
+                  BlocBuilder<MissionTasksCubit, MissionTasksState>(
+                    builder: (context, state) {
+                      int total = 0;
+                      int completed = 0;
+                      if (state is MissionTasksLoaded) {
+                        total = state.tasks.length;
+                        completed = state.tasks
+                            .where(
+                              (t) =>
+                                  t.taskStatus == MissionTaskStatus.completed,
+                            )
+                            .length;
+                      }
+
+                      return Row(
+                        children: [
+                          Icon(
+                            AppIcons.mosque,
+                            color: Colors.white.withOpacity(0.9),
+                            size: 16,
+                          ),
+                          Spacing.horizontalSpaceSmall,
+                          Text(
+                            'المساجد المستهدفة: $total مساجد',
+                            style: TextStyle(
+                              color: Colors.white.withOpacity(0.9),
+                              fontSize: 12,
+                            ),
+                          ),
+                          const Spacer(),
+                          Text(
+                            'نسبة الإنجاز: $completed/$total',
+                            style: const TextStyle(
+                              color: Colors.white,
+                              fontSize: 12,
+                              fontWeight: FontWeight.bold,
+                            ),
+                          ),
+                        ],
+                      );
+                    },
+                  ),
+                ],
+              ),
+            ),
+
+            // Segmented Filters Row
+            Container(
+              padding: const EdgeInsets.symmetric(horizontal: Spacing.medium),
+              child: SingleChildScrollView(
+                scrollDirection: Axis.horizontal,
+                child: BlocBuilder<MissionTasksCubit, MissionTasksState>(
+                  builder: (context, state) {
+                    int total = 0;
+                    int pending = 0;
+                    int inProgress = 0;
+                    int completed = 0;
+
+                    if (state is MissionTasksLoaded) {
+                      total = state.tasks.length;
+                      pending = state.tasks
+                          .where(
+                            (t) => t.taskStatus == MissionTaskStatus.pending,
+                          )
+                          .length;
+                      inProgress = state.tasks
+                          .where(
+                            (t) => t.taskStatus == MissionTaskStatus.inProgress,
+                          )
+                          .length;
+                      completed = state.tasks
+                          .where(
+                            (t) => t.taskStatus == MissionTaskStatus.completed,
+                          )
+                          .length;
+                    }
+
+                    return Row(
+                      children: [
+                        _buildFilterChip(
+                          'الكل',
+                          _activeSegmentIndex == 0,
+                          total,
+                          0,
+                          colors,
+                        ),
+                        _buildFilterChip(
+                          'معلق',
+                          _activeSegmentIndex == 1,
+                          pending,
+                          1,
+                          colors,
+                        ),
+                        _buildFilterChip(
+                          'قيد التنفيذ',
+                          _activeSegmentIndex == 2,
+                          inProgress,
+                          2,
+                          colors,
+                        ),
+                        _buildFilterChip(
+                          'مكتمل',
+                          _activeSegmentIndex == 3,
+                          completed,
+                          3,
+                          colors,
+                        ),
+                      ],
+                    );
+                  },
+                ),
+              ),
+            ),
+            Spacing.verticalSpaceSmall,
+
+            // Mosque Tasks List
+            Expanded(
+              child: BlocBuilder<MosquesCubit, MosquesState>(
+                builder: (context, mosquesState) {
+                  if (mosquesState.isLoading) {
+                    return const Center(child: CircularProgressIndicator());
+                  }
+
+                  return BlocBuilder<MissionTasksCubit, MissionTasksState>(
+                    builder: (context, state) {
+                      if (state is MissionTasksLoading) {
+                        return const Center(child: CircularProgressIndicator());
+                      } else if (state is MissionTasksError) {
+                        return Center(child: Text(state.message));
+                      } else if (state is MissionTasksLoaded) {
+                        final allTasks = state.tasks;
+                        final filteredTasks = allTasks.where((task) {
+                          if (_activeSegmentIndex == 1) {
+                            return task.taskStatus == MissionTaskStatus.pending;
+                          } else if (_activeSegmentIndex == 2) {
+                            return task.taskStatus ==
+                                MissionTaskStatus.inProgress;
+                          } else if (_activeSegmentIndex == 3) {
+                            return task.taskStatus ==
+                                MissionTaskStatus.completed;
+                          }
+                          return true;
+                        }).toList();
+
+                        if (filteredTasks.isEmpty) {
+                          return Center(
+                            child: Column(
+                              mainAxisAlignment: MainAxisAlignment.center,
+                              children: [
+                                Icon(
+                                  AppIcons.mosque,
+                                  size: 64,
+                                  color: colors.primary.withOpacity(0.2),
+                                ),
+                                Spacing.verticalSpaceMedium,
+                                const Text(
+                                  'لا توجد مهام مطابقة للمرشح المحدد.',
+                                  style: TextStyle(
+                                    color: Colors.grey,
+                                    fontWeight: FontWeight.bold,
+                                  ),
+                                ),
+                              ],
+                            ),
+                          );
+                        }
+
+                        return ListView.builder(
+                          padding: const EdgeInsets.symmetric(
+                            horizontal: Spacing.medium,
+                          ),
+                          itemCount: filteredTasks.length,
+                          itemBuilder: (context, index) {
+                            final task = filteredTasks[index];
+                            final mosque = mosquesState.mosques.firstWhere(
+                              (m) => m.id == task.mosqueId,
+                              orElse: () => MosqueEntity(
+                                id: task.mosqueId,
+                                name: 'مسجد ميداني',
+                                district: 'الحي العام',
+                                city: 'صنعاء',
+                                imamName: 'احمد ناصر الراعي',
+                                imamPhone: '+967 774228355',
+                                createdAt: DateTime.now(),
+                                updatedAt: DateTime.now(),
+                              ),
+                            );
+
+                            return _buildTaskCard(
+                              context,
+                              task,
+                              mosque,
+                              colors,
+                              localization,
+                            );
+                          },
+                        );
+                      }
+                      return const SizedBox.shrink();
+                    },
+                  );
+                },
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+
+  Widget _buildFilterChip(
+    String title,
+    bool isActive,
+    int count,
+    int index,
+    ColorScheme colors,
+  ) {
+    return GestureDetector(
+      onTap: () {
+        setState(() {
+          _activeSegmentIndex = index;
+        });
+      },
+      child: Container(
+        margin: const EdgeInsets.symmetric(horizontal: 4),
+        padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+        decoration: BoxDecoration(
+          color: isActive ? colors.primary : colors.surface,
+          borderRadius: AppRadius.borderRadiusLarge,
+          border: Border.all(
+            color: isActive ? colors.primary : colors.surfaceVariant,
+          ),
+        ),
+        child: Row(
+          children: [
+            Text(
+              title,
+              style: TextStyle(
+                color: isActive
+                    ? Colors.white
+                    : colors.onSurface.withOpacity(0.7),
+                fontSize: 12,
+                fontWeight: FontWeight.bold,
+              ),
+            ),
+            Spacing.horizontalSpaceTiny,
+            Container(
+              padding: const EdgeInsets.all(4),
+              decoration: BoxDecoration(
+                color: isActive ? Colors.white : colors.surfaceVariant,
+                shape: BoxShape.circle,
+              ),
+              child: Text(
+                count.toString(),
+                style: TextStyle(
+                  color: isActive
+                      ? colors.primary
+                      : colors.onSurface.withOpacity(0.7),
+                  fontSize: 9,
+                  fontWeight: FontWeight.bold,
+                ),
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+
+  Widget _buildTaskCard(
+    BuildContext context,
+    MissionTaskEntity task,
+    MosqueEntity mosque,
+    ColorScheme colors,
+    AppLocalizations localization,
+  ) {
+    // Determine status design
+    Color statusColor = colors.secondary;
+    String statusText = 'قيد التنفيذ';
+    if (task.taskStatus == MissionTaskStatus.completed) {
+      statusColor = colors.primary;
+      statusText = 'مكتمل';
+    } else if (task.taskStatus == MissionTaskStatus.pending) {
+      statusColor = Colors.blue;
+      statusText = 'معلق';
+    }
+
+    // Determine priority color
+    Color priorityColor = colors.error;
+    String priorityText = localization.priorityImportant;
+    if (task.priority == 'normal') {
+      priorityColor = colors.primary;
+      priorityText = localization.priorityNormal;
+    }
+
+    // Calculate progress
+    double progress = 0.0;
+    if (task.carpetArea > 0) {
+      progress = task.deliveredCarpetArea / task.carpetArea;
+    }
+    if (progress > 1.0) progress = 1.0;
+    final progressPercent = (progress * 100).toInt();
+
+    return Container(
+      margin: const EdgeInsets.only(bottom: Spacing.medium),
+      decoration: BoxDecoration(
+        color: colors.surface,
+        borderRadius: AppRadius.mediumBorderRadius,
+        boxShadow: [
+          BoxShadow(
+            color: Colors.black.withOpacity(0.02),
+            blurRadius: 6,
+            offset: const Offset(0, 2),
+          ),
+        ],
+      ),
+      child: Material(
+        color: Colors.transparent,
+        borderRadius: AppRadius.mediumBorderRadius,
+        child: InkWell(
+          onTap: () async {
+            await Navigator.of(context).push(
+              MaterialPageRoute(
+                builder: (_) => TaskDetailsPage(
+                  task: task,
+                  mosqueName: mosque.name,
+                  mosqueDistrict: mosque.district,
+                ),
+              ),
+            );
+            if (mounted) {
+              context.read<MissionTasksCubit>().fetchMissionTasks(
+                widget.missionId,
+              );
+            }
+          },
+          borderRadius: AppRadius.mediumBorderRadius,
+          child: Padding(
+            padding: Spacing.mediumPadding,
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  children: [
+                    Expanded(
+                      child: Text(
+                        mosque.name,
+                        style: TextStyle(
+                          fontWeight: FontWeight.bold,
+                          fontSize: 15,
+                          color: colors.onSurface,
+                        ),
+                      ),
+                    ),
+                    Container(
+                      padding: const EdgeInsets.symmetric(
+                        horizontal: 8,
+                        vertical: 4,
+                      ),
+                      decoration: BoxDecoration(
+                        color: statusColor.withOpacity(0.1),
+                        borderRadius: AppRadius.borderRadiusMedium,
+                      ),
+                      child: Text(
+                        statusText,
+                        style: TextStyle(
+                          color: statusColor,
+                          fontSize: 10,
+                          fontWeight: FontWeight.bold,
+                        ),
+                      ),
+                    ),
+                  ],
+                ),
+                Spacing.verticalSpaceTiny,
+                Row(
+                  children: [
+                    Icon(AppIcons.location, color: colors.secondary, size: 14),
+                    Spacing.horizontalSpaceTiny,
+                    Text(
+                      mosque.district,
+                      style: const TextStyle(color: Colors.grey, fontSize: 12),
+                    ),
+                    const Spacer(),
+                    Container(
+                      padding: const EdgeInsets.symmetric(
+                        horizontal: 6,
+                        vertical: 2,
+                      ),
+                      decoration: BoxDecoration(
+                        color: priorityColor.withOpacity(0.1),
+                        borderRadius: AppRadius.borderRadiusSmall,
+                      ),
+                      child: Text(
+                        'الأولوية: $priorityText',
+                        style: TextStyle(
+                          color: priorityColor,
+                          fontSize: 9,
+                          fontWeight: FontWeight.bold,
+                        ),
+                      ),
+                    ),
+                  ],
+                ),
+                Spacing.verticalSpaceMedium,
+                Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  children: [
+                    Text(
+                      'المساحة المطلوبة: ${task.carpetArea.toInt()} م²',
+                      style: const TextStyle(
+                        fontSize: 12,
+                        fontWeight: FontWeight.bold,
+                      ),
+                    ),
+                    Text(
+                      'المنجز: $progressPercent%',
+                      style: TextStyle(
+                        fontSize: 12,
+                        fontWeight: FontWeight.bold,
+                        color: colors.primary,
+                      ),
+                    ),
+                  ],
+                ),
+                Spacing.verticalSpaceTiny,
+                ClipRRect(
+                  borderRadius: AppRadius.borderRadiusMedium,
+                  child: LinearProgressIndicator(
+                    value: progress,
+                    minHeight: 6,
+                    backgroundColor: colors.surfaceVariant,
+                    valueColor: AlwaysStoppedAnimation<Color>(colors.primary),
+                  ),
+                ),
+                Spacing.verticalSpaceMedium,
+                Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  children: [
+                    const Text(
+                      'تحديث الحالة السريع:',
+                      style: TextStyle(color: Colors.grey, fontSize: 11),
+                    ),
+                    DropdownButton<String>(
+                      value: task.taskStatus.name,
+                      icon: const Icon(Icons.arrow_drop_down, size: 18),
+                      underline: const SizedBox.shrink(),
+                      style: TextStyle(
+                        color: colors.primary,
+                        fontSize: 12,
+                        fontWeight: FontWeight.bold,
+                      ),
+                      onChanged: (String? newValue) {
+                        if (newValue != null) {
+                          context.read<MissionTasksCubit>().updateTaskStatus(
+                            task.id,
+                            newValue,
+                          );
+                        }
+                      },
+                      items: [
+                        DropdownMenuItem(
+                          value: MissionTaskStatus.pending.name,
+                          child: const Text('معلق'),
+                        ),
+                        DropdownMenuItem(
+                          value: MissionTaskStatus.inProgress.name,
+                          child: const Text('قيد التنفيذ'),
+                        ),
+                        DropdownMenuItem(
+                          value: MissionTaskStatus.completed.name,
+                          child: const Text('مكتمل'),
+                        ),
+                      ],
+                    ),
+                  ],
+                ),
+              ],
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+}

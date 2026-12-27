@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+
+<html dir="rtl" lang="ar"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>إدارة المخزون - نظام إدارة السجاد</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;600;700&amp;family=Work+Sans:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "inverse-primary": "#96d3b8",
+                        "surface-dim": "#d8dbd7",
+                        "primary-fixed-dim": "#96d3b8",
+                        "surface": "#f8faf6",
+                        "secondary-fixed-dim": "#ffb95f",
+                        "secondary-fixed": "#ffddb8",
+                        "primary": "#003223",
+                        "on-secondary-container": "#684000",
+                        "error-container": "#ffdad6",
+                        "surface-variant": "#e1e3e0",
+                        "surface-container": "#eceeeb",
+                        "on-tertiary": "#ffffff",
+                        "on-surface-variant": "#404944",
+                        "on-error": "#ffffff",
+                        "tertiary": "#4b1c17",
+                        "outline-variant": "#bfc9c2",
+                        "on-background": "#191c1a",
+                        "on-surface": "#191c1a",
+                        "on-primary-fixed-variant": "#0f503c",
+                        "surface-container-highest": "#e1e3e0",
+                        "on-secondary-fixed-variant": "#653e00",
+                        "secondary-container": "#fea619",
+                        "primary-fixed": "#b2f0d4",
+                        "on-secondary": "#ffffff",
+                        "surface-bright": "#f8faf6",
+                        "secondary": "#855300",
+                        "on-primary": "#ffffff",
+                        "inverse-on-surface": "#eff1ee",
+                        "error": "#ba1a1a",
+                        "surface-tint": "#2d6953",
+                        "surface-container-high": "#e7e9e5",
+                        "on-tertiary-fixed-variant": "#6e3731",
+                        "on-tertiary-fixed": "#370d09",
+                        "surface-container-low": "#f2f4f1",
+                        "outline": "#707974",
+                        "on-secondary-fixed": "#2a1700",
+                        "inverse-surface": "#2e312f"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "spacing": {
+                        "unit": "8px",
+                        "margin-mobile": "16px",
+                        "container-max": "1280px",
+                        "margin-desktop": "64px",
+                        "gutter": "24px",
+                        "stack-md": "16px",
+                        "touch-target-min": "48px"
+                    },
+                    "fontFamily": {
+                        "body-sm": ["Work Sans"],
+                        "body-md": ["Work Sans"],
+                        "headline-lg": ["Hanken Grotesk"],
+                        "headline-md": ["Hanken Grotesk"],
+                        "headline-sm": ["Hanken Grotesk"],
+                        "display-lg": ["Hanken Grotesk"],
+                        "label-caps": ["Work Sans"],
+                        "label-lg": ["Work Sans"],
+                        "label-md": ["Work Sans"]
+                    },
+                    "fontSize": {
+                        "body-sm": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                        "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                        "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                        "headline-md": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                        "headline-sm": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+                        "display-lg": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                        "label-caps": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "600"}],
+                        "label-lg": ["14px", {"lineHeight": "20px", "fontWeight": "500"}],
+                        "label-md": ["12px", {"lineHeight": "16px", "fontWeight": "500"}],
+                        "headline-lg-mobile": ["28px", {"lineHeight": "36px", "fontWeight": "600"}],
+                        "headline-md-mobile": ["22px", {"lineHeight": "28px", "fontWeight": "600"}],
+                        "headline-sm-mobile": ["18px", {"lineHeight": "24px", "fontWeight": "600"}],
+                        "label-lg-mobile": ["13px", {"lineHeight": "18px", "fontWeight": "500"}],
+                        "label-md-mobile": ["11px", {"lineHeight": "14px", "fontWeight": "500"}]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        body { font-family: 'Work Sans', sans-serif; }
+        h1, h2, h3 { font-family: 'Hanken Grotesk', sans-serif; }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-surface text-on-background min-h-screen flex flex-col md:flex-row-reverse overflow-x-hidden">
+<!-- TopAppBar -->
+<header class="fixed top-0 w-full z-50 bg-surface dark:bg-on-background flex flex-row-reverse justify-between items-center px-4 md:px-16 h-16 transition-transform duration-150 active:scale-95">
+<button class="material-symbols-outlined text-on-surface-variant dark:text-outline-variant hover:bg-surface-container-high p-2 rounded-full">menu</button>
+<h1 class="font-headline-sm text-headline-sm-mobile md:text-headline-sm text-primary dark:text-primary-fixed-dim">نظام إدارة السجاد</h1>
+<button class="material-symbols-outlined text-on-surface-variant dark:text-outline-variant hover:bg-surface-container-high p-2 rounded-full">notifications</button>
+</header>
+<!-- Sidebar / NavigationDrawer (Desktop Only) -->
+<aside class="hidden md:flex flex-col h-screen w-80 bg-surface-container-low dark:bg-surface-container-lowest shadow-md fixed right-0 top-0 pt-20 p-4 z-40">
+<div class="flex items-center gap-4 mb-8 px-4">
+<div class="w-12 h-12 bg-primary rounded-full flex items-center justify-center text-white overflow-hidden">
+<img alt="User" class="w-full h-full object-cover" data-alt="A professional headshot of a middle-aged Arab man with a confident expression, wearing a tailored navy suit and a white shirt. The lighting is sophisticated, corporate, and soft, with a clean neutral background. The image maintains a high-contrast corporate aesthetic with deep tones and elegant clarity." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBnGAcKu_7S-e6a5GClyZnpcH2_4C9rW4kc3ujQreTJo0lGtkfjUQVBCDifD4t77gPQEsM5NCZkiEydJEnOI-Zxsf9hard7tq4IiPpKN1c_AhvXVZCAv_RcI4dv0GT6DKrRjdT-8KiXcgdT5u-VoezhmL-V8hihBND564Whty9Py32UvGP5mqE-H55720k6t287j-tn8sW0PgdOYHnqSvR1CeCeSLFTUSyjRmr2oFHte4dny4DlDCEGARAj-7knNVqvmTvK8ENukLun"/>
+</div>
+<div>
+<p class="font-bold text-on-surface text-body-md">أحمد المحمد</p>
+<p class="text-on-surface-variant text-label-md">مشرف ميداني</p>
+</div>
+</div>
+<nav class="flex flex-col gap-2">
+<a class="flex items-center gap-4 px-4 py-3 text-on-surface-variant hover:bg-surface-container-high rounded-full transition-colors" href="#">
+<span class="material-symbols-outlined">home</span>
+<span class="font-label-lg">الرئيسية</span>
+</a>
+<a class="flex items-center gap-4 px-4 py-3 text-on-surface-variant hover:bg-surface-container-high rounded-full transition-colors" href="#">
+<span class="material-symbols-outlined">assignment</span>
+<span class="font-label-lg">المهام الميدانية</span>
+</a>
+<a class="flex items-center gap-4 px-4 py-3 text-on-surface-variant hover:bg-surface-container-high rounded-full transition-colors" href="#">
+<span class="material-symbols-outlined">payments</span>
+<span class="font-label-lg">التقارير المالية</span>
+</a>
+<a class="flex items-center gap-4 px-4 py-3 bg-secondary-container text-on-secondary-container font-bold rounded-full transition-colors" href="#">
+<span class="material-symbols-outlined">inventory_2</span>
+<span class="font-label-lg">المخزون</span>
+</a>
+<a class="flex items-center gap-4 px-4 py-3 text-on-surface-variant hover:bg-surface-container-high rounded-full transition-colors" href="#">
+<span class="material-symbols-outlined">settings</span>
+<span class="font-label-lg">الإعدادات</span>
+</a>
+</nav>
+</aside>
+<!-- Main Content Canvas -->
+<main class="flex-grow pt-24 pb-20 md:pb-8 px-4 md:mr-80 max-w-container-max mx-auto w-full">
+<div class="mb-8 flex flex-col md:flex-row md:items-end justify-between gap-4">
+<div>
+<h2 class="font-headline-lg text-headline-lg-mobile md:text-headline-lg text-primary">إدارة المخزون</h2>
+<p class="text-on-surface-variant font-body-md">نظرة شاملة على المواد والمستلزمات المتوفرة</p>
+</div>
+<button class="bg-secondary text-on-secondary px-6 py-2.5 rounded-xl font-bold flex items-center gap-2 shadow-md hover:brightness-110 active:scale-95 transition-all">
+<span class="material-symbols-outlined">add_box</span>
+                إضافة مادة جديدة
+            </button>
+</div>
+<!-- Alert Section -->
+<div class="mb-8 bg-error-container p-4 rounded-xl border-r-4 border-error flex items-center gap-4">
+<span class="material-symbols-outlined text-error" style="font-variation-settings: 'FILL' 1;">warning</span>
+<div class="flex-grow">
+<p class="text-on-error-container font-bold text-body-md">تنبيه: مخزون منخفض</p>
+<p class="text-on-error-container text-body-sm">مادة "لاصق ممتاز 500" أوشكت على النفاد (المتبقي 12 جالون فقط).</p>
+</div>
+<button class="text-error font-bold text-label-lg underline">طلب توريد</button>
+</div>
+<!-- Bento Grid for Inventory Categories -->
+<div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
+<!-- Summary Card 1: Carpets -->
+<div class="md:col-span-2 bg-white border border-outline-variant rounded-xl overflow-hidden relative group">
+<div class="absolute top-0 right-0 w-1 h-full bg-primary transition-all group-hover:w-2"></div>
+<div class="p-6">
+<div class="flex justify-between items-center mb-6">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-primary text-3xl">texture</span>
+<h3 class="font-headline-sm text-on-surface">السجاد بجميع أنواعه</h3>
+</div>
+<span class="bg-primary/10 text-primary px-3 py-1 rounded-full text-label-caps uppercase">789 م² إجمالي</span>
+</div>
+<div class="overflow-x-auto">
+<table class="w-full text-right border-collapse">
+<thead>
+<tr class="text-on-surface-variant text-label-caps border-b border-outline-variant">
+<th class="pb-3 font-semibold">نوع السجاد</th>
+<th class="pb-3 font-semibold text-center">المتوفر</th>
+<th class="pb-3 font-semibold text-center">المحجوز</th>
+<th class="pb-3 font-semibold text-center">المتاح</th>
+</tr>
+</thead>
+<tbody class="text-body-sm text-on-surface">
+<tr class="border-b border-outline-variant/30 hover:bg-surface-container-low">
+<td class="py-4">سجاد فاخر وبر طويل</td>
+<td class="py-4 text-center">450 م²</td>
+<td class="py-4 text-center text-secondary">120 م²</td>
+<td class="py-4 text-center font-bold">330 م²</td>
+</tr>
+<tr class="border-b border-outline-variant/30 hover:bg-surface-container-low">
+<td class="py-4">سجاد مساجد (أخضر)</td>
+<td class="py-4 text-center">200 م²</td>
+<td class="py-4 text-center text-secondary">180 م²</td>
+<td class="py-4 text-center font-bold text-error">20 م²</td>
+</tr>
+<tr class="border-b border-outline-variant/30 hover:bg-surface-container-low">
+<td class="py-4">موكيت تجاري عالي التحمل</td>
+<td class="py-4 text-center">139 م²</td>
+<td class="py-4 text-center text-secondary">0 م²</td>
+<td class="py-4 text-center font-bold">139 م²</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+<!-- Summary Card 2: Visual Stats -->
+<div class="bg-primary text-white rounded-xl p-6 flex flex-col justify-between relative overflow-hidden">
+<div class="absolute -bottom-10 -left-10 w-40 h-40 bg-secondary/20 rounded-full blur-3xl"></div>
+<div>
+<h3 class="font-label-caps text-secondary uppercase tracking-widest mb-2">معدل الاستهلاك</h3>
+<p class="font-headline-lg">+24%</p>
+<p class="text-body-sm text-primary-fixed">زيادة في طلبات السجاد الفاخر هذا الشهر</p>
+</div>
+<div class="mt-8 pt-8 border-t border-primary-container">
+<div class="flex justify-between items-center mb-2">
+<span class="text-label-md">سعة المستودع</span>
+<span class="text-label-md">85%</span>
+</div>
+<div class="w-full bg-primary-container h-2 rounded-full">
+<div class="bg-secondary w-[85%] h-full rounded-full"></div>
+</div>
+</div>
+</div>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+<!-- Adhesives Section -->
+<div class="bg-white border border-outline-variant rounded-xl p-6">
+<div class="flex items-center gap-3 mb-6">
+<span class="material-symbols-outlined text-primary">format_color_fill</span>
+<h3 class="font-headline-sm text-on-surface">المواد اللاصقة</h3>
+</div>
+<div class="space-y-4">
+<div class="flex items-center justify-between p-3 border-l-4 border-secondary bg-surface-container-low rounded-lg">
+<div>
+<p class="font-bold text-on-surface">لاصق ممتاز 500</p>
+<p class="text-body-sm text-on-surface-variant">محجوز: 5 جالون</p>
+</div>
+<div class="text-left">
+<p class="text-error font-headline-sm">12</p>
+<p class="text-label-md text-on-surface-variant">جالون متاح</p>
+</div>
+</div>
+<div class="flex items-center justify-between p-3 border-l-4 border-primary-fixed-dim bg-surface-container-low rounded-lg">
+<div>
+<p class="font-bold text-on-surface">شريط لاصق مزدوج</p>
+<p class="text-body-sm text-on-surface-variant">محجوز: 12 لفة</p>
+</div>
+<div class="text-left">
+<p class="text-on-surface font-headline-sm">84</p>
+<p class="text-label-md text-on-surface-variant">لفة متاحة</p>
+</div>
+</div>
+</div>
+</div>
+<!-- Padding Section -->
+<div class="bg-white border border-outline-variant rounded-xl p-6">
+<div class="flex items-center gap-3 mb-6">
+<span class="material-symbols-outlined text-primary">layers</span>
+<h3 class="font-headline-sm text-on-surface">اللباد (Underlay)</h3>
+</div>
+<div class="space-y-4">
+<div class="flex items-center justify-between p-3 border-l-4 border-primary bg-surface-container-low rounded-lg">
+<div>
+<p class="font-bold text-on-surface">لباد مطاطي 10 ملم</p>
+<p class="text-body-sm text-on-surface-variant">محجوز: 40 م²</p>
+</div>
+<div class="text-left">
+<p class="text-on-surface font-headline-sm">150</p>
+<p class="text-label-md text-on-surface-variant">م² متاح</p>
+</div>
+</div>
+<div class="flex items-center justify-between p-3 border-l-4 border-primary bg-surface-container-low rounded-lg">
+<div>
+<p class="font-bold text-on-surface">لباد إسفنجي اقتصادي</p>
+<p class="text-body-sm text-on-surface-variant">محجوز: 0 م²</p>
+</div>
+<div class="text-left">
+<p class="text-on-surface font-headline-sm">310</p>
+<p class="text-label-md text-on-surface-variant">م² متاح</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Featured Material Highlight -->
+<div class="mt-8 bg-white border border-outline-variant rounded-xl p-8 relative overflow-hidden">
+<div class="absolute top-0 right-0 w-24 h-24 bg-secondary-container/20 rounded-bl-full"></div>
+<div class="relative z-10 flex flex-col md:flex-row gap-8 items-center">
+<div class="w-full md:w-1/3 aspect-video bg-surface-container rounded-lg overflow-hidden border border-outline-variant">
+<img alt="Carpet Roll" class="w-full h-full object-cover" data-alt="A high-angle professional shot of a large, rolls of luxurious emerald green carpet stored in a clean, modern warehouse. The lighting is crisp and even, highlighting the rich texture of the carpet fibers. The overall aesthetic is industrial-chic with deep shadows and metallic accents, aligning with a premium corporate management system." src="https://lh3.googleusercontent.com/aida-public/AB6AXuA7vQzvlWFOS523LxSqzrWtSaGlqCgE9AqF2we0HBj0A6O7EPjjbwqmcVGUNhuJPpWni9Adi7VfIGm8Xq_mZjhs_ZpuGft5h-XvaAvuTsCARP35mI1cAAdBw0XIHPUQahBe3b8QEd-1fpmoPa2qDfg9L_SWN21wGPWWwBKK-ZMPUtFH6zqRFX3RpKWhtpeCcbKS4k0clOhlpJEJbTllIW2tpEGQdlxy-WQub3pi4diLSKzNBei-65A2heO5pH2qViYfOEDlpLpoMqPP"/>
+</div>
+<div class="flex-grow text-center md:text-right">
+<div class="flex items-center gap-2 mb-2 justify-center md:justify-start">
+<span class="material-symbols-outlined text-secondary" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="text-label-caps text-secondary font-bold">الأكثر طلباً</span>
+</div>
+<h3 class="font-headline-md text-primary mb-2">سجاد حرير بلجيكي - نقش ملكي</h3>
+<p class="text-on-surface-variant text-body-md mb-6 max-w-xl">يعتبر هذا الصنف الأكثر طلباً للمشاريع الفاخرة. يرجى التأكد من الحفاظ على مستويات مخزون آمنة (لا تقل عن 50 م²).</p>
+<div class="flex flex-wrap gap-4 justify-center md:justify-start">
+<div class="bg-surface-container px-4 py-2 rounded-lg">
+<p class="text-label-md text-on-surface-variant">في المستودع</p>
+<p class="font-bold text-on-surface">112 م²</p>
+</div>
+<div class="bg-surface-container px-4 py-2 rounded-lg">
+<p class="text-label-md text-on-surface-variant">الحد الأدنى</p>
+<p class="font-bold text-on-surface">50 م²</p>
+</div>
+<button class="bg-primary text-white px-6 py-2 rounded-lg font-bold flex items-center gap-2 hover:bg-on-primary-fixed-variant">
+                            تحديث البيانات
+                        </button>
+</div>
+</div>
+</div>
+</div>
+</main>
+<!-- BottomNavBar (Mobile Only) -->
+<nav class="md:hidden fixed bottom-0 w-full z-50 bg-surface-container dark:bg-surface-container-lowest border-t border-outline-variant flex flex-row-reverse justify-around items-center h-16 px-4">
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-outline-variant hover:bg-surface-container-highest transition-all active:scale-90 px-3" href="#">
+<span class="material-symbols-outlined">dashboard</span>
+<span class="font-label-md text-label-md-mobile">الرئيسية</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-outline-variant hover:bg-surface-container-highest transition-all active:scale-90 px-3" href="#">
+<span class="material-symbols-outlined">task_alt</span>
+<span class="font-label-md text-label-md-mobile">المهام</span>
+</a>
+<a class="flex flex-col items-center justify-center bg-secondary-container dark:bg-secondary-fixed text-on-secondary-container dark:text-on-secondary-fixed rounded-full px-5 py-1 transition-all active:scale-90" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">inventory_2</span>
+<span class="font-label-md text-label-md-mobile font-bold">المخزون</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-outline-variant hover:bg-surface-container-highest transition-all active:scale-90 px-3" href="#">
+<span class="material-symbols-outlined">more_horiz</span>
+<span class="font-label-md text-label-md-mobile">المزيد</span>
+</a>
+</nav>
+<!-- FAB (Contextual for Inventory) -->
+<button class="fixed bottom-20 left-6 md:bottom-10 md:left-10 w-14 h-14 bg-secondary text-on-secondary rounded-2xl shadow-xl flex items-center justify-center active:scale-90 transition-transform z-50 hover:brightness-110">
+<span class="material-symbols-outlined text-3xl">barcode_scanner</span>
+</button>
+</body></html>

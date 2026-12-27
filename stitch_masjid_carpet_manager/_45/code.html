@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+
+<html dir="rtl" lang="ar"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@600;700&amp;family=Work+Sans:wght@400;600&amp;family=Noto+Sans+Arabic:wght@400;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "tertiary-fixed": "#ffdad5",
+                    "surface-container": "#eceeeb",
+                    "primary-fixed-dim": "#96d3b8",
+                    "surface": "#f8faf6",
+                    "on-surface-variant": "#404944",
+                    "tertiary-fixed-dim": "#ffb4aa",
+                    "tertiary-container": "#66312b",
+                    "secondary": "#855300",
+                    "surface-tint": "#2d6953",
+                    "secondary-fixed-dim": "#ffb95f",
+                    "on-tertiary-fixed": "#370d09",
+                    "surface-bright": "#f8faf6",
+                    "outline-variant": "#bfc9c2",
+                    "on-primary-fixed": "#002116",
+                    "background": "#f8faf6",
+                    "surface-container-highest": "#e1e3e0",
+                    "outline": "#707974",
+                    "error-container": "#ffdad6",
+                    "on-tertiary-fixed-variant": "#6e3731",
+                    "surface-dim": "#d8dbd7",
+                    "on-primary": "#ffffff",
+                    "surface-variant": "#e1e3e0",
+                    "inverse-on-surface": "#eff1ee",
+                    "on-secondary-fixed-variant": "#653e00",
+                    "inverse-primary": "#96d3b8",
+                    "surface-container-high": "#e7e9e5",
+                    "inverse-surface": "#2e312f",
+                    "on-primary-container": "#7db99f",
+                    "on-secondary-fixed": "#2a1700",
+                    "primary-fixed": "#b2f0d4",
+                    "on-secondary-container": "#684000",
+                    "surface-container-low": "#f2f4f1",
+                    "tertiary": "#4b1c17",
+                    "secondary-container": "#fea619",
+                    "on-tertiary-container": "#e49a90",
+                    "on-background": "#191c1a",
+                    "surface-container-lowest": "#ffffff",
+                    "on-surface": "#191c1a",
+                    "on-secondary": "#ffffff",
+                    "secondary-fixed": "#ffddb8",
+                    "on-tertiary": "#ffffff",
+                    "on-error-container": "#93000a",
+                    "on-primary-fixed-variant": "#0f503c",
+                    "on-error": "#ffffff",
+                    "primary": "#003223",
+                    "error": "#ba1a1a",
+                    "primary-container": "#044a36"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.125rem",
+                    "lg": "0.25rem",
+                    "xl": "0.5rem",
+                    "full": "0.75rem"
+            },
+            "spacing": {
+                    "gutter": "24px",
+                    "unit": "8px",
+                    "container-max": "1280px",
+                    "margin-mobile": "16px",
+                    "margin-desktop": "64px"
+            },
+            "fontFamily": {
+                    "body-sm": ["Work Sans", "Noto Sans Arabic"],
+                    "label-caps": ["Work Sans", "Noto Sans Arabic"],
+                    "headline-lg-mobile": ["Hanken Grotesk", "Noto Sans Arabic"],
+                    "headline-lg": ["Hanken Grotesk", "Noto Sans Arabic"],
+                    "display-lg": ["Hanken Grotesk", "Noto Sans Arabic"],
+                    "body-md": ["Work Sans", "Noto Sans Arabic"]
+            },
+            "fontSize": {
+                    "body-sm": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                    "label-caps": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "600"}],
+                    "headline-lg-mobile": ["28px", {"lineHeight": "36px", "fontWeight": "600"}],
+                    "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                    "display-lg": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        body { font-family: 'Work Sans', 'Noto Sans Arabic', sans-serif; }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            display: inline-block;
+            line-height: 1;
+            text-transform: none;
+            letter-spacing: normal;
+            word-wrap: normal;
+            white-space: nowrap;
+            direction: ltr;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background text-on-surface min-h-screen pb-24">
+<!-- TopAppBar -->
+<header class="flex justify-between items-center w-full px-4 py-2 sticky top-0 z-50 bg-surface border-b border-outline-variant shadow-sm">
+<div class="flex items-center gap-4">
+<button class="p-2 transition-colors duration-200 cursor-pointer hover:bg-surface-container-high rounded-full">
+<span class="material-symbols-outlined text-primary">menu</span>
+</button>
+<h1 class="font-headline-lg-mobile text-headline-lg-mobile text-primary font-bold tracking-tight">قائمة المساجد</h1>
+</div>
+<div class="flex items-center gap-2">
+<button class="p-2 transition-colors duration-200 cursor-pointer hover:bg-surface-container-high rounded-full">
+<span class="material-symbols-outlined text-primary">notifications</span>
+</button>
+</div>
+</header>
+<main class="max-w-container-max mx-auto px-4 md:px-margin-desktop py-8">
+<!-- Search and Filter Section -->
+<div class="mb-8">
+<div class="relative w-full max-w-2xl mx-auto">
+<span class="material-symbols-outlined absolute right-4 top-1/2 -translate-y-1/2 text-outline">search</span>
+<input class="w-full bg-surface-container-low border border-slate-300 rounded-xl py-4 pr-12 pl-4 focus:ring-2 focus:ring-primary focus:border-primary transition-all outline-none text-body-md font-body-md" placeholder="بحث عن مسجد أو حي..." type="text"/>
+</div>
+</div>
+<!-- Bento Grid Layout for Mosque Cards -->
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+<!-- Mosque Card 1 -->
+<div class="bg-surface-container-lowest border border-outline-variant rounded-xl overflow-hidden hover:shadow-md transition-shadow group relative">
+<div class="h-4 absolute top-0 left-0 w-full bg-primary"></div>
+<div class="p-6 pt-10">
+<div class="flex justify-between items-start mb-4">
+<div>
+<h3 class="font-headline-lg-mobile text-headline-lg-mobile text-primary mb-1">مسجد النور</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant flex items-center gap-1">
+<span class="material-symbols-outlined text-[18px]">location_on</span>
+                                حي الروضة، الرياض
+                            </p>
+</div>
+<span class="bg-primary/10 text-primary px-3 py-1 rounded-full font-label-caps text-label-caps">نشط</span>
+</div>
+<div class="space-y-4">
+<div>
+<div class="flex justify-between items-center mb-2">
+<span class="font-label-caps text-label-caps text-on-surface-variant">تقدم الفرش</span>
+<span class="font-label-caps text-label-caps text-primary">75%</span>
+</div>
+<div class="w-full bg-surface-container-high h-2 rounded-full overflow-hidden">
+<div class="bg-primary h-full rounded-full" style="width: 75%"></div>
+</div>
+</div>
+<div class="flex items-center justify-between pt-4 border-t border-outline-variant/30">
+<div class="flex flex-col">
+<span class="font-label-caps text-label-caps text-outline uppercase">المساحة</span>
+<span class="font-headline-lg-mobile text-primary">1,200 م²</span>
+</div>
+<button class="flex items-center justify-center w-10 h-10 rounded-full border border-primary text-primary hover:bg-primary hover:text-white transition-colors">
+<span class="material-symbols-outlined">chevron_left</span>
+</button>
+</div>
+</div>
+</div>
+<div class="absolute left-0 top-1/2 -translate-y-1/2 w-1 h-0 bg-secondary group-hover:h-12 transition-all duration-300"></div>
+</div>
+<!-- Mosque Card 2 -->
+<div class="bg-surface-container-lowest border border-outline-variant rounded-xl overflow-hidden hover:shadow-md transition-shadow group relative">
+<div class="h-4 absolute top-0 left-0 w-full bg-primary"></div>
+<div class="p-6 pt-10">
+<div class="flex justify-between items-start mb-4">
+<div>
+<h3 class="font-headline-lg-mobile text-headline-lg-mobile text-primary mb-1">جامع الملك فهد</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant flex items-center gap-1">
+<span class="material-symbols-outlined text-[18px]">location_on</span>
+                                حي العليا، الرياض
+                            </p>
+</div>
+<span class="bg-secondary/10 text-secondary px-3 py-1 rounded-full font-label-caps text-label-caps">مكتمل</span>
+</div>
+<div class="space-y-4">
+<div>
+<div class="flex justify-between items-center mb-2">
+<span class="font-label-caps text-label-caps text-on-surface-variant">تقدم الفرش</span>
+<span class="font-label-caps text-label-caps text-primary">100%</span>
+</div>
+<div class="w-full bg-surface-container-high h-2 rounded-full overflow-hidden">
+<div class="bg-secondary h-full rounded-full" style="width: 100%"></div>
+</div>
+</div>
+<div class="flex items-center justify-between pt-4 border-t border-outline-variant/30">
+<div class="flex flex-col">
+<span class="font-label-caps text-label-caps text-outline uppercase">المساحة</span>
+<span class="font-headline-lg-mobile text-primary">3,500 م²</span>
+</div>
+<button class="flex items-center justify-center w-10 h-10 rounded-full border border-primary text-primary hover:bg-primary hover:text-white transition-colors">
+<span class="material-symbols-outlined">chevron_left</span>
+</button>
+</div>
+</div>
+</div>
+<div class="absolute left-0 top-1/2 -translate-y-1/2 w-1 h-0 bg-secondary group-hover:h-12 transition-all duration-300"></div>
+</div>
+<!-- Mosque Card 3 -->
+<div class="bg-surface-container-lowest border border-outline-variant rounded-xl overflow-hidden hover:shadow-md transition-shadow group relative">
+<div class="h-4 absolute top-0 left-0 w-full bg-primary"></div>
+<div class="p-6 pt-10">
+<div class="flex justify-between items-start mb-4">
+<div>
+<h3 class="font-headline-lg-mobile text-headline-lg-mobile text-primary mb-1">مسجد التقوى</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant flex items-center gap-1">
+<span class="material-symbols-outlined text-[18px]">location_on</span>
+                                حي النرجس، الرياض
+                            </p>
+</div>
+<span class="bg-error/10 text-error px-3 py-1 rounded-full font-label-caps text-label-caps">قيد البدء</span>
+</div>
+<div class="space-y-4">
+<div>
+<div class="flex justify-between items-center mb-2">
+<span class="font-label-caps text-label-caps text-on-surface-variant">تقدم الفرش</span>
+<span class="font-label-caps text-label-caps text-primary">15%</span>
+</div>
+<div class="w-full bg-surface-container-high h-2 rounded-full overflow-hidden">
+<div class="bg-primary h-full rounded-full" style="width: 15%"></div>
+</div>
+</div>
+<div class="flex items-center justify-between pt-4 border-t border-outline-variant/30">
+<div class="flex flex-col">
+<span class="font-label-caps text-label-caps text-outline uppercase">المساحة</span>
+<span class="font-headline-lg-mobile text-primary">850 م²</span>
+</div>
+<button class="flex items-center justify-center w-10 h-10 rounded-full border border-primary text-primary hover:bg-primary hover:text-white transition-colors">
+<span class="material-symbols-outlined">chevron_left</span>
+</button>
+</div>
+</div>
+</div>
+<div class="absolute left-0 top-1/2 -translate-y-1/2 w-1 h-0 bg-secondary group-hover:h-12 transition-all duration-300"></div>
+</div>
+<!-- Mosque Card 4 (Large Asymmetric Layout) -->
+<div class="bg-surface-container-lowest border border-outline-variant rounded-xl overflow-hidden hover:shadow-md transition-shadow group relative md:col-span-2 lg:col-span-1">
+<div class="h-4 absolute top-0 left-0 w-full bg-primary"></div>
+<div class="p-6 pt-10">
+<div class="flex justify-between items-start mb-4">
+<div>
+<h3 class="font-headline-lg-mobile text-headline-lg-mobile text-primary mb-1">مسجد الشافعي</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant flex items-center gap-1">
+<span class="material-symbols-outlined text-[18px]">location_on</span>
+                                حي الملقا، الرياض
+                            </p>
+</div>
+<span class="bg-primary/10 text-primary px-3 py-1 rounded-full font-label-caps text-label-caps">تحت الصيانة</span>
+</div>
+<div class="space-y-4">
+<div>
+<div class="flex justify-between items-center mb-2">
+<span class="font-label-caps text-label-caps text-on-surface-variant">تقدم الفرش</span>
+<span class="font-label-caps text-label-caps text-primary">45%</span>
+</div>
+<div class="w-full bg-surface-container-high h-2 rounded-full overflow-hidden">
+<div class="bg-primary h-full rounded-full" style="width: 45%"></div>
+</div>
+</div>
+<div class="flex items-center justify-between pt-4 border-t border-outline-variant/30">
+<div class="flex flex-col">
+<span class="font-label-caps text-label-caps text-outline uppercase">المساحة</span>
+<span class="font-headline-lg-mobile text-primary">2,100 م²</span>
+</div>
+<button class="flex items-center justify-center w-10 h-10 rounded-full border border-primary text-primary hover:bg-primary hover:text-white transition-colors">
+<span class="material-symbols-outlined">chevron_left</span>
+</button>
+</div>
+</div>
+</div>
+<div class="absolute left-0 top-1/2 -translate-y-1/2 w-1 h-0 bg-secondary group-hover:h-12 transition-all duration-300"></div>
+</div>
+<!-- Map Preview Card (Visual Craftsmanship) -->
+<div class="lg:col-span-2 bg-surface-container-lowest border border-outline-variant rounded-xl overflow-hidden h-full min-h-[300px] relative">
+<img class="w-full h-full object-cover grayscale-[20%] opacity-80" data-alt="A detailed aerial satellite map view showing a high-end urban district in Riyadh at sunset. The map features golden-lit streets, architectural masjid silhouettes with illuminated minarets, and lush green park areas. The lighting is warm and cinematic, reflecting a professional high-contrast corporate aesthetic with deep emerald and metallic gold accents. The mood is precise, institutional, and high-performance." data-location="Riyadh" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBRl6NjFTD5XysYH8SiZrMGnxdIFB-FuD1jRn9tDroc5_7b27oFoYhlw-hw-HKaQFGBF4hDt81qn-AZ9M60yAzyt758kK46Z0KOeX-BJZQ76jv3o4WU8HcCHG9okT94hEhEk-dLOpuScGbFWo16ZGaxSOp6Ah6Sdyt3_O9PSB-SIAg7GnFm1OwoD4J05yOSzLQyiJWZ-CLdez-o7E_1GGexUfQFuJo5-VoN4ygIpHKqPuKU6mMpPQRtAeTRDfohJ1px9YojwEqHC9Bq"/>
+<div class="absolute inset-0 bg-gradient-to-t from-primary/80 to-transparent"></div>
+<div class="absolute bottom-6 right-6 left-6 flex justify-between items-end">
+<div class="text-white">
+<h4 class="font-headline-lg-mobile">نظرة عامة على المنطقة</h4>
+<p class="font-body-sm opacity-90">يتم عرض 12 مسجداً في نطاق 5 كم</p>
+</div>
+<button class="bg-secondary text-on-secondary px-6 py-3 rounded-xl font-bold flex items-center gap-2 hover:brightness-110 transition-all shadow-lg">
+<span class="material-symbols-outlined">map</span>
+                        عرض الخريطة الكاملة
+                    </button>
+</div>
+</div>
+</div>
+</main>
+<!-- FAB: Add New Mosque -->
+<button class="fixed bottom-24 left-6 md:left-margin-desktop w-16 h-16 bg-secondary text-primary rounded-full shadow-2xl flex items-center justify-center hover:scale-105 active:scale-95 transition-transform z-50 group">
+<span class="material-symbols-outlined text-3xl font-bold" style="font-variation-settings: 'FILL' 1;">add</span>
+<span class="absolute right-full mr-4 bg-primary text-white px-4 py-2 rounded-lg opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap pointer-events-none font-label-caps">إضافة مسجد جديد</span>
+</button>
+<!-- BottomNavBar -->
+<nav class="fixed bottom-0 left-0 w-full flex justify-around items-center px-4 py-3 bg-surface border-t border-outline-variant shadow-lg z-50">
+<a class="flex flex-col items-center justify-center text-on-surface-variant hover:text-primary transition-colors" href="#">
+<span class="material-symbols-outlined">home</span>
+<span class="font-label-caps text-label-caps">الرئيسية</span>
+</a>
+<a class="flex flex-col items-center justify-center bg-primary-container text-on-primary-container rounded-full px-5 py-1" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">mosque</span>
+<span class="font-label-caps text-label-caps">المساجد</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant hover:text-primary transition-colors" href="#">
+<span class="material-symbols-outlined">assignment</span>
+<span class="font-label-caps text-label-caps">المهام</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant hover:text-primary transition-colors" href="#">
+<span class="material-symbols-outlined">payments</span>
+<span class="font-label-caps text-label-caps">المالية</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant hover:text-primary transition-colors" href="#">
+<span class="material-symbols-outlined">more_horiz</span>
+<span class="font-label-caps text-label-caps">المزيد</span>
+</a>
+</nav>
+</body></html>

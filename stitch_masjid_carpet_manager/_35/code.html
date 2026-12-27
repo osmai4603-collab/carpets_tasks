@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+
+<html dir="rtl" lang="ar"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>قائمة الناقلين - إدارة المساجد</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@600;700&amp;family=Work+Sans:wght@400;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            display: inline-block;
+            line-height: 1;
+            text-transform: none;
+            letter-spacing: normal;
+            word-wrap: normal;
+            white-space: nowrap;
+            direction: ltr;
+        }
+        body {
+            font-family: 'Work Sans', sans-serif;
+            background-color: #f8faf6;
+        }
+        h1, h2, h3 {
+            font-family: 'Hanken Grotesk', sans-serif;
+        }
+        /* Custom scrollbar for a premium feel */
+        ::-webkit-scrollbar {
+            width: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f1f1f1;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #003223;
+            border-radius: 10px;
+        }
+    </style>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "tertiary": "#4b1c17",
+                        "background": "#f8faf6",
+                        "tertiary-fixed-dim": "#ffb4aa",
+                        "tertiary-fixed": "#ffdad5",
+                        "on-primary-fixed-variant": "#0f503c",
+                        "secondary-fixed-dim": "#ffb95f",
+                        "inverse-surface": "#2e312f",
+                        "on-surface": "#191c1a",
+                        "surface-container-highest": "#e1e3e0",
+                        "surface-variant": "#e1e3e0",
+                        "primary-fixed": "#b2f0d4",
+                        "surface-dim": "#d8dbd7",
+                        "on-tertiary": "#ffffff",
+                        "inverse-primary": "#96d3b8",
+                        "error-container": "#ffdad6",
+                        "on-secondary-fixed-variant": "#653e00",
+                        "on-background": "#191c1a",
+                        "secondary-container": "#fea619",
+                        "outline": "#707974",
+                        "inverse-on-surface": "#eff1ee",
+                        "on-secondary": "#ffffff",
+                        "surface-container": "#eceeeb",
+                        "surface-tint": "#2d6953",
+                        "surface-container-lowest": "#ffffff",
+                        "secondary-fixed": "#ffddb8",
+                        "primary-container": "#044a36",
+                        "on-tertiary-container": "#e49a90",
+                        "surface-container-high": "#e7e9e5",
+                        "on-secondary-fixed": "#2a1700",
+                        "secondary": "#855300",
+                        "on-error": "#ffffff",
+                        "on-tertiary-fixed-variant": "#6e3731",
+                        "outline-variant": "#bfc9c2",
+                        "on-secondary-container": "#684000",
+                        "surface": "#f8faf6",
+                        "on-tertiary-fixed": "#370d09",
+                        "on-primary-fixed": "#002116",
+                        "on-primary": "#ffffff",
+                        "error": "#ba1a1a",
+                        "surface-container-low": "#f2f4f1",
+                        "surface-bright": "#f8faf6",
+                        "tertiary-container": "#66312b",
+                        "primary": "#003223",
+                        "on-error-container": "#93000a",
+                        "on-primary-container": "#7db99f",
+                        "primary-fixed-dim": "#96d3b8",
+                        "on-surface-variant": "#404944"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "spacing": {
+                        "container-max": "1280px",
+                        "margin-mobile": "16px",
+                        "unit": "8px",
+                        "gutter": "24px",
+                        "margin-desktop": "64px"
+                    },
+                    "fontFamily": {
+                        "display-lg": ["Hanken Grotesk"],
+                        "label-caps": ["Work Sans"],
+                        "body-sm": ["Work Sans"],
+                        "headline-lg": ["Hanken Grotesk"],
+                        "body-md": ["Work Sans"],
+                        "headline-lg-mobile": ["Hanken Grotesk"]
+                    },
+                    "fontSize": {
+                        "display-lg": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                        "label-caps": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "600"}],
+                        "body-sm": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                        "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                        "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                        "headline-lg-mobile": ["28px", {"lineHeight": "36px", "fontWeight": "600"}]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-surface text-on-surface min-h-screen pb-24">
+<!-- Top App Bar -->
+<header class="bg-surface sticky top-0 z-40 border-b border-outline-variant flex flex-row-reverse justify-between items-center w-full px-margin-mobile h-16">
+<div class="flex items-center gap-4">
+<button class="hover:bg-surface-container-high transition-colors p-2 rounded-full active:scale-95 transition-transform duration-200">
+<span class="material-symbols-outlined text-primary" data-icon="menu">menu</span>
+</button>
+<h1 class="font-headline-lg-mobile text-headline-lg-mobile font-bold text-primary">إدارة المساجد</h1>
+</div>
+<div class="flex items-center">
+<button class="hover:bg-surface-container-high transition-colors p-2 rounded-full active:scale-95 transition-transform duration-200">
+<span class="material-symbols-outlined text-primary" data-icon="notifications">notifications</span>
+</button>
+</div>
+</header>
+<!-- Main Content Container -->
+<main class="max-w-container-max mx-auto px-margin-mobile mt-gutter">
+<!-- Search and Page Header -->
+<div class="mb-gutter flex flex-col md:flex-row md:items-center justify-between gap-4">
+<div>
+<h2 class="font-headline-lg text-headline-lg text-primary mb-1">قائمة الناقلين</h2>
+<p class="font-body-sm text-body-sm text-on-surface-variant">إدارة ومتابعة أرصدة مزودي خدمات النقل</p>
+</div>
+<div class="relative w-full md:w-80">
+<span class="material-symbols-outlined absolute right-3 top-1/2 -translate-y-1/2 text-outline" data-icon="search">search</span>
+<input class="w-full bg-surface border border-outline-variant rounded-xl py-3 pr-10 pl-4 focus:ring-2 focus:ring-primary focus:border-primary transition-all font-body-md text-body-md" placeholder="البحث عن ناقل..." type="text"/>
+</div>
+</div>
+<!-- Dashboard Stats Row (Digital Craftsmanship Pattern) -->
+<div class="grid grid-cols-2 md:grid-cols-4 gap-4 mb-gutter">
+<div class="bg-surface-container-low p-4 rounded-xl border border-outline-variant">
+<p class="font-label-caps text-label-caps text-on-surface-variant uppercase mb-2">إجمالي الناقلين</p>
+<p class="font-headline-lg-mobile text-headline-lg-mobile text-primary">24</p>
+</div>
+<div class="bg-surface-container-low p-4 rounded-xl border border-outline-variant">
+<p class="font-label-caps text-label-caps text-on-surface-variant uppercase mb-2">أرصدة مستحقة</p>
+<p class="font-headline-lg-mobile text-headline-lg-mobile text-secondary">15,420</p>
+</div>
+<div class="hidden md:block bg-surface-container-low p-4 rounded-xl border border-outline-variant">
+<p class="font-label-caps text-label-caps text-on-surface-variant uppercase mb-2">رحلات نشطة</p>
+<p class="font-headline-lg-mobile text-headline-lg-mobile text-primary">08</p>
+</div>
+<div class="hidden md:block bg-surface-container-low p-4 rounded-xl border border-outline-variant">
+<p class="font-label-caps text-label-caps text-on-surface-variant uppercase mb-2">ناقلين متاحين</p>
+<p class="font-headline-lg-mobile text-headline-lg-mobile text-primary-container">12</p>
+</div>
+</div>
+<!-- Transporters Grid (Bento Style Variation) -->
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-gutter">
+<!-- Transporter Card 1 -->
+<div class="bg-white border border-outline-variant rounded-xl overflow-hidden hover:shadow-lg transition-all duration-300 border-t-4 border-primary">
+<div class="p-6">
+<div class="flex justify-between items-start mb-4">
+<div class="flex items-center gap-3">
+<div class="w-12 h-12 bg-primary-container flex items-center justify-center rounded-full text-on-primary-container">
+<span class="material-symbols-outlined" data-icon="local_shipping">local_shipping</span>
+</div>
+<div>
+<h3 class="font-headline-lg-mobile text-headline-lg-mobile text-primary">شركة السرعة للنقل</h3>
+<div class="flex items-center gap-1 text-on-surface-variant">
+<span class="material-symbols-outlined text-[18px]" data-icon="call">call</span>
+<span class="font-body-md text-body-md">0501234567</span>
+</div>
+</div>
+</div>
+<button class="text-outline hover:text-primary transition-colors">
+<span class="material-symbols-outlined" data-icon="more_vert">more_vert</span>
+</button>
+</div>
+<div class="mt-6 pt-4 border-t border-outline-variant flex justify-between items-end">
+<div>
+<p class="font-label-caps text-label-caps text-on-surface-variant mb-1 uppercase">الرصيد المتبقي</p>
+<p class="font-headline-lg text-headline-lg text-secondary">2,450.00 <span class="text-body-sm font-normal">SAR</span></p>
+</div>
+<button class="bg-surface-container-high px-4 py-2 rounded-lg font-label-caps text-label-caps text-primary hover:bg-primary-container hover:text-on-primary-container transition-all">التفاصيل</button>
+</div>
+</div>
+</div>
+<!-- Transporter Card 2 -->
+<div class="bg-white border border-outline-variant rounded-xl overflow-hidden hover:shadow-lg transition-all duration-300 border-t-4 border-primary">
+<div class="p-6">
+<div class="flex justify-between items-start mb-4">
+<div class="flex items-center gap-3">
+<div class="w-12 h-12 bg-primary-container flex items-center justify-center rounded-full text-on-primary-container">
+<span class="material-symbols-outlined" data-icon="person">person</span>
+</div>
+<div>
+<h3 class="font-headline-lg-mobile text-headline-lg-mobile text-primary">محمد عبدالله علي</h3>
+<div class="flex items-center gap-1 text-on-surface-variant">
+<span class="material-symbols-outlined text-[18px]" data-icon="call">call</span>
+<span class="font-body-md text-body-md">0559876543</span>
+</div>
+</div>
+</div>
+<button class="text-outline hover:text-primary transition-colors">
+<span class="material-symbols-outlined" data-icon="more_vert">more_vert</span>
+</button>
+</div>
+<div class="mt-6 pt-4 border-t border-outline-variant flex justify-between items-end">
+<div>
+<p class="font-label-caps text-label-caps text-on-surface-variant mb-1 uppercase">الرصيد المتبقي</p>
+<p class="font-headline-lg text-headline-lg text-secondary">0.00 <span class="text-body-sm font-normal">SAR</span></p>
+</div>
+<button class="bg-surface-container-high px-4 py-2 rounded-lg font-label-caps text-label-caps text-primary hover:bg-primary-container hover:text-on-primary-container transition-all">التفاصيل</button>
+</div>
+</div>
+</div>
+<!-- Transporter Card 3 -->
+<div class="bg-white border border-outline-variant rounded-xl overflow-hidden hover:shadow-lg transition-all duration-300 border-t-4 border-primary">
+<div class="p-6">
+<div class="flex justify-between items-start mb-4">
+<div class="flex items-center gap-3">
+<div class="w-12 h-12 bg-primary-container flex items-center justify-center rounded-full text-on-primary-container">
+<span class="material-symbols-outlined" data-icon="domain">domain</span>
+</div>
+<div>
+<h3 class="font-headline-lg-mobile text-headline-lg-mobile text-primary">مؤسسة القوافل الحديثة</h3>
+<div class="flex items-center gap-1 text-on-surface-variant">
+<span class="material-symbols-outlined text-[18px]" data-icon="call">call</span>
+<span class="font-body-md text-body-md">0534567890</span>
+</div>
+</div>
+</div>
+<button class="text-outline hover:text-primary transition-colors">
+<span class="material-symbols-outlined" data-icon="more_vert">more_vert</span>
+</button>
+</div>
+<div class="mt-6 pt-4 border-t border-outline-variant flex justify-between items-end">
+<div>
+<p class="font-label-caps text-label-caps text-on-surface-variant mb-1 uppercase">الرصيد المتبقي</p>
+<p class="font-headline-lg text-headline-lg text-secondary">8,120.50 <span class="text-body-sm font-normal">SAR</span></p>
+</div>
+<button class="bg-surface-container-high px-4 py-2 rounded-lg font-label-caps text-label-caps text-primary hover:bg-primary-container hover:text-on-primary-container transition-all">التفاصيل</button>
+</div>
+</div>
+</div>
+<!-- Transporter Card 4 -->
+<div class="bg-white border border-outline-variant rounded-xl overflow-hidden hover:shadow-lg transition-all duration-300 border-t-4 border-primary">
+<div class="p-6">
+<div class="flex justify-between items-start mb-4">
+<div class="flex items-center gap-3">
+<div class="w-12 h-12 bg-primary-container flex items-center justify-center rounded-full text-on-primary-container">
+<span class="material-symbols-outlined" data-icon="local_shipping">local_shipping</span>
+</div>
+<div>
+<h3 class="font-headline-lg-mobile text-headline-lg-mobile text-primary">فهد الحربي لنقل الأثاث</h3>
+<div class="flex items-center gap-1 text-on-surface-variant">
+<span class="material-symbols-outlined text-[18px]" data-icon="call">call</span>
+<span class="font-body-md text-body-md">0566778899</span>
+</div>
+</div>
+</div>
+<button class="text-outline hover:text-primary transition-colors">
+<span class="material-symbols-outlined" data-icon="more_vert">more_vert</span>
+</button>
+</div>
+<div class="mt-6 pt-4 border-t border-outline-variant flex justify-between items-end">
+<div>
+<p class="font-label-caps text-label-caps text-on-surface-variant mb-1 uppercase">الرصيد المتبقي</p>
+<p class="font-headline-lg text-headline-lg text-secondary">125.00 <span class="text-body-sm font-normal">SAR</span></p>
+</div>
+<button class="bg-surface-container-high px-4 py-2 rounded-lg font-label-caps text-label-caps text-primary hover:bg-primary-container hover:text-on-primary-container transition-all">التفاصيل</button>
+</div>
+</div>
+</div>
+</div>
+</main>
+<!-- FAB for adding new transporter -->
+<button class="fixed bottom-24 left-6 w-14 h-14 rounded-full bg-secondary text-on-secondary shadow-lg flex items-center justify-center active:scale-90 transition-all duration-200 z-50 hover:bg-on-secondary-container">
+<span class="material-symbols-outlined" data-icon="add">add</span>
+</button>
+<!-- Bottom Navigation Bar -->
+<nav class="fixed bottom-0 left-0 w-full z-50 flex flex-row-reverse justify-around items-center px-2 py-3 bg-surface border-t border-outline-variant shadow-sm rounded-t-xl">
+<a class="flex flex-col items-center justify-center text-on-surface-variant hover:text-primary transition-all duration-200 active:scale-90" href="#">
+<span class="material-symbols-outlined" data-icon="home">home</span>
+<span class="font-label-caps text-label-caps">الرئيسية</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant hover:text-primary transition-all duration-200 active:scale-90" href="#">
+<span class="material-symbols-outlined" data-icon="assignment">assignment</span>
+<span class="font-label-caps text-label-caps">المهام</span>
+</a>
+<a class="flex flex-col items-center justify-center bg-primary-container text-on-primary-container rounded-full px-5 py-1 active:scale-90 transition-all duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="account_balance_wallet">account_balance_wallet</span>
+<span class="font-label-caps text-label-caps">المالية</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant hover:text-primary transition-all duration-200 active:scale-90" href="#">
+<span class="material-symbols-outlined" data-icon="more_horiz">more_horiz</span>
+<span class="font-label-caps text-label-caps">المزيد</span>
+</a>
+</nav>
+</body></html>

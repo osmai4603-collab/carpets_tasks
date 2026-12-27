@@ -1,0 +1,35 @@
+final class AppRouteKeys {
+  static const String root = '/';
+  static const String dashboard = '/dashboard';
+  static const String donors = '/donors';
+  static const String workers = '/workers';
+  static const String transporters = '/transporters';
+  static const String missions = '/missions';
+  static const String missionDetails = '/mission-details';
+  static const String missionForm = '/mission-form';
+  static const String mosques = '/mosques';
+  static const String costEstimate = '/cost-estimate';
+  static const String costSummary = '/cost-summary';
+  static const String purchases = '/purchases';
+  static const String purchaseForm = '/purchase-form';
+  static const String routePlanning = '/route-planning';
+  static const String executionBoard = '/execution-board';
+  static const String reports = '/reports';
+  static const String notifications = '/notifications';
+  static const String addTask = '/add-task';
+  static const String mosqueTaskDetail = '/mosque-task-detail';
+  static const String addMosque = '/add-mosque';
+  static const String addDonor = '/add-donor';
+  static const String donorDetail = '/donor-detail';
+  static const String addPerformer = '/add-performer';
+  static const String performerAccount = '/performer-account';
+  static const String carriers = '/carriers';
+  static const String expenses = '/expenses';
+  static const String addExpense = '/add-expense';
+  static const String purchasesList = '/purchases-list';
+  static const String inventory = '/inventory';
+  static const String settings = '/settings';
+  static const String pinLock = '/pin-lock';
+  static const String reportViewer = '/report-viewer';
+  static const String financialReports = '/financial-reports';
+}

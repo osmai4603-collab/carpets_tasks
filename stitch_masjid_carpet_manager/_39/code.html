@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+
+<html dir="rtl" lang="ar"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;600;700&amp;family=Work+Sans:wght@400;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        body {
+            font-family: 'Work Sans', sans-serif;
+            background-color: #f8faf6;
+        }
+        .font-headline { font-family: 'Hanken Grotesk', sans-serif; }
+    </style>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "surface": "#f8faf6",
+                        "primary-fixed-dim": "#96d3b8",
+                        "tertiary-fixed-dim": "#ffb4aa",
+                        "on-surface-variant": "#404944",
+                        "tertiary-fixed": "#ffdad5",
+                        "surface-container": "#eceeeb",
+                        "secondary-fixed-dim": "#ffb95f",
+                        "on-tertiary-fixed": "#370d09",
+                        "surface-tint": "#2d6953",
+                        "background": "#f8faf6",
+                        "surface-bright": "#f8faf6",
+                        "outline-variant": "#bfc9c2",
+                        "on-primary-fixed": "#002116",
+                        "tertiary-container": "#66312b",
+                        "secondary": "#855300",
+                        "surface-dim": "#d8dbd7",
+                        "on-primary": "#ffffff",
+                        "surface-container-highest": "#e1e3e0",
+                        "outline": "#707974",
+                        "error-container": "#ffdad6",
+                        "on-tertiary-fixed-variant": "#6e3731",
+                        "inverse-on-surface": "#eff1ee",
+                        "inverse-primary": "#96d3b8",
+                        "on-secondary-fixed-variant": "#653e00",
+                        "surface-variant": "#e1e3e0",
+                        "on-secondary-fixed": "#2a1700",
+                        "surface-container-high": "#e7e9e5",
+                        "on-primary-container": "#7db99f",
+                        "inverse-surface": "#2e312f",
+                        "tertiary": "#4b1c17",
+                        "primary-fixed": "#b2f0d4",
+                        "on-secondary-container": "#684000",
+                        "surface-container-low": "#f2f4f1",
+                        "on-primary-fixed-variant": "#0f503c",
+                        "on-error": "#ffffff",
+                        "primary": "#003223",
+                        "surface-container-lowest": "#ffffff",
+                        "on-surface": "#191c1a",
+                        "secondary-container": "#fea619",
+                        "on-tertiary-container": "#e49a90",
+                        "on-background": "#191c1a",
+                        "secondary-fixed": "#ffddb8",
+                        "on-tertiary": "#ffffff",
+                        "on-error-container": "#93000a",
+                        "on-secondary": "#ffffff",
+                        "primary-container": "#044a36",
+                        "error": "#ba1a1a"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "spacing": {
+                        "margin-desktop": "64px",
+                        "container-max": "1280px",
+                        "margin-mobile": "16px",
+                        "unit": "8px",
+                        "gutter": "24px"
+                    },
+                    "fontFamily": {
+                        "body-sm": ["Work Sans"],
+                        "label-caps": ["Work Sans"],
+                        "headline-lg-mobile": ["Hanken Grotesk"],
+                        "headline-lg": ["Hanken Grotesk"],
+                        "display-lg": ["Hanken Grotesk"],
+                        "body-md": ["Work Sans"]
+                    },
+                    "fontSize": {
+                        "body-sm": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                        "label-caps": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "600"}],
+                        "headline-lg-mobile": ["28px", {"lineHeight": "36px", "fontWeight": "600"}],
+                        "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                        "display-lg": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                        "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-surface text-on-surface">
+<!-- Top App Bar -->
+<header class="flex flex-row-reverse justify-between items-center w-full px-margin-mobile h-16 bg-surface border-b border-outline-variant fixed top-0 z-50">
+<div class="flex items-center gap-4">
+<button class="material-symbols-outlined text-primary p-2 hover:bg-surface-container-high rounded-full transition-colors active:scale-95">menu</button>
+<h1 class="font-headline-lg-mobile text-headline-lg-mobile font-bold text-primary">مهمة حي الروضة</h1>
+</div>
+<div class="flex items-center gap-2">
+<button class="material-symbols-outlined text-on-surface-variant p-2 hover:bg-surface-container-high rounded-full transition-colors active:scale-95">more_vert</button>
+<button class="material-symbols-outlined text-primary p-2 hover:bg-surface-container-high rounded-full transition-colors active:scale-95">notifications</button>
+</div>
+</header>
+<main class="pt-20 pb-24 px-margin-mobile max-w-container-max mx-auto space-y-6">
+<!-- Status Badge -->
+<div class="flex justify-center">
+<span class="bg-secondary-container text-on-secondary-fixed px-6 py-2 rounded-full font-label-caps text-label-caps border border-secondary shadow-sm">
+                قيد التنفيذ
+            </span>
+</div>
+<!-- Bento Grid Layout -->
+<div class="grid grid-cols-1 md:grid-cols-12 gap-gutter">
+<!-- Donor Info Card (Left Column Desktop) -->
+<section class="md:col-span-4 bg-surface-container-lowest border border-outline-variant rounded-xl overflow-hidden">
+<div class="p-6 space-y-4">
+<div class="flex items-center gap-4">
+<div class="w-16 h-16 rounded-full bg-primary-container flex items-center justify-center text-on-primary-container font-bold text-headline-lg-mobile">
+                            ن
+                        </div>
+<div>
+<h3 class="font-headline-lg-mobile text-headline-lg-mobile text-primary">عبدالرحمن الفهد</h3>
+<p class="text-on-surface-variant text-body-sm">الجهة الداعمة الرئيسية</p>
+</div>
+</div>
+<div class="flex items-center gap-2 text-on-surface">
+<span class="material-symbols-outlined text-primary">phone</span>
+<span class="text-body-md" dir="ltr">+966 50 123 4567</span>
+</div>
+<div class="flex gap-3">
+<button class="flex-1 bg-primary text-on-primary py-3 rounded-xl flex items-center justify-center gap-2 hover:opacity-90 transition-opacity active:scale-95 border-b border-secondary">
+<span class="material-symbols-outlined text-xl">call</span>
+                            اتصال
+                        </button>
+<button class="flex-1 border border-primary text-primary py-3 rounded-xl flex items-center justify-center gap-2 hover:bg-surface-container-high transition-colors active:scale-95">
+<span class="material-symbols-outlined text-xl">chat</span>
+                            واتساب
+                        </button>
+</div>
+</div>
+<div class="h-1 bg-primary"></div>
+</section>
+<!-- Mosque Stats Card (Right Column Desktop) -->
+<section class="md:col-span-8 bg-surface-container-lowest border border-outline-variant rounded-xl p-6 relative overflow-hidden">
+<div class="flex flex-col md:flex-row justify-between gap-6">
+<div class="flex-1 space-y-6">
+<h3 class="font-headline-lg-mobile text-headline-lg-mobile text-primary border-r-4 border-secondary pr-3">إحصائيات المساجد</h3>
+<div class="grid grid-cols-3 gap-4">
+<div class="text-center p-3 bg-surface-container-low rounded-lg">
+<span class="block text-display-lg font-display-lg text-primary">24</span>
+<span class="text-label-caps font-label-caps text-on-surface-variant">الإجمالي</span>
+</div>
+<div class="text-center p-3 bg-secondary-fixed-dim/20 rounded-lg">
+<span class="block text-display-lg font-display-lg text-secondary">08</span>
+<span class="text-label-caps font-label-caps text-on-surface-variant">جاري العمل</span>
+</div>
+<div class="text-center p-3 bg-primary-fixed/20 rounded-lg">
+<span class="block text-display-lg font-display-lg text-on-primary-fixed-variant">16</span>
+<span class="text-label-caps font-label-caps text-on-surface-variant">مكتمل</span>
+</div>
+</div>
+<div class="space-y-3">
+<div class="flex justify-between items-center text-body-sm p-2 border-b border-outline-variant">
+<span class="text-on-surface-variant">إجمالي السجاد</span>
+<span class="font-bold text-primary">1,250 م²</span>
+</div>
+<div class="flex justify-between items-center text-body-sm p-2 border-b border-outline-variant">
+<span class="text-on-surface-variant">إجمالي العزل</span>
+<span class="font-bold text-primary">840 م²</span>
+</div>
+<div class="flex justify-between items-center text-body-sm p-2">
+<span class="text-on-surface-variant">جالونات الورنيش</span>
+<span class="font-bold text-primary">45 جالون</span>
+</div>
+</div>
+</div>
+<div class="flex flex-col items-center justify-center p-4">
+<div class="relative w-32 h-32">
+<svg class="w-full h-full transform -rotate-90">
+<circle class="text-surface-container-high" cx="64" cy="64" fill="transparent" r="58" stroke="currentColor" stroke-width="12"></circle>
+<circle class="text-primary" cx="64" cy="64" fill="transparent" r="58" stroke="currentColor" stroke-dasharray="364.4" stroke-dashoffset="120" stroke-width="12"></circle>
+</svg>
+<div class="absolute inset-0 flex flex-col items-center justify-center">
+<span class="text-headline-lg font-headline-lg text-primary">67%</span>
+<span class="text-label-caps font-label-caps text-on-surface-variant">الإنجاز</span>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Financial Summary Card -->
+<section class="md:col-span-12 bg-primary text-on-primary rounded-xl p-8 relative overflow-hidden shadow-lg">
+<!-- Background Pattern Placeholder -->
+<div class="absolute top-0 right-0 opacity-10 pointer-events-none">
+<span class="material-symbols-outlined text-[160px]">account_balance_wallet</span>
+</div>
+<h3 class="font-headline-lg text-headline-lg mb-6 relative z-10">الملخص المالي للمهمة</h3>
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-gutter relative z-10">
+<div class="space-y-1">
+<p class="text-primary-fixed-dim text-label-caps font-label-caps">الميزانية المرصودة</p>
+<p class="text-headline-lg-mobile font-bold">450,000 ر.س</p>
+</div>
+<div class="space-y-1">
+<p class="text-primary-fixed-dim text-label-caps font-label-caps">المبالغ المستلمة</p>
+<p class="text-headline-lg-mobile font-bold">320,000 ر.س</p>
+</div>
+<div class="space-y-1">
+<p class="text-primary-fixed-dim text-label-caps font-label-caps">إجمالي المصروفات</p>
+<p class="text-headline-lg-mobile font-bold text-secondary-container">185,500 ر.س</p>
+</div>
+<div class="space-y-1">
+<p class="text-primary-fixed-dim text-label-caps font-label-caps">الرصيد المتبقي</p>
+<p class="text-headline-lg-mobile font-bold">134,500 ر.س</p>
+</div>
+</div>
+</section>
+<!-- Navigation Grid -->
+<section class="md:col-span-12">
+<h3 class="font-headline-lg-mobile text-headline-lg-mobile text-primary mb-4 pr-3 border-r-4 border-secondary">إدارة القسم</h3>
+<div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-4">
+<button class="bg-surface-container-lowest border border-outline-variant p-6 rounded-xl flex flex-col items-center gap-3 hover:bg-surface-container-high transition-all active:scale-95 group">
+<div class="w-12 h-12 bg-primary-container text-on-primary-container rounded-full flex items-center justify-center group-hover:scale-110 transition-transform">
+<span class="material-symbols-outlined">mosque</span>
+</div>
+<span class="text-body-md font-bold text-primary">المساجد</span>
+</button>
+<button class="bg-surface-container-lowest border border-outline-variant p-6 rounded-xl flex flex-col items-center gap-3 hover:bg-surface-container-high transition-all active:scale-95 group">
+<div class="w-12 h-12 bg-primary-container text-on-primary-container rounded-full flex items-center justify-center group-hover:scale-110 transition-transform">
+<span class="material-symbols-outlined">payments</span>
+</div>
+<span class="text-body-md font-bold text-primary">التكاليف</span>
+</button>
+<button class="bg-surface-container-lowest border border-outline-variant p-6 rounded-xl flex flex-col items-center gap-3 hover:bg-surface-container-high transition-all active:scale-95 group">
+<div class="w-12 h-12 bg-primary-container text-on-primary-container rounded-full flex items-center justify-center group-hover:scale-110 transition-transform">
+<span class="material-symbols-outlined">shopping_cart</span>
+</div>
+<span class="text-body-md font-bold text-primary">المشتريات</span>
+</button>
+<button class="bg-surface-container-lowest border border-outline-variant p-6 rounded-xl flex flex-col items-center gap-3 hover:bg-surface-container-high transition-all active:scale-95 group">
+<div class="w-12 h-12 bg-primary-container text-on-primary-container rounded-full flex items-center justify-center group-hover:scale-110 transition-transform">
+<span class="material-symbols-outlined">map</span>
+</div>
+<span class="text-body-md font-bold text-primary">خارطة الطريق</span>
+</button>
+<button class="bg-surface-container-lowest border border-outline-variant p-6 rounded-xl flex flex-col items-center gap-3 hover:bg-surface-container-high transition-all active:scale-95 group">
+<div class="w-12 h-12 bg-primary-container text-on-primary-container rounded-full flex items-center justify-center group-hover:scale-110 transition-transform">
+<span class="material-symbols-outlined">construction</span>
+</div>
+<span class="text-body-md font-bold text-primary">التنفيذ</span>
+</button>
+<button class="bg-surface-container-lowest border border-outline-variant p-6 rounded-xl flex flex-col items-center gap-3 hover:bg-surface-container-high transition-all active:scale-95 group">
+<div class="w-12 h-12 bg-primary-container text-on-primary-container rounded-full flex items-center justify-center group-hover:scale-110 transition-transform">
+<span class="material-symbols-outlined">analytics</span>
+</div>
+<span class="text-body-md font-bold text-primary">التقارير</span>
+</button>
+</div>
+</section>
+</div>
+</main>
+<!-- Bottom Navigation Bar -->
+<nav class="fixed bottom-0 left-0 w-full z-50 bg-surface border-t border-outline-variant flex flex-row-reverse justify-around items-center px-2 py-3 shadow-sm rounded-t-xl">
+<div class="flex flex-col items-center justify-center text-on-surface-variant px-5 py-1">
+<span class="material-symbols-outlined">home</span>
+<span class="font-label-caps text-label-caps">الرئيسية</span>
+</div>
+<div class="flex flex-col items-center justify-center bg-primary-container text-on-primary-container rounded-full px-5 py-1">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">assignment</span>
+<span class="font-label-caps text-label-caps">المهام</span>
+</div>
+<div class="flex flex-col items-center justify-center text-on-surface-variant px-5 py-1">
+<span class="material-symbols-outlined">account_balance_wallet</span>
+<span class="font-label-caps text-label-caps">المالية</span>
+</div>
+<div class="flex flex-col items-center justify-center text-on-surface-variant px-5 py-1">
+<span class="material-symbols-outlined">more_horiz</span>
+<span class="font-label-caps text-label-caps">المزيد</span>
+</div>
+</nav>
+</body></html>

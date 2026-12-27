@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+
+<html dir="rtl" lang="ar"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;600;700&amp;family=Work+Sans:wght@400;600&amp;family=Amiri:wght@400;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "secondary-fixed": "#ffddb8",
+                    "tertiary-fixed-dim": "#ffb4aa",
+                    "primary-fixed-dim": "#96d3b8",
+                    "surface": "#f8faf6",
+                    "on-tertiary-fixed": "#370d09",
+                    "on-secondary": "#ffffff",
+                    "primary-container": "#044a36",
+                    "on-secondary-fixed-variant": "#653e00",
+                    "on-background": "#191c1a",
+                    "error-container": "#ffdad6",
+                    "tertiary-fixed": "#ffdad5",
+                    "surface-bright": "#f8faf6",
+                    "primary": "#003223",
+                    "surface-container-lowest": "#ffffff",
+                    "outline": "#707974",
+                    "on-surface-variant": "#404944",
+                    "on-primary": "#ffffff",
+                    "on-secondary-fixed": "#2a1700",
+                    "on-error-container": "#93000a",
+                    "tertiary": "#4b1c17",
+                    "on-primary-fixed": "#002116",
+                    "background": "#f8faf6",
+                    "on-tertiary-container": "#e49a90",
+                    "surface-container": "#eceeeb",
+                    "on-tertiary-fixed-variant": "#6e3731",
+                    "surface-container-low": "#f2f4f1",
+                    "on-primary-container": "#7db99f",
+                    "surface-container-high": "#e7e9e5",
+                    "outline-variant": "#bfc9c2",
+                    "secondary-fixed-dim": "#ffb95f",
+                    "secondary-container": "#fea619",
+                    "error": "#ba1a1a",
+                    "secondary": "#855300",
+                    "inverse-on-surface": "#eff1ee",
+                    "on-tertiary": "#ffffff",
+                    "primary-fixed": "#b2f0d4",
+                    "tertiary-container": "#66312b",
+                    "surface-variant": "#e1e3e0",
+                    "on-surface": "#191c1a",
+                    "inverse-surface": "#2e312f",
+                    "surface-dim": "#d8dbd7",
+                    "on-error": "#ffffff",
+                    "inverse-primary": "#96d3b8",
+                    "surface-tint": "#2d6953",
+                    "surface-container-highest": "#e1e3e0",
+                    "on-secondary-container": "#684000",
+                    "on-primary-fixed-variant": "#0f503c"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.125rem",
+                    "lg": "0.25rem",
+                    "xl": "0.5rem",
+                    "full": "0.75rem"
+            },
+            "spacing": {
+                    "margin-mobile": "16px",
+                    "container-max": "1280px",
+                    "gutter": "24px",
+                    "unit": "8px",
+                    "margin-desktop": "64px"
+            },
+            "fontFamily": {
+                    "headline-lg": ["Hanken Grotesk"],
+                    "label-caps": ["Work Sans"],
+                    "headline-lg-mobile": ["Hanken Grotesk"],
+                    "display-lg": ["Hanken Grotesk"],
+                    "body-sm": ["Work Sans"],
+                    "body-md": ["Work Sans"]
+            },
+            "fontSize": {
+                    "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                    "label-caps": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "600"}],
+                    "headline-lg-mobile": ["28px", {"lineHeight": "36px", "fontWeight": "600"}],
+                    "display-lg": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "body-sm": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                    "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        body { font-family: 'Work Sans', 'Amiri', sans-serif; }
+        .arabic-text { font-family: 'Amiri', serif; }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-surface text-on-surface min-h-screen pb-24">
+<!-- TopAppBar -->
+<header class="bg-surface dark:bg-surface-container border-b border-outline-variant dark:border-outline w-full top-0 sticky z-40 transition-colors duration-200 ease-in-out flex justify-between items-center px-margin-mobile h-16">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-primary dark:text-primary-fixed-dim" data-icon="mosque">mosque</span>
+<h1 class="font-headline-lg-mobile text-headline-lg-mobile font-bold text-primary dark:text-primary-fixed-dim arabic-text">التقارير المالية</h1>
+</div>
+<button class="flex items-center justify-center w-10 h-10 rounded-full hover:bg-surface-container-low transition-colors">
+<span class="material-symbols-outlined text-on-surface-variant" data-icon="notifications">notifications</span>
+</button>
+</header>
+<main class="px-margin-mobile pt-6 space-y-6">
+<!-- Filter Section -->
+<section>
+<div class="flex gap-2 overflow-x-auto pb-2 no-scrollbar">
+<button class="bg-primary text-on-primary px-4 py-2 rounded-full font-label-caps text-label-caps whitespace-nowrap arabic-text">اليوم</button>
+<button class="bg-surface-container-high text-on-surface-variant px-4 py-2 rounded-full font-label-caps text-label-caps whitespace-nowrap arabic-text">الشهر الحالي</button>
+<button class="border border-outline-variant text-on-surface-variant px-4 py-2 rounded-full font-label-caps text-label-caps whitespace-nowrap flex items-center gap-2 arabic-text">
+<span class="material-symbols-outlined text-sm" data-icon="calendar_today">calendar_today</span>
+                    تاريخ مخصص
+                </button>
+</div>
+</section>
+<!-- KPI Cards Grid -->
+<section class="grid grid-cols-1 gap-4">
+<!-- Budget vs Actual -->
+<div class="bg-surface-container-lowest p-5 rounded-xl border border-outline-variant">
+<div class="flex justify-between items-start mb-4">
+<div>
+<p class="font-label-caps text-label-caps text-on-surface-variant arabic-text">الميزانية مقابل الفعلي</p>
+<h2 class="font-headline-lg text-headline-lg text-primary arabic-text">75%</h2>
+</div>
+<span class="material-symbols-outlined text-secondary" data-icon="account_balance_wallet">account_balance_wallet</span>
+</div>
+<div class="w-full bg-surface-container-high h-2 rounded-full overflow-hidden">
+<div class="bg-secondary-container h-full w-[75%]"></div>
+</div>
+<p class="mt-2 font-body-sm text-body-sm text-on-surface-variant arabic-text">متبقي 12,500 ريال من أصل 50,000</p>
+</div>
+<!-- Total Savings -->
+<div class="bg-primary p-5 rounded-xl border-t-4 border-secondary-container shadow-sm">
+<div class="flex justify-between items-center">
+<div>
+<p class="font-label-caps text-label-caps text-primary-fixed-dim arabic-text">إجمالي التوفير</p>
+<h2 class="font-display-lg text-display-lg text-on-primary arabic-text">14,280 <span class="text-headline-lg">ريال</span></h2>
+</div>
+<div class="bg-primary-container p-3 rounded-lg">
+<span class="material-symbols-outlined text-secondary-fixed" data-icon="trending_up">trending_up</span>
+</div>
+</div>
+</div>
+</section>
+<!-- Charts Section (Asymmetric Bento Grid) -->
+<div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+<!-- Donut Chart: Expenses -->
+<div class="bg-surface-container-lowest p-5 rounded-xl border border-outline-variant flex flex-col items-center">
+<h3 class="w-full text-right font-headline-lg text-headline-lg mb-6 text-primary arabic-text">توزيع المصروفات</h3>
+<div class="relative w-48 h-48 flex items-center justify-center">
+<!-- SVG Donut Representation -->
+<svg class="w-full h-full transform -rotate-90" viewbox="0 0 36 36">
+<path class="text-surface-container-high stroke-current" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" fill="none" stroke-width="3"></path>
+<path class="text-primary stroke-current" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" fill="none" stroke-dasharray="40, 100" stroke-linecap="round" stroke-width="4"></path>
+<path class="text-secondary-container stroke-current" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" fill="none" stroke-dasharray="25, 100" stroke-dashoffset="-40" stroke-linecap="round" stroke-width="4"></path>
+</svg>
+<div class="absolute flex flex-col items-center">
+<span class="font-headline-lg text-primary">65%</span>
+<span class="font-label-caps text-label-caps text-on-surface-variant arabic-text">سجاد</span>
+</div>
+</div>
+<div class="w-full mt-6 space-y-2">
+<div class="flex justify-between items-center text-body-sm arabic-text">
+<div class="flex items-center gap-2"><div class="w-3 h-3 rounded-full bg-primary"></div>توريد سجاد</div>
+<span class="font-bold">25,000 ريال</span>
+</div>
+<div class="flex justify-between items-center text-body-sm arabic-text">
+<div class="flex items-center gap-2"><div class="w-3 h-3 rounded-full bg-secondary-container"></div>صيانة ونظافة</div>
+<span class="font-bold">8,500 ريال</span>
+</div>
+</div>
+</div>
+<!-- Bar Chart: Trends -->
+<div class="bg-surface-container-lowest p-5 rounded-xl border border-outline-variant">
+<h3 class="text-right font-headline-lg text-headline-lg mb-6 text-primary arabic-text">اتجاه الإنفاق الشهري</h3>
+<div class="flex items-end justify-between h-40 gap-2 px-2">
+<div class="flex flex-col items-center flex-1 gap-2">
+<div class="w-full bg-surface-container-high rounded-t-lg h-[40%]"></div>
+<span class="text-[10px] font-label-caps text-on-surface-variant arabic-text">يناير</span>
+</div>
+<div class="flex flex-col items-center flex-1 gap-2">
+<div class="w-full bg-surface-container-high rounded-t-lg h-[60%]"></div>
+<span class="text-[10px] font-label-caps text-on-surface-variant arabic-text">فبراير</span>
+</div>
+<div class="flex flex-col items-center flex-1 gap-2">
+<div class="w-full bg-primary rounded-t-lg h-[90%]"></div>
+<span class="text-[10px] font-label-caps text-on-surface-variant arabic-text">مارس</span>
+</div>
+<div class="flex flex-col items-center flex-1 gap-2">
+<div class="w-full bg-secondary-container rounded-t-lg h-[75%]"></div>
+<span class="text-[10px] font-label-caps text-on-surface-variant arabic-text">أبريل</span>
+</div>
+<div class="flex flex-col items-center flex-1 gap-2">
+<div class="w-full bg-surface-container-high rounded-t-lg h-[50%]"></div>
+<span class="text-[10px] font-label-caps text-on-surface-variant arabic-text">مايو</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Export Actions -->
+<section class="flex flex-col gap-3 pb-8">
+<h4 class="font-label-caps text-label-caps text-on-surface-variant arabic-text px-1">تصدير التقارير</h4>
+<div class="grid grid-cols-2 gap-3">
+<button class="flex items-center justify-center gap-2 bg-white border border-outline-variant py-4 rounded-xl hover:bg-surface-container-low transition-all">
+<span class="material-symbols-outlined text-error" data-icon="picture_as_pdf">picture_as_pdf</span>
+<span class="font-label-caps text-label-caps arabic-text">ملف PDF</span>
+</button>
+<button class="flex items-center justify-center gap-2 bg-white border border-outline-variant py-4 rounded-xl hover:bg-surface-container-low transition-all">
+<span class="material-symbols-outlined text-primary" data-icon="table_chart">table_chart</span>
+<span class="font-label-caps text-label-caps arabic-text">ملف Excel</span>
+</button>
+</div>
+</section>
+</main>
+<!-- BottomNavBar -->
+<nav class="fixed bottom-0 left-0 w-full flex justify-around items-center h-20 px-2 pb-2 bg-surface dark:bg-surface-container-lowest shadow-[0_-1px_0_0_rgba(0,0,0,0.1)] z-50">
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-outline-variant hover:bg-surface-container-high transition-transform duration-150 scale-95" href="#">
+<span class="material-symbols-outlined" data-icon="dashboard">dashboard</span>
+<span class="font-label-caps text-label-caps arabic-text">الرئيسية</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-outline-variant hover:bg-surface-container-high transition-transform duration-150 scale-95" href="#">
+<span class="material-symbols-outlined" data-icon="assignment">assignment</span>
+<span class="font-label-caps text-label-caps arabic-text">المهام</span>
+</a>
+<a class="flex flex-col items-center justify-center bg-secondary-container dark:bg-secondary text-on-secondary-container dark:text-on-secondary rounded-full px-4 py-1 transition-transform duration-150 scale-95" href="#">
+<span class="material-symbols-outlined" data-icon="payments" data-weight="fill" style="font-variation-settings: 'FILL' 1;">payments</span>
+<span class="font-label-caps text-label-caps arabic-text">المالية</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-outline-variant hover:bg-surface-container-high transition-transform duration-150 scale-95" href="#">
+<span class="material-symbols-outlined" data-icon="menu">menu</span>
+<span class="font-label-caps text-label-caps arabic-text">المزيد</span>
+</a>
+</nav>
+</body></html>

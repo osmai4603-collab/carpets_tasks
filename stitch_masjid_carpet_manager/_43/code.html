@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+
+<html dir="rtl" lang="ar"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@600;700&amp;family=Work+Sans:wght@400;600&amp;family=Noto+Sans+Arabic:wght@400;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "secondary-fixed": "#ffddb8",
+                    "tertiary-fixed-dim": "#ffb4aa",
+                    "primary-fixed-dim": "#96d3b8",
+                    "surface": "#f8faf6",
+                    "on-tertiary-fixed": "#370d09",
+                    "on-secondary": "#ffffff",
+                    "primary-container": "#044a36",
+                    "on-secondary-fixed-variant": "#653e00",
+                    "on-background": "#191c1a",
+                    "error-container": "#ffdad6",
+                    "tertiary-fixed": "#ffdad5",
+                    "surface-bright": "#f8faf6",
+                    "primary": "#003223",
+                    "surface-container-lowest": "#ffffff",
+                    "outline": "#707974",
+                    "on-surface-variant": "#404944",
+                    "on-primary": "#ffffff",
+                    "on-secondary-fixed": "#2a1700",
+                    "on-error-container": "#93000a",
+                    "tertiary": "#4b1c17",
+                    "on-primary-fixed": "#002116",
+                    "background": "#f8faf6",
+                    "on-tertiary-container": "#e49a90",
+                    "surface-container": "#eceeeb",
+                    "on-tertiary-fixed-variant": "#6e3731",
+                    "surface-container-low": "#f2f4f1",
+                    "on-primary-container": "#7db99f",
+                    "surface-container-high": "#e7e9e5",
+                    "outline-variant": "#bfc9c2",
+                    "secondary-fixed-dim": "#ffb95f",
+                    "secondary-container": "#fea619",
+                    "error": "#ba1a1a",
+                    "secondary": "#855300",
+                    "inverse-on-surface": "#eff1ee",
+                    "on-tertiary": "#ffffff",
+                    "primary-fixed": "#b2f0d4",
+                    "tertiary-container": "#66312b",
+                    "surface-variant": "#e1e3e0",
+                    "on-surface": "#191c1a",
+                    "inverse-surface": "#2e312f",
+                    "surface-dim": "#d8dbd7",
+                    "on-error": "#ffffff",
+                    "inverse-primary": "#96d3b8",
+                    "surface-tint": "#2d6953",
+                    "surface-container-highest": "#e1e3e0",
+                    "on-secondary-container": "#684000",
+                    "on-primary-fixed-variant": "#0f503c"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.125rem",
+                    "lg": "0.25rem",
+                    "xl": "0.5rem",
+                    "full": "0.75rem"
+            },
+            "spacing": {
+                    "margin-mobile": "16px",
+                    "container-max": "1280px",
+                    "gutter": "24px",
+                    "unit": "8px",
+                    "margin-desktop": "64px"
+            },
+            "fontFamily": {
+                    "headline-lg": ["Noto Sans Arabic", "Hanken Grotesk"],
+                    "label-caps": ["Noto Sans Arabic", "Work Sans"],
+                    "headline-lg-mobile": ["Noto Sans Arabic", "Hanken Grotesk"],
+                    "display-lg": ["Noto Sans Arabic", "Hanken Grotesk"],
+                    "body-sm": ["Noto Sans Arabic", "Work Sans"],
+                    "body-md": ["Noto Sans Arabic", "Work Sans"]
+            },
+            "fontSize": {
+                    "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                    "label-caps": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "600"}],
+                    "headline-lg-mobile": ["28px", {"lineHeight": "36px", "fontWeight": "600"}],
+                    "display-lg": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "body-sm": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                    "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        body {
+            font-family: 'Noto Sans Arabic', sans-serif;
+            background-color: #f8faf6;
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .gold-border-accent {
+            border-bottom: 2px solid #fea619;
+        }
+        .custom-shadow {
+            shadow-color: #022c22;
+            box-shadow: 0 4px 12px -2px rgba(2, 44, 34, 0.08);
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background text-on-background min-h-screen pb-24">
+<!-- TopAppBar -->
+<header class="bg-surface sticky top-0 z-50 border-b border-outline-variant w-full h-16 flex justify-between items-center px-margin-mobile transition-colors duration-200 ease-in-out">
+<div class="flex items-center gap-4">
+<button class="flex items-center justify-center w-10 h-10 rounded-full hover:bg-surface-container-low transition-colors">
+<span class="material-symbols-outlined text-primary">arrow_forward</span>
+</button>
+<h1 class="font-headline-lg-mobile text-headline-lg-mobile font-bold text-primary">إضافة مصروف جديد</h1>
+</div>
+<div class="flex items-center">
+<span class="material-symbols-outlined text-primary">mosque</span>
+</div>
+</header>
+<main class="px-margin-mobile pt-6 space-y-8">
+<!-- Form Section -->
+<div class="space-y-6">
+<!-- Category Dropdown -->
+<div class="space-y-2">
+<label class="font-label-caps text-label-caps text-on-surface-variant block uppercase tracking-wider">الفئة</label>
+<div class="relative">
+<select class="w-full bg-surface-container-lowest border border-outline-variant rounded-lg px-4 py-3 appearance-none focus:ring-2 focus:ring-primary focus:border-primary text-body-md text-on-surface">
+<option value="">اختر الفئة</option>
+<option value="labor">عمالة</option>
+<option value="fuel">وقود</option>
+<option value="maintenance">صيانة</option>
+<option value="other">أخرى</option>
+</select>
+<div class="absolute inset-y-0 left-3 flex items-center pointer-events-none">
+<span class="material-symbols-outlined text-on-surface-variant">expand_more</span>
+</div>
+</div>
+</div>
+<!-- Amount Input -->
+<div class="space-y-2">
+<label class="font-label-caps text-label-caps text-on-surface-variant block uppercase tracking-wider">المبلغ</label>
+<div class="relative flex items-center">
+<input class="w-full bg-surface-container-lowest border border-outline-variant rounded-lg pr-4 pl-16 py-3 focus:ring-2 focus:ring-primary focus:border-primary text-body-md text-on-surface font-bold" placeholder="0.00" type="number"/>
+<div class="absolute left-4 text-primary font-bold text-body-md border-r border-outline-variant pr-3">
+                        ر.س
+                    </div>
+</div>
+</div>
+<!-- Date Picker -->
+<div class="space-y-2">
+<label class="font-label-caps text-label-caps text-on-surface-variant block uppercase tracking-wider">التاريخ</label>
+<div class="relative">
+<input class="w-full bg-surface-container-lowest border border-outline-variant rounded-lg px-4 py-3 focus:ring-2 focus:ring-primary focus:border-primary text-body-md text-on-surface" type="date"/>
+<div class="absolute inset-y-0 left-3 flex items-center pointer-events-none">
+<span class="material-symbols-outlined text-on-surface-variant">calendar_today</span>
+</div>
+</div>
+</div>
+<!-- Description -->
+<div class="space-y-2">
+<label class="font-label-caps text-label-caps text-on-surface-variant block uppercase tracking-wider">الوصف / الملاحظات</label>
+<textarea class="w-full bg-surface-container-lowest border border-outline-variant rounded-lg px-4 py-3 focus:ring-2 focus:ring-primary focus:border-primary text-body-md text-on-surface resize-none" placeholder="اكتب تفاصيل المصروف هنا..." rows="4"></textarea>
+</div>
+<!-- Attachment Button -->
+<div class="space-y-2">
+<label class="font-label-caps text-label-caps text-on-surface-variant block uppercase tracking-wider">المرفقات</label>
+<button class="w-full flex flex-col items-center justify-center border-2 border-dashed border-outline-variant rounded-xl py-8 bg-surface-container-low hover:bg-surface-container-high transition-colors group">
+<span class="material-symbols-outlined text-primary text-4xl mb-2 transition-transform group-hover:scale-110">cloud_upload</span>
+<span class="text-body-sm text-on-surface-variant">اضغط لتحميل الفواتير أو الصور</span>
+<span class="text-[10px] text-outline mt-1 uppercase">PNG, JPG, PDF (Max 5MB)</span>
+</button>
+</div>
+</div>
+<!-- Decorative Heritage Element -->
+<div class="relative h-32 w-full rounded-2xl overflow-hidden custom-shadow">
+<div class="absolute inset-0 bg-primary opacity-90"></div>
+<img alt="Mosque Interior" class="absolute inset-0 w-full h-full object-cover mix-blend-overlay" data-alt="A luxurious mosque interior featuring high-end emerald green carpeting with intricate geometric patterns. The room is filled with soft, warm light reflecting off marble columns and gold leaf decorative elements on the walls. The atmosphere is quiet, professional, and spiritual, embodying a sense of modern digital craftsmanship and institutional trust." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAGM_rL10L3A4mdPc4ydLW_leGGma9wKzs8H7yhROHUuLtKlT0GDyF-M_dsJSgE4SPR7d4LaNFp-sLsBmk80HnjbA2ehW0BIFtV0ng5iAxF1KgLwxYXKztn9YQdKHvlu268O70MbK0KocFzSbfSJQZF8F6OkjxumpYtGo4KFCmStySMXCtWndhWEswNCEmT-GWtG-VDTpFiIv3qgptQu6eltNqeuAhejVWWO5iR1TnJ3OHxbUi9leYCsMlWmLv9WX_iR29TCxRWMVog"/>
+<div class="absolute inset-0 flex items-center justify-center p-6 text-center">
+<p class="text-on-primary font-body-sm leading-relaxed">تساهم إدارة المصاريف الدقيقة في استدامة العناية ببيوت الله وتطوير مرافقها.</p>
+</div>
+</div>
+</main>
+<!-- Bottom Action Area -->
+<div class="fixed bottom-0 left-0 w-full p-4 bg-surface-container-lowest shadow-[0_-4px_16px_rgba(0,0,0,0.05)] border-t border-outline-variant z-50">
+<button class="w-full bg-primary text-on-primary font-bold py-4 rounded-lg flex items-center justify-center gap-3 active:scale-95 transition-transform gold-border-accent">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">save</span>
+<span class="text-headline-lg-mobile leading-none">حفظ المصروف</span>
+</button>
+</div>
+<!-- Hidden Bottom Nav Placeholder for spacing if needed by standard shells -->
+<div class="h-20 md:hidden"></div>
+</body></html>

@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+
+<html dir="rtl" lang="ar"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@600;700&amp;family=Work+Sans:wght@400;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            display: inline-block;
+            line-height: 1;
+            text-transform: none;
+            letter-spacing: normal;
+            word-wrap: normal;
+            white-space: nowrap;
+            direction: ltr;
+        }
+        body {
+            font-family: 'Work Sans', sans-serif;
+            background-color: #f8faf6;
+        }
+        .premium-shadow {
+            box-shadow: 0 12px 24px -6px rgba(2, 44, 34, 0.08);
+        }
+        .gold-leaf-border {
+            border-top: 2px solid #855300;
+        }
+        .glass-watermark {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(4px);
+        }
+    </style>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-secondary-fixed-variant": "#653e00",
+                        "on-secondary-container": "#684000",
+                        "on-primary-fixed": "#002116",
+                        "error-container": "#ffdad6",
+                        "on-tertiary-fixed-variant": "#6e3731",
+                        "on-primary": "#ffffff",
+                        "on-surface": "#191c1a",
+                        "on-secondary": "#ffffff",
+                        "on-tertiary": "#ffffff",
+                        "surface-dim": "#d8dbd7",
+                        "error": "#ba1a1a",
+                        "surface-container-lowest": "#ffffff",
+                        "outline": "#707974",
+                        "inverse-surface": "#2e312f",
+                        "inverse-primary": "#96d3b8",
+                        "primary-container": "#044a36",
+                        "tertiary-fixed": "#ffdad5",
+                        "on-secondary-fixed": "#2a1700",
+                        "background": "#f8faf6",
+                        "surface-container": "#eceeeb",
+                        "on-primary-container": "#7db99f",
+                        "surface-variant": "#e1e3e0",
+                        "surface-container-highest": "#e1e3e0",
+                        "inverse-on-surface": "#eff1ee",
+                        "surface-tint": "#2d6953",
+                        "on-surface-variant": "#404944",
+                        "tertiary-fixed-dim": "#ffb4aa",
+                        "on-tertiary-fixed": "#370d09",
+                        "tertiary-container": "#66312b",
+                        "tertiary": "#4b1c17",
+                        "secondary": "#855300",
+                        "surface-bright": "#f8faf6",
+                        "on-error-container": "#93000a",
+                        "outline-variant": "#bfc9c2",
+                        "on-tertiary-container": "#e49a90",
+                        "primary-fixed": "#b2f0d4",
+                        "secondary-container": "#fea619",
+                        "primary-fixed-dim": "#96d3b8",
+                        "secondary-fixed-dim": "#ffb95f",
+                        "surface-container-low": "#f2f4f1",
+                        "on-error": "#ffffff",
+                        "primary": "#003223",
+                        "surface-container-high": "#e7e9e5",
+                        "on-primary-fixed-variant": "#0f503c",
+                        "on-background": "#191c1a",
+                        "surface": "#f8faf6",
+                        "secondary": "#855300"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "spacing": {
+                        "unit": "8px",
+                        "container-max": "1280px",
+                        "margin-mobile": "16px",
+                        "gutter": "24px",
+                        "margin-desktop": "64px"
+                    },
+                    "fontFamily": {
+                        "headline-lg-mobile": ["Hanken Grotesk"],
+                        "headline-lg": ["Hanken Grotesk"],
+                        "label-caps": ["Work Sans"],
+                        "body-sm": ["Work Sans"],
+                        "display-lg": ["Hanken Grotesk"],
+                        "body-md": ["Work Sans"]
+                    },
+                    "fontSize": {
+                        "headline-lg-mobile": ["28px", {"lineHeight": "36px", "fontWeight": "600"}],
+                        "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                        "label-caps": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "600"}],
+                        "body-sm": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                        "display-lg": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                        "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background text-on-surface">
+<!-- TopAppBar -->
+<header class="fixed top-0 w-full bg-surface dark:bg-on-background border-b border-outline-variant dark:border-outline flex items-center justify-between px-margin-mobile h-16 w-full z-50">
+<div class="flex items-center gap-4">
+<button class="text-primary dark:text-primary-fixed">
+<span class="material-symbols-outlined">menu</span>
+</button>
+<h1 class="font-headline-lg-mobile text-headline-lg-mobile font-bold text-primary dark:text-primary-fixed">معرض الوسائط</h1>
+</div>
+<div class="w-10 h-10 rounded-full bg-surface-container-high overflow-hidden border border-outline-variant">
+<img alt="Executive Profile" class="w-full h-full object-cover" data-alt="A professional headshot of a high-level executive manager in a corporate setting. The lighting is sophisticated and directional, highlighting a focused and authoritative expression. The background is a blurred high-end office with deep emerald and metallic gold accents, maintaining the premium heritage brand aesthetic of the project management suite." src="https://lh3.googleusercontent.com/aida-public/AB6AXuC_briLEA_1nK-4JTwvkerwtBVMt1Fgs5twj0T5IR_OJsS7du6Wr75DUzlQbaV8sMsUybjUOykefctjDNfi9Nw_r6Kzhixdv9yUIjdX_fnQjwS3U8qKy2xIix-G0SfQJQ5EdZa-lXNn98VEYi0i-d1NqnnApAZgUlT9Z4ktva1yH5ZPR8cdXLT3Q5nLiqaxt6PViyw7eBGCvY3_C1HTvdwLODC9RC_vAxzXrBOavO6bXJmeFraToIbFrBy1oMWebLYzQgGPDXScVnLa"/>
+</div>
+</header>
+<!-- Main Content Canvas -->
+<main class="pt-20 pb-24 px-4 max-w-screen-xl mx-auto">
+<!-- Dashboard Summary / Context -->
+<div class="mb-8 border-r-4 border-secondary pr-4 py-2">
+<p class="font-label-caps text-label-caps text-secondary mb-1">تفاصيل المشروع</p>
+<h2 class="font-headline-lg-mobile text-headline-lg-mobile text-primary">جامع الملك عبد العزيز</h2>
+</div>
+<!-- Bento Style Gallery Grid (3 Columns Mobile, 4 Desktop) -->
+<div class="grid grid-cols-3 gap-2 md:grid-cols-4 md:gap-4">
+<!-- Gallery Item 1 -->
+<div class="relative aspect-square overflow-hidden rounded-lg group cursor-pointer border border-outline-variant premium-shadow">
+<img class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110" data-alt="Close-up architectural photograph of intricate emerald green Islamic geometric patterns on a mosque ceiling. The lighting is warm and cinematic, emphasizing the gold leaf edges and the craftsmanship. The overall mood is one of professional heritage and high-end digital craftsmanship consistent with the executive brand." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAS1e62oTCVdEvqovDK1zUjm4ITDBWEL2s7NDP1jXMWLR9mTa5RZ3fSR6Ftdwwgh5bb8qV8pmhXrfOeik2umkFWPFze9qg65HY4yaiBMukkR51PysU4xKvETd3bZKxdRWJoaKf7KZPyfUd7YY3KSmFmWJ52e1-8vo_Ch5sDPk6pgUkkirBux5yw6B8xFke9dGJkh7ylHh0ovMRCRpcJ30M6Xj66GBTWQBUPrNZn9CSZGviDdTQOm9ixxTyKSzXMVkzUvYTCxFozRr8S"/>
+<div class="absolute bottom-1 right-1 glass-watermark px-2 py-0.5 rounded text-[8px] md:text-[10px] text-primary flex flex-col font-medium border border-outline-variant/30">
+<span>جامع الملك عبد العزيز</span>
+<span class="opacity-70">2023/10/12 • #99281</span>
+</div>
+</div>
+<!-- Gallery Item 2 -->
+<div class="relative aspect-square overflow-hidden rounded-lg group cursor-pointer border border-outline-variant premium-shadow">
+<img class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110" data-alt="A wide-angle shot of a luxurious mosque interior featuring deep emerald green carpeting with golden embroidered patterns. The perspective is low-angle to emphasize the scale and the high-end materials. Bright natural sunlight streams through high windows, creating a clean and trust-evoking atmosphere for a project management dashboard." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBcu3B9ca2ckL4Jv1mwI9ePR_LWTYwP2dkK6Jo3oj8Hk0S8HHjCCr5FvchIp26RdBJq23ekMHQ-EOAk3uJbukFM447MIAQJhVZQJU7R9go0GGUfHVGryxbsYFSv6pvCbR2tBEMHbs7MJV95oo7z0jjf-5NOjvonmTvLOiwKnVm3zeO0XFMLcDGK4SYponc3aQdJdWTJXGZvl3HmCU-n_EGkz42-MUCdIZBO4vOAl5ov1cWGG8XyJKPzuj2JjWGLgBFt4BuK_f6JYoXw"/>
+<div class="absolute bottom-1 right-1 glass-watermark px-2 py-0.5 rounded text-[8px] md:text-[10px] text-primary flex flex-col font-medium border border-outline-variant/30">
+<span>جامع الملك عبد العزيز</span>
+<span class="opacity-70">2023/10/12 • #99282</span>
+</div>
+</div>
+<!-- Gallery Item 3 -->
+<div class="relative aspect-square overflow-hidden rounded-lg group cursor-pointer border border-outline-variant premium-shadow">
+<img class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110" data-alt="Macro detail of a high-quality green woven fabric texture used for mosque carpeting. The image highlights the precision of the threads and the deep, saturated emerald tones. The lighting is soft and professional, showcasing the material as a premium asset in a construction and inventory management context." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBngen1Vago5lzMXZvCjtYVJkduOoyLeBK21TDTNRV7UFrEL4Ml2bfbVnKqRLNeVwecUF62O-U95apAoFuMCxTaN50w2RDaUJ7d0XrzvxjeZtGUAr59n1Mw1jZfr_gJ1G7oJpuGVszJqqHPd_O5Ihc3doqZCKGjBit4_rouWhhWVAhkEZ3yf0lwf9iaMlUojnkpmjsLDce-dfiEz0bkhCl-ySoEqWa4dLtfat9-eyIHYws5T9qGsw-wnxZrUUWv6Z6qij6vMq8c5JWp"/>
+<div class="absolute bottom-1 right-1 glass-watermark px-2 py-0.5 rounded text-[8px] md:text-[10px] text-primary flex flex-col font-medium border border-outline-variant/30">
+<span>جامع الملك عبد العزيز</span>
+<span class="opacity-70">2023/10/12 • #99283</span>
+</div>
+</div>
+<!-- Gallery Item 4 -->
+<div class="relative aspect-square overflow-hidden rounded-lg group cursor-pointer border border-outline-variant premium-shadow">
+<img class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110" data-alt="View of a majestic minaret against a clear blue sky during the golden hour. The stone texture is detailed, and the architecture is a blend of traditional heritage and modern precision. The shot is composed with significant whitespace around the subject, following the high-contrast corporate style of the design system." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAzByl5BTzGns_N1430R2ppCM3PIIYuMxBhEKwjKoKFC9PZyZGqm8VxbHQc-ObPQ9n6zDbCIHlS4IlH42gY9Bxkm8SflXhCfvIS8YZXFOhMqctQHYT6kNHH3a2J5n_BmVagHKHZJhClnAmPLU3csNHG0nc9lBQChQucvSKza_YOzBUGkwTsyFUIJMsJdbguv1NB1HSmbPgzjhtj1wQ3fB08axZptsJMxZqjYxPEqWANTKhsCqw7BPaq9WZK47hZ5toFdLwyGVWuTocP"/>
+<div class="absolute bottom-1 right-1 glass-watermark px-2 py-0.5 rounded text-[8px] md:text-[10px] text-primary flex flex-col font-medium border border-outline-variant/30">
+<span>جامع الملك عبد العزيز</span>
+<span class="opacity-70">2023/10/12 • #99284</span>
+</div>
+</div>
+<!-- Gallery Item 5 -->
+<div class="relative aspect-square overflow-hidden rounded-lg group cursor-pointer border border-outline-variant premium-shadow">
+<img class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110" data-alt="Elegant Arabic calligraphy carved into a white marble wall with gold leaf accents. The photo uses shallow depth of field to focus on the intricate craftsmanship of the letters. The palette is dominated by pristine whites, deep blacks, and metallic gold, evoking trust and absolute exclusivity in an executive UI." src="https://lh3.googleusercontent.com/aida-public/AB6AXuA-CgrMw_XgZNNRAY7EXM960dVqN8lOq9JDwbeOonC9bhEkniTPtz5d_1Ph7HWOfH8ikvCMwZ-ShtKohjYJuwfRkV85iILeznG2YxqwfAmdTAUTDuIJ6dQNWLWWGnYSzzNTlncfavBIfHqENuS9AYsBEDpuOmwH1Vb0qHtW2GF97EHHxBpsPGCbSJvUPctPMJLtMe1cLzTieYBwnM1KQxVYVs2wqZFIf6u2zmVrNE8z2PFmPBDaEtVNm1AJljE38Hd0q3ijdLu1kTM1"/>
+<div class="absolute bottom-1 right-1 glass-watermark px-2 py-0.5 rounded text-[8px] md:text-[10px] text-primary flex flex-col font-medium border border-outline-variant/30">
+<span>جامع الملك عبد العزيز</span>
+<span class="opacity-70">2023/10/12 • #99285</span>
+</div>
+</div>
+<!-- Gallery Item 6 (Empty/Placeholder State) -->
+<div class="relative aspect-square overflow-hidden rounded-lg bg-surface-container border-2 border-dashed border-outline-variant flex flex-col items-center justify-center text-on-surface-variant gap-2 group hover:bg-surface-container-high transition-colors">
+<span class="material-symbols-outlined text-3xl">add_photo_alternate</span>
+<span class="font-label-caps text-[10px]">إضافة المزيد</span>
+</div>
+</div>
+</main>
+<!-- Floating Action Buttons Container -->
+<div class="fixed bottom-24 left-6 flex flex-col gap-3 z-40">
+<button class="w-14 h-14 bg-surface dark:bg-surface-container-low text-primary rounded-full shadow-xl flex items-center justify-center hover:bg-surface-container-high transition-all active:scale-95 border border-outline-variant">
+<span class="material-symbols-outlined">collections</span>
+</button>
+<button class="w-14 h-14 bg-surface dark:bg-surface-container-low text-primary rounded-full shadow-xl flex items-center justify-center hover:bg-surface-container-high transition-all active:scale-95 border border-outline-variant">
+<span class="material-symbols-outlined">videocam</span>
+</button>
+<button class="w-14 h-14 bg-secondary-container text-on-secondary-container rounded-full shadow-2xl flex items-center justify-center hover:brightness-110 transition-all active:scale-90 border-b-2 border-secondary">
+<span class="material-symbols-outlined">photo_camera</span>
+</button>
+</div>
+<!-- Full View Overlay (Simulated Active State) -->
+<div class="fixed inset-0 z-[100] bg-black/95 flex flex-col">
+<!-- Overlay Header -->
+<div class="flex items-center justify-between p-4">
+<button class="text-white p-2">
+<span class="material-symbols-outlined">close</span>
+</button>
+<div class="text-center">
+<p class="text-white font-body-md">صورة رقم 99281</p>
+<p class="text-white/60 text-xs">جامع الملك عبد العزيز - 12 أكتوبر</p>
+</div>
+<button class="text-white p-2">
+<span class="material-symbols-outlined">more_vert</span>
+</button>
+</div>
+<!-- Main Image View -->
+<div class="flex-1 flex items-center justify-center px-4">
+<img alt="Full view" class="max-w-full max-h-[618px] object-contain rounded-lg shadow-2xl" data-alt="Full-screen preview of a mosque's interior architecture with detailed green and gold patterns. The image is crisp and professional, showcasing the high-performance aesthetic of the project management platform. The background is a stark black to emphasize the high-contrast corporate style and the premium heritage of the architectural subject." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAnElMx3tRDVagJ2tbXZPZj8GlHXZ8ZVKIv4-waQgiySstlqL2mvOdVFBcrwHhQ46R9Y_irijjYnKYusGe3Hnc10rpYC7UhZXCaaE9IB8KD-fnNcr8HajPX7uFt7dEi9m6XTMfUmIQnEcw0k0aacUIKqz-7aFU9caPbeA_BZMAtF_4NU5RhtTsugfUzMwXtvpnp1l0K7pzyIqrva5i8PYUBtqOis43i5Mdmq6JcumYMLYhQ_h1Fo7SBehad_ZuD8bPPzdSY-uQu0n9g"/>
+</div>
+<!-- Overlay Actions -->
+<div class="p-6 pb-10 flex justify-center gap-8 bg-gradient-to-t from-black to-transparent">
+<button class="flex flex-col items-center gap-1 text-white hover:text-secondary transition-colors">
+<div class="w-12 h-12 rounded-full border border-white/20 flex items-center justify-center bg-white/5">
+<span class="material-symbols-outlined">share</span>
+</div>
+<span class="text-xs font-label-caps">مشاركة</span>
+</button>
+<button class="flex flex-col items-center gap-1 text-error hover:text-error-container transition-colors">
+<div class="w-12 h-12 rounded-full border border-error/20 flex items-center justify-center bg-error/10">
+<span class="material-symbols-outlined">delete</span>
+</div>
+<span class="text-xs font-label-caps">حذف</span>
+</button>
+<button class="flex flex-col items-center gap-1 text-white hover:text-primary-container transition-colors">
+<div class="w-12 h-12 rounded-full border border-white/20 flex items-center justify-center bg-white/5">
+<span class="material-symbols-outlined">download</span>
+</div>
+<span class="text-xs font-label-caps">تحميل</span>
+</button>
+</div>
+</div>
+<!-- BottomNavBar -->
+<nav class="fixed bottom-0 left-0 w-full z-50 flex justify-around items-center px-2 py-3 bg-surface dark:bg-on-background border-t border-outline-variant dark:border-outline shadow-md dark:shadow-none rounded-t-xl">
+<a class="flex flex-col items-center justify-center bg-primary-container text-on-primary-container rounded-full px-4 py-1 scale-95 active:scale-90 transition-transform duration-150" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">mosque</span>
+<span class="font-label-caps text-label-caps">الرئيسية</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-outline-variant px-4 py-1 hover:bg-surface-container dark:hover:bg-surface-container-high transition-all" href="#">
+<span class="material-symbols-outlined">inventory_2</span>
+<span class="font-label-caps text-label-caps">المخزون</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-outline-variant px-4 py-1 hover:bg-surface-container dark:hover:bg-surface-container-high transition-all" href="#">
+<span class="material-symbols-outlined">volunteer_activism</span>
+<span class="font-label-caps text-label-caps">المتبرعين</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-outline-variant px-4 py-1 hover:bg-surface-container dark:hover:bg-surface-container-high transition-all" href="#">
+<span class="material-symbols-outlined">payments</span>
+<span class="font-label-caps text-label-caps">المالية</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-outline-variant px-4 py-1 hover:bg-surface-container dark:hover:bg-surface-container-high transition-all" href="#">
+<span class="material-symbols-outlined">history_edu</span>
+<span class="font-label-caps text-label-caps">السجلات</span>
+</a>
+</nav>
+</body></html>
