@@ -11,6 +11,7 @@ import '../../../../init_dependencies.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../domain/entities/app_settings_entity.dart';
 import '../cubit/settings_cubit.dart';
+import '../widgets/restore_picker_widget.dart';
 
 class SettingsPage extends StatelessWidget {
   const SettingsPage({super.key});
@@ -333,21 +334,7 @@ class SettingsView extends StatelessWidget {
               onTap: () => context.read<SettingsCubit>().backupDatabase(),
             ),
             const Divider(height: 1),
-            ListTile(
-              leading: Icon(AppIcons.restore, color: colors.primary),
-              title: Text(localization.restoreDataLabel),
-              subtitle: const Text(
-                'استعادة قاعدة البيانات من نسخة احتياطية محفوظة',
-              ),
-              trailing: Icon(
-                AppIcons.arrowForward,
-                size: 16,
-                color: colors.onSurfaceVariant,
-              ),
-              onTap: () => context.read<SettingsCubit>().restoreDatabase(
-                'local_backup.db',
-              ),
-            ),
+            const RestorePickerWidget(),
           ],
         ),
         Spacing.verticalSpaceLarge,

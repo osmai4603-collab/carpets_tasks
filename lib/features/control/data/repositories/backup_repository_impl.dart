@@ -25,7 +25,7 @@ class BackupRepositoryImpl implements BackupRepository {
       return const Right(null);
     } catch (e) {
       return Left(
-        DatabaseFailure('حدث خطأ أثناء استعادة النسخة الاحتياطية: \$e'),
+        DatabaseFailure('حدث خطأ أثناء استعادة النسخة الاحتياطية: $e'),
       );
     }
   }

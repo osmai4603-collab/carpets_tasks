@@ -1,3 +1,5 @@
+import 'dart:io';
+
 import 'package:flutter/foundation.dart';
 import 'package:sqlite3/sqlite3.dart';
 import 'package:path/path.dart';
@@ -42,6 +44,165 @@ final class SqliteService {
     if (_database != null) {
       _database!.dispose();
       _database = null;
+    }
+  }
+
+  Future<void> validateDatabaseFile(String path) async {
+    final file = File(path);
+    if (!await file.exists()) {
+      throw FileSystemException('Database file not found', path);
+    }
+
+    Database? candidate;
+    Database? expectedSchema;
+    try {
+      candidate = sqlite3.open(path, mode: OpenMode.readOnly);
+      final integrity = candidate.select('PRAGMA integrity_check');
+      if (integrity.isEmpty ||
+          integrity.first.values.first?.toString().toLowerCase() != 'ok') {
+        throw FormatException('SQLite integrity check failed');
+      }
+      if (candidate.userVersion != _version) {
+        throw FormatException(
+          'Unsupported database version ${candidate.userVersion}; '
+          'expected $_version',
+        );
+      }
+
+      expectedSchema = sqlite3.openInMemory();
+      _onCreate(expectedSchema);
+      final expectedTables = expectedSchema
+          .select(
+            "SELECT name FROM sqlite_master "
+            "WHERE type = 'table' AND name NOT LIKE 'sqlite_%'",
+          )
+          .map((row) => row['name'] as String);
+
+      for (final table in expectedTables) {
+        final expectedColumns = expectedSchema.select(
+          'PRAGMA table_info("$table")',
+        );
+        final actualColumns = {
+          for (final column in candidate.select(
+            'PRAGMA table_info("$table")',
+          ))
+            column['name'] as String: column,
+        };
+        for (final expectedColumn in expectedColumns) {
+          final columnName = expectedColumn['name'] as String;
+          final actualColumn = actualColumns[columnName];
+          if (actualColumn == null ||
+              actualColumn['type'].toString().toUpperCase() !=
+                  expectedColumn['type'].toString().toUpperCase() ||
+              actualColumn['notnull'] != expectedColumn['notnull'] ||
+              actualColumn['pk'] != expectedColumn['pk']) {
+            throw FormatException(
+              'Database schema is incompatible: missing or invalid '
+              '$table.$columnName',
+            );
+          }
+        }
+      }
+    } on FormatException {
+      rethrow;
+    } on FileSystemException {
+      rethrow;
+    } catch (error) {
+      throw FormatException('Invalid SQLite database: $error');
+    } finally {
+      candidate?.dispose();
+      expectedSchema?.dispose();
+    }
+  }
+
+  Future<void> replaceDatabaseAtomically(
+    String stagedPath, {
+    Future<void> Function(Database database)? verifyReplacement,
+  }) async {
+    await validateDatabaseFile(stagedPath);
+
+    final databasePath = await getDatabasePath();
+    final rollbackPath =
+        '$databasePath.rollback_${DateTime.now().microsecondsSinceEpoch}';
+    final sidecars = ['-wal', '-shm', '-journal'];
+    final movedSidecars = <String>[];
+    var originalMoved = false;
+    var replacementInstalled = false;
+
+    await close();
+    try {
+      final original = File(databasePath);
+      if (!await original.exists()) {
+        throw FileSystemException('Current database file not found', databasePath);
+      }
+      await original.rename(rollbackPath);
+      originalMoved = true;
+
+      for (final suffix in sidecars) {
+        final sidecarPath = '$databasePath$suffix';
+        final sidecar = File(sidecarPath);
+        if (await sidecar.exists()) {
+          await sidecar.rename('$rollbackPath$suffix');
+          movedSidecars.add(suffix);
+        }
+      }
+
+      await File(stagedPath).rename(databasePath);
+      replacementInstalled = true;
+      final restoredDatabase = await database;
+      await verifyReplacement?.call(restoredDatabase);
+      await validateDatabaseFile(databasePath);
+    } catch (error) {
+      Object? rollbackError;
+      try {
+        await close();
+        final current = File(databasePath);
+        if (replacementInstalled) {
+          if (await current.exists()) {
+            await current.delete();
+          }
+          for (final suffix in sidecars) {
+            final sidecar = File('$databasePath$suffix');
+            if (await sidecar.exists()) {
+              await sidecar.delete();
+            }
+          }
+        }
+
+        if (originalMoved) {
+          await File(rollbackPath).rename(databasePath);
+          for (final suffix in movedSidecars) {
+            await File('$rollbackPath$suffix').rename('$databasePath$suffix');
+          }
+          await database;
+          await validateDatabaseFile(databasePath);
+        }
+      } catch (error) {
+        rollbackError = error;
+      }
+
+      if (rollbackError != null) {
+        throw StateError(
+          'Database restore failed ($error); rollback failed ($rollbackError). '
+          'The original database is retained at $rollbackPath.',
+        );
+      }
+      rethrow;
+    }
+
+    for (final suffix in movedSidecars) {
+      final sidecar = File('$rollbackPath$suffix');
+      if (await sidecar.exists()) {
+        try {
+          await sidecar.delete();
+        } catch (_) {}
+      }
+    }
+    final rollback = File(rollbackPath);
+    if (await rollback.exists()) {
+      try {
+        await rollback.delete();
+      } catch (_) {}
     }
   }
 

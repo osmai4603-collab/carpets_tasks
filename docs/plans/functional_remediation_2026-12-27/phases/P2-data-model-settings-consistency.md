@@ -61,7 +61,7 @@
 | الحقل | القيمة |
 | --- | --- |
 | المعرف | `P2-02` |
-| الحالة | `NOT_STARTED` |
+| الحالة | `DONE` |
 | المالك | `Flutter Engineer` |
 | الحجم | `S` |
 | موجة التنفيذ | `WAVE-003` |
@@ -91,7 +91,7 @@
 
 - Risk details, calibrated factors, owner, contingency, and residual risk are maintained in the canonical `execution-plan.json` risk register; use the linked RISK IDs below.
 - Risk IDs: لا يوجد
-- Evidence: implementation evidence is pending; planned evidence is not a test result.
+- Evidence: E-CODE-005; AC-102 passed in focused purchase CRUD, total, model, and migration tests.
 
 ### P2-03 — Settings model/application wiring
 

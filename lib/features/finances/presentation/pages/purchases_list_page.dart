@@ -193,12 +193,14 @@ class _PurchasesListViewState extends State<PurchasesListView> {
                     _buildSummaryStat(
                       localization.estimatedTotal,
                       summary.totalBudget,
+                      localization.currencyRial,
                       colors.onPrimary.withOpacity(0.8),
                       colors.onPrimary,
                     ),
                     _buildSummaryStat(
                       localization.purchasesTitle,
                       summary.totalPurchases,
+                      localization.currencyRial,
                       colors.onPrimary.withOpacity(0.8),
                       colors.onPrimary,
                     ),
@@ -242,6 +244,7 @@ class _PurchasesListViewState extends State<PurchasesListView> {
   Widget _buildSummaryStat(
     String label,
     double amount,
+    String currency,
     Color labelColor,
     Color amountColor,
   ) {
@@ -251,7 +254,7 @@ class _PurchasesListViewState extends State<PurchasesListView> {
         Text(label, style: AppTextTheme.bodySmall.copyWith(color: labelColor)),
         const SizedBox(height: Spacing.xsmall),
         Text(
-          '${amount.toStringAsFixed(2)}',
+          '${amount.toStringAsFixed(2)} $currency',
           style: AppTextTheme.titleLarge.copyWith(
             color: amountColor,
             fontWeight: FontWeight.bold,

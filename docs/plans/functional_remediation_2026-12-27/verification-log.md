@@ -41,3 +41,29 @@
 ### تشغيل مجموعة المستودع
 
 شُغّلت ملفات الاختبار الاثنا عشر في المستودع: **33 ناجحًا و3 فاشلة**. الإخفاقات الثلاثة في `test/features/campaigns/presentation/pages/missions_page_test.dart`؛ جميعها تتعطل أثناء بناء `BlocProvider` لأن `MockMissionsCubit.stream` يعيد `null`. هذا الملف لم يتغير في WAVE-002، ولا يوجد تشغيل baseline سابق يثبت هل كانت الإخفاقات موجودة قبل الموجة.
+
+## WAVE-003 — 2026-12-27
+
+شُغّلت مجموعة مركزة عبر مشغّل اختبارات VS Code على تسعة ملفات:
+
+- `test/features/auth/presentation/auth_gate_test.dart`
+- `test/features/auth/presentation/auto_lock_test.dart`
+- `test/features/auth/data/auth_local_service_test.dart`
+- `test/features/control/presentation/widgets/restore_picker_widget_test.dart`
+- `test/features/control/data/datasources/backup_local_data_source_impl_test.dart`
+- `test/features/control/data/datasources/backup_local_data_source_restore_test.dart`
+- `test/core/database/sqlite_service_purchase_migration_test.dart`
+- `test/features/finances/data/purchase_model_test.dart`
+- `test/features/finances/data/purchase_persistence_integration_test.dart`
+
+**النتيجة:** 27 اختبارًا ناجحًا، 0 فاشلة.
+
+### حالة معايير القبول
+
+- **P1-02 / AC-003:** اجتازت اختبارات بوابة الدخول والقفل عند الخمول/استئناف التطبيق مع تمكين/تعطيل الإعداد والانتقالات المتكررة.
+- **P1-04 / AC-006, AC-009:** اجتازت اختبارات الاستعادة والنسخ الاحتياطي والتعامل مع الملفات غير الصالحة/غير المتوافقة والفشل والتراجع. دُمج `RestorePickerWidget` في صفحة الإعدادات بدل مسار الملف الثابت.
+- **P2-02 / AC-102:** اجتازت اختبارات المشتريات والترحيل؛ الإجماليات والعملات تتسق مع الإنشاء والتعديل والحذف وإعادة التحميل.
+
+لم يُجرَ تحقق يدوي على جهاز Android. اختبارات المصدر لا تُغلق المراجعة المستقلة المطلوبة لـRISK-001؛ يبقى الخطر المتبقي مرتفعًا حتى اختبار استعادة/تراجع ممثل ومراجعة مستقلة. هذا التشغيل مركز على WAVE-003 ولا يمثل تشغيلًا كاملًا لمجموعة المستودع أو اعتمادًا لبوابات PG0..PG8.
+
+ملاحظة إعداد: يستخدم القفل التلقائي خمس دقائق كقيمة احتياطية عندما لا تكون مدة الخمول مضبوطة؛ لم يُعثر على قرار منتج يوثق القيمة الافتراضية، لذا يلزم توحيدها مع إعداد المدة في P2-03.

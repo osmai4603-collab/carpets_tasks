@@ -5,7 +5,7 @@
   "title": "معالجة شاملة للفجوات الوظيفية في carpets_tasks",
   "status": "READY_WITH_OPEN_ITEMS",
   "created_at": "2026-12-27T00:00:00Z",
-  "updated_at": "2026-12-27T05:04:32Z",
+  "updated_at": "2026-12-27T05:30:25Z",
   "sources": [
     {
       "source_id": "SRC-001",
@@ -1415,8 +1415,12 @@
       "parallel_conditions": [
         "P1-04 must not edit settings_page.dart; restore UI is isolated behind a widget and integrated by the Tech Lead after both tasks."
       ],
-      "completion_evidence_refs": [],
-      "verified_acceptance_criterion_ids": [],
+      "completion_evidence_refs": [
+        "E-CODE-002"
+      ],
+      "verified_acceptance_criterion_ids": [
+        "AC-003"
+      ],
       "conflict_domains": [
         "auth",
         "app-shell"
@@ -1424,7 +1428,7 @@
       "risk_ids": [
         "RISK-001"
       ],
-      "status": "NOT_STARTED",
+      "status": "DONE",
       "owner_role": "Flutter Engineer",
       "size": "M",
       "owned_paths": [
@@ -1636,8 +1640,13 @@
       "parallel_conditions": [
         "Do not edit settings_page.dart; expose a restore picker widget for Tech Lead integration to avoid a shared-file race with P1-02."
       ],
-      "completion_evidence_refs": [],
-      "verified_acceptance_criterion_ids": [],
+      "completion_evidence_refs": [
+        "E-CODE-004"
+      ],
+      "verified_acceptance_criterion_ids": [
+        "AC-006",
+        "AC-009"
+      ],
       "conflict_domains": [
         "backup",
         "sqlite",
@@ -1646,7 +1655,7 @@
       "risk_ids": [
         "RISK-001"
       ],
-      "status": "NOT_STARTED",
+      "status": "DONE",
       "owner_role": "Flutter Engineer",
       "size": "M",
       "prerequisites": [
@@ -1864,13 +1873,17 @@
         "Coordinate shared files per wave merge order",
         "Run module verification before integration"
       ],
-      "completion_evidence_refs": [],
-      "verified_acceptance_criterion_ids": [],
+      "completion_evidence_refs": [
+        "E-CODE-005"
+      ],
+      "verified_acceptance_criterion_ids": [
+        "AC-102"
+      ],
       "conflict_domains": [
         "purchases-ui"
       ],
       "risk_ids": [],
-      "status": "NOT_STARTED",
+      "status": "DONE",
       "owner_role": "Flutter Engineer",
       "size": "S",
       "owned_paths": [
@@ -4495,20 +4508,22 @@
     {
       "evidence_id": "E-CODE-002",
       "evidence_type": "FILE",
-      "locator": "lib/",
-      "command": null,
-      "created_at": "2026-12-27T00:00:00Z",
-      "produced_by": "planner/static-audit",
-      "environment": "local-static-review",
+      "locator": "test/features/auth/presentation/",
+      "command": "VS Code test runner: auth_gate_test.dart, auto_lock_test.dart, auth_local_service_test.dart",
+      "created_at": "2026-12-27T05:28:19Z",
+      "produced_by": "WAVE-003 implementation and verification",
+      "environment": "VS Code Flutter test runner",
       "code_revision": null,
-      "status": "INCOMPLETE",
-      "result": "NOT_RUN",
+      "status": "CURRENT",
+      "result": "PASS",
       "requirement_ids": [
         "REQ-001",
         "REQ-002",
         "REQ-018"
       ],
-      "acceptance_criterion_ids": [],
+      "acceptance_criterion_ids": [
+        "AC-003"
+      ],
       "task_ids": [
         "P1-02"
       ],
@@ -4516,7 +4531,8 @@
         "PG7"
       ],
       "limitations": [
-        "Not implemented"
+        "No Android device-level lifecycle validation; RISK-001 remains high pending independent verification.",
+        "Auto-lock uses a five-minute fallback when the duration preference is unset; reconcile this default with the product setting in P2-03."
       ]
     },
     {
@@ -4551,19 +4567,22 @@
     {
       "evidence_id": "E-CODE-004",
       "evidence_type": "FILE",
-      "locator": "lib/features/control/",
-      "command": null,
-      "created_at": "2026-12-27T00:00:00Z",
-      "produced_by": "planner/static-audit",
-      "environment": "local-static-review",
+      "locator": "test/features/control/data/datasources/backup_local_data_source_restore_test.dart; test/features/control/presentation/widgets/restore_picker_widget_test.dart",
+      "command": "VS Code test runner: focused auth, restore, backup, migration, and purchase test files",
+      "created_at": "2026-12-27T05:28:19Z",
+      "produced_by": "WAVE-003 implementation and verification",
+      "environment": "VS Code Flutter test runner",
       "code_revision": null,
-      "status": "INCOMPLETE",
-      "result": "NOT_RUN",
+      "status": "CURRENT",
+      "result": "PASS",
       "requirement_ids": [
         "REQ-004",
         "REQ-015"
       ],
-      "acceptance_criterion_ids": [],
+      "acceptance_criterion_ids": [
+        "AC-006",
+        "AC-009"
+      ],
       "task_ids": [
         "P1-04"
       ],
@@ -4571,17 +4590,17 @@
         "PG7"
       ],
       "limitations": [
-        "Not implemented"
+        "No Android device-level validation; RISK-001 remains high pending independent restore/rollback verification."
       ]
     },
     {
       "evidence_id": "E-CODE-005",
       "evidence_type": "FILE",
-      "locator": "lib/features/finances/",
-      "command": null,
-      "created_at": "2026-12-27T04:50:56Z",
-      "produced_by": "WAVE-002 implementation and test run",
-      "environment": "local Flutter test runner",
+      "locator": "lib/features/finances/; test/features/finances/data/purchase_persistence_integration_test.dart",
+      "command": "VS Code test runner: purchase_persistence_integration_test.dart, purchase_model_test.dart, sqlite_service_purchase_migration_test.dart",
+      "created_at": "2026-12-27T05:28:19Z",
+      "produced_by": "WAVE-002 and WAVE-003 implementation and test runs",
+      "environment": "VS Code Flutter test runner",
       "code_revision": null,
       "status": "CURRENT",
       "result": "PASS",
@@ -4593,7 +4612,8 @@
       "acceptance_criterion_ids": [
         "AC-007",
         "AC-008",
-        "AC-112"
+        "AC-112",
+        "AC-102"
       ],
       "task_ids": [
         "P2-01",
@@ -4603,7 +4623,7 @@
         "PG7"
       ],
       "limitations": [
-        "P2-02 purchase-summary coverage remains pending and is outside this task."
+        "Targeted Flutter tests passed; no device-level validation was performed."
       ]
     },
     {

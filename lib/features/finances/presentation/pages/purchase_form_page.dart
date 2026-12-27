@@ -52,7 +52,7 @@ class _PurchaseFormPageState extends State<PurchaseFormPage> {
       );
       _notesController = TextEditingController(text: purchase.notes ?? '');
       _purchaseDate = purchase.purchaseDate;
-      _totalPrice = purchase.totalPrice;
+      _totalPrice = purchase.quantity * purchase.unitPrice;
     } else {
       _selectedMaterialType = PurchaseMaterialType.carpet;
       _quantityController = TextEditingController();
@@ -91,6 +91,7 @@ class _PurchaseFormPageState extends State<PurchaseFormPage> {
 
       final qty = double.parse(_quantityController.text);
       final price = double.parse(_unitPriceController.text);
+      final totalPrice = qty * price;
 
       final newPurchase = PurchaseEntity(
         id: widget.purchase?.id,
@@ -98,7 +99,7 @@ class _PurchaseFormPageState extends State<PurchaseFormPage> {
         materialType: materialType,
         quantity: qty,
         unitPrice: price,
-        totalPrice: _totalPrice,
+        totalPrice: totalPrice,
         supplierName: _supplierNameController.text.trim(),
         notes: _notesController.text.trim(),
         purchaseDate: _purchaseDate,

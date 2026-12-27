@@ -19,45 +19,8 @@ class BackupLocalDataSourceImpl implements BackupLocalDataSource {
     }
 
     final directory = await getApplicationDocumentsDirectory();
-    final now = DateTime.now();
-    String twoDigits(int value) => value.toString().padLeft(2, '0');
-    final timestamp =
-        '${now.year}-${twoDigits(now.month)}-${twoDigits(now.day)}_'
-        '${twoDigits(now.hour)}-${twoDigits(now.minute)}-${twoDigits(now.second)}';
-    final backupPath = join(
-      directory.path,
-      'carpets_backup_${timestamp}_${now.millisecondsSinceEpoch}.db',
-    );
-
     final source = await _sqliteService.database;
-    final destination = sqlite3.open(backupPath);
-    try {
-      await source.backup(destination).drain();
-    } catch (_) {
-      final partialBackup = File(backupPath);
-      if (await partialBackup.exists()) {
-        await partialBackup.delete();
-      }
-      rethrow;
-    } finally {
-      destination.close();
-    }
-
-    final verification = sqlite3.open(backupPath, mode: OpenMode.readOnly);
-    try {
-      final result = verification.select('PRAGMA integrity_check');
-      if (result.isEmpty ||
-          result.first.values.first?.toString().toLowerCase() != 'ok') {
-        throw Exception('SQLite integrity check failed');
-      }
-    } catch (_) {
-      await File(backupPath).delete();
-      rethrow;
-    } finally {
-      verification.close();
-    }
-
-    return backupPath;
+    return _writeBackup(source, directory.path, 'carpets_backup');
   }
 
   @override
@@ -67,15 +30,90 @@ class BackupLocalDataSourceImpl implements BackupLocalDataSource {
       throw Exception('Backup file not found');
     }
 
-    // Close existing connection to safely restore
-    await _sqliteService.close();
+    await _sqliteService.validateDatabaseFile(filePath);
 
-    final dbPath = await _sqliteService.getDatabasePath();
+    final currentDatabase = await _sqliteService.database;
+    final databasePath = await _sqliteService.getDatabasePath();
+    final databaseDirectory = dirname(databasePath);
+    final safetyBackupPath = await _writeBackup(
+      currentDatabase,
+      databaseDirectory,
+      'carpets_safety',
+    );
 
-    // Copy the backup to the original location
-    await backupFile.copy(dbPath);
+    final stagedPath =
+        '$databasePath.restore_${DateTime.now().microsecondsSinceEpoch}';
+    try {
+      await _stageDatabase(filePath, stagedPath);
+      await _sqliteService.validateDatabaseFile(stagedPath);
+      await _sqliteService.replaceDatabaseAtomically(stagedPath);
+    } catch (error) {
+      throw StateError(
+        'Restore failed; the safety backup is retained at '
+        '$safetyBackupPath. $error',
+      );
+    } finally {
+      final stagedFile = File(stagedPath);
+      if (await stagedFile.exists()) {
+        try {
+          await stagedFile.delete();
+        } catch (_) {}
+      }
+    }
+  }
 
-    // Re-initialize the database connection
-    await _sqliteService.database;
+  Future<void> _stageDatabase(String sourcePath, String stagedPath) async {
+    Database? source;
+    Database? destination;
+    try {
+      source = sqlite3.open(sourcePath, mode: OpenMode.readOnly);
+      destination = sqlite3.open(stagedPath);
+      await source.backup(destination).drain();
+    } finally {
+      destination?.dispose();
+      source?.dispose();
+    }
+  }
+
+  Future<String> _writeBackup(
+    Database source,
+    String directoryPath,
+    String prefix,
+  ) async {
+    final now = DateTime.now();
+    String twoDigits(int value) => value.toString().padLeft(2, '0');
+    final timestamp =
+        '${now.year}-${twoDigits(now.month)}-${twoDigits(now.day)}_'
+        '${twoDigits(now.hour)}-${twoDigits(now.minute)}-${twoDigits(now.second)}';
+    final backupPath = join(
+      directoryPath,
+      '${prefix}_${timestamp}_${now.microsecondsSinceEpoch}.db',
+    );
+
+    final destination = sqlite3.open(backupPath);
+    try {
+      try {
+        await source.backup(destination).drain();
+      } finally {
+        destination.dispose();
+      }
+    } catch (_) {
+      final partialBackup = File(backupPath);
+      if (await partialBackup.exists()) {
+        await partialBackup.delete();
+      }
+      rethrow;
+    }
+
+    try {
+      await _sqliteService.validateDatabaseFile(backupPath);
+    } catch (_) {
+      final partialBackup = File(backupPath);
+      if (await partialBackup.exists()) {
+        await partialBackup.delete();
+      }
+      rethrow;
+    }
+    return backupPath;
   }
 }

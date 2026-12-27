@@ -59,7 +59,7 @@
 | الحقل | القيمة |
 | --- | --- |
 | المعرف | `P1-02` |
-| الحالة | `NOT_STARTED` |
+| الحالة | `DONE` |
 | المالك | `Flutter Engineer` |
 | الحجم | `M` |
 | موجة التنفيذ | `WAVE-003` |
@@ -89,7 +89,7 @@
 
 - Risk details, calibrated factors, owner, contingency, and residual risk are maintained in the canonical `execution-plan.json` risk register; use the linked RISK IDs below.
 - Risk IDs: RISK-001
-- Evidence: implementation evidence is pending; planned evidence is not a test result.
+- Evidence: E-CODE-002; AC-003 passed in focused auth/lifecycle widget tests. Device-level lifecycle validation remains pending; RISK-001 is not independently closed. The five-minute fallback for an unset duration should be reconciled with the product setting in P2-03.
 
 ### P1-03 — Backup export/share UX
 
@@ -137,7 +137,7 @@
 | الحقل | القيمة |
 | --- | --- |
 | المعرف | `P1-04` |
-| الحالة | `NOT_STARTED` |
+| الحالة | `DONE` |
 | المالك | `Flutter Engineer` |
 | الحجم | `M` |
 | موجة التنفيذ | `WAVE-003` |
@@ -170,4 +170,4 @@
 
 - Risk details, calibrated factors, owner, contingency, and residual risk are maintained in the canonical `execution-plan.json` risk register; use the linked RISK IDs below.
 - Risk IDs: RISK-001
-- Evidence: implementation evidence is pending; planned evidence is not a test result.
+- Evidence: E-CODE-004; AC-006 and AC-009 passed in focused restore/rollback tests. Device-level validation and independent risk review remain pending.
