@@ -67,7 +67,7 @@ class _PurchasesListViewState extends State<PurchasesListView> {
     final colors = Theme.of(context).colorScheme;
 
     return Scaffold(
-      backgroundColor: colors.surfaceVariant.withOpacity(0.3),
+      backgroundColor: colors.surfaceContainerHighest.withValues(alpha: 0.3),
       appBar: AppBar(
         title: Column(
           children: [
@@ -157,14 +157,14 @@ class _PurchasesListViewState extends State<PurchasesListView> {
             padding: Spacing.largePadding,
             decoration: BoxDecoration(
               gradient: LinearGradient(
-                colors: [colors.primary, colors.primary.withOpacity(0.8)],
+                colors: [colors.primary, colors.primary.withValues(alpha: 0.8)],
                 begin: Alignment.topLeft,
                 end: Alignment.bottomRight,
               ),
               borderRadius: AppRadius.mediumBorderRadius,
               boxShadow: [
                 BoxShadow(
-                  color: colors.primary.withOpacity(0.3),
+                  color: colors.primary.withValues(alpha: 0.3),
                   blurRadius: 10,
                   offset: const Offset(0, 4),
                 ),
@@ -194,14 +194,14 @@ class _PurchasesListViewState extends State<PurchasesListView> {
                       localization.estimatedTotal,
                       summary.totalBudget,
                       localization.currencyRial,
-                      colors.onPrimary.withOpacity(0.8),
+                      colors.onPrimary.withValues(alpha: 0.8),
                       colors.onPrimary,
                     ),
                     _buildSummaryStat(
                       localization.purchasesTitle,
                       summary.totalPurchases,
                       localization.currencyRial,
-                      colors.onPrimary.withOpacity(0.8),
+                      colors.onPrimary.withValues(alpha: 0.8),
                       colors.onPrimary,
                     ),
                   ],
@@ -211,7 +211,7 @@ class _PurchasesListViewState extends State<PurchasesListView> {
                   borderRadius: BorderRadius.circular(4),
                   child: LinearProgressIndicator(
                     value: spentPercent,
-                    backgroundColor: colors.onPrimary.withOpacity(0.2),
+                    backgroundColor: colors.onPrimary.withValues(alpha: 0.2),
                     valueColor: AlwaysStoppedAnimation<Color>(
                       spentPercent > 0.9 ? Colors.redAccent : colors.onPrimary,
                     ),
@@ -224,7 +224,7 @@ class _PurchasesListViewState extends State<PurchasesListView> {
                   child: Text(
                     '${(spentPercent * 100).toStringAsFixed(1)}%',
                     style: AppTextTheme.labelSmall.copyWith(
-                      color: colors.onPrimary.withOpacity(0.9),
+                      color: colors.onPrimary.withValues(alpha: 0.9),
                     ),
                   ),
                 ),
@@ -291,7 +291,7 @@ class _PurchasesListViewState extends State<PurchasesListView> {
                     Icon(
                       AppIcons.purchases,
                       size: 64,
-                      color: colors.onSurfaceVariant.withOpacity(0.5),
+                      color: colors.onSurfaceVariant.withValues(alpha: 0.5),
                     ),
                     const SizedBox(height: Spacing.medium),
                     Text(

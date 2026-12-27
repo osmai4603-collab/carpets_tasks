@@ -1,3 +1,4 @@
 {
-    "cmake.sourceDirectory": "/home/osm/StudioProjects/carpets_tasks/linux"
+    "cmake.sourceDirectory": "/home/osm/StudioProjects/carpets_tasks/linux",
+    "java.configuration.updateBuildConfiguration": "interactive"
 }

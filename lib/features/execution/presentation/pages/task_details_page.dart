@@ -92,7 +92,7 @@ class _TaskDetailsViewState extends State<TaskDetailsView> {
     final progressPercent = (progress * 100).toInt();
 
     return Scaffold(
-      backgroundColor: colors.surfaceVariant.withOpacity(0.3),
+      backgroundColor: colors.surfaceContainerHighest.withValues(alpha: 0.3),
       appBar: AppBar(
         title: Text(
           localization.taskDetailsTitle,
@@ -178,7 +178,7 @@ class _TaskDetailsViewState extends State<TaskDetailsView> {
                   borderRadius: AppRadius.largeBorderRadius,
                   boxShadow: [
                     BoxShadow(
-                      color: Colors.black.withOpacity(0.02),
+                      color: Colors.black.withValues(alpha: 0.02),
                       blurRadius: 10,
                       offset: const Offset(0, 4),
                     ),
@@ -216,7 +216,7 @@ class _TaskDetailsViewState extends State<TaskDetailsView> {
                       child: LinearProgressIndicator(
                         value: progress,
                         minHeight: 10,
-                        backgroundColor: colors.surfaceVariant,
+                        backgroundColor: colors.surfaceContainerHighest,
                         valueColor: AlwaysStoppedAnimation<Color>(
                           progressPercent == 100
                               ? colors.primary
@@ -236,7 +236,7 @@ class _TaskDetailsViewState extends State<TaskDetailsView> {
                         Container(
                           height: 30,
                           width: 1,
-                          color: colors.surfaceVariant,
+                          color: colors.surfaceContainerHighest,
                         ),
                         _buildIndicatorStats(
                           colors,
@@ -246,7 +246,7 @@ class _TaskDetailsViewState extends State<TaskDetailsView> {
                         Container(
                           height: 30,
                           width: 1,
-                          color: colors.surfaceVariant,
+                          color: colors.surfaceContainerHighest,
                         ),
                         _buildIndicatorStats(
                           colors,
@@ -280,7 +280,7 @@ class _TaskDetailsViewState extends State<TaskDetailsView> {
                   borderRadius: AppRadius.largeBorderRadius,
                   boxShadow: [
                     BoxShadow(
-                      color: Colors.black.withOpacity(0.02),
+                      color: Colors.black.withValues(alpha: 0.02),
                       blurRadius: 10,
                       offset: const Offset(0, 4),
                     ),
@@ -305,7 +305,7 @@ class _TaskDetailsViewState extends State<TaskDetailsView> {
                       '${_currentTask.carpetArea.toInt()} م²',
                       'تم التسليم ${_currentTask.deliveredCarpetArea.toInt()} م²',
                     ),
-                    Divider(height: 24, color: colors.surfaceVariant),
+                    Divider(height: 24, color: colors.surfaceContainerHighest),
                     _buildMaterialRow(
                       colors,
                       AppIcons.materials,
@@ -313,7 +313,7 @@ class _TaskDetailsViewState extends State<TaskDetailsView> {
                       '${_currentTask.insulationArea.toInt()} م²',
                       'تم التسليم ${_currentTask.deliveredInsulationArea.toInt()} م²',
                     ),
-                    Divider(height: 24, color: colors.surfaceVariant),
+                    Divider(height: 24, color: colors.surfaceContainerHighest),
                     _buildMaterialRow(
                       colors,
                       AppIcons.inventory,
@@ -334,7 +334,7 @@ class _TaskDetailsViewState extends State<TaskDetailsView> {
                   borderRadius: AppRadius.largeBorderRadius,
                   boxShadow: [
                     BoxShadow(
-                      color: Colors.black.withOpacity(0.02),
+                      color: Colors.black.withValues(alpha: 0.02),
                       blurRadius: 10,
                       offset: const Offset(0, 4),
                     ),
@@ -432,7 +432,7 @@ class _TaskDetailsViewState extends State<TaskDetailsView> {
                                       children: [
                                         CircleAvatar(
                                           backgroundColor:
-                                              colors.surfaceVariant,
+                                              colors.surfaceContainerHighest,
                                           child: const Icon(
                                             AppIcons.person,
                                             color: Colors.grey,
@@ -628,7 +628,7 @@ class _TaskDetailsViewState extends State<TaskDetailsView> {
         Container(
           padding: Spacing.smallPadding,
           decoration: BoxDecoration(
-            color: colors.primaryContainer.withOpacity(0.2),
+            color: colors.primaryContainer.withValues(alpha: 0.2),
             borderRadius: AppRadius.smallBorderRadius,
           ),
           child: Icon(icon, color: colors.primary),

@@ -52,7 +52,7 @@ class _MediaGalleryViewState extends State<MediaGalleryView> {
     final colors = Theme.of(context).colorScheme;
 
     return Scaffold(
-      backgroundColor: colors.surfaceVariant.withOpacity(0.3),
+      backgroundColor: colors.surfaceContainerHighest.withValues(alpha: 0.3),
       appBar: AppBar(
         title: Text(
           localization.mediaGalleryTitle,
@@ -97,7 +97,7 @@ class _MediaGalleryViewState extends State<MediaGalleryView> {
             Container(
               width: double.infinity,
               padding: Spacing.mediumPadding,
-              color: colors.primary.withOpacity(0.08),
+              color: colors.primary.withValues(alpha: 0.08),
               child: Row(
                 children: [
                   Icon(AppIcons.mosque, color: colors.primary),
@@ -191,7 +191,7 @@ class _MediaGalleryViewState extends State<MediaGalleryView> {
                             Icon(
                               AppIcons.camera,
                               size: 64,
-                              color: colors.secondary.withOpacity(0.4),
+                              color: colors.secondary.withValues(alpha: 0.4),
                             ),
                             Spacing.verticalSpaceMedium,
                             const Text(
@@ -248,7 +248,7 @@ class _MediaGalleryViewState extends State<MediaGalleryView> {
                             borderRadius: AppRadius.mediumBorderRadius,
                             boxShadow: [
                               BoxShadow(
-                                color: Colors.black.withOpacity(0.02),
+                                color: Colors.black.withValues(alpha: 0.02),
                                 blurRadius: 6,
                                 offset: const Offset(0, 2),
                               ),
@@ -396,8 +396,8 @@ class _MediaGalleryViewState extends State<MediaGalleryView> {
       decoration: BoxDecoration(
         gradient: LinearGradient(
           colors: [
-            colors.primary.withOpacity(0.8),
-            colors.secondary.withOpacity(0.8),
+            colors.primary.withValues(alpha: 0.8),
+            colors.secondary.withValues(alpha: 0.8),
           ],
           begin: Alignment.topLeft,
           end: Alignment.bottomRight,
@@ -409,14 +409,14 @@ class _MediaGalleryViewState extends State<MediaGalleryView> {
           children: [
             Icon(
               isImage ? AppIcons.image : AppIcons.video,
-              color: Colors.white.withOpacity(0.8),
+              color: Colors.white.withValues(alpha: 0.8),
               size: 40,
             ),
             Spacing.verticalSpaceTiny,
             Text(
               isImage ? 'صورة توثيقية' : 'مقطع فيديو',
               style: TextStyle(
-                color: Colors.white.withOpacity(0.9),
+                color: Colors.white.withValues(alpha: 0.9),
                 fontSize: 10,
                 fontWeight: FontWeight.bold,
               ),
@@ -439,7 +439,7 @@ class _MediaGalleryViewState extends State<MediaGalleryView> {
         padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
         decoration: BoxDecoration(
           color: isActive
-              ? colors.primary.withOpacity(0.1)
+              ? colors.primary.withValues(alpha: 0.1)
               : Colors.transparent,
           borderRadius: AppRadius.borderRadiusLarge,
         ),
@@ -457,7 +457,7 @@ class _MediaGalleryViewState extends State<MediaGalleryView> {
             Container(
               padding: const EdgeInsets.all(4),
               decoration: BoxDecoration(
-                color: isActive ? colors.primary : colors.surfaceVariant,
+                color: isActive ? colors.primary : colors.surfaceContainerHighest,
                 shape: BoxShape.circle,
               ),
               child: Text(

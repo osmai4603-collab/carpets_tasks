@@ -149,7 +149,7 @@ class _PurchaseFormPageState extends State<PurchaseFormPage> {
     final isEditing = widget.purchase != null;
 
     return Scaffold(
-      backgroundColor: colors.background,
+      backgroundColor: colors.surface,
       appBar: AppBar(
         title: Text(
           isEditing ? localization.editButton : localization.addPurchase,
@@ -333,7 +333,7 @@ class _PurchaseFormPageState extends State<PurchaseFormPage> {
                 : colors.onSurfaceVariant,
             fontWeight: isSelected ? FontWeight.bold : FontWeight.normal,
           ),
-          backgroundColor: colors.surfaceVariant.withOpacity(0.5),
+          backgroundColor: colors.surfaceContainerHighest.withValues(alpha: 0.5),
           shape: RoundedRectangleBorder(
             borderRadius: AppRadius.mediumBorderRadius,
             side: BorderSide(
@@ -353,7 +353,7 @@ class _PurchaseFormPageState extends State<PurchaseFormPage> {
     return Container(
       padding: Spacing.largePadding,
       decoration: BoxDecoration(
-        color: colors.primaryContainer.withOpacity(0.3),
+        color: colors.primaryContainer.withValues(alpha: 0.3),
         borderRadius: AppRadius.mediumBorderRadius,
         border: Border.all(color: colors.primaryContainer),
       ),
@@ -389,11 +389,11 @@ class _PurchaseFormPageState extends State<PurchaseFormPage> {
           prefixIcon: Icon(AppIcons.calendar, color: colors.primary),
           border: OutlineInputBorder(
             borderRadius: AppRadius.mediumBorderRadius,
-            borderSide: BorderSide(color: colors.outline.withOpacity(0.3)),
+            borderSide: BorderSide(color: colors.outline.withValues(alpha: 0.3)),
           ),
           enabledBorder: OutlineInputBorder(
             borderRadius: AppRadius.mediumBorderRadius,
-            borderSide: BorderSide(color: colors.outline.withOpacity(0.3)),
+            borderSide: BorderSide(color: colors.outline.withValues(alpha: 0.3)),
           ),
           focusedBorder: OutlineInputBorder(
             borderRadius: AppRadius.mediumBorderRadius,
@@ -429,11 +429,11 @@ class _PurchaseFormPageState extends State<PurchaseFormPage> {
         prefixIcon: Icon(icon, color: colors.primary),
         border: OutlineInputBorder(
           borderRadius: AppRadius.mediumBorderRadius,
-          borderSide: BorderSide(color: colors.outline.withOpacity(0.3)),
+          borderSide: BorderSide(color: colors.outline.withValues(alpha: 0.3)),
         ),
         enabledBorder: OutlineInputBorder(
           borderRadius: AppRadius.mediumBorderRadius,
-          borderSide: BorderSide(color: colors.outline.withOpacity(0.3)),
+          borderSide: BorderSide(color: colors.outline.withValues(alpha: 0.3)),
         ),
         focusedBorder: OutlineInputBorder(
           borderRadius: AppRadius.mediumBorderRadius,

@@ -70,7 +70,7 @@ class _MissionsPageState extends State<MissionsPage> {
     final colors = Theme.of(context).colorScheme;
 
     return Scaffold(
-      backgroundColor: colors.background,
+      backgroundColor: colors.surface,
       appBar: AppBar(
         title: Text(
           localization.campaignsListTitle,
@@ -183,7 +183,7 @@ class _MissionsPageState extends State<MissionsPage> {
         borderRadius: AppRadius.mediumBorderRadius,
         boxShadow: [
           BoxShadow(
-            color: colors.shadow.withOpacity(0.04),
+            color: colors.shadow.withValues(alpha: 0.04),
             blurRadius: 12,
             offset: const Offset(0, 4),
           ),
@@ -197,7 +197,7 @@ class _MissionsPageState extends State<MissionsPage> {
               Container(
                 padding: const EdgeInsets.all(Spacing.small),
                 decoration: BoxDecoration(
-                  color: colors.primary.withOpacity(0.08),
+                  color: colors.primary.withValues(alpha: 0.08),
                   shape: BoxShape.circle,
                 ),
                 child: Icon(AppIcons.reports, color: colors.primary, size: AppSizes.iconMedium),
@@ -217,7 +217,7 @@ class _MissionsPageState extends State<MissionsPage> {
                     Text(
                       localization.resourceOverviewDesc,
                       style: AppTextTheme.bodySmall.copyWith(
-                        color: colors.onSurfaceVariant.withOpacity(0.8),
+                        color: colors.onSurfaceVariant.withValues(alpha: 0.8),
                       ),
                       maxLines: 2,
                       overflow: TextOverflow.ellipsis,
@@ -342,7 +342,7 @@ class _MissionsPageState extends State<MissionsPage> {
                     borderRadius: AppRadius.mediumBorderRadius,
                     boxShadow: [
                       BoxShadow(
-                        color: colors.shadow.withOpacity(0.02),
+                        color: colors.shadow.withValues(alpha: 0.02),
                         blurRadius: 6,
                       ),
                     ],
@@ -370,7 +370,7 @@ class _MissionsPageState extends State<MissionsPage> {
                   borderRadius: AppRadius.mediumBorderRadius,
                   boxShadow: [
                     BoxShadow(
-                      color: colors.shadow.withOpacity(0.02),
+                      color: colors.shadow.withValues(alpha: 0.02),
                       blurRadius: 6,
                     ),
                   ],
@@ -421,13 +421,13 @@ class _MissionsPageState extends State<MissionsPage> {
           color: isSelected ? colors.primary : colors.surface,
           borderRadius: AppRadius.borderRadiusLarge,
           border: Border.all(
-            color: isSelected ? colors.primary : colors.surfaceVariant,
+            color: isSelected ? colors.primary : colors.surfaceContainerHighest,
           ),
         ),
         child: Text(
           text,
           style: AppTextTheme.labelMedium.copyWith(
-            color: isSelected ? Colors.white : colors.onSurface.withOpacity(0.7),
+            color: isSelected ? Colors.white : colors.onSurface.withValues(alpha: 0.7),
             fontWeight: FontWeight.bold,
           ),
         ),
@@ -452,7 +452,7 @@ class _MissionsPageState extends State<MissionsPage> {
         borderRadius: AppRadius.mediumBorderRadius,
         boxShadow: [
           BoxShadow(
-            color: colors.shadow.withOpacity(0.03),
+            color: colors.shadow.withValues(alpha: 0.03),
             blurRadius: 10,
             offset: const Offset(0, 4),
           ),
@@ -489,7 +489,7 @@ class _MissionsPageState extends State<MissionsPage> {
                     Container(
                       padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
                       decoration: BoxDecoration(
-                        color: statusColor.withOpacity(0.08),
+                        color: statusColor.withValues(alpha: 0.08),
                         borderRadius: AppRadius.borderRadiusMedium,
                       ),
                       child: Text(
@@ -508,7 +508,7 @@ class _MissionsPageState extends State<MissionsPage> {
                   Text(
                     mission.description!,
                     style: AppTextTheme.bodyMedium.copyWith(
-                      color: colors.onSurfaceVariant.withOpacity(0.7),
+                      color: colors.onSurfaceVariant.withValues(alpha: 0.7),
                     ),
                     maxLines: 2,
                     overflow: TextOverflow.ellipsis,
@@ -571,7 +571,7 @@ class _MissionsPageState extends State<MissionsPage> {
                   child: LinearProgressIndicator(
                     value: budgetProgress,
                     minHeight: 6,
-                    backgroundColor: colors.surfaceVariant,
+                    backgroundColor: colors.surfaceContainerHighest,
                     valueColor: AlwaysStoppedAnimation<Color>(
                       budgetProgress >= 1.0 ? Colors.teal : colors.primary,
                     ),
@@ -581,12 +581,12 @@ class _MissionsPageState extends State<MissionsPage> {
                   Spacing.verticalSpaceMedium,
                   Row(
                     children: [
-                      Icon(AppIcons.calendar, color: colors.onSurfaceVariant.withOpacity(0.6), size: 14),
+                      Icon(AppIcons.calendar, color: colors.onSurfaceVariant.withValues(alpha: 0.6), size: 14),
                       Spacing.horizontalSpaceSmall,
                       Text(
                         'الفترة: ${mission.startDate ?? "?"}  إلى  ${mission.endDate ?? "?"}',
                         style: AppTextTheme.bodySmall.copyWith(
-                          color: colors.onSurfaceVariant.withOpacity(0.6),
+                          color: colors.onSurfaceVariant.withValues(alpha: 0.6),
                         ),
                       ),
                     ],
@@ -633,7 +633,7 @@ class _MissionsPageState extends State<MissionsPage> {
           Icon(
             AppIcons.materials,
             size: 64,
-            color: colors.primary.withOpacity(0.2),
+            color: colors.primary.withValues(alpha: 0.2),
           ),
           Spacing.verticalSpaceMedium,
           Text(

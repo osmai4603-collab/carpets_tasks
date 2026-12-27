@@ -66,7 +66,7 @@ class _MissionTasksViewState extends State<MissionTasksView> {
     final colors = Theme.of(context).colorScheme;
 
     return Scaffold(
-      backgroundColor: colors.surfaceVariant.withOpacity(0.3),
+      backgroundColor: colors.surfaceContainerHighest.withValues(alpha: 0.3),
       appBar: AppBar(
         title: Text(
           localization.missionTasksTitle,
@@ -117,7 +117,7 @@ class _MissionTasksViewState extends State<MissionTasksView> {
                 borderRadius: AppRadius.largeBorderRadius,
                 boxShadow: [
                   BoxShadow(
-                    color: colors.primary.withOpacity(0.1),
+                    color: colors.primary.withValues(alpha: 0.1),
                     blurRadius: 10,
                     offset: const Offset(0, 4),
                   ),
@@ -129,7 +129,7 @@ class _MissionTasksViewState extends State<MissionTasksView> {
                   Text(
                     'الحملة الحالية',
                     style: TextStyle(
-                      color: Colors.white.withOpacity(0.8),
+                      color: Colors.white.withValues(alpha: 0.8),
                       fontSize: 12,
                       fontWeight: FontWeight.w500,
                     ),
@@ -162,14 +162,14 @@ class _MissionTasksViewState extends State<MissionTasksView> {
                         children: [
                           Icon(
                             AppIcons.mosque,
-                            color: Colors.white.withOpacity(0.9),
+                            color: Colors.white.withValues(alpha: 0.9),
                             size: 16,
                           ),
                           Spacing.horizontalSpaceSmall,
                           Text(
                             'المساجد المستهدفة: $total مساجد',
                             style: TextStyle(
-                              color: Colors.white.withOpacity(0.9),
+                              color: Colors.white.withValues(alpha: 0.9),
                               fontSize: 12,
                             ),
                           ),
@@ -296,7 +296,7 @@ class _MissionTasksViewState extends State<MissionTasksView> {
                                 Icon(
                                   AppIcons.mosque,
                                   size: 64,
-                                  color: colors.primary.withOpacity(0.2),
+                                  color: colors.primary.withValues(alpha: 0.2),
                                 ),
                                 Spacing.verticalSpaceMedium,
                                 const Text(
@@ -374,7 +374,7 @@ class _MissionTasksViewState extends State<MissionTasksView> {
           color: isActive ? colors.primary : colors.surface,
           borderRadius: AppRadius.borderRadiusLarge,
           border: Border.all(
-            color: isActive ? colors.primary : colors.surfaceVariant,
+            color: isActive ? colors.primary : colors.surfaceContainerHighest,
           ),
         ),
         child: Row(
@@ -384,7 +384,7 @@ class _MissionTasksViewState extends State<MissionTasksView> {
               style: TextStyle(
                 color: isActive
                     ? Colors.white
-                    : colors.onSurface.withOpacity(0.7),
+                    : colors.onSurface.withValues(alpha: 0.7),
                 fontSize: 12,
                 fontWeight: FontWeight.bold,
               ),
@@ -393,7 +393,7 @@ class _MissionTasksViewState extends State<MissionTasksView> {
             Container(
               padding: const EdgeInsets.all(4),
               decoration: BoxDecoration(
-                color: isActive ? Colors.white : colors.surfaceVariant,
+                color: isActive ? Colors.white : colors.surfaceContainerHighest,
                 shape: BoxShape.circle,
               ),
               child: Text(
@@ -401,7 +401,7 @@ class _MissionTasksViewState extends State<MissionTasksView> {
                 style: TextStyle(
                   color: isActive
                       ? colors.primary
-                      : colors.onSurface.withOpacity(0.7),
+                      : colors.onSurface.withValues(alpha: 0.7),
                   fontSize: 9,
                   fontWeight: FontWeight.bold,
                 ),
@@ -454,7 +454,7 @@ class _MissionTasksViewState extends State<MissionTasksView> {
         borderRadius: AppRadius.mediumBorderRadius,
         boxShadow: [
           BoxShadow(
-            color: Colors.black.withOpacity(0.02),
+            color: Colors.black.withValues(alpha: 0.02),
             blurRadius: 6,
             offset: const Offset(0, 2),
           ),
@@ -505,7 +505,7 @@ class _MissionTasksViewState extends State<MissionTasksView> {
                         vertical: 4,
                       ),
                       decoration: BoxDecoration(
-                        color: statusColor.withOpacity(0.1),
+                        color: statusColor.withValues(alpha: 0.1),
                         borderRadius: AppRadius.borderRadiusMedium,
                       ),
                       child: Text(
@@ -535,7 +535,7 @@ class _MissionTasksViewState extends State<MissionTasksView> {
                         vertical: 2,
                       ),
                       decoration: BoxDecoration(
-                        color: priorityColor.withOpacity(0.1),
+                        color: priorityColor.withValues(alpha: 0.1),
                         borderRadius: AppRadius.borderRadiusSmall,
                       ),
                       child: Text(
@@ -576,7 +576,7 @@ class _MissionTasksViewState extends State<MissionTasksView> {
                   child: LinearProgressIndicator(
                     value: progress,
                     minHeight: 6,
-                    backgroundColor: colors.surfaceVariant,
+                    backgroundColor: colors.surfaceContainerHighest,
                     valueColor: AlwaysStoppedAnimation<Color>(colors.primary),
                   ),
                 ),

@@ -70,7 +70,7 @@ class _DashboardPageState extends State<DashboardPage> {
           // type: BottomNavigationBarType.fixed,
           selectedIndex: _currentIndex,
           // selectedItemColor: colors.primary,
-          // unselectedItemColor: colors.onSurfaceVariant.withOpacity(0.6),
+          // unselectedItemColor: colors.onSurfaceVariant.withValues(alpha: 0.6),
           // selectedLabelStyle: const TextStyle(
           //   fontWeight: FontWeight.bold,
           //   fontSize: 12,
@@ -111,7 +111,7 @@ class _DashboardPageState extends State<DashboardPage> {
 }
 
 class DashboardOverviewTab extends StatelessWidget {
-  const DashboardOverviewTab({Key? key}) : super(key: key);
+  const DashboardOverviewTab({super.key});
 
   @override
   Widget build(BuildContext context) {
@@ -128,7 +128,7 @@ class DashboardOverviewTab extends StatelessWidget {
         ),
       ],
       child: Scaffold(
-        backgroundColor: colors.surfaceVariant.withOpacity(0.3),
+        backgroundColor: colors.surfaceContainerHighest.withValues(alpha: 0.3),
         appBar: AppBar(
           title: const Text(
             'بوابة المشرف الميداني',
@@ -167,7 +167,7 @@ class DashboardOverviewTab extends StatelessWidget {
                   borderRadius: AppRadius.largeBorderRadius,
                   boxShadow: [
                     BoxShadow(
-                      color: colors.primary.withOpacity(0.1),
+                      color: colors.primary.withValues(alpha: 0.1),
                       blurRadius: 10,
                       offset: const Offset(0, 4),
                     ),
@@ -193,7 +193,7 @@ class DashboardOverviewTab extends StatelessWidget {
                     Text(
                       'مرحباً بك في نظام إدارة فرش سجاد المساجد. تابع المهام الميدانية وقم بتوزيع الأمتار وتوثيق الإنجاز بالصور.',
                       style: TextStyle(
-                        color: Colors.white.withOpacity(0.9),
+                        color: Colors.white.withValues(alpha: 0.9),
                         fontSize: 12,
                         height: 1.5,
                       ),
@@ -350,7 +350,7 @@ class DashboardOverviewTab extends StatelessWidget {
         borderRadius: AppRadius.mediumBorderRadius,
         boxShadow: [
           BoxShadow(
-            color: Colors.black.withOpacity(0.01),
+            color: Colors.black.withValues(alpha: 0.01),
             blurRadius: 10,
             offset: const Offset(0, 4),
           ),
@@ -362,7 +362,7 @@ class DashboardOverviewTab extends StatelessWidget {
           Container(
             padding: Spacing.smallPadding,
             decoration: BoxDecoration(
-              color: colors.primary.withOpacity(0.08),
+              color: colors.primary.withValues(alpha: 0.08),
               shape: BoxShape.circle,
             ),
             child: Icon(icon, color: colors.primary, size: 20),
@@ -395,7 +395,7 @@ class DashboardOverviewTab extends StatelessWidget {
         borderRadius: AppRadius.mediumBorderRadius,
         boxShadow: [
           BoxShadow(
-            color: Colors.black.withOpacity(0.01),
+            color: Colors.black.withValues(alpha: 0.01),
             blurRadius: 10,
             offset: const Offset(0, 4),
           ),
@@ -440,7 +440,7 @@ class DashboardOverviewTab extends StatelessWidget {
                         vertical: 4,
                       ),
                       decoration: BoxDecoration(
-                        color: colors.primary.withOpacity(0.1),
+                        color: colors.primary.withValues(alpha: 0.1),
                         borderRadius: AppRadius.borderRadiusMedium,
                       ),
                       child: Text(

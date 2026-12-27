@@ -223,7 +223,7 @@ class _MosquesPageState extends State<MosquesPage> {
     final colors = Theme.of(context).colorScheme;
 
     return Scaffold(
-      backgroundColor: colors.background,
+      backgroundColor: colors.surface,
       appBar: AppBar(
         title: Text(
           localization.mosquesRegistryTitle,
@@ -252,25 +252,25 @@ class _MosquesPageState extends State<MosquesPage> {
               decoration: InputDecoration(
                 hintText: localization.searchMosqueHint,
                 hintStyle: AppTextTheme.bodyMedium.copyWith(
-                  color: colors.onSurfaceVariant.withOpacity(0.5),
+                  color: colors.onSurfaceVariant.withValues(alpha: 0.5),
                 ),
                 prefixIcon: Icon(
                   AppIcons.search,
                   color: colors.onSurfaceVariant,
                 ),
                 filled: true,
-                fillColor: colors.surfaceVariant.withOpacity(0.1),
+                fillColor: colors.surfaceContainerHighest.withValues(alpha: 0.1),
                 contentPadding: Spacing.mediumPadding,
                 border: OutlineInputBorder(
                   borderRadius: AppRadius.smllBorderRadius,
                   borderSide: BorderSide(
-                    color: colors.outline.withOpacity(0.3),
+                    color: colors.outline.withValues(alpha: 0.3),
                   ),
                 ),
                 enabledBorder: OutlineInputBorder(
                   borderRadius: AppRadius.smllBorderRadius,
                   borderSide: BorderSide(
-                    color: colors.outline.withOpacity(0.2),
+                    color: colors.outline.withValues(alpha: 0.2),
                   ),
                 ),
                 focusedBorder: OutlineInputBorder(
@@ -392,7 +392,7 @@ class _MosquesPageState extends State<MosquesPage> {
                 Container(
                   padding: Spacing.paddingHVSmall,
                   decoration: BoxDecoration(
-                    color: colors.primary.withOpacity(0.1),
+                    color: colors.primary.withValues(alpha: 0.1),
                     borderRadius: AppRadius.smllBorderRadius,
                   ),
                   child: Text(
@@ -424,7 +424,7 @@ class _MosquesPageState extends State<MosquesPage> {
               ],
             ),
             Spacing.verticalSpaceMedium,
-            Divider(color: colors.outline.withOpacity(0.2)),
+            Divider(color: colors.outline.withValues(alpha: 0.2)),
             Spacing.verticalSpaceSmall,
             Row(
               children: [

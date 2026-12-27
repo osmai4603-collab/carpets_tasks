@@ -58,7 +58,7 @@ class _ResourcesPageState extends State<ResourcesPage> {
     return DefaultTabController(
       length: 3,
       child: Scaffold(
-        backgroundColor: colors.background,
+        backgroundColor: colors.surface,
         appBar: AppBar(
           title: Text(
             localization.resourcesTitle,
@@ -290,7 +290,7 @@ class _ResourcesPageState extends State<ResourcesPage> {
         borderRadius: AppRadius.mediumBorderRadius,
         boxShadow: [
           BoxShadow(
-            color: colors.shadow.withOpacity(0.03),
+            color: colors.shadow.withValues(alpha: 0.03),
             blurRadius: 10,
           )
         ],
@@ -301,7 +301,7 @@ class _ResourcesPageState extends State<ResourcesPage> {
             children: [
               CircleAvatar(
                 radius: AppSizes.avatarSmall,
-                backgroundColor: colors.primary.withOpacity(0.1),
+                backgroundColor: colors.primary.withValues(alpha: 0.1),
                 child: Text(
                   initials,
                   style: AppTextTheme.titleMedium.copyWith(
@@ -474,7 +474,7 @@ class _ResourcesPageState extends State<ResourcesPage> {
         borderRadius: AppRadius.mediumBorderRadius,
         boxShadow: [
           BoxShadow(
-            color: colors.shadow.withOpacity(0.03),
+            color: colors.shadow.withValues(alpha: 0.03),
             blurRadius: 10,
           )
         ],
@@ -485,7 +485,7 @@ class _ResourcesPageState extends State<ResourcesPage> {
             children: [
               CircleAvatar(
                 radius: AppSizes.avatarSmall,
-                backgroundColor: colors.primary.withOpacity(0.1),
+                backgroundColor: colors.primary.withValues(alpha: 0.1),
                 child: Text(
                   initials,
                   style: AppTextTheme.titleMedium.copyWith(
@@ -617,7 +617,7 @@ class _ResourcesPageState extends State<ResourcesPage> {
                   children: [
                     CircleAvatar(
                       radius: AppSizes.avatarSmall,
-                      backgroundColor: colors.primary.withOpacity(0.1),
+                      backgroundColor: colors.primary.withValues(alpha: 0.1),
                       child: Text(
                         donor.initials,
                         style: AppTextTheme.titleMedium.copyWith(

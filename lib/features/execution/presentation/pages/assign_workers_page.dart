@@ -79,7 +79,7 @@ class _AssignWorkersViewState extends State<AssignWorkersView> {
     final colors = Theme.of(context).colorScheme;
 
     return Scaffold(
-      backgroundColor: colors.surfaceVariant.withOpacity(0.3),
+      backgroundColor: colors.surfaceContainerHighest.withValues(alpha: 0.3),
       appBar: AppBar(
         title: Text(
           localization.assignWorkersPageTitle,
@@ -127,7 +127,7 @@ class _AssignWorkersViewState extends State<AssignWorkersView> {
                 borderRadius: AppRadius.largeBorderRadius,
                 boxShadow: [
                   BoxShadow(
-                    color: colors.primary.withOpacity(0.15),
+                    color: colors.primary.withValues(alpha: 0.15),
                     blurRadius: 10,
                     offset: const Offset(0, 4),
                   ),
@@ -338,7 +338,7 @@ class _AssignWorkersViewState extends State<AssignWorkersView> {
                           borderRadius: AppRadius.mediumBorderRadius,
                           boxShadow: [
                             BoxShadow(
-                              color: Colors.black.withOpacity(0.02),
+                              color: Colors.black.withValues(alpha: 0.02),
                               blurRadius: 6,
                               offset: const Offset(0, 2),
                             ),
@@ -444,7 +444,7 @@ class _AssignWorkersViewState extends State<AssignWorkersView> {
                     ),
                     boxShadow: [
                       BoxShadow(
-                        color: Colors.black.withOpacity(0.05),
+                        color: Colors.black.withValues(alpha: 0.05),
                         blurRadius: 10,
                         offset: const Offset(0, -4),
                       ),
