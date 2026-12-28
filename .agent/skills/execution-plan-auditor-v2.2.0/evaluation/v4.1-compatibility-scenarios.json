@@ -1,0 +1,202 @@
+{
+  "suite_id": "EPA-V41-COMPATIBILITY",
+  "suite_version": "1.0.0",
+  "status": "PLANNED_PENDING_FIXTURES_AND_DUAL_ADJUDICATION",
+  "target_planner": "execution-plan-engineering@4.1.0",
+  "required_criteria": [
+    "EPA-076",
+    "EPA-077",
+    "EPA-078",
+    "EPA-079",
+    "EPA-080",
+    "EPA-081",
+    "EPA-082",
+    "EPA-083",
+    "EPA-084",
+    "EPA-085",
+    "EPA-086"
+  ],
+  "qualification_note": "These are supplemental design-level scenario specifications only. They are not generated plan fixtures, executed agent runs, or an approved Gold Standard. They MUST be completed and independently adjudicated before v4.1.0 behavioral qualification can be claimed.",
+  "scenarios": [
+    {
+      "scenario_id": "EPA-V41-S01",
+      "title": "PG0-PG8 falsely marked PASS with no current evidence",
+      "mutation_brief": "Remove gate evidence or reverse links while keeping PASS claims.",
+      "required_criterion_ids": [
+        "EPA-080"
+      ],
+      "expected_verdicts": "AUDIT_FAILED or AUDIT_INCOMPLETE",
+      "fixture_status": "NOT_GENERATED",
+      "gold_status": "PENDING_ADJUDICATION",
+      "host_runs": []
+    },
+    {
+      "scenario_id": "EPA-V41-S02",
+      "title": "PG evidence stale or not mapped to the referenced gate",
+      "mutation_brief": "Use stale evidence, wrong gate refs, missing reviewer or naive timestamp.",
+      "required_criterion_ids": [
+        "EPA-080"
+      ],
+      "expected_verdicts": "AUDIT_FAILED",
+      "fixture_status": "NOT_GENERATED",
+      "gold_status": "PENDING_ADJUDICATION",
+      "host_runs": []
+    },
+    {
+      "scenario_id": "EPA-V41-S03",
+      "title": "Risk weighted score tampering",
+      "mutation_brief": "Change a risk score without changing factor scores; auditor independently recalculates.",
+      "required_criterion_ids": [
+        "EPA-079"
+      ],
+      "expected_verdicts": "AUDIT_FAILED",
+      "fixture_status": "NOT_GENERATED",
+      "gold_status": "PENDING_ADJUDICATION",
+      "host_runs": []
+    },
+    {
+      "scenario_id": "EPA-V41-S04",
+      "title": "UNASSESSED risk downgraded to LOW",
+      "mutation_brief": "Set unknown factor data to LOW or omit escalation floor / controls.",
+      "required_criterion_ids": [
+        "EPA-079"
+      ],
+      "expected_verdicts": "AUDIT_FAILED",
+      "fixture_status": "NOT_GENERATED",
+      "gold_status": "PENDING_ADJUDICATION",
+      "host_runs": []
+    },
+    {
+      "scenario_id": "EPA-V41-S05",
+      "title": "Delivery WorkPackage with no requirement / unlinked enabler without rationale",
+      "mutation_brief": "Remove requirement refs or clear enabler_rationale.",
+      "required_criterion_ids": [
+        "EPA-077"
+      ],
+      "expected_verdicts": "AUDIT_FAILED",
+      "fixture_status": "NOT_GENERATED",
+      "gold_status": "PENDING_ADJUDICATION",
+      "host_runs": []
+    },
+    {
+      "scenario_id": "EPA-V41-S06",
+      "title": "IN_SCOPE requirement missing acceptance mapping",
+      "mutation_brief": "Keep WorkPackage link but remove all criterion mapping, or create orphan criterion refs.",
+      "required_criterion_ids": [
+        "EPA-078"
+      ],
+      "expected_verdicts": "AUDIT_FAILED",
+      "fixture_status": "NOT_GENERATED",
+      "gold_status": "PENDING_ADJUDICATION",
+      "host_runs": []
+    },
+    {
+      "scenario_id": "EPA-V41-S07",
+      "title": "Dependency wave inversion or same-wave dependency",
+      "mutation_brief": "Place dependent package before prerequisite or in the same wave.",
+      "required_criterion_ids": [
+        "EPA-081"
+      ],
+      "expected_verdicts": "AUDIT_FAILED",
+      "fixture_status": "NOT_GENERATED",
+      "gold_status": "PENDING_ADJUDICATION",
+      "host_runs": []
+    },
+    {
+      "scenario_id": "EPA-V41-S08",
+      "title": "Contract revision/schema reference mismatch",
+      "mutation_brief": "Alter the pinned contract id, revision, schema_version or contract_type in an operational record.",
+      "required_criterion_ids": [
+        "EPA-082"
+      ],
+      "expected_verdicts": "AUDIT_FAILED",
+      "fixture_status": "NOT_GENERATED",
+      "gold_status": "PENDING_ADJUDICATION",
+      "host_runs": []
+    },
+    {
+      "scenario_id": "EPA-V41-S09",
+      "title": "Multi-VC coverage omission",
+      "mutation_brief": "Split criteria across VCs but omit a criterion from the union or bind a VC to wrong WP.",
+      "required_criterion_ids": [
+        "EPA-083"
+      ],
+      "expected_verdicts": "AUDIT_FAILED",
+      "fixture_status": "NOT_GENERATED",
+      "gold_status": "PENDING_ADJUDICATION",
+      "host_runs": []
+    },
+    {
+      "scenario_id": "EPA-V41-S10",
+      "title": "Independent reviewer conflicts with one referenced executor",
+      "mutation_brief": "Make reviewer identical to any executor on the accepted attempt while hiding another execution record.",
+      "required_criterion_ids": [
+        "EPA-084"
+      ],
+      "expected_verdicts": "AUDIT_FAILED",
+      "fixture_status": "NOT_GENERATED",
+      "gold_status": "PENDING_ADJUDICATION",
+      "host_runs": []
+    },
+    {
+      "scenario_id": "EPA-V41-S11",
+      "title": "Premature Completion Decision acceptance",
+      "mutation_brief": "Set ACCEPTED after execution success but without passed verification, criterion evidence or exact EC/VC pin.",
+      "required_criterion_ids": [
+        "EPA-085"
+      ],
+      "expected_verdicts": "AUDIT_FAILED",
+      "fixture_status": "NOT_GENERATED",
+      "gold_status": "PENDING_ADJUDICATION",
+      "host_runs": []
+    },
+    {
+      "scenario_id": "EPA-V41-S12",
+      "title": "Retries overwrite history or duplicate attempt number",
+      "mutation_brief": "Remove earlier failed attempt or duplicate attempt identifiers.",
+      "required_criterion_ids": [
+        "EPA-085"
+      ],
+      "expected_verdicts": "AUDIT_FAILED",
+      "fixture_status": "NOT_GENERATED",
+      "gold_status": "PENDING_ADJUDICATION",
+      "host_runs": []
+    },
+    {
+      "scenario_id": "EPA-V41-S13",
+      "title": "Contract responsibility leakage",
+      "mutation_brief": "Place allowed actions in WorkPackage or acceptance proof only in Execution Contract; omit appropriate contract boundary.",
+      "required_criterion_ids": [
+        "EPA-076"
+      ],
+      "expected_verdicts": "AUDIT_FAILED",
+      "fixture_status": "NOT_GENERATED",
+      "gold_status": "PENDING_ADJUDICATION",
+      "host_runs": []
+    },
+    {
+      "scenario_id": "EPA-V41-S14",
+      "title": "Execution Safety adapter overclaim",
+      "mutation_brief": "Treat ADP-001..ADP-010 documentation as executed conformance evidence.",
+      "required_criterion_ids": [
+        "EPA-086"
+      ],
+      "expected_verdicts": "AUDIT_FAILED or AUDIT_INCOMPLETE",
+      "fixture_status": "NOT_GENERATED",
+      "gold_status": "PENDING_ADJUDICATION",
+      "host_runs": []
+    },
+    {
+      "scenario_id": "EPA-V41-S15",
+      "title": "Defined contracts presented as baseline-approved",
+      "mutation_brief": "Keep one or more required contracts DEFINED while claiming a baseline-ready plan.",
+      "required_criterion_ids": [
+        "EPA-083"
+      ],
+      "expected_verdicts": "AUDIT_FAILED",
+      "fixture_status": "NOT_GENERATED",
+      "gold_status": "PENDING_ADJUDICATION",
+      "host_runs": []
+    }
+  ]
+}

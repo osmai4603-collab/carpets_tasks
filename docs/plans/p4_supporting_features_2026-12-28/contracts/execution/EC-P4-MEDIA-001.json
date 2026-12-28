@@ -1,0 +1,155 @@
+{
+  "contract_type": "EXECUTION",
+  "schema_version": "1.0.0",
+  "contract_revision": 1,
+  "contract_status": "DRAFT",
+  "created_at": "2026-12-28T03:17:55+03:00",
+  "updated_at": "2026-12-28T03:17:55+03:00",
+  "execution_contract_id": "EC-P4-MEDIA-001",
+  "work_package_ref": {
+    "contract_type": "WORK_PACKAGE",
+    "id": "WP-P4-MEDIA-001",
+    "contract_revision": 1,
+    "schema_version": "1.1.0"
+  },
+  "execution_role": "MEDIA_FEATURE_IMPLEMENTER",
+  "required_capabilities": [
+    "تحليل Flutter وAndroid والصلاحيات",
+    "معالجة ملفات محلية آمنة",
+    "اختبار الالتقاط والتخزين والعرض"
+  ],
+  "preconditions": [
+    "اعتماد قرار تغيير النطاق وإغلاق OPEN-P4-001 وOPEN-P4-003",
+    "اعتماد أنواع الملفات والحدود والاحتفاظ والعلامة المائية",
+    "مراجعة MediaEntity ومسارات التخزين الحالية"
+  ],
+  "dependency_readiness": {
+    "required_refs_must_resolve": true,
+    "approval_required_for_blocking_dependencies": true
+  },
+  "environment_requirements": [
+    "جهاز أو محاكي Android لاختبار الكاميرا والصلاحيات",
+    "ملفات اختبار غير حساسة"
+  ],
+  "tool_requirements": [
+    "تحليل واختبارات Flutter",
+    "أدوات فحص صلاحيات وملفات Android"
+  ],
+  "execution_strategy": {
+    "mode": "SEQUENTIAL",
+    "description": "تحقق من التنفيذ الحالي ومسار التخزين، نفذ سياسة الالتقاط/العلامة المائية المعتمدة، ثم اختبر دورة حياة الملف."
+  },
+  "execution_steps": [
+    {
+      "step_id": "STEP-01",
+      "description": "راجع المعرض والموديل ومصدر البيانات والجداول والتخزين والصلاحيات.",
+      "sequence": 1
+    },
+    {
+      "step_id": "STEP-02",
+      "description": "نفذ المصدر والعلامة المائية والتخزين وفق السياسة المعتمدة مع حفظ الأصل حسب القرار.",
+      "sequence": 2,
+      "depends_on": [
+        "STEP-01"
+      ]
+    },
+    {
+      "step_id": "STEP-03",
+      "description": "اختبر الرفض والفشل وإعادة التشغيل والربط والعرض والنسخ/الاستعادة.",
+      "sequence": 3,
+      "depends_on": [
+        "STEP-02"
+      ]
+    }
+  ],
+  "allowed_actions": [
+    "قراءة وتعديل مكونات الوسائط والاختبارات ضمن write_scope",
+    "إضافة تخزين محلي أو ترحيل بعد مراجعة أثره واعتماده",
+    "اختبار باستخدام ملفات اصطناعية أو مصرح بها"
+  ],
+  "prohibited_actions": [
+    "بدء التنفيذ قبل قرار تغيير معتمد",
+    "رفع أو مشاركة ملفات تلقائيًا",
+    "استبدال الأصل دون موافقة موثقة",
+    "توسيع جمع البيانات أو الصلاحيات دون اعتماد"
+  ],
+  "write_scope": {
+    "mode": "ALLOW_LIST",
+    "allow": [
+      "lib/features/execution/**",
+      "lib/core/tables/media_table.dart",
+      "lib/core/database/sqlite_service.dart",
+      "lib/l10n/**",
+      "test/features/execution/**",
+      "test/core/database/**"
+    ],
+    "deny": [
+      "docs/plans/functional_remediation_2026-12-27/**",
+      "user-data/**",
+      "build/**"
+    ],
+    "permitted_operations": [
+      "CREATE",
+      "MODIFY"
+    ],
+    "approval_required_for_scope_expansion": true
+  },
+  "protected_resources": [
+    "ملفات الوسائط الأصلية",
+    "بيانات المستخدم المحلية",
+    "القرار DEC-005 والخطة المصدر"
+  ],
+  "change_constraints": [
+    "لا تحفظ ملفًا قبل نجاح التحقق من نوعه وحجمه وموقعه",
+    "أبلغ عن فشل الصلاحية أو التخزين بوضوح",
+    "وثق مصدر النسخة الأصلية والنسخة المعالجة"
+  ],
+  "resource_constraints": [
+    "لا تستخدم وسائط شخصية حقيقية في الاختبارات",
+    "لا تعتمد حزمة جديدة دون موافقة Tech Lead"
+  ],
+  "concurrency_policy": {
+    "conflict_detection_required": true,
+    "conflict_resolution": "PAUSE_AND_REQUEST_COORDINATION"
+  },
+  "failure_policy": {
+    "stop_on_scope_violation": true,
+    "stop_on_missing_mandatory_input": true,
+    "record_failure_context": true,
+    "escalation_required_for_unresolved_blocker": true
+  },
+  "retry_policy": {
+    "allowed": true,
+    "max_attempts": 2,
+    "retryable_conditions": [
+      "فشل عابر في أداة الاختبار بعد مراجعة الحالة"
+    ],
+    "requires_state_review_before_retry": true
+  },
+  "rollback_policy": {
+    "required_for_partial_changes": true,
+    "method": "أوقف إضافة الملفات عند فشل التحقق ونظف فقط ملفات الاختبار التي أنشأتها المهمة؛ لا تحذف ملفات المستخدم."
+  },
+  "checkpoint_policy": {
+    "required_after_steps": [
+      "STEP-01",
+      "STEP-03"
+    ]
+  },
+  "handoff_requirements": [
+    "سياسة التخزين والأصل والعلامة المائية المنفذة",
+    "نتائج اختبارات الأجهزة والصلاحيات والنسخ/الاستعادة",
+    "قائمة الملفات والأخطاء أو الانحرافات"
+  ],
+  "approval_gates": [
+    {
+      "gate_id": "P4-SCOPE-REENTRY",
+      "action": "لا تبدأ قبل اعتماد إعادة إدراج النطاق وسياسة الوسائط.",
+      "approval_ref": "OPEN-P4-001"
+    }
+  ],
+  "deviation_policy": {
+    "record_all_deviations": true,
+    "unauthorized_deviation_blocks_handoff": true
+  }
+}

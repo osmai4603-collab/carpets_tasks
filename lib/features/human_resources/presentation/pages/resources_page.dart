@@ -671,7 +671,8 @@ class _ResourcesPageState extends State<ResourcesPage> {
                     ),
                     Spacing.horizontalSpaceSmall,
                     Text(
-                      '${donor.totalContribution} ${localization.currencyRial} (في ${donor.mosqueCount} مساجد)',
+                      '${donor.totalContribution} ${localization.currencyRial} '
+                      '(${localization.donorMosqueCountLabel(donor.mosqueCount)})',
                       style: AppTextTheme.bodyMedium,
                     ),
                   ],

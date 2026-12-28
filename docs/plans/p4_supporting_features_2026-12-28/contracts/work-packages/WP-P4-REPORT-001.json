@@ -1,0 +1,130 @@
+{
+  "contract_type": "WORK_PACKAGE",
+  "schema_version": "1.1.0",
+  "contract_revision": 1,
+  "contract_status": "DRAFT",
+  "created_at": "2026-12-28T03:17:55+03:00",
+  "updated_at": "2026-12-28T03:17:55+03:00",
+  "work_package_id": "WP-P4-REPORT-001",
+  "title": "إنشاء التقارير والتصدير والمشاركة",
+  "description": "تقديم التقارير المعتمدة من البيانات المحلية وتصديرها ومشاركتها مع المحافظة على الدقة والخصوصية ودعم العربية.",
+  "work_type": "REPORTING_AND_EXPORT",
+  "priority": "LOW",
+  "criticality": "HIGH",
+  "objective": "إتاحة تقارير قابلة للمراجعة تتطابق مع بيانات المصدر وتُصدر بالصيغة والقناة المعتمدتين.",
+  "expected_outcome": "قائمة وعارض تقارير مع توليد ملفات موثوق وتدفق مشاركة مضبوط.",
+  "scope": {
+    "in_scope": [
+      "مراجعة أنواع التقارير المقترحة ومصادر بياناتها واعتماد القائمة النهائية",
+      "تنفيذ محتوى التقارير المعتمد وواجهة العرض",
+      "توليد PDF وExcel أو الصيغ التي يعتمدها Product Owner",
+      "المشاركة عبر واجهة النظام مع تحقق مستقل من الخصوصية والاتجاه العربي"
+    ],
+    "out_of_scope": [
+      "Backend أو تقارير سحابية",
+      "إرسال WhatsApp مباشر أو آلي؛ تقتصر المشاركة على قناة نظام معتمدة",
+      "كشف بيانات شخصية أو مالية خارج الصلاحيات والسياسة المعتمدة",
+      "إنشاء تقارير من بيانات غير متسقة أو غير مثبتة المصدر"
+    ]
+  },
+  "requirement_refs": [
+    {
+      "id": "REQ-020",
+      "revision": 1
+    }
+  ],
+  "decision_refs": [
+    {
+      "id": "DEC-005",
+      "revision": 1
+    }
+  ],
+  "dependency_refs": [
+    {
+      "id": "WP-P4-FIN-DONOR-001",
+      "revision": 1,
+      "dependency_type": "DATA_READINESS",
+      "reason": "قد تتضمن التقارير بيانات المساهمات؛ يلزم تثبيت مصدرها ودلالاتها أولًا."
+    },
+    {
+      "id": "WP-P4-FIN-CALC-001",
+      "revision": 1,
+      "dependency_type": "DATA_READINESS",
+      "reason": "تقارير التكلفة وكشوف الحساب تعتمد على تعريفات التسوية ومصادر الأرقام."
+    }
+  ],
+  "required_inputs": [
+    {
+      "input_id": "REPORT-CATALOG",
+      "description": "قائمة تقارير ومخططات بيانات وصيغ وقيود خصوصية معتمدة.",
+      "required": true,
+      "validation_requirements": [
+        "اعتماد أنواع التقارير ومصادر الحقول",
+        "اعتماد PDF/Excel والمشاركة وقواعد إخفاء البيانات"
+      ]
+    },
+    {
+      "input_id": "FINANCE-ACCEPTED-OUTPUTS",
+      "description": "مخرجات مالية مقبولة من حزمتي المانحين والتقدير/التسوية.",
+      "required": true,
+      "validation_requirements": [
+        "توفر مصدر بيانات ثابت لكل رقم مالي",
+        "عدم إعادة تعريف المؤشرات داخل طبقة التقرير"
+      ]
+    }
+  ],
+  "expected_outputs": [
+    {
+      "output_id": "P4-REPORTS",
+      "description": "تقارير معتمدة وعارض ومخرجات مشاركة/تصدير.",
+      "artifact_type": "APPLICATION_FEATURE",
+      "required": true,
+      "expected_properties": [
+        "مطابقة لمصادر البيانات",
+        "دعم العربية RTL والإنجليزية",
+        "اختبارات الملفات ومحتواها ومشاركة آمنة"
+      ]
+    }
+  ],
+  "acceptance_criteria": [
+    {
+      "criterion_id": "AC-P4-REPORT-01",
+      "statement": "يعرض كل تقرير معتمد بياناته من المصادر المرجعية، وتتطابق المجاميع والنسب مع حالات اختبار محددة تشمل البيانات الفارغة والحدود.",
+      "requirement_level": "MANDATORY",
+      "applicability": "بعد اعتماد قائمة التقارير",
+      "requirement_refs": [
+        "REQ-020"
+      ]
+    },
+    {
+      "criterion_id": "AC-P4-REPORT-02",
+      "statement": "ينتج كل ملف بصيغة التصدير المعتمدة، ويمكن فتحه والتحقق من محتواه وترميزه وتخطيطه دون فقد حقول إلزامية.",
+      "requirement_level": "MANDATORY",
+      "applicability": "لكل صيغة تعتمد",
+      "requirement_refs": [
+        "REQ-020"
+      ]
+    },
+    {
+      "criterion_id": "AC-P4-REPORT-03",
+      "statement": "يحافظ عرض التقرير والملف المصدر على اتجاه RTL والنص العربي ومقابله الإنجليزي، ولا تتجاوز المشاركة سياسة الخصوصية المعتمدة.",
+      "requirement_level": "MANDATORY",
+      "applicability": "دائمًا",
+      "requirement_refs": [
+        "REQ-020"
+      ]
+    }
+  ],
+  "risk_refs": [
+    "RISK-P4-001",
+    "RISK-P4-002"
+  ],
+  "tags": [
+    "p4",
+    "reports",
+    "pdf",
+    "excel",
+    "privacy"
+  ],
+  "work_purpose": "DELIVERY"
+}

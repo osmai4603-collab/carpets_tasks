@@ -1126,6 +1126,40 @@ class AppLocalizationsEn extends AppLocalizations {
       'Real-time monitoring of mosque carpet projects and logistics services.';
 
   @override
+  String get dashboardWelcomeBackLabel => 'Welcome back,';
+
+  @override
+  String get fieldOperationsSupervisorTitle => 'Field Operations Supervisor';
+
+  @override
+  String get activeCampaignsTitle => 'Active Field Campaigns';
+
+  @override
+  String get noCampaignsMessage => 'No campaigns have been registered yet.';
+
+  @override
+  String get draftStatusLabel => 'Draft';
+
+  @override
+  String get viewCampaignDetailsAndTasks => 'View details and tasks →';
+
+  @override
+  String get allCampaignsFilter => 'All';
+
+  @override
+  String campaignPeriodLabel(Object start, Object end) {
+    return 'Period: $start to $end';
+  }
+
+  @override
+  String get retryLabel => 'Retry';
+
+  @override
+  String donorMosqueCountLabel(int count) {
+    return 'in $count mosques';
+  }
+
+  @override
   String get totalCampaignsLabel => 'Total Campaigns';
 
   @override

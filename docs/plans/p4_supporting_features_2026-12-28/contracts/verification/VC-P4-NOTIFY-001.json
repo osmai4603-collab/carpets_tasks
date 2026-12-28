@@ -1,0 +1,160 @@
+{
+  "contract_type": "VERIFICATION",
+  "schema_version": "1.0.0",
+  "contract_revision": 1,
+  "contract_status": "DRAFT",
+  "created_at": "2026-12-28T03:17:55+03:00",
+  "updated_at": "2026-12-28T03:17:55+03:00",
+  "verification_contract_id": "VC-P4-NOTIFY-001",
+  "work_package_ref": {
+    "contract_type": "WORK_PACKAGE",
+    "id": "WP-P4-NOTIFY-001",
+    "contract_revision": 1,
+    "schema_version": "1.1.0"
+  },
+  "criterion_coverage": [
+    {
+      "criterion_id": "AC-P4-NOTIFY-01",
+      "verification_method_refs": [
+        "VM-NOTIFY-RULES"
+      ],
+      "required_evidence_refs": [
+        "EV-NOTIFY-RULE-TESTS"
+      ],
+      "result_rule": "لكل قاعدة معتمدة تنشأ الإشعارات للشروط الصحيحة فقط وبالتوقيت المحدد."
+    },
+    {
+      "criterion_id": "AC-P4-NOTIFY-02",
+      "verification_method_refs": [
+        "VM-NOTIFY-INTEGRATION"
+      ],
+      "required_evidence_refs": [
+        "EV-NOTIFY-FLOW-REPORT"
+      ],
+      "result_rule": "يظل السجل قابلًا للقراءة والتأشير والحذف ويرتبط بالعنصر الصحيح."
+    },
+    {
+      "criterion_id": "AC-P4-NOTIFY-03",
+      "verification_method_refs": [
+        "VM-NOTIFY-DEVICE"
+      ],
+      "required_evidence_refs": [
+        "EV-NOTIFY-LIFECYCLE-REPORT"
+      ],
+      "result_rule": "لا تتولد نسخ مكررة بعد إعادة الفحص أو التشغيل، وتوثق قيود المنصة."
+    }
+  ],
+  "verification_scope": {
+    "included_outputs": [
+      "P4-NOTIFICATION-GENERATOR"
+    ],
+    "excluded_items": [
+      "Push notifications",
+      "إرسال خارجي أو Backend"
+    ]
+  },
+  "verification_strategy": {
+    "mode": "CRITERION_BASED",
+    "description": "اختبارات قواعد وتكامل مع تجربة تشغيل بارد وأذونات Android، دون افتراض ضمان جدولة النظام."
+  },
+  "verification_methods": [
+    {
+      "method_id": "VM-NOTIFY-RULES",
+      "method_type": "TEST",
+      "description": "اختبر كل قاعدة بحالات تحقق وعدم تحقق وإعادة تقييم."
+    },
+    {
+      "method_id": "VM-NOTIFY-INTEGRATION",
+      "method_type": "TEST",
+      "description": "اختبر التخزين والقائمة والقراءة والحذف والتنقل."
+    },
+    {
+      "method_id": "VM-NOTIFY-DEVICE",
+      "method_type": "OPERATIONAL_TRIAL",
+      "description": "اختبر الأذونات وإعادة التشغيل ودورة حياة التطبيق على Android."
+    }
+  ],
+  "verification_procedures": [
+    {
+      "procedure_id": "VP-NOTIFY-01",
+      "description": "نفذ قواعد الإشعارات على بيانات اصطناعية مع تكرار الاستدعاء.",
+      "method_refs": [
+        "VM-NOTIFY-RULES"
+      ]
+    },
+    {
+      "procedure_id": "VP-NOTIFY-02",
+      "description": "تحقق من العرض والتأشير كمقروء والحذف والتنقل إلى المصدر.",
+      "method_refs": [
+        "VM-NOTIFY-INTEGRATION"
+      ]
+    },
+    {
+      "procedure_id": "VP-NOTIFY-03",
+      "description": "أعد تشغيل التطبيق مع الأذونات ممنوحة ومرفوضة وسجل سلوك النظام.",
+      "method_refs": [
+        "VM-NOTIFY-DEVICE"
+      ]
+    }
+  ],
+  "verification_role": "INDEPENDENT_NOTIFICATION_REVIEWER",
+  "independence_requirements": {
+    "level": "SEPARATE_REVIEWER",
+    "rationale": "يجب التحقق من idempotency وسلوك Android بشكل مستقل عن منفذ قواعد التوليد."
+  },
+  "evidence_requirements": [
+    {
+      "evidence_id": "EV-NOTIFY-RULE-TESTS",
+      "evidence_type": "TEST_REPORT",
+      "description": "حالات القواعد والتكرار وحدود الوقت.",
+      "criterion_ids": [
+        "AC-P4-NOTIFY-01"
+      ]
+    },
+    {
+      "evidence_id": "EV-NOTIFY-FLOW-REPORT",
+      "evidence_type": "INTEGRATION_TEST_REPORT",
+      "description": "نتائج القائمة والقراءة والحذف والارتباط.",
+      "criterion_ids": [
+        "AC-P4-NOTIFY-02"
+      ]
+    },
+    {
+      "evidence_id": "EV-NOTIFY-LIFECYCLE-REPORT",
+      "evidence_type": "DEVICE_TRIAL_REPORT",
+      "description": "نتائج التشغيل البارد والأذونات ودورة الحياة.",
+      "criterion_ids": [
+        "AC-P4-NOTIFY-03"
+      ]
+    }
+  ],
+  "evidence_integrity": {
+    "source_must_be_identified": true,
+    "captured_at_required": true,
+    "artifact_revision_required": true
+  },
+  "traceability_requirements": {
+    "criterion_result_must_reference_evidence": true,
+    "evidence_must_reference_output": true
+  },
+  "pass_criteria": [
+    "اجتياز كل معايير القواعد والسجل وعدم التكرار",
+    "توثيق نتائج الجهاز وحدود الجدولة المحلية"
+  ],
+  "fail_criteria": [
+    "تكرار إشعار أو تنبيه خاطئ أو رابط مصدر غير صحيح"
+  ],
+  "inconclusive_criteria": [
+    "غياب قواعد معتمدة أو عدم توفر منصة اختبار/أذونات تمثل الاستخدام"
+  ],
+  "defect_handling": {
+    "record_defects": true,
+    "blocking_defect_prevents_acceptance": true,
+    "reverification_after_fix": true
+  },
+  "reverification_policy": {
+    "trigger_on_output_change": true,
+    "trigger_on_criterion_change": true,
+    "impact_analysis_allowed": true
+  }
+}

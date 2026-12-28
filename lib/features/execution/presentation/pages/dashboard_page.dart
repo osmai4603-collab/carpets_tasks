@@ -133,9 +133,9 @@ class DashboardOverviewTab extends StatelessWidget {
       child: Scaffold(
         backgroundColor: colors.surfaceContainerHighest.withValues(alpha: 0.3),
         appBar: AppBar(
-          title: const Text(
-            'بوابة المشرف الميداني',
-            style: TextStyle(fontWeight: FontWeight.bold),
+          title: Text(
+            localization.executiveDashboardTitle,
+            style: const TextStyle(fontWeight: FontWeight.bold),
           ),
           backgroundColor: colors.surface,
           elevation: 0.5,
@@ -177,14 +177,17 @@ class DashboardOverviewTab extends StatelessWidget {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    const Text(
-                      'أهلاً بك مجدداً،',
-                      style: TextStyle(color: Colors.white70, fontSize: 13),
+                    Text(
+                      localization.dashboardWelcomeBackLabel,
+                      style: const TextStyle(
+                        color: Colors.white70,
+                        fontSize: 13,
+                      ),
                     ),
                     Spacing.verticalSpaceTiny,
-                    const Text(
-                      'مشرف التنفيذ الميداني',
-                      style: TextStyle(
+                    Text(
+                      localization.fieldOperationsSupervisorTitle,
+                      style: const TextStyle(
                         color: Colors.white,
                         fontSize: 20,
                         fontWeight: FontWeight.bold,
@@ -192,7 +195,7 @@ class DashboardOverviewTab extends StatelessWidget {
                     ),
                     Spacing.verticalSpaceMedium,
                     Text(
-                      'مرحباً بك في نظام إدارة فرش سجاد المساجد. تابع المهام الميدانية وقم بتوزيع الأمتار وتوثيق الإنجاز بالصور.',
+                      localization.executiveDashboardSubtitle,
                       style: TextStyle(
                         color: Colors.white.withValues(alpha: 0.9),
                         fontSize: 12,
@@ -228,7 +231,7 @@ class DashboardOverviewTab extends StatelessWidget {
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
                     Text(
-                      'الحملات الجارية الميدانية',
+                      localization.activeCampaignsTitle,
                       style: TextStyle(
                         fontSize: 16,
                         fontWeight: FontWeight.bold,
@@ -270,10 +273,10 @@ class DashboardOverviewTab extends StatelessWidget {
                           color: colors.surface,
                           borderRadius: AppRadius.mediumBorderRadius,
                         ),
-                        child: const Center(
+                        child: Center(
                           child: Text(
-                            'لا توجد حملات مسجلة حالياً.',
-                            style: TextStyle(color: Colors.grey),
+                            localization.noCampaignsMessage,
+                            style: const TextStyle(color: Colors.grey),
                           ),
                         ),
                       );
@@ -363,10 +366,10 @@ class DashboardOverviewTab extends StatelessWidget {
                       ),
                       child: Text(
                         mission.status.name == 'active'
-                            ? 'نشطة مسبقاً'
+                            ? localization.activeNow
                             : mission.status.name == 'completed'
-                            ? 'مكتملة'
-                            : 'مسودة',
+                            ? localization.completed
+                            : localization.draftStatusLabel,
                         style: TextStyle(
                           color: colors.primary,
                           fontSize: 10,
@@ -399,7 +402,7 @@ class DashboardOverviewTab extends StatelessWidget {
                     ),
                     const Spacer(),
                     Text(
-                      'عرض التفاصيل والمهام ←',
+                      localization.viewCampaignDetailsAndTasks,
                       style: TextStyle(
                         color: colors.primary,
                         fontSize: 11,

@@ -20,11 +20,11 @@ class AssignWorkersPage extends StatelessWidget {
   final String mosqueDistrict;
 
   const AssignWorkersPage({
-    Key? key,
+    super.key,
     required this.task,
     required this.mosqueName,
     required this.mosqueDistrict,
-  }) : super(key: key);
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -53,11 +53,11 @@ class AssignWorkersView extends StatefulWidget {
   final String mosqueDistrict;
 
   const AssignWorkersView({
-    Key? key,
+    super.key,
     required this.task,
     required this.mosqueName,
     required this.mosqueDistrict,
-  }) : super(key: key);
+  });
 
   @override
   State<AssignWorkersView> createState() => _AssignWorkersViewState();
@@ -75,7 +75,7 @@ class _AssignWorkersViewState extends State<AssignWorkersView> {
 
   @override
   Widget build(BuildContext context) {
-    final localization = AppLocalizations.of(context)!;
+    final localization = AppLocalizations.of(context);
     final colors = Theme.of(context).colorScheme;
 
     return Scaffold(
@@ -688,7 +688,7 @@ class _AssignWorkersViewState extends State<AssignWorkersView> {
   }
 
   void _showAssignDialog(BuildContext context, WorkerEntity worker) {
-    final localization = AppLocalizations.of(context)!;
+    final localization = AppLocalizations.of(context);
     final colors = Theme.of(context).colorScheme;
     final areaController = TextEditingController(
       text: widget.task.carpetArea.toString(),

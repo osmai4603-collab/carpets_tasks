@@ -2270,6 +2270,66 @@ abstract class AppLocalizations {
   /// **'متابعة حالة مشاريع فرش المساجد والخدمات اللوجستية في الوقت الفعلي.'**
   String get executiveDashboardSubtitle;
 
+  /// No description provided for @dashboardWelcomeBackLabel.
+  ///
+  /// In ar, this message translates to:
+  /// **'أهلاً بعودتك،'**
+  String get dashboardWelcomeBackLabel;
+
+  /// No description provided for @fieldOperationsSupervisorTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'مشرف التنفيذ الميداني'**
+  String get fieldOperationsSupervisorTitle;
+
+  /// No description provided for @activeCampaignsTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'الحملات الميدانية النشطة'**
+  String get activeCampaignsTitle;
+
+  /// No description provided for @noCampaignsMessage.
+  ///
+  /// In ar, this message translates to:
+  /// **'لا توجد حملات مسجلة حالياً.'**
+  String get noCampaignsMessage;
+
+  /// No description provided for @draftStatusLabel.
+  ///
+  /// In ar, this message translates to:
+  /// **'مسودة'**
+  String get draftStatusLabel;
+
+  /// No description provided for @viewCampaignDetailsAndTasks.
+  ///
+  /// In ar, this message translates to:
+  /// **'عرض التفاصيل والمهام ←'**
+  String get viewCampaignDetailsAndTasks;
+
+  /// No description provided for @allCampaignsFilter.
+  ///
+  /// In ar, this message translates to:
+  /// **'الكل'**
+  String get allCampaignsFilter;
+
+  /// No description provided for @campaignPeriodLabel.
+  ///
+  /// In ar, this message translates to:
+  /// **'الفترة: {start} إلى {end}'**
+  String campaignPeriodLabel(Object start, Object end);
+
+  /// No description provided for @retryLabel.
+  ///
+  /// In ar, this message translates to:
+  /// **'إعادة المحاولة'**
+  String get retryLabel;
+
+  /// No description provided for @donorMosqueCountLabel.
+  ///
+  /// In ar, this message translates to:
+  /// **'في {count} مساجد'**
+  String donorMosqueCountLabel(int count);
+
   /// No description provided for @totalCampaignsLabel.
   ///
   /// In ar, this message translates to:

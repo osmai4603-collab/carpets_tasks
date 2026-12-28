@@ -1,0 +1,113 @@
+{
+  "contract_type": "WORK_PACKAGE",
+  "schema_version": "1.1.0",
+  "contract_revision": 1,
+  "contract_status": "DRAFT",
+  "created_at": "2026-12-28T03:17:55+03:00",
+  "updated_at": "2026-12-28T03:17:55+03:00",
+  "work_package_id": "WP-P4-FIN-DONOR-001",
+  "title": "استكمال إدارة المانحين ومساهمات الحملات",
+  "description": "استكمال التدفق المحلي لإدارة المانحين وربط مساهماتهم بالحملات مع إعادة استخدام الجداول والكيانات الحالية بعد مراجعتها.",
+  "work_type": "FINANCIAL_DONOR_WORKFLOW",
+  "priority": "MEDIUM",
+  "criticality": "HIGH",
+  "objective": "توفير تدفق مانحين ومساهمات واضح وقابل للتتبع دون ازدواجية بيانات أو تغيير غير معتمد لقواعد الماليات.",
+  "expected_outcome": "واجهات وتدفقات بيانات محلية مكتملة للمانحين والمساهمات، متوافقة مع النموذج المالي الذي يعتمده Product Owner.",
+  "scope": {
+    "in_scope": [
+      "مراجعة مكونات donors وmission_donors الحالية واستكمال الواجهات والتدفقات الناقصة",
+      "التحقق من إنشاء المانح وتعديله وعرضه وحذفه المنطقي وفق السلوك المعتمد",
+      "ربط مساهمة المانح بالحملة وحفظ قيمها وتسويتها وفق قرار مالي معتمد",
+      "التوطين والاختبارات وترحيل قاعدة البيانات عند الحاجة وبعد اعتماد التصميم"
+    ],
+    "out_of_scope": [
+      "تغيير DEC-005 أو بدء التنفيذ قبل قرار تغيير جديد",
+      "معالجة دفع أو تحويل مالي حقيقي",
+      "مزامنة Backend أو خدمة سحابية",
+      "إعادة إنشاء طبقات أو جداول موجودة دون مبرر موثق"
+    ]
+  },
+  "requirement_refs": [
+    {
+      "id": "REQ-012",
+      "revision": 1
+    }
+  ],
+  "decision_refs": [
+    {
+      "id": "DEC-005",
+      "revision": 1
+    }
+  ],
+  "dependency_refs": [],
+  "required_inputs": [
+    {
+      "input_id": "P4-SCOPE-APPROVAL",
+      "description": "قرار تغيير معتمد يعيد إدراج تدفق المانحين/المساهمات بعد DEC-005.",
+      "required": true,
+      "validation_requirements": [
+        "موافقة Product Owner موثقة",
+        "تعريف قواعد مساهمة المانح والتعديل والحذف والتجميع"
+      ]
+    },
+    {
+      "input_id": "DONOR-CURRENT-BASELINE",
+      "description": "مراجعة الكيانات والجداول وحالات الاستخدام والواجهات الحالية.",
+      "required": true,
+      "validation_requirements": [
+        "تحديد الوظائف الموجودة والفجوات دون تكرار"
+      ]
+    }
+  ],
+  "expected_outputs": [
+    {
+      "output_id": "P4-DONOR-WORKFLOW",
+      "description": "تدفق مانحين ومساهمات محلي متكامل.",
+      "artifact_type": "APPLICATION_FEATURE",
+      "required": true,
+      "expected_properties": [
+        "عمليات المانح والمساهمة المعتمدة",
+        "توطين عربي وإنجليزي",
+        "اختبارات وحدات وتكامل وترحيل عند الحاجة"
+      ]
+    }
+  ],
+  "acceptance_criteria": [
+    {
+      "criterion_id": "AC-P4-DONOR-01",
+      "statement": "يمكن إنشاء المانح وعرضه وتعديله وحذفه منطقيًا، وتظل النتائج متسقة بين الواجهة والمخزن المحلي بعد إعادة تحميل التطبيق.",
+      "requirement_level": "MANDATORY",
+      "applicability": "بعد اعتماد نطاق المانحين",
+      "requirement_refs": [
+        "REQ-012"
+      ]
+    },
+    {
+      "criterion_id": "AC-P4-DONOR-02",
+      "statement": "تُحفظ مساهمة المانح المرتبطة بالحملة وتُعرض مجاميعها وفق القواعد المعتمدة، وتطابق نتائج إعادة القراءة سجلات المصدر دون تكرار.",
+      "requirement_level": "MANDATORY",
+      "applicability": "بعد اعتماد نموذج المساهمة",
+      "requirement_refs": [
+        "REQ-012"
+      ]
+    },
+    {
+      "criterion_id": "AC-P4-DONOR-03",
+      "statement": "أي تغيير مخطط قاعدة بيانات يحافظ على بيانات ما قبل التغيير ويجتاز اختبار ترحيل واستعادة ممثلًا.",
+      "requirement_level": "MANDATORY",
+      "applicability": "إذا تغير المخطط",
+      "requirement_refs": [
+        "REQ-012"
+      ]
+    }
+  ],
+  "risk_refs": [
+    "RISK-P4-001"
+  ],
+  "tags": [
+    "p4",
+    "finance",
+    "donors"
+  ],
+  "work_purpose": "DELIVERY"
+}

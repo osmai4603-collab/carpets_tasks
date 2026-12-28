@@ -1,0 +1,47 @@
+{
+  "matrix_version": "1.0.0",
+  "primary_profile": "V4_1_TCA",
+  "profiles": [
+    {
+      "profile_id": "V4_1_TCA",
+      "planner_skill_version": "4.1.0",
+      "manifest_schema": "2.1.0",
+      "tca_specification": "TCA-SPEC-001@1.0.0",
+      "work_package_schema": "1.1.0",
+      "execution_contract_schema": "1.0.0",
+      "verification_contract_schema": "1.0.0",
+      "execution_record_schema": "1.0.0",
+      "verification_record_schema": "1.0.0",
+      "completion_decision_schema": "1.0.0",
+      "qualification_status": "NOT_QUALIFIED",
+      "compatibility_reference": "plan-v4.1.0-compatibility.md",
+      "risk_assessment_matrix": "1.0.0",
+      "risk_register_assessment_schema": "plan-manifest-2.1.0#/risk_register_assessment"
+    },
+    {
+      "profile_id": "V3_2_LEGACY",
+      "planner_skill_version": "3.2.0",
+      "manifest_schema": "1.1.0",
+      "handoff_contract": "2.1.0",
+      "risk_matrix": "1.0.0",
+      "qualification_status": "NOT_ASSESSED_BY_V2_2_0",
+      "compatibility_reference": "plan-v3.2.0-compatibility.md"
+    },
+    {
+      "profile_id": "V4_0_TCA",
+      "planner_skill_version": "4.0.0",
+      "manifest_schema": "2.0.0",
+      "work_package_schema": "1.0.0",
+      "execution_contract_schema": "1.0.0",
+      "verification_contract_schema": "1.0.0",
+      "qualification_status": "NOT_ASSESSED",
+      "compatibility_reference": null,
+      "notes": "Transitional baseline only. This release does not ship a separately pinned v4.0.0 package profile; exact v4.0.0 compatibility is NOT_ASSESSED until its own archive, schemas and mapping are verified. Do not use the v4.1.0 compatibility document as a v4.0.0 authority."
+    }
+  ],
+  "decision_rules": [
+    "An exact package compatibility claim requires version, archive hash, internal manifest and schema identity verification.",
+    "Compatibility does not imply behavioral qualification or production readiness.",
+    "Unknown or unpinned planner versions are NOT_ASSESSED/BLOCKED, never silently coerced to the nearest profile."
+  ]
+}

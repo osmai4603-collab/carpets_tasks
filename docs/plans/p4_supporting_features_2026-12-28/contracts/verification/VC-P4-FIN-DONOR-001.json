@@ -1,0 +1,160 @@
+{
+  "contract_type": "VERIFICATION",
+  "schema_version": "1.0.0",
+  "contract_revision": 1,
+  "contract_status": "DRAFT",
+  "created_at": "2026-12-28T03:17:55+03:00",
+  "updated_at": "2026-12-28T03:17:55+03:00",
+  "verification_contract_id": "VC-P4-FIN-DONOR-001",
+  "work_package_ref": {
+    "contract_type": "WORK_PACKAGE",
+    "id": "WP-P4-FIN-DONOR-001",
+    "contract_revision": 1,
+    "schema_version": "1.1.0"
+  },
+  "criterion_coverage": [
+    {
+      "criterion_id": "AC-P4-DONOR-01",
+      "verification_method_refs": [
+        "VM-DONOR-CRUD"
+      ],
+      "required_evidence_refs": [
+        "EV-DONOR-CRUD-TESTS"
+      ],
+      "result_rule": "تنجح جميع عمليات الإنشاء والعرض والتعديل والحذف المنطقي وإعادة التحميل دون عدم اتساق."
+    },
+    {
+      "criterion_id": "AC-P4-DONOR-02",
+      "verification_method_refs": [
+        "VM-DONOR-RECON"
+      ],
+      "required_evidence_refs": [
+        "EV-DONOR-RECON-REPORT"
+      ],
+      "result_rule": "تتطابق مساهمات الحملات ومجاميعها مع بيانات المصدر المعتمدة ولا تظهر سجلات مكررة."
+    },
+    {
+      "criterion_id": "AC-P4-DONOR-03",
+      "verification_method_refs": [
+        "VM-DONOR-MIGRATION"
+      ],
+      "required_evidence_refs": [
+        "EV-DONOR-MIGRATION-RESULT"
+      ],
+      "result_rule": "يحافظ الترحيل والاستعادة على بيانات ما قبل التغيير عند انطباقهما."
+    }
+  ],
+  "verification_scope": {
+    "included_outputs": [
+      "P4-DONOR-WORKFLOW"
+    ],
+    "excluded_items": [
+      "المعاملات المالية الحقيقية",
+      "تغيير قرار النطاق في الخطة المصدر"
+    ]
+  },
+  "verification_strategy": {
+    "mode": "CRITERION_BASED",
+    "description": "اختبارات CRUD ومطابقة البيانات والترحيل على بيانات اصطناعية، مع مراجعة مستقلة لقواعد المساهمة."
+  },
+  "verification_methods": [
+    {
+      "method_id": "VM-DONOR-CRUD",
+      "method_type": "TEST",
+      "description": "اختبر دورة CRUD وإعادة قراءة السجلات بعد إعادة تحميل التطبيق."
+    },
+    {
+      "method_id": "VM-DONOR-RECON",
+      "method_type": "RECONCILIATION",
+      "description": "طابق سجل المساهمات ومجاميع الحملات مع عينة مرجعية معتمدة."
+    },
+    {
+      "method_id": "VM-DONOR-MIGRATION",
+      "method_type": "TEST",
+      "description": "اختبر ترحيلًا واستعادة على نسخة اختبار ممثلة."
+    }
+  ],
+  "verification_procedures": [
+    {
+      "procedure_id": "VP-DONOR-01",
+      "description": "نفذ سيناريوهات CRUD والتوطين والقراءة بعد إعادة التشغيل.",
+      "method_refs": [
+        "VM-DONOR-CRUD"
+      ]
+    },
+    {
+      "procedure_id": "VP-DONOR-02",
+      "description": "قارن المساهمات المحفوظة والمجاميع مع القواعد المرجعية وسجل كل فرق.",
+      "method_refs": [
+        "VM-DONOR-RECON"
+      ]
+    },
+    {
+      "procedure_id": "VP-DONOR-03",
+      "description": "تحقق من حفظ بيانات baseline في الترحيل والاستعادة عند تغيير المخطط.",
+      "method_refs": [
+        "VM-DONOR-MIGRATION"
+      ]
+    }
+  ],
+  "verification_role": "INDEPENDENT_FINANCIAL_FEATURE_REVIEWER",
+  "independence_requirements": {
+    "level": "SEPARATE_REVIEWER",
+    "rationale": "المخرجات تتضمن بيانات مساهمات مالية ويجب ألا يعتمد قبولها على تنفيذ المنفذ وحده."
+  },
+  "evidence_requirements": [
+    {
+      "evidence_id": "EV-DONOR-CRUD-TESTS",
+      "evidence_type": "TEST_REPORT",
+      "description": "نتائج CRUD وإعادة القراءة والتوطين.",
+      "criterion_ids": [
+        "AC-P4-DONOR-01"
+      ]
+    },
+    {
+      "evidence_id": "EV-DONOR-RECON-REPORT",
+      "evidence_type": "RECONCILIATION_REPORT",
+      "description": "مطابقة مساهمات ومجاميع مع بيانات اختبار مرجعية.",
+      "criterion_ids": [
+        "AC-P4-DONOR-02"
+      ]
+    },
+    {
+      "evidence_id": "EV-DONOR-MIGRATION-RESULT",
+      "evidence_type": "MIGRATION_TEST_REPORT",
+      "description": "نتيجة الترحيل والاستعادة على قاعدة اختبار.",
+      "criterion_ids": [
+        "AC-P4-DONOR-03"
+      ]
+    }
+  ],
+  "evidence_integrity": {
+    "source_must_be_identified": true,
+    "captured_at_required": true,
+    "artifact_revision_required": true
+  },
+  "traceability_requirements": {
+    "criterion_result_must_reference_evidence": true,
+    "evidence_must_reference_output": true
+  },
+  "pass_criteria": [
+    "اجتياز كل المعايير الإلزامية بنتيجة PASSED",
+    "وجود أدلة حالية قابلة للتتبع ومراجعة مستقلة"
+  ],
+  "fail_criteria": [
+    "فشل أي معيار إلزامي أو فقد/تكرار بيانات"
+  ],
+  "inconclusive_criteria": [
+    "عدم اعتماد قواعد المساهمات أو غياب بيانات مرجعية أو أدلة مطلوبة"
+  ],
+  "defect_handling": {
+    "record_defects": true,
+    "blocking_defect_prevents_acceptance": true,
+    "reverification_after_fix": true
+  },
+  "reverification_policy": {
+    "trigger_on_output_change": true,
+    "trigger_on_criterion_change": true,
+    "impact_analysis_allowed": true
+  }
+}

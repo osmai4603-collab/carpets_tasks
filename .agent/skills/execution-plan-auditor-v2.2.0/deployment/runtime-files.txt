@@ -1,0 +1,15 @@
+SKILL.md
+ROLE.yaml
+VERSION
+RUNTIME-README.md
+requirements.txt
+references/
+profiles/
+contracts/
+validation/
+security/
+templates/
+tools/verify_planner_package.py
+tools/verify_manifest.py
+references/plan-v4.1.0-compatibility.md
+references/planner-compatibility-matrix.json

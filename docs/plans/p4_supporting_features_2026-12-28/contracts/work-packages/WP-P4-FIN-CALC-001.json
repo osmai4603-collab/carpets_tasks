@@ -1,0 +1,115 @@
+{
+  "contract_type": "WORK_PACKAGE",
+  "schema_version": "1.1.0",
+  "contract_revision": 1,
+  "contract_status": "DRAFT",
+  "created_at": "2026-12-28T03:17:55+03:00",
+  "updated_at": "2026-12-28T03:17:55+03:00",
+  "work_package_id": "WP-P4-FIN-CALC-001",
+  "title": "استكمال تقدير التكلفة واتساق المعاملات",
+  "description": "استكمال إدخال تقديرات التكلفة وحسابها وتسويتها مع مصادر بيانات المواد والعمالة والنقل والمعاملات القائمة.",
+  "work_type": "FINANCIAL_CALCULATION",
+  "priority": "MEDIUM",
+  "criticality": "HIGH",
+  "objective": "إظهار تقدير وتلخيص مالي صحيحين وقابلين لإعادة الإنتاج دون تعديل غير مصرح للقيود المالية الحالية.",
+  "expected_outcome": "تدفق تكلفة محلي موثق، حساباته قابلة للتحقق ومتسقة مع سجلات المعاملات القائمة والقواعد المعتمدة.",
+  "scope": {
+    "in_scope": [
+      "مراجعة CostEstimateEntity ومخزنها الحالي واستكمال واجهة الإدخال والعرض",
+      "اعتماد معادلات التكلفة ومصادر الكميات قبل التنفيذ",
+      "مطابقة الملخص مع معاملات العمال والناقلين الموجودة دون تغيير دلالاتها",
+      "اختبارات الحسابات والعملة والترحيل عند الحاجة"
+    ],
+    "out_of_scope": [
+      "تسجيل أو تنفيذ مدفوعات حقيقية",
+      "تعديل تاريخ المعاملات القديمة أو حذفها",
+      "المزامنة السحابية أو التكامل المصرفي",
+      "تغيير إعداد العملة المعتمد دون قرار منتج"
+    ]
+  },
+  "requirement_refs": [
+    {
+      "id": "REQ-012",
+      "revision": 1
+    }
+  ],
+  "decision_refs": [
+    {
+      "id": "DEC-005",
+      "revision": 1
+    }
+  ],
+  "dependency_refs": [],
+  "required_inputs": [
+    {
+      "input_id": "P4-FINANCE-POLICY",
+      "description": "قواعد مالية معتمدة للتكلفة والعملة والتقريب والتسوية.",
+      "required": true,
+      "validation_requirements": [
+        "تحديد عناصر التكلفة ومصادر الكميات",
+        "تحديد كيفية التعامل مع القيم المعدلة أو المحذوفة"
+      ]
+    },
+    {
+      "input_id": "FINANCE-CURRENT-BASELINE",
+      "description": "مراجعة جداول وحالات استخدام معاملات العمال والناقلين وتقديرات التكلفة.",
+      "required": true,
+      "validation_requirements": [
+        "تثبيت السلوك الحالي قبل أي تغيير",
+        "حصر اختبارات الانحدار اللازمة"
+      ]
+    }
+  ],
+  "expected_outputs": [
+    {
+      "output_id": "P4-COST-AND-RECONCILIATION",
+      "description": "تدفق تقدير تكلفة وتسوية مالية محلي.",
+      "artifact_type": "APPLICATION_FEATURE",
+      "required": true,
+      "expected_properties": [
+        "معادلات معتمدة واختبارات حدودها",
+        "ملخص متسق مع سجلات المصدر",
+        "اختبارات عدم تغيير معاملات قائمة دون قصد"
+      ]
+    }
+  ],
+  "acceptance_criteria": [
+    {
+      "criterion_id": "AC-P4-CALC-01",
+      "statement": "تعيد قيم مدخلات معتمدة ومجموعة كميات معروفة نفس إجمالي التكلفة وفق المعادلات والتقريب والعملة المعتمدة.",
+      "requirement_level": "MANDATORY",
+      "applicability": "بعد اعتماد قواعد الحساب",
+      "requirement_refs": [
+        "REQ-012"
+      ]
+    },
+    {
+      "criterion_id": "AC-P4-CALC-02",
+      "statement": "تطابق ملخصات المستحق والمدفوع والمتبقي سجلات المعاملات المصدرية لحالات اختبار محددة، ولا تُنشئ التسوية قيودًا مالية مكررة.",
+      "requirement_level": "MANDATORY",
+      "applicability": "بعد اعتماد دلالات المعاملات",
+      "requirement_refs": [
+        "REQ-012"
+      ]
+    },
+    {
+      "criterion_id": "AC-P4-CALC-03",
+      "statement": "تجتاز تغييرات المخطط، إن وجدت، اختبارات الترحيل والتحقق من البيانات القديمة والاستعادة دون فقد أو إعادة تفسير غير معتمدة.",
+      "requirement_level": "MANDATORY",
+      "applicability": "إذا تغير المخطط",
+      "requirement_refs": [
+        "REQ-012"
+      ]
+    }
+  ],
+  "risk_refs": [
+    "RISK-P4-001"
+  ],
+  "tags": [
+    "p4",
+    "finance",
+    "cost-estimation",
+    "reconciliation"
+  ],
+  "work_purpose": "DELIVERY"
+}

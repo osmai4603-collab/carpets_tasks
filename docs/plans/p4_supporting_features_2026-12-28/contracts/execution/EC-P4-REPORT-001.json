@@ -1,0 +1,156 @@
+{
+  "contract_type": "EXECUTION",
+  "schema_version": "1.0.0",
+  "contract_revision": 1,
+  "contract_status": "DRAFT",
+  "created_at": "2026-12-28T03:17:55+03:00",
+  "updated_at": "2026-12-28T03:17:55+03:00",
+  "execution_contract_id": "EC-P4-REPORT-001",
+  "work_package_ref": {
+    "contract_type": "WORK_PACKAGE",
+    "id": "WP-P4-REPORT-001",
+    "contract_revision": 1,
+    "schema_version": "1.1.0"
+  },
+  "execution_role": "REPORTING_FEATURE_IMPLEMENTER",
+  "required_capabilities": [
+    "تحليل مجاميع بيانات SQLite",
+    "توليد ملفات PDF وExcel وفق المواصفات المعتمدة",
+    "اختبار RTL وخصوصية مشاركة الملفات"
+  ],
+  "preconditions": [
+    "اعتماد قرار تغيير النطاق وإغلاق OPEN-P4-001 وOPEN-P4-005 وOPEN-P4-006",
+    "قبول مخرجات حزمتي المالية",
+    "اعتماد قائمة التقارير والحقول والصيغ وقواعد الخصوصية"
+  ],
+  "dependency_readiness": {
+    "required_refs_must_resolve": true,
+    "approval_required_for_blocking_dependencies": true
+  },
+  "environment_requirements": [
+    "بيانات اختبار اصطناعية بعينات مالية وحالات حدية",
+    "أداة لفتح ملفات PDF وExcel الناتجة والتحقق منها"
+  ],
+  "tool_requirements": [
+    "تحليل واختبارات Flutter",
+    "فحص ملفات التصدير ومحتواها وترميزها"
+  ],
+  "execution_strategy": {
+    "mode": "SEQUENTIAL",
+    "description": "ثبت مصدر كل حقل، نفذ توليد التقرير، ثم تحقق من المطابقة والملف والتخطيط والمشاركة."
+  },
+  "execution_steps": [
+    {
+      "step_id": "STEP-01",
+      "description": "راجع مخططات التقارير المعتمدة ومصادرها ومخرجات المالية المقبولة.",
+      "sequence": 1
+    },
+    {
+      "step_id": "STEP-02",
+      "description": "نفذ العارض والتصدير للصيغ والقنوات المعتمدة فقط.",
+      "sequence": 2,
+      "depends_on": [
+        "STEP-01"
+      ]
+    },
+    {
+      "step_id": "STEP-03",
+      "description": "طابق الأرقام وافتح الملفات الناتجة واختبر RTL والمشاركة وسياسة الخصوصية.",
+      "sequence": 3,
+      "depends_on": [
+        "STEP-02"
+      ]
+    }
+  ],
+  "allowed_actions": [
+    "قراءة بيانات المصدر المعتمدة وإنشاء تقارير للبيانات الاصطناعية",
+    "تعديل مكونات التقارير والاختبارات ضمن write_scope",
+    "إضافة حزم تصدير بعد اعتماد Tech Lead",
+    "استخدام واجهة مشاركة النظام دون تحديد مستلم تلقائيًا"
+  ],
+  "prohibited_actions": [
+    "بدء التنفيذ قبل قرار تغيير معتمد",
+    "تصدير بيانات مستخدم حقيقية أو مشاركتها أثناء الاختبار",
+    "إرسال الملفات أو الرسائل تلقائيًا إلى جهة خارجية",
+    "إظهار بيانات مالية غير مصرح بها أو تغيير قواعد حسابها في التقرير"
+  ],
+  "write_scope": {
+    "mode": "ALLOW_LIST",
+    "allow": [
+      "lib/features/reports/**",
+      "lib/features/campaigns/**",
+      "lib/features/finances/**",
+      "lib/core/routing/**",
+      "lib/l10n/**",
+      "test/features/reports/**"
+    ],
+    "deny": [
+      "docs/plans/functional_remediation_2026-12-27/**",
+      "user-data/**",
+      "build/**"
+    ],
+    "permitted_operations": [
+      "CREATE",
+      "MODIFY"
+    ],
+    "approval_required_for_scope_expansion": true
+  },
+  "protected_resources": [
+    "البيانات الشخصية والمالية",
+    "السجلات المالية المصدرية",
+    "القرار DEC-005 والخطة المصدر"
+  ],
+  "change_constraints": [
+    "يجب أن يكون لكل رقم مصدر بيانات وتعريف معتمد",
+    "لا تكرر منطق الحساب المالي داخل التقرير",
+    "لا تشارك ملفًا خارج الجهاز تلقائيًا"
+  ],
+  "resource_constraints": [
+    "استخدم بيانات اصطناعية فقط",
+    "لا تضف اعتماد تصدير دون مراجعة الترخيص والتوافق والصيانة"
+  ],
+  "concurrency_policy": {
+    "conflict_detection_required": true,
+    "conflict_resolution": "PAUSE_AND_REQUEST_COORDINATION"
+  },
+  "failure_policy": {
+    "stop_on_scope_violation": true,
+    "stop_on_missing_mandatory_input": true,
+    "record_failure_context": true,
+    "escalation_required_for_unresolved_blocker": true
+  },
+  "retry_policy": {
+    "allowed": true,
+    "max_attempts": 2,
+    "retryable_conditions": [
+      "فشل عابر في أداة الاختبار بعد مراجعة الحالة"
+    ],
+    "requires_state_review_before_retry": true
+  },
+  "rollback_policy": {
+    "required_for_partial_changes": true,
+    "method": "أوقف مشاركة المخرجات عند فشل المطابقة واحذف ملفات الاختبار المؤقتة التي أنشأتها المهمة فقط."
+  },
+  "checkpoint_policy": {
+    "required_after_steps": [
+      "STEP-01",
+      "STEP-03"
+    ]
+  },
+  "handoff_requirements": [
+    "مصادر الحقول وتعريفات المجاميع",
+    "نتائج مطابقة البيانات وفتح الملفات والتوطين والمشاركة",
+    "اعتماديات التصدير والقيود والعيوب المفتوحة"
+  ],
+  "approval_gates": [
+    {
+      "gate_id": "P4-SCOPE-REENTRY",
+      "action": "لا تبدأ قبل اعتماد إعادة إدراج النطاق وقائمة التقارير وصيغ التصدير.",
+      "approval_ref": "OPEN-P4-001"
+    }
+  ],
+  "deviation_policy": {
+    "record_all_deviations": true,
+    "unauthorized_deviation_blocks_handoff": true
+  }
+}

@@ -81,6 +81,7 @@ verification_contract_schema_version: "1.0.0"
 لكل مصدر أنشئ `SRC-###` يتضمن النوع والمرجع والإصدار/التاريخ والسلطة والأجزاء المفحوصة والقيود. استخدم الحالات `REVIEWED`, `PARTIALLY_REVIEWED`, `NOT_AVAILABLE`, `NOT_ASSESSED`. لا تصف المصدر بأنه مراجع بالكامل إذا تعذر فحص أجزاء ذات صلة.
 
 افصل بين:
+
 - حقيقة واردة في مصدر.
 - ملاحظة مثبتة بفحص المشروع.
 - استنتاج يحتاج اعتماداً.
@@ -124,6 +125,7 @@ verification_contract_schema_version: "1.0.0"
 لكل WorkPackage أنشئ Execution Contract منفصلاً وفق `execution-contract.schema.json`. يجب أن يثبت مرجع WorkPackage بإصداره ومراجعته.
 
 حدد على الأقل:
+
 - `execution_role` والقدرات المطلوبة، دون فرض اسم وكيل.
 - `preconditions` و`dependency_readiness`.
 - `execution_strategy` و`execution_steps`.
@@ -252,6 +254,7 @@ Plan Manifest 1.1.0 هو صيغة v3.2.0 التاريخية، وPlan Manifest 2.
 ## 15. المعرّفات
 
 استخدم معرفات مستقرة:
+
 - `PLAN-<SLUG>` للخطة.
 - `REQ-###`, `SRC-###`, `DEC-###`, `OPEN-###`, `RISK-###`, `CR-###`.
 - `P1`, `P2` للمراحل.
@@ -285,7 +288,7 @@ Plan Manifest 1.1.0 هو صيغة v3.2.0 التاريخية، وPlan Manifest 2.
 بوابات التخطيط PG0–PG8 مستقلة عن بوابات التنفيذ G0–G8:
 
 | Gate | السؤال الحاكم | شرط الاجتياز |
-|---|---|---|
+| --- | --- | --- |
 | PG0 — Source Sufficiency | هل حددنا المصادر وحدود فحصها؟ | كل مصدر معروف مسجل، والقيود والأجزاء غير المتاحة معلنة. |
 | PG1 — Requirement Integrity | هل التقطنا المتطلبات دون فقد؟ | لا متطلب داخل النطاق غير مسجل ولا استبعاد بلا موافقة. |
 | PG2 — Current-State & Gap | هل فهمنا الوضع الحالي والفجوات؟ | الملاحظات والأدلة والافتراضات والتعارضات موثقة. |
@@ -299,6 +302,7 @@ Plan Manifest 1.1.0 هو صيغة v3.2.0 التاريخية، وPlan Manifest 2.
 الحالات المسموحة `NOT_RUN`, `PASS`, `FAIL`, `BLOCKED`. لا تستخدم `NOT_APPLICABLE`. لا يعتمد خط الأساس إلا عند PASS لجميع البوابات التسع، مع أدلة حالية قابلة للحل. لا تساوِ اجتياز المدقق الآلي باعتماد الخطة.
 
 مقاييس الجودة التي يجب إظهارها:
+
 - Requirement Coverage: نسبة متطلبات IN_SCOPE المرتبطة بWorkPackages.
 - Acceptance Coverage: نسبة معايير القبول المغطاة بعقود تحقق.
 - Contract Completeness: نسبة WorkPackages التي لها العقود الثلاثة الصالحة.

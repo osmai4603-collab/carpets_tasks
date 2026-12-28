@@ -1,0 +1,160 @@
+{
+  "contract_type": "VERIFICATION",
+  "schema_version": "1.0.0",
+  "contract_revision": 1,
+  "contract_status": "DRAFT",
+  "created_at": "2026-12-28T03:17:55+03:00",
+  "updated_at": "2026-12-28T03:17:55+03:00",
+  "verification_contract_id": "VC-P4-FIN-CALC-001",
+  "work_package_ref": {
+    "contract_type": "WORK_PACKAGE",
+    "id": "WP-P4-FIN-CALC-001",
+    "contract_revision": 1,
+    "schema_version": "1.1.0"
+  },
+  "criterion_coverage": [
+    {
+      "criterion_id": "AC-P4-CALC-01",
+      "verification_method_refs": [
+        "VM-CALC-TEST"
+      ],
+      "required_evidence_refs": [
+        "EV-CALC-BOUNDARY-TESTS"
+      ],
+      "result_rule": "تتطابق النتائج مع حساب مستقل للقيم المرجعية وحدود التقريب والعملة المعتمدة."
+    },
+    {
+      "criterion_id": "AC-P4-CALC-02",
+      "verification_method_refs": [
+        "VM-CALC-RECON"
+      ],
+      "required_evidence_refs": [
+        "EV-CALC-RECONCILIATION"
+      ],
+      "result_rule": "تتطابق المجاميع مع سجلات المصدر ولا ينشأ قيد إضافي بسبب التقرير أو إعادة المحاولة."
+    },
+    {
+      "criterion_id": "AC-P4-CALC-03",
+      "verification_method_refs": [
+        "VM-CALC-MIGRATION"
+      ],
+      "required_evidence_refs": [
+        "EV-CALC-MIGRATION-RESULT"
+      ],
+      "result_rule": "تنجح اختبارات الترحيل والاستعادة دون فقد أو إعادة تفسير للسجلات."
+    }
+  ],
+  "verification_scope": {
+    "included_outputs": [
+      "P4-COST-AND-RECONCILIATION"
+    ],
+    "excluded_items": [
+      "حركة مالية حقيقية",
+      "تغيير عملة أو سياسة مالية غير معتمدة"
+    ]
+  },
+  "verification_strategy": {
+    "mode": "CRITERION_BASED",
+    "description": "اختبارات حدود حساب ومطابقة مالية وترحيل، مع مراجعة مستقلة للتعريفات والمصادر."
+  },
+  "verification_methods": [
+    {
+      "method_id": "VM-CALC-TEST",
+      "method_type": "TEST",
+      "description": "اختبر معادلات التكلفة والتقريب والقيم الحدية باستخدام بيانات اصطناعية."
+    },
+    {
+      "method_id": "VM-CALC-RECON",
+      "method_type": "RECONCILIATION",
+      "description": "طابق المستحق والمدفوع والمتبقي مع سجلات المعاملات المصدرية."
+    },
+    {
+      "method_id": "VM-CALC-MIGRATION",
+      "method_type": "TEST",
+      "description": "اختبر ترحيل البيانات القديمة واستعادة نسخة قاعدة الاختبار."
+    }
+  ],
+  "verification_procedures": [
+    {
+      "procedure_id": "VP-CALC-01",
+      "description": "شغل حالات حسابية معروفة تشمل الصفر والقيم الحدية وتغير الكميات.",
+      "method_refs": [
+        "VM-CALC-TEST"
+      ]
+    },
+    {
+      "procedure_id": "VP-CALC-02",
+      "description": "قارن ملخصات النظام مع تجميع مستقل لسجلات الاختبار.",
+      "method_refs": [
+        "VM-CALC-RECON"
+      ]
+    },
+    {
+      "procedure_id": "VP-CALC-03",
+      "description": "تحقق من السجلات قبل وبعد الترحيل والاستعادة وراجع الفروق.",
+      "method_refs": [
+        "VM-CALC-MIGRATION"
+      ]
+    }
+  ],
+  "verification_role": "INDEPENDENT_FINANCIAL_REVIEWER",
+  "independence_requirements": {
+    "level": "SEPARATE_REVIEWER",
+    "rationale": "خطأ الحساب أو التسوية قد ينتج معلومات مالية مضللة؛ يلزم مراجع غير المنفذ."
+  },
+  "evidence_requirements": [
+    {
+      "evidence_id": "EV-CALC-BOUNDARY-TESTS",
+      "evidence_type": "TEST_REPORT",
+      "description": "نتائج حالات التكلفة والتقريب والعملة.",
+      "criterion_ids": [
+        "AC-P4-CALC-01"
+      ]
+    },
+    {
+      "evidence_id": "EV-CALC-RECONCILIATION",
+      "evidence_type": "RECONCILIATION_REPORT",
+      "description": "مطابقة المستحق والمدفوع والمتبقي مع المصدر.",
+      "criterion_ids": [
+        "AC-P4-CALC-02"
+      ]
+    },
+    {
+      "evidence_id": "EV-CALC-MIGRATION-RESULT",
+      "evidence_type": "MIGRATION_TEST_REPORT",
+      "description": "نتيجة الترحيل والاستعادة على قاعدة اختبار.",
+      "criterion_ids": [
+        "AC-P4-CALC-03"
+      ]
+    }
+  ],
+  "evidence_integrity": {
+    "source_must_be_identified": true,
+    "captured_at_required": true,
+    "artifact_revision_required": true
+  },
+  "traceability_requirements": {
+    "criterion_result_must_reference_evidence": true,
+    "evidence_must_reference_output": true
+  },
+  "pass_criteria": [
+    "اجتياز كل المعايير الإلزامية بنتيجة PASSED",
+    "توقيع مراجع مستقل على المطابقة وقواعد الحساب"
+  ],
+  "fail_criteria": [
+    "أي اختلاف مالي غير مفسر أو فقد/تكرار سجل"
+  ],
+  "inconclusive_criteria": [
+    "عدم اعتماد تعريفات الحساب أو غياب مصدر مرجعي أو بيانات اختبار كافية"
+  ],
+  "defect_handling": {
+    "record_defects": true,
+    "blocking_defect_prevents_acceptance": true,
+    "reverification_after_fix": true
+  },
+  "reverification_policy": {
+    "trigger_on_output_change": true,
+    "trigger_on_criterion_change": true,
+    "impact_analysis_allowed": true
+  }
+}

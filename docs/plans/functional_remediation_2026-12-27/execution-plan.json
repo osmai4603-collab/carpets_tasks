@@ -1,11 +1,11 @@
 {
   "schema_version": "1.1.0",
   "plan_id": "PLAN-CARPETS-FUNCTIONAL-REMEDIATION",
-  "plan_version": "1.6.0",
+  "plan_version": "1.6.2",
   "title": "معالجة شاملة للفجوات الوظيفية في carpets_tasks",
   "status": "READY_WITH_OPEN_ITEMS",
   "created_at": "2026-12-27T00:00:00Z",
-  "updated_at": "2026-12-28T00:14:06Z",
+  "updated_at": "2026-12-28T00:59:35Z",
   "sources": [
     {
       "source_id": "SRC-001",
@@ -3067,7 +3067,7 @@
       "prerequisites": [
         "The covered implementation tasks are accepted and test fixtures are isolated."
       ],
-      "completion_condition": "AC-027 and AC-028 pass with command logs and a signed device checklist for the approved in-scope security and backup flows.",
+      "completion_condition": "AC-027 and AC-028 pass with command logs; SCN-043 is defined or formally deferred by the Product Owner with acceptance-criteria/trace updates as needed; the device checklist is signed by the QA Engineer; and QA and Tech Lead review closure evidence independently.",
       "effort": {
         "estimated_range": "2-4 engineer-days",
         "confidence": "LOW",
@@ -5130,8 +5130,8 @@
       "evidence_id": "E-TEST-001",
       "evidence_type": "TEST_REPORT",
       "locator": "docs/plans/functional_remediation_2026-12-27/evidence/p5-01-test-report.md",
-      "command": "flutter test --concurrency=1 --timeout 2m test/features/auth/data/auth_local_service_test.dart test/features/auth/presentation/auth_gate_test.dart test/features/auth/presentation/auto_lock_test.dart test/features/control/data/datasources/backup_local_data_source_impl_test.dart test/features/control/data/datasources/backup_local_data_source_restore_test.dart test/features/control/presentation/widgets/restore_picker_widget_test.dart test/features/control/presentation/settings_application_test.dart test/features/control/presentation/cubit/dashboard_cubit_test.dart test/features/control/presentation/pages/dashboard_navigation_test.dart",
-      "created_at": "2026-12-27T22:56:14Z",
+      "command": "flutter test --reporter=compact --concurrency=1 --timeout 2m test/features/auth/data/auth_local_service_test.dart test/features/auth/presentation/auth_gate_test.dart test/features/auth/presentation/auto_lock_test.dart test/features/control/data/datasources/backup_local_data_source_impl_test.dart test/features/control/data/datasources/backup_local_data_source_restore_test.dart test/features/control/presentation/widgets/restore_picker_widget_test.dart test/features/control/presentation/settings_application_test.dart test/features/control/presentation/cubit/dashboard_cubit_test.dart test/features/control/presentation/pages/dashboard_navigation_test.dart test/features/execution/presentation/pages/dashboard_localization_test.dart",
+      "created_at": "2026-12-28T00:35:39Z",
       "produced_by": "automated-test-run",
       "environment": "Flutter test runner, Linux x64",
       "code_revision": null,
@@ -5565,7 +5565,7 @@
       "command": null,
       "created_at": "2026-12-28T00:00:28Z",
       "produced_by": "Android manual validation with adb",
-      "environment": "Samsung SM-N960U (crownqltesq), Android 10; com.osm.carpets_tasks APK Debug ARM64; SHA-256 a35a138d48adb763ed811157d4e1fadc530eb6af07af7c6bb7fcf21f59e7df80; test app data cleared with user authorization",
+      "environment": "Samsung SM-N960U (crownqltesq), Android 10; com.osm.carpets_tasks APK Debug ARM64; baseline SHA-256 a35a138d48adb763ed811157d4e1fadc530eb6af07af7c6bb7fcf21f59e7df80; localization build SHA-256 be3f8c9eef4350b3aa4ffbb1680f898fe8fc629010b87d61ae472e5079e6d239; final tested build SHA-256 fc6281d9aaf42f98d79a2f4faa3b36619cb0a1df449d2f270378cc7128259c74; test app data cleared with user authorization",
       "code_revision": null,
       "status": "INCOMPLETE",
       "result": "PARTIAL",
@@ -5585,9 +5585,10 @@
         "PG7"
       ],
       "limitations": [
-        "See the checklist for PASS/PARTIAL/NOT RUN outcomes; SCN-003/042 idle-timeout run is in progress and the current export flow is being repeated on the updated localization build.",
-        "The checklist remains unsigned by QA.",
-        "SCN-043 has no documented expected behavior in the available plan/audit sources."
+        "See the checklist for PASS/PARTIAL/BLOCKED outcomes; SCN-003/042 passed after five minutes of foreground inactivity, and SCN-039 was repeated on the final tested localization build.",
+        "The checklist remains unsigned by the QA Engineer; Product Owner approval is not QA sign-off.",
+        "SCN-043 remains blocked pending Product Owner definition or formal deferral with acceptance-criteria/trace updates as needed.",
+        "Tech Lead review of closure evidence is a separate required gate; P5-01 remains IN_PROGRESS until all closure conditions are met."
       ]
     },
     {

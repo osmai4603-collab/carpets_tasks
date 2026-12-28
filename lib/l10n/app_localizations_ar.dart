@@ -1120,6 +1120,40 @@ class AppLocalizationsAr extends AppLocalizations {
       'متابعة حالة مشاريع فرش المساجد والخدمات اللوجستية في الوقت الفعلي.';
 
   @override
+  String get dashboardWelcomeBackLabel => 'أهلاً بعودتك،';
+
+  @override
+  String get fieldOperationsSupervisorTitle => 'مشرف التنفيذ الميداني';
+
+  @override
+  String get activeCampaignsTitle => 'الحملات الميدانية النشطة';
+
+  @override
+  String get noCampaignsMessage => 'لا توجد حملات مسجلة حالياً.';
+
+  @override
+  String get draftStatusLabel => 'مسودة';
+
+  @override
+  String get viewCampaignDetailsAndTasks => 'عرض التفاصيل والمهام ←';
+
+  @override
+  String get allCampaignsFilter => 'الكل';
+
+  @override
+  String campaignPeriodLabel(Object start, Object end) {
+    return 'الفترة: $start إلى $end';
+  }
+
+  @override
+  String get retryLabel => 'إعادة المحاولة';
+
+  @override
+  String donorMosqueCountLabel(int count) {
+    return 'في $count مساجد';
+  }
+
+  @override
   String get totalCampaignsLabel => 'إجمالي الحملات';
 
   @override

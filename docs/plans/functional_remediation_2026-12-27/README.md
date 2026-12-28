@@ -1,7 +1,7 @@
 # خطة معالجة الفجوات الوظيفية
 
 - **Plan ID:** `PLAN-CARPETS-FUNCTIONAL-REMEDIATION`
-- **الإصدار:** `1.6.0`
+- **الإصدار:** `1.6.2`
 - **الحالة:** `READY_WITH_OPEN_ITEMS`
 - **البيان المعياري:** [execution-plan.json](execution-plan.json)
 - **P0:** مكتملة؛ مهامها ومعايير قبولها موثقة في [P0](phases/P0-code-level-baseline-product-decisions.md).

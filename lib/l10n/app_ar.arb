@@ -382,6 +382,29 @@
   "missionTasksTitle": "مهام المسجد الميدانية",
   "executiveDashboardTitle": "لوحة التحكم التنفيذية",
   "executiveDashboardSubtitle": "متابعة حالة مشاريع فرش المساجد والخدمات اللوجستية في الوقت الفعلي.",
+  "dashboardWelcomeBackLabel": "أهلاً بعودتك،",
+  "fieldOperationsSupervisorTitle": "مشرف التنفيذ الميداني",
+  "activeCampaignsTitle": "الحملات الميدانية النشطة",
+  "noCampaignsMessage": "لا توجد حملات مسجلة حالياً.",
+  "draftStatusLabel": "مسودة",
+  "viewCampaignDetailsAndTasks": "عرض التفاصيل والمهام ←",
+  "allCampaignsFilter": "الكل",
+  "campaignPeriodLabel": "الفترة: {start} إلى {end}",
+  "@campaignPeriodLabel": {
+    "placeholders": {
+      "start": {},
+      "end": {}
+    }
+  },
+  "retryLabel": "إعادة المحاولة",
+  "donorMosqueCountLabel": "في {count} مساجد",
+  "@donorMosqueCountLabel": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "totalCampaignsLabel": "إجمالي الحملات",
   "activeMissionsLabel": "المهمات النشطة",
   "activeMissionRunning": "مهمة جارية",

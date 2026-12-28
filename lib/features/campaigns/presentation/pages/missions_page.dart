@@ -351,7 +351,12 @@ class _MissionsPageState extends State<MissionsPage> {
             scrollDirection: Axis.horizontal,
             child: Row(
               children: [
-                _buildFilterChip('الكل', _selectedFilterIndex == 0, 0, colors),
+                _buildFilterChip(
+                  localization.allCampaignsFilter,
+                  _selectedFilterIndex == 0,
+                  0,
+                  colors,
+                ),
                 _buildFilterChip(
                   localization.activeNow,
                   _selectedFilterIndex == 1,
@@ -545,7 +550,10 @@ class _MissionsPageState extends State<MissionsPage> {
                       ),
                       Spacing.horizontalSpaceSmall,
                       Text(
-                        'الفترة: ${mission.startDate ?? "?"}  إلى  ${mission.endDate ?? "?"}',
+                        localization.campaignPeriodLabel(
+                          mission.startDate ?? '?',
+                          mission.endDate ?? '?',
+                        ),
                         style: AppTextTheme.bodySmall.copyWith(
                           color: colors.onSurfaceVariant.withValues(alpha: 0.6),
                         ),
@@ -691,7 +699,7 @@ class _MissionsPageState extends State<MissionsPage> {
               onPressed: () {
                 context.read<MissionsCubit>().fetchMissions();
               },
-              child: const Text('إعادة المحاولة'),
+              child: Text(localization.retryLabel),
             ),
           ],
         ),

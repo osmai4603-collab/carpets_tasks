@@ -58,7 +58,7 @@
 
 - Risk details, calibrated factors, owner, contingency, and residual risk are maintained in the canonical `execution-plan.json` risk register; use the linked RISK IDs below.
 - Risk IDs: لا يوجد
-- اجتازت المجموعة الآلية 31 اختبارًا بالتشغيل التسلسلي؛ AC-027 متحقق. على SM-N960U/Android 10 تحققت شاشة القفل وكلمة المرور والتنقل بين الأقسام ومطابقة مؤشرات الحملة/الميزانية مع SQLite، وحُفظت نسخة عبر المشاركة المحلية واستُعيدت نسخة اختبار بأمان. تحققت اللغة والثيم بعد إعادة التشغيل وأُصلحت النصوص غير المترجمة. جارٍ اختبار مهلة الخمول الكاملة؛ يبقى SCN-043 بلا توقع موثق وقائمة QA غير موقعة، لذا AC-028 وP5-01 غير مكتملتين. التفاصيل في `evidence/p5-01-test-report.md` و`evidence/p5-01-manual-checklist.md`.
+- اجتازت المجموعة الآلية 32 اختبارًا بالتشغيل التسلسلي؛ AC-027 متحقق. على SM-N960U/Android 10 اجتازت سيناريوهات القفل والتنقل ومطابقة مؤشرات SQLite، وحُفظت واستُعيدت نسخة اختبار بأمان؛ اجتاز قفل الخمول بعد خمس دقائق، وثبتت إعدادات اللغة والثيم بعد إعادة التشغيل. أُصلحت النصوص الثابتة في إعدادات التطبيق وDashboard والحملات والموارد. تبقى SCN-043 بانتظار قرار Product Owner؛ توقيع QA Engineer ومراجعة Tech Lead بوابتان مستقلتان مطلوبتان، لذا AC-028 وP5-01 غير مكتملتين. التفاصيل في `evidence/p5-01-test-report.md` و`evidence/p5-01-manual-checklist.md`.
 
 ### P5-02 — CRUD/flow regression tests
 

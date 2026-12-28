@@ -1,0 +1,34 @@
+skill_id: execution-plan-auditor
+name: Execution Plan Auditor
+version: 2.2.0
+lifecycle_status: DRAFT
+primary_archetype: Audit / Evaluation
+secondary_archetypes:
+  - Diagnostic / Troubleshooting
+primary_responsibility: Independent evidence-based assessment of execution plan quality and readiness.
+owned_outputs:
+  - PlanAuditReport
+  - AuditFinding
+  - EvidenceIndex
+out_of_scope:
+  - ExecutionPlanAuthoring
+  - ExecutionPlanMutation
+  - ProjectImplementation
+  - ExecutionAuthorization
+  - RepositoryExecutionSafety
+owner_skill: execution-plan-auditor
+consumer_skills:
+  - execution-plan-engineering
+  - execution-safety
+compatibility:
+  primary_planner_skill: 4.1.0
+  primary_plan_manifest_schema: 2.1.0
+  risk_assessment_matrix: 1.0.0
+  risk_register_assessment_schema: plan-manifest-2.1.0#/risk_register_assessment
+  task_contract_specification: TCA-SPEC-001@1.0.0
+  work_package_contract_schema: 1.1.0
+  execution_contract_schema: 1.0.0
+  verification_contract_schema: 1.0.0
+  operational_record_schema: 1.0.0
+  legacy_planner_support: 3.2.0
+  report_contract: 2.1.0

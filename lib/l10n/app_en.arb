@@ -381,6 +381,29 @@
   "missionTasksTitle": "Mosque Field Tasks",
   "executiveDashboardTitle": "Executive Dashboard",
   "executiveDashboardSubtitle": "Real-time monitoring of mosque carpet projects and logistics services.",
+  "dashboardWelcomeBackLabel": "Welcome back,",
+  "fieldOperationsSupervisorTitle": "Field Operations Supervisor",
+  "activeCampaignsTitle": "Active Field Campaigns",
+  "noCampaignsMessage": "No campaigns have been registered yet.",
+  "draftStatusLabel": "Draft",
+  "viewCampaignDetailsAndTasks": "View details and tasks →",
+  "allCampaignsFilter": "All",
+  "campaignPeriodLabel": "Period: {start} to {end}",
+  "@campaignPeriodLabel": {
+    "placeholders": {
+      "start": {},
+      "end": {}
+    }
+  },
+  "retryLabel": "Retry",
+  "donorMosqueCountLabel": "in {count} mosques",
+  "@donorMosqueCountLabel": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "totalCampaignsLabel": "Total Campaigns",
   "activeMissionsLabel": "Active Missions",
   "activeMissionRunning": "mission running",

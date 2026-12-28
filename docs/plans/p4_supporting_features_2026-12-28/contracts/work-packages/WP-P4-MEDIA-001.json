@@ -1,0 +1,115 @@
+{
+  "contract_type": "WORK_PACKAGE",
+  "schema_version": "1.1.0",
+  "contract_revision": 1,
+  "contract_status": "DRAFT",
+  "created_at": "2026-12-28T03:17:55+03:00",
+  "updated_at": "2026-12-28T03:17:55+03:00",
+  "work_package_id": "WP-P4-MEDIA-001",
+  "title": "استكمال توثيق الوسائط والعلامة المائية",
+  "description": "إكمال التقاط الصور/الفيديو أو اختيارها وربطها بالعمل الميداني وتطبيق سياسة العلامة المائية المعتمدة مع حماية الملفات الأصلية.",
+  "work_type": "MEDIA_CAPTURE_AND_STORAGE",
+  "priority": "MEDIUM",
+  "criticality": "HIGH",
+  "objective": "توفير توثيق وسائط محلي موثوق مع ضوابط واضحة للتخزين والخصوصية وسلامة الأصل.",
+  "expected_outcome": "تدفق وسائط فعلي يمكن ربطه وعرضه وحفظه واستعادته وفق سياسة منتج معتمدة.",
+  "scope": {
+    "in_scope": [
+      "مراجعة MediaEntity ومعرض الوسائط والتخزين الحالي",
+      "استكمال الالتقاط من الكاميرا/المعرض أو اختيار الملف حسب القرار",
+      "تطبيق العلامة المائية فقط وفق تصميم ومحتوى معتمدين",
+      "اختبار الصلاحيات والملفات والتخزين المحلي والنسخ/الاستعادة"
+    ],
+    "out_of_scope": [
+      "رفع الوسائط أو مزامنتها سحابيًا",
+      "تحرير أو استبدال الملف الأصلي دون موافقة صريحة",
+      "تسجيل موقع GPS أو بيانات حساسة إضافية غير معتمدة",
+      "تغيير ملفات المستخدم خارج مساحة التخزين المعتمدة"
+    ]
+  },
+  "requirement_refs": [
+    {
+      "id": "REQ-013",
+      "revision": 1
+    }
+  ],
+  "decision_refs": [
+    {
+      "id": "DEC-005",
+      "revision": 1
+    }
+  ],
+  "dependency_refs": [],
+  "required_inputs": [
+    {
+      "input_id": "MEDIA-POLICY",
+      "description": "قرار معتمد لمصادر الوسائط والأنواع والحدود والاحتفاظ والعلامة المائية.",
+      "required": true,
+      "validation_requirements": [
+        "تعريف النص/الموضع/التاريخ في العلامة المائية",
+        "تعريف سياسة الأصل والنسخة المعالجة والحذف"
+      ]
+    },
+    {
+      "input_id": "MEDIA-CURRENT-BASELINE",
+      "description": "مراجعة شاشة المعرض والكيان ومصدر البيانات والجداول ومسارات التخزين.",
+      "required": true,
+      "validation_requirements": [
+        "تحديد ما هو موجود وما يحتاج استكمالًا",
+        "حصر قيود Android والصلاحيات"
+      ]
+    }
+  ],
+  "expected_outputs": [
+    {
+      "output_id": "P4-MEDIA-FLOW",
+      "description": "تدفق التقاط/إرفاق وسائط موثق وآمن.",
+      "artifact_type": "APPLICATION_FEATURE",
+      "required": true,
+      "expected_properties": [
+        "ارتباط صحيح بسجل العمل الميداني",
+        "سياسة واضحة للأصل والنسخة ذات العلامة المائية",
+        "اختبارات تشغيلية لتدفق الالتقاط والتخزين"
+      ]
+    }
+  ],
+  "acceptance_criteria": [
+    {
+      "criterion_id": "AC-P4-MEDIA-01",
+      "statement": "يمكن التقاط/اختيار ملف وسائط من المصدر المعتمد وربطه بالسجل الصحيح ثم إعادة عرضه بعد إغلاق التطبيق وفتحه.",
+      "requirement_level": "MANDATORY",
+      "applicability": "بعد اعتماد سياسة الوسائط",
+      "requirement_refs": [
+        "REQ-013"
+      ]
+    },
+    {
+      "criterion_id": "AC-P4-MEDIA-02",
+      "statement": "تطابق العلامة المائية المحتوى المعتمد، ولا تتلف أو تستبدل الأصل ما لم تعتمد السياسة ذلك صراحة.",
+      "requirement_level": "MANDATORY",
+      "applicability": "إذا اعتمدت العلامة المائية",
+      "requirement_refs": [
+        "REQ-013"
+      ]
+    },
+    {
+      "criterion_id": "AC-P4-MEDIA-03",
+      "statement": "تتعامل الوظيفة مع رفض الصلاحية والملف غير الصالح وفشل التخزين برسالة خطأ واضحة دون فقد بيانات قائمة.",
+      "requirement_level": "MANDATORY",
+      "applicability": "دائمًا",
+      "requirement_refs": [
+        "REQ-013"
+      ]
+    }
+  ],
+  "risk_refs": [
+    "RISK-P4-002"
+  ],
+  "tags": [
+    "p4",
+    "media",
+    "watermark",
+    "privacy"
+  ],
+  "work_purpose": "DELIVERY"
+}

@@ -1,0 +1,121 @@
+{
+  "contract_type": "WORK_PACKAGE",
+  "schema_version": "1.1.0",
+  "contract_revision": 1,
+  "contract_status": "DRAFT",
+  "created_at": "2026-12-28T03:17:55+03:00",
+  "updated_at": "2026-12-28T03:17:55+03:00",
+  "work_package_id": "WP-P4-NOTIFY-001",
+  "title": "استكمال توليد الإشعارات المحلية",
+  "description": "إضافة توليد الإشعارات وفق قواعد عمل معتمدة، مع الاستفادة من سجل الإشعارات وشاشته الحاليين ومنع التكرار.",
+  "work_type": "LOCAL_NOTIFICATION_GENERATION",
+  "priority": "MEDIUM",
+  "criticality": "MEDIUM",
+  "objective": "إظهار إشعارات داخل التطبيق دقيقة ومتكررة بأمان وفق قواعد منتج محددة.",
+  "expected_outcome": "توليد محلي قابل للتكرار الآمن، مع تخزين وعرض وربط الإشعار بسجله المصدر.",
+  "scope": {
+    "in_scope": [
+      "مراجعة شاشة الإشعارات ومستودعها وأنواعها الحالية",
+      "تنفيذ قواعد التوليد المعتمدة وتحديد مفتاح منع التكرار",
+      "تحديد دورة التوليد وتوقيت التشغيل والأذونات حسب قرار المنصة",
+      "اختبار القراءة والحذف والربط والتشغيل البارد"
+    ],
+    "out_of_scope": [
+      "إشعارات push أو Backend",
+      "إرسال رسائل أو إشعارات خارجية غير معتمدة",
+      "تغيير إعدادات القفل أو الإشعارات الحالية بلا موافقة",
+      "افتراض دعم Android لجدولة خلفية غير متحقق منها"
+    ]
+  },
+  "requirement_refs": [
+    {
+      "id": "REQ-019",
+      "revision": 1
+    }
+  ],
+  "decision_refs": [
+    {
+      "id": "DEC-005",
+      "revision": 1
+    }
+  ],
+  "dependency_refs": [
+    {
+      "id": "WP-P4-FIN-CALC-001",
+      "revision": 1,
+      "dependency_type": "DATA_READINESS",
+      "reason": "مصادر المستحقات والمعاملات التي تعتمد عليها قواعد الإشعار يجب أن تكون مستقرة ومعتمدة."
+    }
+  ],
+  "required_inputs": [
+    {
+      "input_id": "NOTIFICATION-RULES",
+      "description": "قواعد إشعار معتمدة تحدد الحدث والشروط والوقت ومنع التكرار.",
+      "required": true,
+      "validation_requirements": [
+        "تعريف كل نوع إشعار ونقطة مصدر بياناته",
+        "تحديد سلوك إعادة التوليد بعد تعديل البيانات أو إعادة تشغيل التطبيق"
+      ]
+    },
+    {
+      "input_id": "ANDROID-SCHEDULING-BASELINE",
+      "description": "مراجعة قيود التشغيل المحلي والصلاحيات ودورة حياة التطبيق.",
+      "required": true,
+      "validation_requirements": [
+        "عدم افتراض جدولة خلفية غير مختبرة",
+        "توثيق الحالات التي لا يمكن للنظام ضمان تشغيلها فيها"
+      ]
+    }
+  ],
+  "expected_outputs": [
+    {
+      "output_id": "P4-NOTIFICATION-GENERATOR",
+      "description": "مولد إشعارات محلي مع قواعد وسجل ووسيلة تحقق.",
+      "artifact_type": "APPLICATION_FEATURE",
+      "required": true,
+      "expected_properties": [
+        "توليد متسق وخال من التكرار",
+        "تكامل مع شاشة الإشعارات الحالية",
+        "اختبارات تشغيل بارد وأذونات ودورة حياة"
+      ]
+    }
+  ],
+  "acceptance_criteria": [
+    {
+      "criterion_id": "AC-P4-NOTIFY-01",
+      "statement": "ينشأ كل إشعار مستحق مرة واحدة وفق شروط ووقت القاعدة المعتمدة، ولا ينشأ إشعار عند عدم تحقق الشرط.",
+      "requirement_level": "MANDATORY",
+      "applicability": "بعد اعتماد قواعد الإشعار",
+      "requirement_refs": [
+        "REQ-019"
+      ]
+    },
+    {
+      "criterion_id": "AC-P4-NOTIFY-02",
+      "statement": "يظل الإشعار محفوظًا وقابلًا للقراءة والتأشير كمقروء والحذف، ويقود إلى الكيان المصدر الصحيح حيث ينطبق.",
+      "requirement_level": "MANDATORY",
+      "applicability": "دائمًا",
+      "requirement_refs": [
+        "REQ-019"
+      ]
+    },
+    {
+      "criterion_id": "AC-P4-NOTIFY-03",
+      "statement": "لا تؤدي إعادة التشغيل أو إعادة فحص القاعدة إلى إشعارات مكررة، وتوثق سلوكيات الأذونات والجدولة المختبرة.",
+      "requirement_level": "MANDATORY",
+      "applicability": "دائمًا",
+      "requirement_refs": [
+        "REQ-019"
+      ]
+    }
+  ],
+  "risk_refs": [
+    "RISK-P4-003"
+  ],
+  "tags": [
+    "p4",
+    "notifications",
+    "offline"
+  ],
+  "work_purpose": "DELIVERY"
+}

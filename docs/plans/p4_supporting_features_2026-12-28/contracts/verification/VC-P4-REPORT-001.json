@@ -1,0 +1,160 @@
+{
+  "contract_type": "VERIFICATION",
+  "schema_version": "1.0.0",
+  "contract_revision": 1,
+  "contract_status": "DRAFT",
+  "created_at": "2026-12-28T03:17:55+03:00",
+  "updated_at": "2026-12-28T03:17:55+03:00",
+  "verification_contract_id": "VC-P4-REPORT-001",
+  "work_package_ref": {
+    "contract_type": "WORK_PACKAGE",
+    "id": "WP-P4-REPORT-001",
+    "contract_revision": 1,
+    "schema_version": "1.1.0"
+  },
+  "criterion_coverage": [
+    {
+      "criterion_id": "AC-P4-REPORT-01",
+      "verification_method_refs": [
+        "VM-REPORT-RECON"
+      ],
+      "required_evidence_refs": [
+        "EV-REPORT-RECONCILIATION"
+      ],
+      "result_rule": "تتطابق الحقول والمجاميع والنسب مع قواعد المصدر والعينات المرجعية المعتمدة."
+    },
+    {
+      "criterion_id": "AC-P4-REPORT-02",
+      "verification_method_refs": [
+        "VM-REPORT-EXPORT"
+      ],
+      "required_evidence_refs": [
+        "EV-REPORT-FILE-CHECK"
+      ],
+      "result_rule": "كل صيغة معتمدة تنتج ملفًا صالحًا قابلًا للفتح وبكل الحقول الإلزامية."
+    },
+    {
+      "criterion_id": "AC-P4-REPORT-03",
+      "verification_method_refs": [
+        "VM-REPORT-REVIEW"
+      ],
+      "required_evidence_refs": [
+        "EV-REPORT-RTL-PRIVACY"
+      ],
+      "result_rule": "تنجح مراجعة العربية/RTL والإنجليزية وقيود الخصوصية والمشاركة."
+    }
+  ],
+  "verification_scope": {
+    "included_outputs": [
+      "P4-REPORTS"
+    ],
+    "excluded_items": [
+      "إرسال مباشر تلقائي إلى WhatsApp أو جهة خارجية",
+      "بيانات مستخدم حقيقية في أدلة الاختبار"
+    ]
+  },
+  "verification_strategy": {
+    "mode": "CRITERION_BASED",
+    "description": "مطابقة مستقلة للأرقام والحقول، وفحص ملفات التصدير، ومراجعة التوطين والخصوصية."
+  },
+  "verification_methods": [
+    {
+      "method_id": "VM-REPORT-RECON",
+      "method_type": "RECONCILIATION",
+      "description": "قارن محتوى التقارير مع استعلامات/مصادر مرجعية مستقلة."
+    },
+    {
+      "method_id": "VM-REPORT-EXPORT",
+      "method_type": "TEST",
+      "description": "أنشئ وافتح ملفات كل صيغة معتمدة وافحص الحقول والترميز."
+    },
+    {
+      "method_id": "VM-REPORT-REVIEW",
+      "method_type": "REVIEW",
+      "description": "راجع التخطيط العربي والإنجليزي وسياسة مشاركة البيانات."
+    }
+  ],
+  "verification_procedures": [
+    {
+      "procedure_id": "VP-REPORT-01",
+      "description": "طابق تقريرًا من كل نوع مع البيانات الاصطناعية المصدرية والحالات الحدية.",
+      "method_refs": [
+        "VM-REPORT-RECON"
+      ]
+    },
+    {
+      "procedure_id": "VP-REPORT-02",
+      "description": "أنشئ كل نوع ملف معتمد وافتحه بأداة مستقلة وتحقق من الحقول والترميز.",
+      "method_refs": [
+        "VM-REPORT-EXPORT"
+      ]
+    },
+    {
+      "procedure_id": "VP-REPORT-03",
+      "description": "راجع RTL والإنجليزية والحقول الحساسة وسلوك واجهة المشاركة.",
+      "method_refs": [
+        "VM-REPORT-REVIEW"
+      ]
+    }
+  ],
+  "verification_role": "INDEPENDENT_REPORTING_REVIEWER",
+  "independence_requirements": {
+    "level": "SEPARATE_REVIEWER",
+    "rationale": "الأرقام المالية والبيانات الشخصية في التصدير تتطلب مطابقة ومراجعة مستقلة."
+  },
+  "evidence_requirements": [
+    {
+      "evidence_id": "EV-REPORT-RECONCILIATION",
+      "evidence_type": "RECONCILIATION_REPORT",
+      "description": "مطابقة محتوى التقارير مع البيانات المرجعية.",
+      "criterion_ids": [
+        "AC-P4-REPORT-01"
+      ]
+    },
+    {
+      "evidence_id": "EV-REPORT-FILE-CHECK",
+      "evidence_type": "EXPORT_TEST_REPORT",
+      "description": "نتائج فتح الملفات وفحص صيغها وحقولها.",
+      "criterion_ids": [
+        "AC-P4-REPORT-02"
+      ]
+    },
+    {
+      "evidence_id": "EV-REPORT-RTL-PRIVACY",
+      "evidence_type": "REVIEW_RECORD",
+      "description": "مراجعة RTL واللغة والخصوصية والمشاركة.",
+      "criterion_ids": [
+        "AC-P4-REPORT-03"
+      ]
+    }
+  ],
+  "evidence_integrity": {
+    "source_must_be_identified": true,
+    "captured_at_required": true,
+    "artifact_revision_required": true
+  },
+  "traceability_requirements": {
+    "criterion_result_must_reference_evidence": true,
+    "evidence_must_reference_output": true
+  },
+  "pass_criteria": [
+    "اجتياز المطابقة والتصدير ومراجعة اللغة والخصوصية لكل مخرج معتمد",
+    "توثيق المراجع والأدلة ونسخ الملفات التي تم فحصها"
+  ],
+  "fail_criteria": [
+    "اختلاف مبلغ أو حقل أو فشل فتح/قراءة ملف أو كشف بيانات غير مصرح بها"
+  ],
+  "inconclusive_criteria": [
+    "عدم اعتماد قائمة التقارير أو مصدر موثوق للمطابقة أو صيغة إخراج نهائية"
+  ],
+  "defect_handling": {
+    "record_defects": true,
+    "blocking_defect_prevents_acceptance": true,
+    "reverification_after_fix": true
+  },
+  "reverification_policy": {
+    "trigger_on_output_change": true,
+    "trigger_on_criterion_change": true,
+    "impact_analysis_allowed": true
+  }
+}

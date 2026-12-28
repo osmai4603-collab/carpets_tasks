@@ -1,0 +1,156 @@
+{
+  "contract_type": "EXECUTION",
+  "schema_version": "1.0.0",
+  "contract_revision": 1,
+  "contract_status": "DRAFT",
+  "created_at": "2026-12-28T03:17:55+03:00",
+  "updated_at": "2026-12-28T03:17:55+03:00",
+  "execution_contract_id": "EC-P4-FIN-DONOR-001",
+  "work_package_ref": {
+    "contract_type": "WORK_PACKAGE",
+    "id": "WP-P4-FIN-DONOR-001",
+    "contract_revision": 1,
+    "schema_version": "1.1.0"
+  },
+  "execution_role": "FINANCIAL_FEATURE_IMPLEMENTER",
+  "required_capabilities": [
+    "تحليل Flutter وSQLite",
+    "إكمال تدفقات CRUD مع الحفاظ على البنية الحالية",
+    "اختبار تكامل وترحيل بيانات"
+  ],
+  "preconditions": [
+    "اعتماد قرار تغيير نطاق جديد وإغلاق OPEN-P4-001",
+    "اعتماد قواعد المانحين والمساهمات والعملة والتسوية",
+    "تثبيت baseline وفحص نظافة مساحة العمل وتحديد الملفات المملوكة"
+  ],
+  "dependency_readiness": {
+    "required_refs_must_resolve": true,
+    "approval_required_for_blocking_dependencies": true
+  },
+  "environment_requirements": [
+    "بيئة Flutter/Android محلية للاختبارات ذات الصلة",
+    "قاعدة بيانات اختبار معروفة المصدر دون بيانات مستخدم إنتاجية"
+  ],
+  "tool_requirements": [
+    "تشغيل تحليل واختبارات Flutter",
+    "فحص مخطط SQLite والترحيل والنسخ/الاستعادة"
+  ],
+  "execution_strategy": {
+    "mode": "SEQUENTIAL",
+    "description": "راجع التنفيذ الحالي، ثبت فجواته، نفذ التغييرات المصرح بها، ثم تحقق من تدفقات المانحين والمساهمات والترحيل."
+  },
+  "execution_steps": [
+    {
+      "step_id": "STEP-01",
+      "description": "راجع ملفات المانحين والمساهمات والجداول والاختبارات واكتب قائمة فجوات معتمدة.",
+      "sequence": 1
+    },
+    {
+      "step_id": "STEP-02",
+      "description": "نفذ فقط التغييرات اللازمة ضمن قواعد المساهمة المعتمدة مع حماية البيانات الحالية.",
+      "sequence": 2,
+      "depends_on": [
+        "STEP-01"
+      ]
+    },
+    {
+      "step_id": "STEP-03",
+      "description": "شغل اختبارات CRUD والتجميع والترحيل والاستعادة وسلم مخرجات قابلة للمراجعة.",
+      "sequence": 3,
+      "depends_on": [
+        "STEP-02"
+      ]
+    }
+  ],
+  "allowed_actions": [
+    "قراءة مكونات المانحين والمساهمات والبيانات المرتبطة",
+    "تعديل ملفات الميزة والاختبارات والترجمة ضمن write_scope",
+    "إضافة ترحيل SQLite فقط بعد اعتماد تصميمه",
+    "تشغيل التحليل والاختبارات على بيانات اصطناعية"
+  ],
+  "prohibited_actions": [
+    "بدء التنفيذ قبل قرار تغيير معتمد",
+    "تعديل الخطة المصدر أو DEC-005 ضمن هذه الحزمة",
+    "تكرار أو حذف بيانات مستخدم حقيقية أو إجراء حركة مالية حقيقية",
+    "توسيع النطاق أو تغيير دلالات المعاملات دون موافقة"
+  ],
+  "write_scope": {
+    "mode": "ALLOW_LIST",
+    "allow": [
+      "lib/features/campaigns/**",
+      "lib/core/tables/**",
+      "lib/core/database/sqlite_service.dart",
+      "lib/l10n/**",
+      "test/features/campaigns/**",
+      "test/core/database/**"
+    ],
+    "deny": [
+      "docs/plans/functional_remediation_2026-12-27/**",
+      "user-data/**",
+      "build/**"
+    ],
+    "permitted_operations": [
+      "CREATE",
+      "MODIFY"
+    ],
+    "approval_required_for_scope_expansion": true
+  },
+  "protected_resources": [
+    "البيانات المحلية الحالية",
+    "القرار DEC-005 والخطة المصدر",
+    "السلوك الحالي لمعاملات العمال والناقلين"
+  ],
+  "change_constraints": [
+    "لا تضف جدولًا أو مسار كتابة قبل إثبات الحاجة ومراجعة المخطط الحالي",
+    "لا تعِد تفسير سجلات موجودة",
+    "سجل كل اختلاف عن WorkPackage قبل تطبيقه"
+  ],
+  "resource_constraints": [
+    "استخدم بيانات اختبار اصطناعية فقط",
+    "لا تعتمد الحزم دون موافقة Tech Lead"
+  ],
+  "concurrency_policy": {
+    "conflict_detection_required": true,
+    "conflict_resolution": "PAUSE_AND_REQUEST_COORDINATION"
+  },
+  "failure_policy": {
+    "stop_on_scope_violation": true,
+    "stop_on_missing_mandatory_input": true,
+    "record_failure_context": true,
+    "escalation_required_for_unresolved_blocker": true
+  },
+  "retry_policy": {
+    "allowed": true,
+    "max_attempts": 2,
+    "retryable_conditions": [
+      "فشل عابر في أداة الاختبار بعد مراجعة الحالة"
+    ],
+    "requires_state_review_before_retry": true
+  },
+  "rollback_policy": {
+    "required_for_partial_changes": true,
+    "method": "أوقف الترحيل عند فشل التحقق، احتفظ بنسخة الاختبار، واستعد baseline دون العبث ببيانات المستخدم."
+  },
+  "checkpoint_policy": {
+    "required_after_steps": [
+      "STEP-01",
+      "STEP-03"
+    ]
+  },
+  "handoff_requirements": [
+    "قائمة الملفات والمخرجات والتغييرات",
+    "نتائج التحليل والاختبارات والترحيل مع أدلتها",
+    "الانحرافات والعيوب والأسئلة المتبقية"
+  ],
+  "approval_gates": [
+    {
+      "gate_id": "P4-SCOPE-REENTRY",
+      "action": "لا تبدأ قبل تسجيل قرار Product Owner معتمد يعالج DEC-005.",
+      "approval_ref": "OPEN-P4-001"
+    }
+  ],
+  "deviation_policy": {
+    "record_all_deviations": true,
+    "unauthorized_deviation_blocks_handoff": true
+  }
+}
