@@ -1,0 +1,153 @@
+{
+  "contract_type": "VERIFICATION",
+  "schema_version": "1.0.0",
+  "contract_revision": 1,
+  "contract_status": "DRAFT",
+  "created_at": "2026-12-28T03:58:01+03:00",
+  "updated_at": "2026-12-28T03:58:01+03:00",
+  "verification_contract_id": "VC-P4-FIN-SETTLE-001",
+  "work_package_ref": {
+    "contract_type": "WORK_PACKAGE",
+    "id": "WP-P4-FIN-SETTLE-001",
+    "contract_revision": 1,
+    "schema_version": "1.1.0"
+  },
+  "criterion_coverage": [
+    {
+      "criterion_id": "AC-P4-SETTLE-01",
+      "verification_method_refs": ["VM-SETTLE-MIGRATION"],
+      "required_evidence_refs": ["EV-SETTLE-MIGRATION"],
+      "result_rule": "لا dueDate أو تخصيص مفترض في التاريخ؛ كل dueDate جديد مطلوب، وكل إسناد تاريخي يدوي قابل للتتبع."
+    },
+    {
+      "criterion_id": "AC-P4-SETTLE-02",
+      "verification_method_refs": ["VM-SETTLE-FIFO"],
+      "required_evidence_refs": ["EV-SETTLE-FIFO-REPORT"],
+      "result_rule": "تطابق FIFO الجزئي والأرصدة غير المخصصة دون تجاوز المبالغ أو النطاق."
+    },
+    {
+      "criterion_id": "AC-P4-SETTLE-03",
+      "verification_method_refs": ["VM-SETTLE-ATOMIC"],
+      "required_evidence_refs": ["EV-SETTLE-ATOMIC-TESTS"],
+      "result_rule": "تثبت إعادة المحاولة والتزامن والعكس الذرية وidempotency وحفظ الأثر."
+    },
+    {
+      "criterion_id": "AC-P4-SETTLE-04",
+      "verification_method_refs": ["VM-SETTLE-RECON"],
+      "required_evidence_refs": ["EV-SETTLE-RECONCILIATION"],
+      "result_rule": "تتطابق الأرصدة مع دفتر التخصيص؛ لا يعاد تفسير البيانات التاريخية أو receivedAmount تلقائيًا."
+    }
+  ],
+  "verification_scope": {
+    "included_outputs": ["P4-FINANCIAL-SETTLEMENT-LEDGER"],
+    "excluded_items": ["حركة مالية حقيقية", "ترحيل بيانات إنتاج"]
+  },
+  "verification_strategy": {
+    "mode": "CRITERION_BASED",
+    "description": "اختبارات قاعدة بيانات ومعاملات ومطابقة مستقلة على بيانات اصطناعية ممثلة، مع مراجعة مستقلة للترحيل."
+  },
+  "verification_methods": [
+    {
+      "method_id": "VM-SETTLE-MIGRATION",
+      "method_type": "TEST",
+      "description": "اختبر الترحيل من قاعدة v16 ممثلة وحافظ على جميع القيم والسجلات القديمة بلا تخمين."
+    },
+    {
+      "method_id": "VM-SETTLE-FIFO",
+      "method_type": "TEST",
+      "description": "اختبر مدفوعات جزئية ومتعددة وسابقة/لاحقة للالتزام وبواقي غير مخصصة واختلاف الطرف/الحملة."
+    },
+    {
+      "method_id": "VM-SETTLE-ATOMIC",
+      "method_type": "TEST",
+      "description": "اختبر rollback والمعاملة الذرية وإعادة الإرسال والتزامن ومنع التخصيص المكرر أو الزائد."
+    },
+    {
+      "method_id": "VM-SETTLE-RECON",
+      "method_type": "RECONCILIATION",
+      "description": "طابق التزامات ومدفوعات وتخصيصات وأرصدة كل طرف بحساب مستقل."
+    }
+  ],
+  "verification_procedures": [
+    {
+      "procedure_id": "VP-SETTLE-01",
+      "description": "قارن سجلات v16 قبل الترحيل وبعده؛ تحقق من عدم وجود تواريخ أو allocations افتراضية.",
+      "method_refs": ["VM-SETTLE-MIGRATION"]
+    },
+    {
+      "procedure_id": "VP-SETTLE-02",
+      "description": "نفذ حالات FIFO متعددة الالتزامات والمدفوعات لكل عامل/ناقل وحملة مع دفع قبل الالتزام وبعده.",
+      "method_refs": ["VM-SETTLE-FIFO"]
+    },
+    {
+      "procedure_id": "VP-SETTLE-03",
+      "description": "أعد إرسال عمليات وفشل معاملة وتزامن محاولتين؛ افحص عدم الازدواجية وإمكان العكس.",
+      "method_refs": ["VM-SETTLE-ATOMIC"]
+    },
+    {
+      "procedure_id": "VP-SETTLE-04",
+      "description": "طابق الرصيد المستحق والمدفوع والمتبقي وغير المخصص لكل طرف والتزام مع سجل المصدر.",
+      "method_refs": ["VM-SETTLE-RECON"]
+    }
+  ],
+  "verification_role": "INDEPENDENT_FINANCIAL_LEDGER_REVIEWER",
+  "independence_requirements": {
+    "level": "SEPARATE_REVIEWER",
+    "rationale": "سلامة الأموال والتاريخ عالية الأثر؛ يجب أن تكون مطابقة الأرصدة والترحيل مستقلة عن المنفذ."
+  },
+  "evidence_requirements": [
+    {
+      "evidence_id": "EV-SETTLE-MIGRATION",
+      "evidence_type": "MIGRATION_TEST_REPORT",
+      "description": "مقارنة سجلات قاعدة v16 قبل/بعد الترحيل وسجل مراجعة أي تعيين تاريخي.",
+      "criterion_ids": ["AC-P4-SETTLE-01"]
+    },
+    {
+      "evidence_id": "EV-SETTLE-FIFO-REPORT",
+      "evidence_type": "TEST_REPORT",
+      "description": "نتائج حالات FIFO الجزئي وغير المخصص والمدفوعات السابقة للالتزام والنطاق.",
+      "criterion_ids": ["AC-P4-SETTLE-02"]
+    },
+    {
+      "evidence_id": "EV-SETTLE-ATOMIC-TESTS",
+      "evidence_type": "TEST_REPORT",
+      "description": "نتائج الذرية وidempotency والتزامن والعكس وعدم تجاوز الدفعات.",
+      "criterion_ids": ["AC-P4-SETTLE-03"]
+    },
+    {
+      "evidence_id": "EV-SETTLE-RECONCILIATION",
+      "evidence_type": "RECONCILIATION_REPORT",
+      "description": "مطابقة مستقلة للأرصدة والتخصيصات والفروق التاريخية دون تسوية آلية.",
+      "criterion_ids": ["AC-P4-SETTLE-04"]
+    }
+  ],
+  "evidence_integrity": {
+    "source_must_be_identified": true,
+    "captured_at_required": true,
+    "artifact_revision_required": true
+  },
+  "traceability_requirements": {
+    "criterion_result_must_reference_evidence": true,
+    "evidence_must_reference_output": true
+  },
+  "pass_criteria": [
+    "اجتياز جميع المعايير الإلزامية مع تطابق الأرصدة قبل وبعد الترحيل",
+    "مراجعة مستقلة للتخصيصات والفروق التاريخية وعدم وجود تخصيص زائد أو مكرر"
+  ],
+  "fail_criteria": [
+    "فقد أو تعديل صامت لسجل تاريخي أو رصيد غير مفسر أو تخصيص زائد/مكرر أو فشل rollback"
+  ],
+  "inconclusive_criteria": [
+    "غياب نسخة v16 ممثلة أو مصدر مالي موثوق أو نتائج إعادة المحاولة والتزامن"
+  ],
+  "defect_handling": {
+    "record_defects": true,
+    "blocking_defect_prevents_acceptance": true,
+    "reverification_after_fix": true
+  },
+  "reverification_policy": {
+    "trigger_on_output_change": true,
+    "trigger_on_criterion_change": true,
+    "impact_analysis_allowed": true
+  }
+}

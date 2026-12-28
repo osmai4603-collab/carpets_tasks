@@ -1,15 +1,15 @@
 {
   "contract_type": "VERIFICATION",
   "schema_version": "1.0.0",
-  "contract_revision": 1,
+  "contract_revision": 2,
   "contract_status": "DRAFT",
   "created_at": "2026-12-28T03:17:55+03:00",
-  "updated_at": "2026-12-28T03:17:55+03:00",
+  "updated_at": "2026-12-28T03:58:01+03:00",
   "verification_contract_id": "VC-P4-FIN-CALC-001",
   "work_package_ref": {
     "contract_type": "WORK_PACKAGE",
     "id": "WP-P4-FIN-CALC-001",
-    "contract_revision": 1,
+    "contract_revision": 2,
     "schema_version": "1.1.0"
   },
   "criterion_coverage": [
@@ -21,7 +21,7 @@
       "required_evidence_refs": [
         "EV-CALC-BOUNDARY-TESTS"
       ],
-      "result_rule": "تتطابق النتائج مع حساب مستقل للقيم المرجعية وحدود التقريب والعملة المعتمدة."
+      "result_rule": "تتطابق مكونات التكلفة والإجمالي مع حساب مستقل، بوحدات موثقة وYER."
     },
     {
       "criterion_id": "AC-P4-CALC-02",
@@ -31,7 +31,7 @@
       "required_evidence_refs": [
         "EV-CALC-RECONCILIATION"
       ],
-      "result_rule": "تتطابق المجاميع مع سجلات المصدر ولا ينشأ قيد إضافي بسبب التقرير أو إعادة المحاولة."
+      "result_rule": "تعرض المكونات ووحداتها قبل الإجمالي ولا يتغير totalBudget أو الميزانية المعتمدة."
     },
     {
       "criterion_id": "AC-P4-CALC-03",
@@ -41,12 +41,12 @@
       "required_evidence_refs": [
         "EV-CALC-MIGRATION-RESULT"
       ],
-      "result_rule": "تنجح اختبارات الترحيل والاستعادة دون فقد أو إعادة تفسير للسجلات."
+      "result_rule": "تنجح حالات الصفر والحدود وتغير الكميات وتثبت المطابقة الحسابية المستقلة."
     }
   ],
   "verification_scope": {
     "included_outputs": [
-      "P4-COST-AND-RECONCILIATION"
+      "P4-COST-ESTIMATE"
     ],
     "excluded_items": [
       "حركة مالية حقيقية",
@@ -61,37 +61,37 @@
     {
       "method_id": "VM-CALC-TEST",
       "method_type": "TEST",
-      "description": "اختبر معادلات التكلفة والتقريب والقيم الحدية باستخدام بيانات اصطناعية."
+      "description": "اختبر معادلة كل مكون ووحدته وإجمالي YER والتقريب والقيم الحدية ببيانات اصطناعية."
     },
     {
       "method_id": "VM-CALC-RECON",
       "method_type": "RECONCILIATION",
-      "description": "طابق المستحق والمدفوع والمتبقي مع سجلات المعاملات المصدرية."
+      "description": "طابق تفاصيل مكونات التقدير وسعر كل وحدة وإجماليها مع حساب مرجعي."
     },
     {
       "method_id": "VM-CALC-MIGRATION",
       "method_type": "TEST",
-      "description": "اختبر ترحيل البيانات القديمة واستعادة نسخة قاعدة الاختبار."
+      "description": "تحقق من عدم تعديل الميزانية المعتمدة، واختبر الترحيل فقط إذا استلزم تغيير هذا المخرج للمخطط."
     }
   ],
   "verification_procedures": [
     {
       "procedure_id": "VP-CALC-01",
-      "description": "شغل حالات حسابية معروفة تشمل الصفر والقيم الحدية وتغير الكميات.",
+      "description": "شغل حالات حسابية معروفة لكل مكون تشمل الصفر والقيم الحدية وتغير الكميات ووحدات الأسعار.",
       "method_refs": [
         "VM-CALC-TEST"
       ]
     },
     {
       "procedure_id": "VP-CALC-02",
-      "description": "قارن ملخصات النظام مع تجميع مستقل لسجلات الاختبار.",
+      "description": "قارن كل مكون والإجمالي بعملة YER مع حساب مستقل وتحقق من ثبات totalBudget.",
       "method_refs": [
         "VM-CALC-RECON"
       ]
     },
     {
       "procedure_id": "VP-CALC-03",
-      "description": "تحقق من السجلات قبل وبعد الترحيل والاستعادة وراجع الفروق.",
+      "description": "تحقق من عدم تعديل الميزانية أو البيانات التاريخية عند اعتماد تغيير مخطط.",
       "method_refs": [
         "VM-CALC-MIGRATION"
       ]
@@ -106,7 +106,7 @@
     {
       "evidence_id": "EV-CALC-BOUNDARY-TESTS",
       "evidence_type": "TEST_REPORT",
-      "description": "نتائج حالات التكلفة والتقريب والعملة.",
+      "description": "نتائج حساب المكونات والوحدات والتقريب وإجمالي YER.",
       "criterion_ids": [
         "AC-P4-CALC-01"
       ]
@@ -114,7 +114,7 @@
     {
       "evidence_id": "EV-CALC-RECONCILIATION",
       "evidence_type": "RECONCILIATION_REPORT",
-      "description": "مطابقة المستحق والمدفوع والمتبقي مع المصدر.",
+      "description": "مطابقة مكونات التقدير ومراجعة ثبات الميزانية المعتمدة.",
       "criterion_ids": [
         "AC-P4-CALC-02"
       ]

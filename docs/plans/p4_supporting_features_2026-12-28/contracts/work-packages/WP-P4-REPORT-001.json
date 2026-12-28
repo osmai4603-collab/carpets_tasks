@@ -1,10 +1,10 @@
 {
   "contract_type": "WORK_PACKAGE",
   "schema_version": "1.1.0",
-  "contract_revision": 1,
-  "contract_status": "DRAFT",
+  "contract_revision": 2,
+  "contract_status": "DEFINED",
   "created_at": "2026-12-28T03:17:55+03:00",
-  "updated_at": "2026-12-28T03:17:55+03:00",
+  "updated_at": "2026-12-28T03:58:01+03:00",
   "work_package_id": "WP-P4-REPORT-001",
   "title": "إنشاء التقارير والتصدير والمشاركة",
   "description": "تقديم التقارير المعتمدة من البيانات المحلية وتصديرها ومشاركتها مع المحافظة على الدقة والخصوصية ودعم العربية.",
@@ -15,10 +15,10 @@
   "expected_outcome": "قائمة وعارض تقارير مع توليد ملفات موثوق وتدفق مشاركة مضبوط.",
   "scope": {
     "in_scope": [
-      "مراجعة أنواع التقارير المقترحة ومصادر بياناتها واعتماد القائمة النهائية",
-      "تنفيذ محتوى التقارير المعتمد وواجهة العرض",
-      "توليد PDF وExcel أو الصيغ التي يعتمدها Product Owner",
-      "المشاركة عبر واجهة النظام مع تحقق مستقل من الخصوصية والاتجاه العربي"
+      "تقديم تقارير الحملة والتكاليف وكشف العامل وكشف الناقل وحالة المساجد",
+      "توليد PDF وExcel لكل تقرير مع مطابقة مصدرية وحسابية",
+      "المشاركة عبر System Share Sheet؛ لا إرسال مباشر أو تلقائي",
+      "اختبار فتح الملفات ومحتواها وتكافؤها والعربية وRTL والخطوط والتنسيق عمليًا"
     ],
     "out_of_scope": [
       "Backend أو تقارير سحابية",
@@ -31,9 +31,21 @@
     {
       "id": "REQ-020",
       "revision": 1
+    },
+    {
+      "id": "REQ-P4-020-CATALOG-01",
+      "revision": 1
+    },
+    {
+      "id": "REQ-P4-020-QUALITY-01",
+      "revision": 1
     }
   ],
   "decision_refs": [
+    {
+      "id": "DEC-P4-001",
+      "revision": 1
+    },
     {
       "id": "DEC-005",
       "revision": 1
@@ -42,30 +54,36 @@
   "dependency_refs": [
     {
       "id": "WP-P4-FIN-DONOR-001",
-      "revision": 1,
+      "revision": 2,
       "dependency_type": "DATA_READINESS",
       "reason": "قد تتضمن التقارير بيانات المساهمات؛ يلزم تثبيت مصدرها ودلالاتها أولًا."
     },
     {
       "id": "WP-P4-FIN-CALC-001",
-      "revision": 1,
+      "revision": 2,
       "dependency_type": "DATA_READINESS",
       "reason": "تقارير التكلفة وكشوف الحساب تعتمد على تعريفات التسوية ومصادر الأرقام."
+    },
+    {
+      "id": "WP-P4-FIN-SETTLE-001",
+      "revision": 1,
+      "dependency_type": "DATA_READINESS",
+      "reason": "كشوف العامل والناقل والتكاليف تعتمد على رصيد الالتزام الفعلي والتخصيصات المعتمدة."
     }
   ],
   "required_inputs": [
     {
       "input_id": "REPORT-CATALOG",
-      "description": "قائمة تقارير ومخططات بيانات وصيغ وقيود خصوصية معتمدة.",
+      "description": "كتالوج التقارير الخمسة وصيغ PDF/Excel ومصادر البيانات وسياسة المشاركة المعتمدة.",
       "required": true,
       "validation_requirements": [
-        "اعتماد أنواع التقارير ومصادر الحقول",
-        "اعتماد PDF/Excel والمشاركة وقواعد إخفاء البيانات"
+        "التحقق من قائمة التقارير ومصادر كل حقل",
+        "System Share Sheet فقط دون إرسال آلي"
       ]
     },
     {
       "input_id": "FINANCE-ACCEPTED-OUTPUTS",
-      "description": "مخرجات مالية مقبولة من حزمتي المانحين والتقدير/التسوية.",
+      "description": "مخرجات مالية مقبولة من حزم المانحين والتكلفة والتسوية.",
       "required": true,
       "validation_requirements": [
         "توفر مصدر بيانات ثابت لكل رقم مالي",
@@ -89,29 +107,31 @@
   "acceptance_criteria": [
     {
       "criterion_id": "AC-P4-REPORT-01",
-      "statement": "يعرض كل تقرير معتمد بياناته من المصادر المرجعية، وتتطابق المجاميع والنسب مع حالات اختبار محددة تشمل البيانات الفارغة والحدود.",
+      "statement": "تتوفر التقارير الخمسة المحددة للحملة والتكاليف والعامل والناقل وحالة المساجد، ويقرأ كل تقرير حقوله من مصدرها المرجعي.",
       "requirement_level": "MANDATORY",
-      "applicability": "بعد اعتماد قائمة التقارير",
+      "applicability": "دائمًا",
       "requirement_refs": [
-        "REQ-020"
+        "REQ-020",
+        "REQ-P4-020-CATALOG-01"
       ]
     },
     {
       "criterion_id": "AC-P4-REPORT-02",
-      "statement": "ينتج كل ملف بصيغة التصدير المعتمدة، ويمكن فتحه والتحقق من محتواه وترميزه وتخطيطه دون فقد حقول إلزامية.",
+      "statement": "ينتج كل تقرير بصيغتي PDF وExcel، وتطابق الحقول والمجاميع المصدرية بين الملفين؛ ويمكن فتحهما والتحقق من سلامتهما عمليًا.",
       "requirement_level": "MANDATORY",
-      "applicability": "لكل صيغة تعتمد",
+      "applicability": "دائمًا",
       "requirement_refs": [
-        "REQ-020"
+        "REQ-P4-020-CATALOG-01",
+        "REQ-P4-020-QUALITY-01"
       ]
     },
     {
       "criterion_id": "AC-P4-REPORT-03",
-      "statement": "يحافظ عرض التقرير والملف المصدر على اتجاه RTL والنص العربي ومقابله الإنجليزي، ولا تتجاوز المشاركة سياسة الخصوصية المعتمدة.",
+      "statement": "يحافظ عرض PDF/Excel على العربية وRTL والخطوط واتساق الأرقام والتواريخ والعملة، ويشارك المستخدم الملف عبر System Share Sheet دون إرسال تلقائي.",
       "requirement_level": "MANDATORY",
       "applicability": "دائمًا",
       "requirement_refs": [
-        "REQ-020"
+        "REQ-P4-020-QUALITY-01"
       ]
     }
   ],

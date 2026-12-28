@@ -1,15 +1,15 @@
 {
   "contract_type": "EXECUTION",
   "schema_version": "1.0.0",
-  "contract_revision": 1,
+  "contract_revision": 2,
   "contract_status": "DRAFT",
   "created_at": "2026-12-28T03:17:55+03:00",
-  "updated_at": "2026-12-28T03:17:55+03:00",
+  "updated_at": "2026-12-28T03:58:01+03:00",
   "execution_contract_id": "EC-P4-NOTIFY-001",
   "work_package_ref": {
     "contract_type": "WORK_PACKAGE",
     "id": "WP-P4-NOTIFY-001",
-    "contract_revision": 1,
+    "contract_revision": 2,
     "schema_version": "1.1.0"
   },
   "execution_role": "NOTIFICATION_FEATURE_IMPLEMENTER",
@@ -19,9 +19,9 @@
     "اختبار تخزين الإشعارات والجدولة المحلية"
   ],
   "preconditions": [
-    "اعتماد قرار تغيير النطاق وإغلاق OPEN-P4-001 وOPEN-P4-004",
-    "قبول مخرجات WP-P4-FIN-CALC-001",
-    "اعتماد قواعد أنواع الإشعارات وتوقيتها ومنع تكرارها"
+    "التحقق من DEC-P4-001 وحدود الخطة المستقلة",
+    "قبول مخرجات WP-P4-FIN-SETTLE-001",
+    "تحديد مصفوفة Android المستهدفة قبل اختبار الجدولة والتسليم"
   ],
   "dependency_readiness": {
     "required_refs_must_resolve": true,
@@ -37,17 +37,17 @@
   ],
   "execution_strategy": {
     "mode": "SEQUENTIAL",
-    "description": "راجع التسجيل والعرض الحاليين، حدد مصدر كل قاعدة ومفتاح التكرار، ثم نفذ واختبر دورة التوليد."
+    "description": "ثبت قواعد dueDate وحالة المهمة ودورة الإشعار ومصدر الرصيد، ثم نفذها واختبر الأذونات والجدولة دون افتراض ضمان النظام."
   },
   "execution_steps": [
     {
       "step_id": "STEP-01",
-      "description": "راجع قواعد البيانات والمصادر وشاشة الإشعارات الحالية وتوثيق Android.",
+      "description": "راجع حالات المهمة والحملة ومواعيدها ومصادر أرصدة الالتزامات وسجل الإشعار ووثائق Android.",
       "sequence": 1
     },
     {
       "step_id": "STEP-02",
-      "description": "نفذ قواعد التوليد المحلية idempotent ضمن سياسة التشغيل والأذونات المعتمدة.",
+      "description": "نفذ تحقق dueDate في كل مسارات الكتابة، والحالات المحسوبة، ودورات الإشعار idempotent.",
       "sequence": 2,
       "depends_on": [
         "STEP-01"
@@ -55,7 +55,7 @@
     },
     {
       "step_id": "STEP-03",
-      "description": "اختبر التكرار وإعادة التشغيل والربط والقراءة والحذف والتوقيت على جهاز/محاكي.",
+      "description": "اختبر الحدود الشاملة، حالات التأخير والإغلاق والعودة، التكرار والأذونات وجدولة 9 صباحًا على مصفوفة Android.",
       "sequence": 3,
       "depends_on": [
         "STEP-02"
@@ -68,7 +68,7 @@
     "تشغيل اختبارات بأحداث وبيانات اصطناعية"
   ],
   "prohibited_actions": [
-    "بدء التنفيذ قبل قرار تغيير معتمد",
+    "بدء التنفيذ قبل اعتماد عقد التنفيذ وبوابات التنفيذ المطلوبة",
     "إرسال push أو رسائل خارجية",
     "ادعاء ضمان عمل الخلفية دون اختبار على النظام المستهدف",
     "تغيير بيانات المصادر لتوليد إشعار الاختبار"
@@ -77,6 +77,8 @@
     "mode": "ALLOW_LIST",
     "allow": [
       "lib/features/control/**",
+      "lib/features/campaigns/**",
+      "lib/features/execution/**",
       "lib/core/tables/notifications_table.dart",
       "lib/core/enums/notification_type_enum.dart",
       "lib/core/enums/notification_related_type_enum.dart",
@@ -102,9 +104,10 @@
     "القرار DEC-005 والخطة المصدر"
   ],
   "change_constraints": [
-    "لا تنشئ إشعارًا مكررًا لنفس الحدث وفق المفتاح المعتمد",
+    "لا تغير حالة عمل الحملة أو المهمة من الحالة المحسوبة",
+    "لا تنشئ دورة إشعار مكررة لنفس السبب",
     "لا تشغّل خدمة خلفية دون إذن وقواعد تشغيل معتمدة",
-    "أظهر أخطاء الأذونات والجدولة بدل إخفائها"
+    "أظهر أخطاء الأذونات والجدولة بدل إخفائها ولا تدع تسليمًا غير مثبت"
   ],
   "resource_constraints": [
     "استخدم بيانات اصطناعية فقط",
@@ -145,9 +148,9 @@
   ],
   "approval_gates": [
     {
-      "gate_id": "P4-SCOPE-REENTRY",
-      "action": "لا تبدأ قبل اعتماد إعادة إدراج النطاق وقواعد الإشعارات.",
-      "approval_ref": "OPEN-P4-001"
+      "gate_id": "P4-SCOPE-BOUNDARY",
+      "action": "تحقق من اعتماد دورة التنبيه في DEC-P4-001 واستيفاء بوابة بيئة Android ومتطلبات التنفيذ قبل التنفيذ.",
+      "approval_ref": "DEC-P4-001"
     }
   ],
   "deviation_policy": {

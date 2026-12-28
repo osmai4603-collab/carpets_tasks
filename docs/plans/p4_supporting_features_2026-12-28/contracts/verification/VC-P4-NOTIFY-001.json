@@ -1,15 +1,15 @@
 {
   "contract_type": "VERIFICATION",
   "schema_version": "1.0.0",
-  "contract_revision": 1,
+  "contract_revision": 2,
   "contract_status": "DRAFT",
   "created_at": "2026-12-28T03:17:55+03:00",
-  "updated_at": "2026-12-28T03:17:55+03:00",
+  "updated_at": "2026-12-28T03:58:01+03:00",
   "verification_contract_id": "VC-P4-NOTIFY-001",
   "work_package_ref": {
     "contract_type": "WORK_PACKAGE",
     "id": "WP-P4-NOTIFY-001",
-    "contract_revision": 1,
+    "contract_revision": 2,
     "schema_version": "1.1.0"
   },
   "criterion_coverage": [
@@ -19,9 +19,9 @@
         "VM-NOTIFY-RULES"
       ],
       "required_evidence_refs": [
-        "EV-NOTIFY-RULE-TESTS"
+        "EV-NOTIFY-DATE-TESTS"
       ],
-      "result_rule": "لكل قاعدة معتمدة تنشأ الإشعارات للشروط الصحيحة فقط وبالتوقيت المحدد."
+      "result_rule": "تنجح اختبارات الترحيل والتحقق عبر كل مسارات الكتابة وحدود التاريخ الشاملة وحالات المهمة المستثناة."
     },
     {
       "criterion_id": "AC-P4-NOTIFY-02",
@@ -29,19 +29,29 @@
         "VM-NOTIFY-INTEGRATION"
       ],
       "required_evidence_refs": [
-        "EV-NOTIFY-FLOW-REPORT"
+        "EV-NOTIFY-RULE-TESTS"
       ],
-      "result_rule": "يظل السجل قابلًا للقراءة والتأشير والحذف ويرتبط بالعنصر الصحيح."
+      "result_rule": "تتطابق الحالات المحسوبة مع endDate وupdatedAt وأرصدة الالتزامات الفعلية دون تعديل حالة العمل، ويبدأ التأخر المالي من اليوم التالي للاستحقاق."
     },
     {
       "criterion_id": "AC-P4-NOTIFY-03",
       "verification_method_refs": [
-        "VM-NOTIFY-DEVICE"
+        "VM-NOTIFY-INTEGRATION"
       ],
       "required_evidence_refs": [
         "EV-NOTIFY-LIFECYCLE-REPORT"
       ],
-      "result_rule": "لا تتولد نسخ مكررة بعد إعادة الفحص أو التشغيل، وتوثق قيود المنصة."
+      "result_rule": "تغلق الدورة مع حفظ سجلها ولا تنشأ دورة جديدة إلا بعد زوال السبب وعودته أو لالتزام مستقل."
+    },
+    {
+      "criterion_id": "AC-P4-NOTIFY-04",
+      "verification_method_refs": [
+        "VM-NOTIFY-DEVICE"
+      ],
+      "required_evidence_refs": [
+        "EV-NOTIFY-ANDROID-TRIAL"
+      ],
+      "result_rule": "تثبت منفصلًا حالة الإشعار الداخلي والجدولة والتسليم؛ توثق نتيجة 9 صباحًا والأذونات وإعادة التشغيل دون ادعاء ضمان."
     }
   ],
   "verification_scope": {
@@ -55,43 +65,43 @@
   },
   "verification_strategy": {
     "mode": "CRITERION_BASED",
-    "description": "اختبارات قواعد وتكامل مع تجربة تشغيل بارد وأذونات Android، دون افتراض ضمان جدولة النظام."
+    "description": "اختبارات قاعدة البيانات ودورات الإشعار وتجربة Android مستقلة، دون افتراض ضمان جدولة النظام."
   },
   "verification_methods": [
     {
       "method_id": "VM-NOTIFY-RULES",
       "method_type": "TEST",
-      "description": "اختبر كل قاعدة بحالات تحقق وعدم تحقق وإعادة تقييم."
+      "description": "اختبر تواريخ المهام والحملات والرصيد المتبقي والخمول وحدود يوم الاستحقاق وحالات عدم التأخر."
     },
     {
       "method_id": "VM-NOTIFY-INTEGRATION",
       "method_type": "TEST",
-      "description": "اختبر التخزين والقائمة والقراءة والحذف والتنقل."
+      "description": "اختبر مفتاح idempotency وإغلاق الدورة وعودتها وسجل الالتزام المستقل."
     },
     {
       "method_id": "VM-NOTIFY-DEVICE",
       "method_type": "OPERATIONAL_TRIAL",
-      "description": "اختبر الأذونات وإعادة التشغيل ودورة حياة التطبيق على Android."
+      "description": "اختبر طلب الجدولة الساعة 9 محليًا، الأذونات والرفض/المنح وإعادة التشغيل ودليل التسليم على مصفوفة Android."
     }
   ],
   "verification_procedures": [
     {
       "procedure_id": "VP-NOTIFY-01",
-      "description": "نفذ قواعد الإشعارات على بيانات اصطناعية مع تكرار الاستدعاء.",
+      "description": "اختبر migration task dueDate وحالة cancelled، الحدود الشاملة، قواعد التأخر والبيانات القديمة بلا dueDate.",
       "method_refs": [
         "VM-NOTIFY-RULES"
       ]
     },
     {
       "procedure_id": "VP-NOTIFY-02",
-      "description": "تحقق من العرض والتأشير كمقروء والحذف والتنقل إلى المصدر.",
+      "description": "كرر إعادة التقييم، أزل السبب وأعده، وتحقق من حفظ سجل الدورة وعدم إنشاء دورة مكررة.",
       "method_refs": [
         "VM-NOTIFY-INTEGRATION"
       ]
     },
     {
       "procedure_id": "VP-NOTIFY-03",
-      "description": "أعد تشغيل التطبيق مع الأذونات ممنوحة ومرفوضة وسجل سلوك النظام.",
+      "description": "اختبر التطبيق مع الأذونات ممنوحة ومرفوضة وبعد إعادة تشغيل الجهاز؛ سجل الجدولة ودليل التسليم المتاح.",
       "method_refs": [
         "VM-NOTIFY-DEVICE"
       ]
@@ -108,23 +118,31 @@
       "evidence_type": "TEST_REPORT",
       "description": "حالات القواعد والتكرار وحدود الوقت.",
       "criterion_ids": [
-        "AC-P4-NOTIFY-01"
-      ]
-    },
-    {
-      "evidence_id": "EV-NOTIFY-FLOW-REPORT",
-      "evidence_type": "INTEGRATION_TEST_REPORT",
-      "description": "نتائج القائمة والقراءة والحذف والارتباط.",
-      "criterion_ids": [
         "AC-P4-NOTIFY-02"
       ]
     },
     {
+      "evidence_id": "EV-NOTIFY-DATE-TESTS",
+      "evidence_type": "MIGRATION_TEST_REPORT",
+      "description": "نتائج الترحيل والتحقق الشامل لتاريخ المهمة عبر مسارات الكتابة.",
+      "criterion_ids": [
+        "AC-P4-NOTIFY-01"
+      ]
+    },
+    {
       "evidence_id": "EV-NOTIFY-LIFECYCLE-REPORT",
-      "evidence_type": "DEVICE_TRIAL_REPORT",
-      "description": "نتائج التشغيل البارد والأذونات ودورة الحياة.",
+      "evidence_type": "INTEGRATION_TEST_REPORT",
+      "description": "نتائج idempotency وإغلاق وعودة دورة الإشعار.",
       "criterion_ids": [
         "AC-P4-NOTIFY-03"
+      ]
+    },
+    {
+      "evidence_id": "EV-NOTIFY-ANDROID-TRIAL",
+      "evidence_type": "DEVICE_TRIAL_REPORT",
+      "description": "نتائج اختبار الجدولة والأذونات وإعادة التشغيل ودليل التسليم على أجهزة Android المستهدفة.",
+      "criterion_ids": [
+        "AC-P4-NOTIFY-04"
       ]
     }
   ],

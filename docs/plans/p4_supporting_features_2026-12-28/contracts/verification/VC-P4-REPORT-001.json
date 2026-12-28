@@ -1,15 +1,15 @@
 {
   "contract_type": "VERIFICATION",
   "schema_version": "1.0.0",
-  "contract_revision": 1,
+  "contract_revision": 2,
   "contract_status": "DRAFT",
   "created_at": "2026-12-28T03:17:55+03:00",
-  "updated_at": "2026-12-28T03:17:55+03:00",
+  "updated_at": "2026-12-28T03:58:01+03:00",
   "verification_contract_id": "VC-P4-REPORT-001",
   "work_package_ref": {
     "contract_type": "WORK_PACKAGE",
     "id": "WP-P4-REPORT-001",
-    "contract_revision": 1,
+    "contract_revision": 2,
     "schema_version": "1.1.0"
   },
   "criterion_coverage": [
@@ -21,7 +21,7 @@
       "required_evidence_refs": [
         "EV-REPORT-RECONCILIATION"
       ],
-      "result_rule": "تتطابق الحقول والمجاميع والنسب مع قواعد المصدر والعينات المرجعية المعتمدة."
+      "result_rule": "تتوفر التقارير الخمسة وتقرأ كل حقل من مصدره المعتمد، بما في ذلك رصيد الالتزام المخصص."
     },
     {
       "criterion_id": "AC-P4-REPORT-02",
@@ -31,7 +31,7 @@
       "required_evidence_refs": [
         "EV-REPORT-FILE-CHECK"
       ],
-      "result_rule": "كل صيغة معتمدة تنتج ملفًا صالحًا قابلًا للفتح وبكل الحقول الإلزامية."
+      "result_rule": "يفتح PDF وExcel لكل تقرير وتتطابق الحقول والمجاميع مع المصدر وبين الصيغتين."
     },
     {
       "criterion_id": "AC-P4-REPORT-03",
@@ -41,7 +41,7 @@
       "required_evidence_refs": [
         "EV-REPORT-RTL-PRIVACY"
       ],
-      "result_rule": "تنجح مراجعة العربية/RTL والإنجليزية وقيود الخصوصية والمشاركة."
+      "result_rule": "تظهر العربية وRTL والخطوط والأرقام والتواريخ والعملة بصورة سليمة، وتعمل المشاركة عبر System Share Sheet دون إرسال آلي."
     }
   ],
   "verification_scope": {
@@ -55,43 +55,43 @@
   },
   "verification_strategy": {
     "mode": "CRITERION_BASED",
-    "description": "مطابقة مستقلة للأرقام والحقول، وفحص ملفات التصدير، ومراجعة التوطين والخصوصية."
+    "description": "مطابقة مستقلة للأرقام والحقول، وفحص PDF/Excel وفتحها، وتجربة العربية والمشاركة."
   },
   "verification_methods": [
     {
       "method_id": "VM-REPORT-RECON",
       "method_type": "RECONCILIATION",
-      "description": "قارن محتوى التقارير مع استعلامات/مصادر مرجعية مستقلة."
+      "description": "اختبر التقارير الخمسة ومصادر حقولها مع قيم مرجعية، تشمل الرصيد المالي المصدر."
     },
     {
       "method_id": "VM-REPORT-EXPORT",
       "method_type": "TEST",
-      "description": "أنشئ وافتح ملفات كل صيغة معتمدة وافحص الحقول والترميز."
+      "description": "افحص ملفات PDF وExcel الناتجة وتكافؤها عبر أدوات فتح مستقلة."
     },
     {
       "method_id": "VM-REPORT-REVIEW",
       "method_type": "REVIEW",
-      "description": "راجع التخطيط العربي والإنجليزي وسياسة مشاركة البيانات."
+      "description": "اختبر العربية وRTL والتنسيق وفتح/مشاركة الملفات عبر System Share Sheet على Android ممثل."
     }
   ],
   "verification_procedures": [
     {
       "procedure_id": "VP-REPORT-01",
-      "description": "طابق تقريرًا من كل نوع مع البيانات الاصطناعية المصدرية والحالات الحدية.",
+      "description": "طابق تقارير الحملة والتكاليف والعامل والناقل والمساجد مع بيانات المصدر والحالات الحدية.",
       "method_refs": [
         "VM-REPORT-RECON"
       ]
     },
     {
       "procedure_id": "VP-REPORT-02",
-      "description": "أنشئ كل نوع ملف معتمد وافتحه بأداة مستقلة وتحقق من الحقول والترميز.",
+      "description": "أنشئ كل تقرير PDF وExcel وافتحهما وتحقق من الحقول والتكافؤ والترميز والتخطيط.",
       "method_refs": [
         "VM-REPORT-EXPORT"
       ]
     },
     {
       "procedure_id": "VP-REPORT-03",
-      "description": "راجع RTL والإنجليزية والحقول الحساسة وسلوك واجهة المشاركة.",
+      "description": "راجع RTL والخطوط والتنسيق وشارك كل نوع ملف من خلال واجهة النظام، دون إرسال مباشر.",
       "method_refs": [
         "VM-REPORT-REVIEW"
       ]

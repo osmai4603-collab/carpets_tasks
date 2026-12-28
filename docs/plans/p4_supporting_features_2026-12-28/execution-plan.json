@@ -1,11 +1,11 @@
 {
   "schema_version": "2.1.0",
   "plan_id": "PLAN-CARPETS-P4-SUPPORTING-FEATURES",
-  "plan_version": "1.0.0",
+  "plan_version": "1.1.0",
   "title": "خطة P4 المستقلة للوظائف الداعمة",
-  "status": "DRAFT",
+  "status": "READY_WITH_OPEN_ITEMS",
   "created_at": "2026-12-28T03:17:55+03:00",
-  "updated_at": "2026-12-28T03:17:55+03:00",
+  "updated_at": "2026-12-28T03:58:01+03:00",
   "sources": [
     {
       "source_id": "SRC-001",
@@ -151,6 +151,67 @@
       "limitations": [
         "اسم مجلد المهارة يشير إلى v4.0.0 بينما ملف SKILL.md يعلن v4.1.0"
       ]
+    },
+    {
+      "source_id": "SRC-011",
+      "source_type": "PRODUCT_OWNER_DECISION",
+      "reference": "Product Owner approval in conversation; DEC-P4-001 in decisions.md",
+      "version_or_date": "2026-12-28",
+      "authority": "Product Owner approval for this independent P4 plan only",
+      "review_status": "REVIEWED",
+      "reviewed_locations": [
+        "Approved independent scope and all five feature areas",
+        "Finance, task-date, notification, media, backup, reporting, and evidence rules recorded in DEC-P4-001"
+      ],
+      "limitations": [
+        "Does not amend the source plan or DEC-005",
+        "Does not approve implementation, verification results, or baseline"
+      ]
+    },
+    {
+      "source_id": "SRC-012",
+      "source_type": "PACKAGE_DOCUMENTATION",
+      "reference": "https://pub.dev/packages/image_picker/versions/1.2.2; https://pub.dev/packages/share_plus/versions/13.1.0; https://pub.dev/packages/image/versions/4.8.0; https://pub.dev/packages/pdf/versions/3.12.0; https://pub.dev/packages/printing/versions/5.14.3; https://pub.dev/packages/flutter_local_notifications/versions/18.0.1",
+      "version_or_date": "Versions resolved/reviewed 2026-12-28",
+      "authority": "Package maintainer documentation",
+      "review_status": "PARTIALLY_REVIEWED",
+      "reviewed_locations": [
+        "Versioned package documentation for media selection, image handling, PDF generation, sharing, and local notifications"
+      ],
+      "limitations": [
+        "Package documentation is not proof of app integration or device behavior",
+        "Android scheduling, permission, RTL shaping, file opening, and sharing require practical validation"
+      ]
+    },
+    {
+      "source_id": "SRC-013",
+      "source_type": "PLATFORM_DOCUMENTATION",
+      "reference": "https://developer.android.com/about/versions/13/behavior-changes-13#notification-permission; https://developer.android.com/training/data-storage/shared/photopicker; https://developer.android.com/training/data-storage/app-specific; https://developer.android.com/develop/background-work/services/alarms",
+      "version_or_date": "Reviewed 2026-12-28",
+      "authority": "Official Android documentation",
+      "review_status": "PARTIALLY_REVIEWED",
+      "reviewed_locations": [
+        "Android notification permission, Photo Picker, app-specific storage, and alarm/background scheduling documentation"
+      ],
+      "limitations": [
+        "Direct access to some official pages was unavailable during research; mirror material is not substituted as proof of target-device behavior",
+        "Actual behavior must be tested on the approved Android device/API matrix"
+      ]
+    },
+    {
+      "source_id": "SRC-014",
+      "source_type": "PACKAGE_CANDIDATE",
+      "reference": "https://pub.dev/packages/excel/versions/4.0.6",
+      "version_or_date": "Candidate version 4.0.6, reviewed 2026-12-28",
+      "authority": "pub.dev package listing",
+      "review_status": "PARTIALLY_REVIEWED",
+      "reviewed_locations": [
+        "Candidate Excel package version and license listing"
+      ],
+      "limitations": [
+        "Not selected or added to the project",
+        "Flutter/Dart compatibility, maintenance suitability, Arabic rendering, and output opening remain to be verified"
+      ]
     }
   ],
   "requirements": [
@@ -212,29 +273,161 @@
       ],
       "priority": "COULD",
       "requirement_type": "FUNCTIONAL"
+    },
+    {
+      "requirement_id": "REQ-P4-012-DONOR-01",
+      "revision": 1,
+      "parent_requirement_id": "REQ-012",
+      "statement": "تكون مساهمة المانح مجمعة لكل مانح/حملة وفق المخطط الحالي؛ mission_donors مرجع المساهمة، وتعرض فروق receivedAmount التاريخية للمراجعة دون تسوية أو استبدال تلقائي.",
+      "status": "IN_SCOPE",
+      "source_refs": ["SRC-008", "SRC-011"],
+      "priority": "MUST",
+      "requirement_type": "DATA"
+    },
+    {
+      "requirement_id": "REQ-P4-012-COST-01",
+      "revision": 1,
+      "parent_requirement_id": "REQ-012",
+      "statement": "تحسب التقديرات بعملة YER وفق معادلة المكونات المعتمدة، وتوثق وحدة كل سعر وتعرض المكونات منفصلة قبل الإجمالي دون تغيير الميزانية المعتمدة.",
+      "status": "IN_SCOPE",
+      "source_refs": ["SRC-005", "SRC-008", "SRC-011"],
+      "priority": "MUST",
+      "requirement_type": "BUSINESS_RULE"
+    },
+    {
+      "requirement_id": "REQ-P4-012-LEDGER-01",
+      "revision": 1,
+      "parent_requirement_id": "REQ-012",
+      "statement": "يكون earning التزام العامل وadvance دفعة، ويكون dueDate إلزاميًا للالتزام الجديد، وتخصص الدفعات FIFO ضمن العامل والحملة مع رصيد مستقل لكل التزام ورصيد غير مخصص محفوظ.",
+      "status": "IN_SCOPE",
+      "source_refs": ["SRC-008", "SRC-011"],
+      "priority": "MUST",
+      "requirement_type": "BUSINESS_RULE"
+    },
+    {
+      "requirement_id": "REQ-P4-012-LEDGER-02",
+      "revision": 1,
+      "parent_requirement_id": "REQ-012",
+      "statement": "يكون charge التزام الناقل وpayment دفعة، ويخصص FIFO ضمن الناقل والحملة، مع حفظ الأرصدة غير المخصصة وعدم تجاوز قيمة الدفعة أو تخصيصها خارج النطاق.",
+      "status": "IN_SCOPE",
+      "source_refs": ["SRC-008", "SRC-011"],
+      "priority": "MUST",
+      "requirement_type": "BUSINESS_RULE"
+    },
+    {
+      "requirement_id": "REQ-P4-012-HISTORY-01",
+      "revision": 1,
+      "parent_requirement_id": "REQ-012",
+      "statement": "تحفظ سجلات الماليات التاريخية بلا dueDate أو تخصيص مفترض؛ وتكون القيود والتخصيصات ذرية ومتكررة بأمان وقابلة للتدقيق والعكس دون حذف أثر تاريخي.",
+      "status": "IN_SCOPE",
+      "source_refs": ["SRC-008", "SRC-011"],
+      "priority": "MUST",
+      "requirement_type": "MIGRATION"
+    },
+    {
+      "requirement_id": "REQ-P4-013-MEDIA-01",
+      "revision": 1,
+      "parent_requirement_id": "REQ-013",
+      "statement": "تحفظ الصورة/الفيديو الأصلية في تخزين دائم؛ ينشأ مشتق مستقل بعلامة مائية محلية للصور فقط؛ ويحذف الأصل والمشتق عند تأكيد الحذف دون فقد الأصل عند فشل النسخ.",
+      "status": "IN_SCOPE",
+      "source_refs": ["SRC-008", "SRC-011", "SRC-012", "SRC-013"],
+      "priority": "MUST",
+      "requirement_type": "DATA"
+    },
+    {
+      "requirement_id": "REQ-P4-013-BACKUP-01",
+      "revision": 1,
+      "parent_requirement_id": "REQ-013",
+      "statement": "تتضمن النسخة الاحتياطية القابلة للتصدير DB والوسائط الأصلية والمشتقة، وتتحقق من سلامتها قبل الاستعادة دون استبدال البيانات الحالية عند الفشل.",
+      "status": "IN_SCOPE",
+      "source_refs": ["SRC-008", "SRC-011", "SRC-013"],
+      "priority": "MUST",
+      "requirement_type": "OPERATIONAL"
+    },
+    {
+      "requirement_id": "REQ-P4-019-DATE-01",
+      "revision": 1,
+      "parent_requirement_id": "REQ-019",
+      "statement": "تكون dueDate المهمة اختيارية ومستقلة؛ تطبق حدود startDate/endDate المتوفرة كل على حدة وشاملة، وتضاف حالة cancelled؛ ولا تعد المهمة المكتملة/الملغاة أو بلا موعد متأخرة.",
+      "status": "IN_SCOPE",
+      "source_refs": ["SRC-008", "SRC-011"],
+      "priority": "MUST",
+      "requirement_type": "BUSINESS_RULE"
+    },
+    {
+      "requirement_id": "REQ-P4-019-NOTIFY-01",
+      "revision": 1,
+      "parent_requirement_id": "REQ-019",
+      "statement": "تولد حالات تأخر الحملة/المهمة/الالتزام وخمول الحملة كمعلومات محسوبة لا تغير حالة العمل، مع عتبة خمول افتراضية 7 أيام قابلة للتعديل وإعادة تقييم عند الفتح ويوميًا.",
+      "status": "IN_SCOPE",
+      "source_refs": ["SRC-008", "SRC-011"],
+      "priority": "MUST",
+      "requirement_type": "BUSINESS_RULE"
+    },
+    {
+      "requirement_id": "REQ-P4-019-LIFECYCLE-01",
+      "revision": 1,
+      "parent_requirement_id": "REQ-019",
+      "statement": "تمنع دورة الإشعار التكرار بمفتاح idempotency؛ تحفظ الدورة عند الإغلاق، ولا تنشأ دورة جديدة إلا بعد زوال السبب وعودته أو لالتزام مستقل جديد.",
+      "status": "IN_SCOPE",
+      "source_refs": ["SRC-008", "SRC-011"],
+      "priority": "MUST",
+      "requirement_type": "DATA"
+    },
+    {
+      "requirement_id": "REQ-P4-019-ANDROID-01",
+      "revision": 1,
+      "parent_requirement_id": "REQ-019",
+      "statement": "يفصل الإشعار الداخلي عن جدولة وتسليم Android؛ يطلب التنبيه المحلي عند 9 صباحًا بالتوقيت المحلي بدقة غير مضمونة وبحسب الإذن، ولا يدعى التسليم دون دليل.",
+      "status": "IN_SCOPE",
+      "source_refs": ["SRC-011", "SRC-012", "SRC-013"],
+      "priority": "MUST",
+      "requirement_type": "INTEGRATION"
+    },
+    {
+      "requirement_id": "REQ-P4-020-CATALOG-01",
+      "revision": 1,
+      "parent_requirement_id": "REQ-020",
+      "statement": "تتوفر تقارير الحملة والتكاليف وكشف العامل وكشف الناقل وحالة المساجد بصيغتي PDF وExcel، وتشارك الملفات عبر System Share Sheet دون إرسال آلي.",
+      "status": "IN_SCOPE",
+      "source_refs": ["SRC-007", "SRC-011", "SRC-012"],
+      "priority": "MUST",
+      "requirement_type": "FUNCTIONAL"
+    },
+    {
+      "requirement_id": "REQ-P4-020-QUALITY-01",
+      "revision": 1,
+      "parent_requirement_id": "REQ-020",
+      "statement": "تطابق التقارير مصادرها وحساباتها، وتتسق PDF/Excel وتدعم العربية وRTL والخطوط وتنسيق الأرقام والتواريخ والعملة، مع فتح الملفات ومشاركتها عمليًا.",
+      "status": "IN_SCOPE",
+      "source_refs": ["SRC-011", "SRC-012"],
+      "priority": "MUST",
+      "requirement_type": "QUALITY"
     }
   ],
   "phases": [
     {
       "phase_id": "P4",
       "title": "الوظائف المالية والوسائط والإشعارات والتقارير",
-      "objective": "استكمال وظائف P4 بعد موافقة تغيير النطاق وحسم الأسئلة المفتوحة.",
+      "objective": "تنفيذ متطلبات P4 المستقلة المعتمدة في DEC-P4-001 دون تعديل الخطة الأصلية أو DEC-005.",
       "work_package_ids": [
         "WP-P4-FIN-DONOR-001",
         "WP-P4-FIN-CALC-001",
+        "WP-P4-FIN-SETTLE-001",
         "WP-P4-MEDIA-001",
         "WP-P4-NOTIFY-001",
+        "WP-P4-BACKUP-001",
         "WP-P4-REPORT-001"
       ],
       "entry_criteria": [
-        "قرار Product Owner جديد يعيد إدراج النطاق ويعالج DEC-005",
-        "حسم الأسئلة OPEN-P4-002 إلى OPEN-P4-006 واعتماد متطلباتها ومعايير قبولها",
-        "مراجعة baseline الحالي وتحديد التغييرات اللازمة والترحيلات واختبارات الاستعادة"
+        "العمل وفق DEC-P4-001 مع بقاء DEC-005 والخطة الأصلية دون تعديل",
+        "مراجعة baseline الحالي وتحليل تغييرات SQLite والبيانات والاستعادة",
+        "إغلاق المسائل التقنية OPEN-P4-TECH-001 إلى OPEN-P4-TECH-006 أو اعتماد معالجة موثقة لها"
       ],
       "exit_criteria": [
-        "قبول جميع WorkPackages بأدلة تحقق مستقلة تغطي كل معايير القبول",
-        "اجتياز اختبارات التكامل والترحيل والنسخ/الاستعادة والعمليات المحلية",
-        "اعتماد Product Owner للمخرجات ومعالجة جميع العيوب المانعة"
+        "قبول الحزم السبع بأدلة تحقق مستقلة تغطي كل معايير القبول",
+        "اجتياز اختبارات التكامل والترحيل والتخصيص والأرشفة والاستعادة وAndroid",
+        "اعتماد Product Owner للمخرجات، ومعالجة العيوب المانعة، واجتياز PG0-PG8 قبل baseline"
       ],
       "dependency_phase_ids": []
     }
@@ -246,7 +439,7 @@
       "schedule_wave_id": "WAVE-001",
       "contract_ref": {
         "id": "WP-P4-FIN-DONOR-001",
-        "revision": 1,
+        "revision": 2,
         "path": "contracts/work-packages/WP-P4-FIN-DONOR-001.json",
         "schema_version": "1.1.0"
       }
@@ -257,18 +450,29 @@
       "schedule_wave_id": "WAVE-002",
       "contract_ref": {
         "id": "WP-P4-FIN-CALC-001",
-        "revision": 1,
+        "revision": 2,
         "path": "contracts/work-packages/WP-P4-FIN-CALC-001.json",
+        "schema_version": "1.1.0"
+      }
+    },
+    {
+      "work_package_id": "WP-P4-FIN-SETTLE-001",
+      "phase_id": "P4",
+      "schedule_wave_id": "WAVE-003",
+      "contract_ref": {
+        "id": "WP-P4-FIN-SETTLE-001",
+        "revision": 1,
+        "path": "contracts/work-packages/WP-P4-FIN-SETTLE-001.json",
         "schema_version": "1.1.0"
       }
     },
     {
       "work_package_id": "WP-P4-MEDIA-001",
       "phase_id": "P4",
-      "schedule_wave_id": "WAVE-003",
+      "schedule_wave_id": "WAVE-004",
       "contract_ref": {
         "id": "WP-P4-MEDIA-001",
-        "revision": 1,
+        "revision": 2,
         "path": "contracts/work-packages/WP-P4-MEDIA-001.json",
         "schema_version": "1.1.0"
       }
@@ -276,21 +480,32 @@
     {
       "work_package_id": "WP-P4-NOTIFY-001",
       "phase_id": "P4",
-      "schedule_wave_id": "WAVE-004",
+      "schedule_wave_id": "WAVE-005",
       "contract_ref": {
         "id": "WP-P4-NOTIFY-001",
-        "revision": 1,
+        "revision": 2,
         "path": "contracts/work-packages/WP-P4-NOTIFY-001.json",
+        "schema_version": "1.1.0"
+      }
+    },
+    {
+      "work_package_id": "WP-P4-BACKUP-001",
+      "phase_id": "P4",
+      "schedule_wave_id": "WAVE-006",
+      "contract_ref": {
+        "id": "WP-P4-BACKUP-001",
+        "revision": 1,
+        "path": "contracts/work-packages/WP-P4-BACKUP-001.json",
         "schema_version": "1.1.0"
       }
     },
     {
       "work_package_id": "WP-P4-REPORT-001",
       "phase_id": "P4",
-      "schedule_wave_id": "WAVE-005",
+      "schedule_wave_id": "WAVE-007",
       "contract_ref": {
         "id": "WP-P4-REPORT-001",
-        "revision": 1,
+        "revision": 2,
         "path": "contracts/work-packages/WP-P4-REPORT-001.json",
         "schema_version": "1.1.0"
       }
@@ -302,7 +517,7 @@
       "work_package_id": "WP-P4-FIN-DONOR-001",
       "contract_ref": {
         "id": "EC-P4-FIN-DONOR-001",
-        "revision": 1,
+        "revision": 2,
         "path": "contracts/execution/EC-P4-FIN-DONOR-001.json",
         "schema_version": "1.0.0"
       }
@@ -312,8 +527,18 @@
       "work_package_id": "WP-P4-FIN-CALC-001",
       "contract_ref": {
         "id": "EC-P4-FIN-CALC-001",
-        "revision": 1,
+        "revision": 2,
         "path": "contracts/execution/EC-P4-FIN-CALC-001.json",
+        "schema_version": "1.0.0"
+      }
+    },
+    {
+      "execution_contract_id": "EC-P4-FIN-SETTLE-001",
+      "work_package_id": "WP-P4-FIN-SETTLE-001",
+      "contract_ref": {
+        "id": "EC-P4-FIN-SETTLE-001",
+        "revision": 1,
+        "path": "contracts/execution/EC-P4-FIN-SETTLE-001.json",
         "schema_version": "1.0.0"
       }
     },
@@ -322,7 +547,7 @@
       "work_package_id": "WP-P4-MEDIA-001",
       "contract_ref": {
         "id": "EC-P4-MEDIA-001",
-        "revision": 1,
+        "revision": 2,
         "path": "contracts/execution/EC-P4-MEDIA-001.json",
         "schema_version": "1.0.0"
       }
@@ -332,8 +557,18 @@
       "work_package_id": "WP-P4-NOTIFY-001",
       "contract_ref": {
         "id": "EC-P4-NOTIFY-001",
-        "revision": 1,
+        "revision": 2,
         "path": "contracts/execution/EC-P4-NOTIFY-001.json",
+        "schema_version": "1.0.0"
+      }
+    },
+    {
+      "execution_contract_id": "EC-P4-BACKUP-001",
+      "work_package_id": "WP-P4-BACKUP-001",
+      "contract_ref": {
+        "id": "EC-P4-BACKUP-001",
+        "revision": 1,
+        "path": "contracts/execution/EC-P4-BACKUP-001.json",
         "schema_version": "1.0.0"
       }
     },
@@ -342,7 +577,7 @@
       "work_package_id": "WP-P4-REPORT-001",
       "contract_ref": {
         "id": "EC-P4-REPORT-001",
-        "revision": 1,
+        "revision": 2,
         "path": "contracts/execution/EC-P4-REPORT-001.json",
         "schema_version": "1.0.0"
       }
@@ -354,7 +589,7 @@
       "work_package_id": "WP-P4-FIN-DONOR-001",
       "contract_ref": {
         "id": "VC-P4-FIN-DONOR-001",
-        "revision": 1,
+        "revision": 2,
         "path": "contracts/verification/VC-P4-FIN-DONOR-001.json",
         "schema_version": "1.0.0"
       }
@@ -364,8 +599,18 @@
       "work_package_id": "WP-P4-FIN-CALC-001",
       "contract_ref": {
         "id": "VC-P4-FIN-CALC-001",
-        "revision": 1,
+        "revision": 2,
         "path": "contracts/verification/VC-P4-FIN-CALC-001.json",
+        "schema_version": "1.0.0"
+      }
+    },
+    {
+      "verification_contract_id": "VC-P4-FIN-SETTLE-001",
+      "work_package_id": "WP-P4-FIN-SETTLE-001",
+      "contract_ref": {
+        "id": "VC-P4-FIN-SETTLE-001",
+        "revision": 1,
+        "path": "contracts/verification/VC-P4-FIN-SETTLE-001.json",
         "schema_version": "1.0.0"
       }
     },
@@ -374,7 +619,7 @@
       "work_package_id": "WP-P4-MEDIA-001",
       "contract_ref": {
         "id": "VC-P4-MEDIA-001",
-        "revision": 1,
+        "revision": 2,
         "path": "contracts/verification/VC-P4-MEDIA-001.json",
         "schema_version": "1.0.0"
       }
@@ -384,8 +629,18 @@
       "work_package_id": "WP-P4-NOTIFY-001",
       "contract_ref": {
         "id": "VC-P4-NOTIFY-001",
-        "revision": 1,
+        "revision": 2,
         "path": "contracts/verification/VC-P4-NOTIFY-001.json",
+        "schema_version": "1.0.0"
+      }
+    },
+    {
+      "verification_contract_id": "VC-P4-BACKUP-001",
+      "work_package_id": "WP-P4-BACKUP-001",
+      "contract_ref": {
+        "id": "VC-P4-BACKUP-001",
+        "revision": 1,
+        "path": "contracts/verification/VC-P4-BACKUP-001.json",
         "schema_version": "1.0.0"
       }
     },
@@ -394,7 +649,7 @@
       "work_package_id": "WP-P4-REPORT-001",
       "contract_ref": {
         "id": "VC-P4-REPORT-001",
-        "revision": 1,
+        "revision": 2,
         "path": "contracts/verification/VC-P4-REPORT-001.json",
         "schema_version": "1.0.0"
       }
@@ -426,7 +681,7 @@
       "wave_id": "WAVE-003",
       "sequence": 3,
       "work_package_ids": [
-        "WP-P4-MEDIA-001"
+        "WP-P4-FIN-SETTLE-001"
       ],
       "parallelism_class": "SEQUENTIAL",
       "conditions": []
@@ -435,7 +690,7 @@
       "wave_id": "WAVE-004",
       "sequence": 4,
       "work_package_ids": [
-        "WP-P4-NOTIFY-001"
+        "WP-P4-MEDIA-001"
       ],
       "parallelism_class": "SEQUENTIAL",
       "conditions": []
@@ -444,13 +699,42 @@
       "wave_id": "WAVE-005",
       "sequence": 5,
       "work_package_ids": [
+        "WP-P4-NOTIFY-001"
+      ],
+      "parallelism_class": "SEQUENTIAL",
+      "conditions": []
+    },
+    {
+      "wave_id": "WAVE-006",
+      "sequence": 6,
+      "work_package_ids": [
+        "WP-P4-BACKUP-001"
+      ],
+      "parallelism_class": "SEQUENTIAL",
+      "conditions": []
+    },
+    {
+      "wave_id": "WAVE-007",
+      "sequence": 7,
+      "work_package_ids": [
         "WP-P4-REPORT-001"
       ],
       "parallelism_class": "SEQUENTIAL",
       "conditions": []
     }
   ],
-  "decisions": [],
+  "decisions": [
+    {
+      "decision_id": "DEC-P4-001",
+      "revision": 1,
+      "status": "APPROVED",
+      "decision_maker": "Product Owner",
+      "approved_at": "2026-12-28T03:58:01+03:00",
+      "summary": "اعتماد نطاق P4 المستقل وقواعد الماليات والمهام والوسائط والتنبيهات والتقارير والأدلة كما هو مفصل في decisions.md.",
+      "source_ref": "SRC-011",
+      "boundary": "لا يغير الخطة الأصلية أو يعيد P4 إلى MVP أو يعدل DEC-005، ولا يمثل اعتماد تنفيذ أو تحقق أو baseline."
+    }
+  ],
   "assumptions": [
     {
       "assumption_id": "ASM-P4-001",
@@ -473,39 +757,39 @@
   ],
   "open_questions": [
     {
-      "question_id": "OPEN-P4-001",
-      "question": "هل يعاد إدراج نطاق P4 بقرار تغيير صريح يراجع DEC-005؟",
-      "owner": "Product Owner",
-      "blocking": true
-    },
-    {
-      "question_id": "OPEN-P4-002",
-      "question": "ما نموذج التبرعات/المساهمات والمعاملات والعملة والتسوية المعتمد؟",
-      "owner": "Product Owner + Tech Lead",
-      "blocking": true
-    },
-    {
-      "question_id": "OPEN-P4-003",
-      "question": "ما سياسة التقاط الوسائط وحفظها وحذفها ونسخها احتياطيًا ومحتوى العلامة المائية؟",
-      "owner": "Product Owner + Tech Lead",
-      "blocking": true
-    },
-    {
-      "question_id": "OPEN-P4-004",
-      "question": "ما قواعد وتواتر الإشعارات، ومنع التكرار، ومتطلبات تنبيه النظام المحلي؟",
-      "owner": "Product Owner + Tech Lead",
-      "blocking": true
-    },
-    {
-      "question_id": "OPEN-P4-005",
-      "question": "ما محتوى التقارير وصيغ PDF/Excel والمشاركة وقيود الخصوصية؟",
-      "owner": "Product Owner",
-      "blocking": true
-    },
-    {
-      "question_id": "OPEN-P4-006",
-      "question": "ما اعتماديات التصدير والإشعارات المقبولة والمتوافقة للمشروع؟",
+      "question_id": "OPEN-P4-TECH-001",
+      "question": "ما حزمة Excel وإصدارها المتوافقان عمليًا مع Flutter/Dart المشروع؟",
       "owner": "Tech Lead",
+      "blocking": true
+    },
+    {
+      "question_id": "OPEN-P4-TECH-002",
+      "question": "ما مصفوفة Android/الأجهزة المعتمدة لإثبات الأذونات والجدولة والوسائط والمشاركة؟",
+      "owner": "Tech Lead + Verification Lead",
+      "blocking": true
+    },
+    {
+      "question_id": "OPEN-P4-TECH-003",
+      "question": "ما إصدار أرشيف DB/الوسائط وكيفية دعم استعادة نسخ DB القديمة دون فقد أو استبدال غير مقصود؟",
+      "owner": "Tech Lead",
+      "blocking": true
+    },
+    {
+      "question_id": "OPEN-P4-TECH-004",
+      "question": "ما فروق البيانات المالية التاريخية الموجودة، وما إجراء مراجعتها واعتماد تصحيحها؟",
+      "owner": "Finance Owner + Tech Lead",
+      "blocking": true
+    },
+    {
+      "question_id": "OPEN-P4-TECH-005",
+      "question": "ما حدود الصور والفيديو المقاسة والموثقة على أجهزة Android المستهدفة؟",
+      "owner": "Tech Lead + Verification Lead",
+      "blocking": true
+    },
+    {
+      "question_id": "OPEN-P4-TECH-006",
+      "question": "ما متطلبات حماية/تشفير أرشيف النسخ الخارجي المحتوي بيانات شخصية ومالية؟",
+      "owner": "Product Owner + Tech Lead",
       "blocking": true
     }
   ],
@@ -523,7 +807,7 @@
         "مطابقة النتائج مع سجلات المصدر واختبار الترحيل والاستعادة"
       ],
       "limitations": [
-        "لم تُحسم سياسة المعاملات أو تُراجع كل مسارات الكتابة الحالية"
+        "لم تنفذ مراجعة كمية مستقلة لكل مسارات الكتابة أو قواعد البيانات التاريخية"
       ],
       "owner": null,
       "reviewer": null,
@@ -543,7 +827,7 @@
         "التحقق من النسخ/الاستعادة وعدم تغيير الأصل عند تطبيق العلامة المائية"
       ],
       "limitations": [
-        "تصنيف البيانات وسياسة الوسائط والتصدير غير معتمدة"
+        "صيغة الأرشيف واختبارات الاستعادة على الأجهزة لم تعتمد بعد"
       ],
       "owner": null,
       "reviewer": null,
@@ -563,7 +847,7 @@
         "اختبار التشغيل البارد والأذونات وحالات التطبيق"
       ],
       "limitations": [
-        "قواعد الإشعار وتوقيته ومتطلبات النظام غير محسومة"
+        "قواعد المنتج ثابتة؛ سلوك Android الفعلي ومصفوفة الأجهزة لم يثبتا"
       ],
       "owner": null,
       "reviewer": null,
@@ -575,8 +859,8 @@
     {
       "change_id": "CR-P4-001",
       "date": "2026-12-28",
-      "description": "إنشاء مسودة مستقلة لنطاق P4 المؤجل دون تعديل الخطة المصدر أو DEC-005.",
-      "approval": "لا يوجد؛ الخطة DRAFT"
+      "description": "تثبيت متطلبات P4 المستقلة بقرار Product Owner، وتقسيم العمل إلى سبع حزم مع بقاء الخطة الأصلية وDEC-005 دون تعديل.",
+      "approval": "Product Owner approved DEC-P4-001; baseline and execution remain unapproved"
     }
   ],
   "planning_readiness_gates": [
@@ -600,16 +884,12 @@
       "checked_at": null,
       "reviewer": null,
       "evidence_refs": [],
-      "decision_basis": "المتطلبات منقولة كمرشحة مع الحفاظ على معرفاتها؛ لم تعتمد تفاصيل النطاق.",
+      "decision_basis": "اعتمد Product Owner متطلبات النطاق المستقل في DEC-P4-001؛ يلزم التحقق من الذرية والتغطية بعد تحديث العقود.",
       "blockers": [
-        "OPEN-P4-001",
-        "OPEN-P4-002",
-        "OPEN-P4-003",
-        "OPEN-P4-004",
-        "OPEN-P4-005"
+        "مراجعة مستقلة لتغطية المتطلبات الذرية ومعايير القبول"
       ],
       "limitations": [
-        "لا توجد موافقة لإعادة إدراج P4"
+        "القرار لا يغير MVP أو DEC-005"
       ]
     },
     {
@@ -632,9 +912,9 @@
       "checked_at": null,
       "reviewer": null,
       "evidence_refs": [],
-      "decision_basis": "قُسم النطاق المرشح إلى خمس حزم؛ تحتاج معاييرها إلى اعتماد وتفصيل.",
+      "decision_basis": "قُسم النطاق المعتمد إلى سبع حزم لفصل دفتر التسوية وأرشيف النسخ عن تقدير التكلفة والوسائط.",
       "blockers": [
-        "اعتماد المتطلبات ومعايير القبول بعد حل الأسئلة المفتوحة"
+        "مراجعة العقود بعد التحديث واعتمادها قبل التنفيذ"
       ],
       "limitations": [
         "العقود بحالة DRAFT"
@@ -715,7 +995,7 @@
   "evidence_registry": [],
   "risk_register_assessment": {
     "status": "INCOMPLETE",
-    "scope": "مراجعة مكتبية أولية لمخاطر الحزم المرشحة الخمس.",
+    "scope": "مراجعة مكتبية أولية لمخاطر الحزم السبع المعتمدة.",
     "conclusion": "المخاطر غير مقيمة كميًا؛ يلزم تحليل موثق مستقل قبل baseline.",
     "reviewer": null,
     "assessed_at": null,

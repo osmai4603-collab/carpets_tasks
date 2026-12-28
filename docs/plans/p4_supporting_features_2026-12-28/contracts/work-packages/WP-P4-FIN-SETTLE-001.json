@@ -1,0 +1,110 @@
+{
+  "contract_type": "WORK_PACKAGE",
+  "schema_version": "1.1.0",
+  "contract_revision": 1,
+  "contract_status": "DEFINED",
+  "created_at": "2026-12-28T03:58:01+03:00",
+  "updated_at": "2026-12-28T03:58:01+03:00",
+  "work_package_id": "WP-P4-FIN-SETTLE-001",
+  "title": "دفتر الالتزامات والمدفوعات والتخصيصات",
+  "description": "إضافة رصيد مستقل لكل التزام مالي، تخصيص FIFO آمنًا وقابلًا للتدقيق، ودعم التاريخ والدفعات غير المخصصة دون إعادة تفسير البيانات القديمة.",
+  "work_type": "FINANCIAL_SETTLEMENT_LEDGER",
+  "priority": "HIGH",
+  "criticality": "CRITICAL",
+  "objective": "إثبات الاستحقاق والمدفوع والمتبقي لكل التزام عامل أو ناقل مع حفظ كامل أثر العمليات.",
+  "expected_outcome": "دفتر محلي ذري ومتكرر بأمان، يحفظ غير المخصص والتاريخ والمصدر، ويتيح تقرير رصيد موثوقًا.",
+  "scope": {
+    "in_scope": [
+      "العامل: earning التزام ذو dueDate إلزامي جديد وadvance دفعة",
+      "الناقل: charge التزام ذو dueDate إلزامي جديد وpayment دفعة",
+      "تخصيص الدفعات جزئيًا FIFO ضمن العامل/الناقل والحملة",
+      "حفظ مبالغ غير المخصصة بما فيها الدفعات السابقة لتسجيل الالتزام وتخصيصها لاحقًا",
+      "منع التخصيص الزائد أو المكرر أو خارج نطاق الطرف والحملة",
+      "تخصيصات وسجل تدقيقي وتصحيح/عكس تحفظ أثر كل قيد",
+      "مراجعة البيانات التاريخية دون تخمين dueDate أو تخصيص أو إعادة تفسير advance القديمة"
+    ],
+    "out_of_scope": [
+      "حركة مالية حقيقية أو تكامل مصرفي",
+      "فرض dueDate داخل مدة الحملة",
+      "ترحيل/تعديل/تسوية صامتة لسجلات تاريخية",
+      "حساب تقدير تكلفة المواد أو تغيير ميزانية الحملة"
+    ]
+  },
+  "requirement_refs": [
+    {"id": "REQ-012", "revision": 1},
+    {"id": "REQ-P4-012-LEDGER-01", "revision": 1},
+    {"id": "REQ-P4-012-LEDGER-02", "revision": 1},
+    {"id": "REQ-P4-012-HISTORY-01", "revision": 1}
+  ],
+  "decision_refs": [
+    {"id": "DEC-P4-001", "revision": 1},
+    {"id": "DEC-005", "revision": 1}
+  ],
+  "dependency_refs": [],
+  "required_inputs": [
+    {
+      "input_id": "FINANCIAL-BASELINE",
+      "description": "مراجعة كل مسارات إنشاء وتعديل وحذف العامل والناقل والملخصات والبيانات الحالية.",
+      "required": true,
+      "validation_requirements": [
+        "حصر advance/earning وadvance/payment والسجلات المحذوفة منطقيًا",
+        "حصر الفروق التاريخية وحالات تعذر تفسير النوع دون تعديلها"
+      ]
+    },
+    {
+      "input_id": "MIGRATION-AND-RECOVERY-PLAN",
+      "description": "خطة ترحيل آمنة من SQLite v16 مع تحقق واستعادة على نسخة ممثلة.",
+      "required": true,
+      "validation_requirements": [
+        "لا dueDate أو تخصيص افتراضي للسجلات التاريخية",
+        "خطة ذرية للتخصيص والعكس ومنع التكرار"
+      ]
+    }
+  ],
+  "expected_outputs": [
+    {
+      "output_id": "P4-FINANCIAL-SETTLEMENT-LEDGER",
+      "description": "قيود التزامات ومدفوعات مع تخصيص وسجل رصيد وتدقيق.",
+      "artifact_type": "APPLICATION_FEATURE",
+      "required": true,
+      "expected_properties": [
+        "dueDate مطلوب للالتزامات الجديدة",
+        "FIFO جزئي مع حفظ الرصيد غير المخصص",
+        "أثر تدقيقي وتصحيح/عكس دون حذف التاريخ"
+      ]
+    }
+  ],
+  "acceptance_criteria": [
+    {
+      "criterion_id": "AC-P4-SETTLE-01",
+      "statement": "يتطلب إنشاء earning أو charge جديد dueDate؛ ولا يضيف الترحيل تاريخًا أو تخصيصًا للسجلات القديمة، مع حفظ المصدر وتاريخ أي مراجعة يدوية.",
+      "requirement_level": "MANDATORY",
+      "applicability": "دائمًا",
+      "requirement_refs": ["REQ-P4-012-LEDGER-01", "REQ-P4-012-LEDGER-02", "REQ-P4-012-HISTORY-01"]
+    },
+    {
+      "criterion_id": "AC-P4-SETTLE-02",
+      "statement": "تخصص advance/payment FIFO جزئيًا ضمن الطرف والحملة فقط؛ يبقى أي مبلغ زائد أو سابق على الالتزام محفوظًا غير مخصص حتى يظهر التزام مؤهل، ولا يتجاوز إجمالي التخصيص مبلغ الدفعة أو رصيد الالتزام.",
+      "requirement_level": "MANDATORY",
+      "applicability": "دائمًا",
+      "requirement_refs": ["REQ-P4-012-LEDGER-01", "REQ-P4-012-LEDGER-02"]
+    },
+    {
+      "criterion_id": "AC-P4-SETTLE-03",
+      "statement": "تتم إضافة الالتزام وتخصيص الدفعة في معاملة ذرية idempotent؛ تحفظ التخصيصات والتعديلات والعكس في سجل تدقيقي ولا تحذف أو تعيد تفسير قيد تاريخي.",
+      "requirement_level": "MANDATORY",
+      "applicability": "دائمًا",
+      "requirement_refs": ["REQ-P4-012-HISTORY-01"]
+    },
+    {
+      "criterion_id": "AC-P4-SETTLE-04",
+      "statement": "تطابق الأرصدة المستحقة والمدفوعة والمتبقية ومواعيد التأخر كل التخصيصات؛ وتوثق الفروق التاريخية دون تسوية receivedAmount أو تخصيصات قديمة تلقائيًا.",
+      "requirement_level": "MANDATORY",
+      "applicability": "دائمًا",
+      "requirement_refs": ["REQ-012", "REQ-P4-012-HISTORY-01"]
+    }
+  ],
+  "risk_refs": ["RISK-P4-001"],
+  "tags": ["p4", "finance", "ledger", "fifo", "migration"],
+  "work_purpose": "DELIVERY"
+}

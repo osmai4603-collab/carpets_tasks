@@ -1,0 +1,151 @@
+{
+  "contract_type": "EXECUTION",
+  "schema_version": "1.0.0",
+  "contract_revision": 1,
+  "contract_status": "DRAFT",
+  "created_at": "2026-12-28T03:58:01+03:00",
+  "updated_at": "2026-12-28T03:58:01+03:00",
+  "execution_contract_id": "EC-P4-BACKUP-001",
+  "work_package_ref": {
+    "contract_type": "WORK_PACKAGE",
+    "id": "WP-P4-BACKUP-001",
+    "contract_revision": 1,
+    "schema_version": "1.1.0"
+  },
+  "execution_role": "BACKUP_RESTORE_IMPLEMENTER",
+  "required_capabilities": [
+    "تحليل Flutter وSQLite وتخزين الملفات",
+    "تصميم أرشيف ذي إصدار وتحقق سلامة",
+    "اختبار الاستعادة المرحلية والذرية والتعافي"
+  ],
+  "preconditions": [
+    "التحقق من DEC-P4-001 وحدود الخطة المستقلة",
+    "قبول مخرجات مخطط DB والوسائط من جميع الحزم السابقة",
+    "توثيق صيغة الأرشيف وتوافق استعادة نسخ DB القديمة وخطة rollback"
+  ],
+  "dependency_readiness": {
+    "required_refs_must_resolve": true,
+    "approval_required_for_blocking_dependencies": true
+  },
+  "environment_requirements": [
+    "مساحة اختبار معزولة وأرشيفات اصطناعية سليمة/تالفة",
+    "جهاز Android لاختبار التصدير والاستعادة بعد إعادة التثبيت"
+  ],
+  "tool_requirements": [
+    "اختبارات Flutter وSQLite وملفات",
+    "فحص checksum/manifest ومقارنة الملفات وقواعد البيانات"
+  ],
+  "execution_strategy": {
+    "mode": "SEQUENTIAL",
+    "description": "ثبت شكل المحتوى، أنشئ وحقق أرشيفًا مؤقتًا، ثم نفذ استعادة مرحلية واختبر rollback قبل اعتماد النتيجة."
+  },
+  "execution_steps": [
+    {
+      "step_id": "STEP-01",
+      "description": "جرد مسارات DB والوسائط والأصل والمشتق وسلوك النسخ الحالي وصيغ DB القديمة.",
+      "sequence": 1
+    },
+    {
+      "step_id": "STEP-02",
+      "description": "صمم إصدار الأرشيف وmanifest والتحقق من المحتوى والمسارات والمساحة والتوافق.",
+      "sequence": 2,
+      "depends_on": ["STEP-01"]
+    },
+    {
+      "step_id": "STEP-03",
+      "description": "نفذ التصدير والاستخراج المرحلي والتحقق ثم الاستبدال الذري والrollback.",
+      "sequence": 3,
+      "depends_on": ["STEP-02"]
+    },
+    {
+      "step_id": "STEP-04",
+      "description": "اختبر النقل خارج التطبيق وإعادة التثبيت وفشل الأرشيف والاستعادة على أجهزة ممثلة.",
+      "sequence": 4,
+      "depends_on": ["STEP-03"]
+    }
+  ],
+  "allowed_actions": [
+    "تعديل تدفق النسخ/الاستعادة ومسارات تخزين الوسائط ضمن write_scope",
+    "إنشاء أرشيفات اختبار وملفات اصطناعية",
+    "التحقق من الأرشيف بالكامل قبل لمس البيانات الحالية"
+  ],
+  "prohibited_actions": [
+    "تغيير الخطة الأصلية أو DEC-005 أو توسيع MVP",
+    "استبدال DB أو الملفات الحالية قبل اكتمال التحقق المرحلي",
+    "حذف بيانات أو وسائط مستخدم عند فشل النسخ أو الاستعادة",
+    "استعادة مسارات غير موثوقة أو تجاهل ملف ناقص أو فساد دون تقرير"
+  ],
+  "write_scope": {
+    "mode": "ALLOW_LIST",
+    "allow": [
+      "lib/features/control/**",
+      "lib/features/execution/**",
+      "lib/core/database/sqlite_service.dart",
+      "lib/core/tables/media_table.dart",
+      "lib/l10n/**",
+      "test/features/control/**",
+      "test/core/database/**"
+    ],
+    "deny": [
+      "docs/plans/functional_remediation_2026-12-27/**",
+      "user-data/**",
+      "build/**"
+    ],
+    "permitted_operations": ["CREATE", "MODIFY"],
+    "approval_required_for_scope_expansion": true
+  },
+  "protected_resources": [
+    "قاعدة البيانات الحالية",
+    "الوسائط الأصلية والمشتقة",
+    "النسخ المصدرة خارج التطبيق",
+    "DEC-005 والخطة الأصلية"
+  ],
+  "change_constraints": [
+    "تحقق من الإصدار والجرد والسلامة والمساحة قبل الاستعادة",
+    "استخدم staging وrollback يحمي DB والوسائط كوحدة",
+    "لا تحذف نسخة مصدرة خارج التطبيق من داخل التطبيق"
+  ],
+  "resource_constraints": [
+    "استخدم قواعد وملفات اصطناعية",
+    "قِس المساحة وحدود الملف على أجهزة مستهدفة دون حد رقمي اعتباطي"
+  ],
+  "concurrency_policy": {
+    "conflict_detection_required": true,
+    "conflict_resolution": "PAUSE_AND_REQUEST_COORDINATION"
+  },
+  "failure_policy": {
+    "stop_on_scope_violation": true,
+    "stop_on_missing_mandatory_input": true,
+    "record_failure_context": true,
+    "escalation_required_for_unresolved_blocker": true
+  },
+  "retry_policy": {
+    "allowed": true,
+    "max_attempts": 2,
+    "retryable_conditions": ["فشل عابر في قراءة ملف اختبار بعد التحقق من سلامة الحالة"],
+    "requires_state_review_before_retry": true
+  },
+  "rollback_policy": {
+    "required_for_partial_changes": true,
+    "method": "لا تستبدل الحالة النشطة قبل اكتمال التحقق؛ عند فشل commit أعد DB والوسائط من staging/نسخة أمان مع إثبات التطابق."
+  },
+  "checkpoint_policy": {
+    "required_after_steps": ["STEP-01", "STEP-03", "STEP-04"]
+  },
+  "handoff_requirements": [
+    "مواصفة إصدار الأرشيف وقائمة المحتويات وفحوص السلامة",
+    "أدلة استعادة سليمة وفاشلة وrollback وتوافق النسخ القديمة",
+    "سجل أجهزة Android ونتائج المساحة والتصدير والاستعادة"
+  ],
+  "approval_gates": [
+    {
+      "gate_id": "P4-SCOPE-APPROVAL",
+      "action": "تحقق من DEC-P4-001 وقبول مخططات DB والوسائط قبل بدء الأرشيف.",
+      "approval_ref": "DEC-P4-001"
+    }
+  ],
+  "deviation_policy": {
+    "record_all_deviations": true,
+    "unauthorized_deviation_blocks_handoff": true
+  }
+}

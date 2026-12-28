@@ -1,0 +1,151 @@
+{
+  "contract_type": "EXECUTION",
+  "schema_version": "1.0.0",
+  "contract_revision": 1,
+  "contract_status": "DRAFT",
+  "created_at": "2026-12-28T03:58:01+03:00",
+  "updated_at": "2026-12-28T03:58:01+03:00",
+  "execution_contract_id": "EC-P4-FIN-SETTLE-001",
+  "work_package_ref": {
+    "contract_type": "WORK_PACKAGE",
+    "id": "WP-P4-FIN-SETTLE-001",
+    "contract_revision": 1,
+    "schema_version": "1.1.0"
+  },
+  "execution_role": "FINANCIAL_LEDGER_IMPLEMENTER",
+  "required_capabilities": [
+    "تحليل Flutter وSQLite وترحيل البيانات",
+    "تنفيذ تخصيصات مالية FIFO ذرية ومتكررة بأمان",
+    "تسوية مستقلة للأرصدة والتاريخ"
+  ],
+  "preconditions": [
+    "التحقق من DEC-P4-001 وحدود الخطة المستقلة وDEC-005",
+    "إكمال تحليل أثر قاعدة SQLite v16 ومسارات الكتابة والبيانات التاريخية",
+    "اعتماد تصميم قابل للتحقق للتخصيص والعكس والدفعات غير المخصصة وخطة الاستعادة"
+  ],
+  "dependency_readiness": {
+    "required_refs_must_resolve": true,
+    "approval_required_for_blocking_dependencies": true
+  },
+  "environment_requirements": [
+    "قاعدة بيانات اختبار معزولة ممثلة للإصدار 16",
+    "بيانات اصطناعية تشمل التزامات ومدفوعات متداخلة وتاريخية"
+  ],
+  "tool_requirements": [
+    "اختبارات Flutter وSQLite ومعاملات ذرية",
+    "استعلامات مطابقة مستقلة وتحليل فرق الترحيل"
+  ],
+  "execution_strategy": {
+    "mode": "SEQUENTIAL",
+    "description": "اجرد الدلالات والتاريخ أولًا، صمم الترحيل والتخصيص، نفذ على قاعدة اختبار، ثم طابق الأرصدة وسجل الأثر."
+  },
+  "execution_steps": [
+    {
+      "step_id": "STEP-01",
+      "description": "جرد أنواع القيود ومسارات الإنشاء والتعديل والحذف والملخصات والفروق التاريخية دون تغيير بيانات.",
+      "sequence": 1
+    },
+    {
+      "step_id": "STEP-02",
+      "description": "ثبت مخطط dueDate والتخصيص غير المخصص والمفاتيح الفريدة والتدقيق والعكس وخطة rollback.",
+      "sequence": 2,
+      "depends_on": ["STEP-01"]
+    },
+    {
+      "step_id": "STEP-03",
+      "description": "نفذ الترحيل والمنطق على قاعدة اختبار مع حفظ القيود التاريخية كما هي.",
+      "sequence": 3,
+      "depends_on": ["STEP-02"]
+    },
+    {
+      "step_id": "STEP-04",
+      "description": "اختبر FIFO والحدود الذرية وإعادة المحاولة والمطابقة المستقلة قبل أي قبول.",
+      "sequence": 4,
+      "depends_on": ["STEP-03"]
+    }
+  ],
+  "allowed_actions": [
+    "قراءة وتعديل مكونات المالية وقاعدة البيانات المسموحة",
+    "إنشاء migrations واختبارات على قواعد بيانات اصطناعية",
+    "تسجيل allocations/adjustments/reversals وفق المواصفة المعتمدة",
+    "إيقاف التنفيذ وإظهار الفروق غير القابلة للتفسير"
+  ],
+  "prohibited_actions": [
+    "تغيير الخطة الأصلية أو DEC-005 أو توسيع MVP",
+    "تعديل بيانات مستخدم أو ترحيل بيانات إنتاج أثناء التطوير/التحقق",
+    "تخمين dueDate أو تخصيص أو إعادة تفسير advance تاريخية",
+    "تجاوز مبلغ الدفعة أو تخصيص خارج الطرف/الحملة أو حذف أثر مالي"
+  ],
+  "write_scope": {
+    "mode": "ALLOW_LIST",
+    "allow": [
+      "lib/features/finances/**",
+      "lib/core/tables/worker_transactions_table.dart",
+      "lib/core/tables/transporter_transactions_table.dart",
+      "lib/core/database/sqlite_service.dart",
+      "lib/l10n/**",
+      "test/features/finances/**",
+      "test/core/database/**"
+    ],
+    "deny": [
+      "docs/plans/functional_remediation_2026-12-27/**",
+      "user-data/**",
+      "build/**"
+    ],
+    "permitted_operations": ["CREATE", "MODIFY"],
+    "approval_required_for_scope_expansion": true
+  },
+  "protected_resources": [
+    "كل سجلات العامل والناقل التاريخية",
+    "الأرصدة والتخصيصات وآثار العكس",
+    "قاعدة بيانات المستخدم وDEC-005 والخطة الأصلية"
+  ],
+  "change_constraints": [
+    "ابدأ بتحليل أثر ونسخة اختبار؛ لا ترحل بيانات حقيقية دون اعتماد منفصل وخطة استعادة",
+    "كل تخصيص وتحديث التزام ذري ومتكرر بأمان",
+    "لا تسجل dueDate أو allocation تاريخيًا دون مراجعة موثقة"
+  ],
+  "resource_constraints": [
+    "بيانات اصطناعية فقط",
+    "أي اعتماد جديد يتطلب مراجعة توافق وترخيص وصيانة"
+  ],
+  "concurrency_policy": {
+    "conflict_detection_required": true,
+    "conflict_resolution": "PAUSE_AND_REQUEST_COORDINATION"
+  },
+  "failure_policy": {
+    "stop_on_scope_violation": true,
+    "stop_on_missing_mandatory_input": true,
+    "record_failure_context": true,
+    "escalation_required_for_unresolved_blocker": true
+  },
+  "retry_policy": {
+    "allowed": true,
+    "max_attempts": 2,
+    "retryable_conditions": ["فشل عابر في أداة الاختبار بعد مراجعة حالة قاعدة الاختبار"],
+    "requires_state_review_before_retry": true
+  },
+  "rollback_policy": {
+    "required_for_partial_changes": true,
+    "method": "أوقف الترحيل عند أي فرق غير مفسر، وارجع قاعدة الاختبار إلى النسخة السابقة؛ لا تحذف سجلًا تاريخيًا."
+  },
+  "checkpoint_policy": {
+    "required_after_steps": ["STEP-01", "STEP-03", "STEP-04"]
+  },
+  "handoff_requirements": [
+    "تقرير أثر ومطابقة قبل/بعد الترحيل",
+    "نتائج FIFO والدفعات السابقة واللاحقة للالتزام ومنع التكرار والتزامن",
+    "تقرير الفروق التاريخية وأدلة العكس والاستعادة والعيوب"
+  ],
+  "approval_gates": [
+    {
+      "gate_id": "P4-SCOPE-APPROVAL",
+      "action": "تحقق من DEC-P4-001 وتفويض نطاق الخطة المستقلة قبل التنفيذ.",
+      "approval_ref": "DEC-P4-001"
+    }
+  ],
+  "deviation_policy": {
+    "record_all_deviations": true,
+    "unauthorized_deviation_blocks_handoff": true
+  }
+}

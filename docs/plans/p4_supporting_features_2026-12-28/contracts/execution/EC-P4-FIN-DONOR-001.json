@@ -1,15 +1,15 @@
 {
   "contract_type": "EXECUTION",
   "schema_version": "1.0.0",
-  "contract_revision": 1,
+  "contract_revision": 2,
   "contract_status": "DRAFT",
   "created_at": "2026-12-28T03:17:55+03:00",
-  "updated_at": "2026-12-28T03:17:55+03:00",
+  "updated_at": "2026-12-28T03:58:01+03:00",
   "execution_contract_id": "EC-P4-FIN-DONOR-001",
   "work_package_ref": {
     "contract_type": "WORK_PACKAGE",
     "id": "WP-P4-FIN-DONOR-001",
-    "contract_revision": 1,
+    "contract_revision": 2,
     "schema_version": "1.1.0"
   },
   "execution_role": "FINANCIAL_FEATURE_IMPLEMENTER",
@@ -19,7 +19,7 @@
     "اختبار تكامل وترحيل بيانات"
   ],
   "preconditions": [
-    "اعتماد قرار تغيير نطاق جديد وإغلاق OPEN-P4-001",
+    "التحقق من DEC-P4-001؛ لا يعدل هذا النطاق الخطة الأصلية أو DEC-005",
     "اعتماد قواعد المانحين والمساهمات والعملة والتسوية",
     "تثبيت baseline وفحص نظافة مساحة العمل وتحديد الملفات المملوكة"
   ],
@@ -69,7 +69,7 @@
     "تشغيل التحليل والاختبارات على بيانات اصطناعية"
   ],
   "prohibited_actions": [
-    "بدء التنفيذ قبل قرار تغيير معتمد",
+    "بدء التنفيذ قبل اعتماد عقد التنفيذ وبوابات التنفيذ المطلوبة",
     "تعديل الخطة المصدر أو DEC-005 ضمن هذه الحزمة",
     "تكرار أو حذف بيانات مستخدم حقيقية أو إجراء حركة مالية حقيقية",
     "توسيع النطاق أو تغيير دلالات المعاملات دون موافقة"
@@ -144,9 +144,9 @@
   ],
   "approval_gates": [
     {
-      "gate_id": "P4-SCOPE-REENTRY",
-      "action": "لا تبدأ قبل تسجيل قرار Product Owner معتمد يعالج DEC-005.",
-      "approval_ref": "OPEN-P4-001"
+      "gate_id": "P4-SCOPE-BOUNDARY",
+      "action": "تحقق من اعتماد DEC-P4-001 والتزم بحدوده: لا تعدل الخطة المصدر أو DEC-005 ولا تعد P4 إلى MVP.",
+      "approval_ref": "DEC-P4-001"
     }
   ],
   "deviation_policy": {
