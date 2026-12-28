@@ -33,7 +33,6 @@ sealed class AppColorScheme {
     // Neutral (Surface)
     surface: const Color(0xFFF9FAFB),
     onSurface: const Color(0xFF191C1D),
-    surfaceVariant: const Color(0xFFE1E3E4),
     onSurfaceVariant: const Color(0xFF3F4944),
 
     surfaceContainerLowest: const Color(0xFFFFFFFF),
@@ -72,33 +71,34 @@ sealed class AppColorScheme {
 
   static final dark = ColorScheme(
     brightness: Brightness.dark,
-    
+
     // Brand (Primary)
     primary: AppColors.dark.brand.color500,
     onPrimary: AppColors.dark.brand.color50,
     primaryContainer: AppColors.dark.brand.color700,
     onPrimaryContainer: AppColors.dark.brand.color100,
-    
+
     // Info (Secondary)
     secondary: AppColors.dark.info.color500,
     onSecondary: AppColors.dark.info.color50,
     secondaryContainer: AppColors.dark.info.color700,
     onSecondaryContainer: AppColors.dark.info.color100,
-    
+
     // Success (Tertiary)
     tertiary: AppColors.dark.success.color500,
     onTertiary: AppColors.dark.success.color50,
     tertiaryContainer: AppColors.dark.success.color700,
     onTertiaryContainer: AppColors.dark.success.color100,
-    
+
     // Error
     error: AppColors.dark.error.color500,
     onError: AppColors.dark.error.color50,
     errorContainer: AppColors.dark.error.color700,
     onErrorContainer: AppColors.dark.error.color100,
-    
+
     // Neutral (Surface)
-    surface: AppColors.dark.neutral.color50, // في الوضع الداكن color50 هي الأغمق
+    surface:
+        AppColors.dark.neutral.color50, // في الوضع الداكن color50 هي الأغمق
     onSurface: AppColors.dark.neutral.color900, // color900 هي الأفتح
     surfaceContainerLowest: AppColors.dark.neutral.color50,
     surfaceContainerLow: AppColors.dark.neutral.color100,
@@ -106,7 +106,7 @@ sealed class AppColorScheme {
     surfaceContainerHigh: AppColors.dark.neutral.color300,
     surfaceContainerHighest: AppColors.dark.neutral.color400,
     onSurfaceVariant: AppColors.dark.neutral.color700,
-    
+
     outline: AppColors.dark.neutral.color600,
     outlineVariant: AppColors.dark.neutral.color400,
     shadow: Colors.black,

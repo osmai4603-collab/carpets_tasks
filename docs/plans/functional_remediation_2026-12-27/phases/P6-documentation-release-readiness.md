@@ -2,7 +2,7 @@
 
 ## بيانات المرحلة
 
-- **Plan ID:** `PLAN-CARPETS-FUNCTIONAL-REMEDIATION` v1.3.0
+- **Plan ID:** `PLAN-CARPETS-FUNCTIONAL-REMEDIATION` v1.6.3
 - **Phase ID:** `P6`
 - **الهدف:** توثيق التشغيل والإغلاق.
 - **بوابة الإغلاق/DoD:** Tech lead review
@@ -18,7 +18,7 @@
 | الحقل | القيمة |
 | --- | --- |
 | المعرف | `P6-01` |
-| الحالة | `NOT_STARTED` |
+| الحالة | `BLOCKED` |
 | المالك | `Tech Lead` |
 | الحجم | `S` |
 | موجة التنفيذ | `WAVE-011` |
@@ -44,18 +44,21 @@
   - تحقق: `command` | إجراء: Command output attached.
   - أدلة: E-TEST-003 | نجاح: Command output attached.
 
+- **نتيجة التنفيذ:** `flutter analyze` نظيف (exit code 0)، و`flutter test` نجح (87 اختبارًا، exit code 0)، كما نجحت مجموعة P5-01 المركزة (32 اختبارًا، exit code 0). اجتاز AC-107؛ التفاصيل في [سجل التحقق](../evidence/verification-log.md).
+- **حالة المهمة:** `BLOCKED` حتى إغلاق P5-01 وP5-03 وفق الاعتماديات المحددة؛ قرار الجاهزية الحالي NO-GO في [قائمة الإصدار](../evidence/release-checklist.md).
+
 **المخاطر/الأدلة:**
 
 - Risk details, calibrated factors, owner, contingency, and residual risk are maintained in the canonical `execution-plan.json` risk register; use the linked RISK IDs below.
 - Risk IDs: لا يوجد
-- Evidence: implementation evidence is pending; planned evidence is not a test result.
+- Evidence: E-TEST-003 — تشغيل حالي موثق في [سجل التحقق](../evidence/verification-log.md)؛ الأدلة تكفي لتقييم AC-107 ولا ترفع عوائق P5.
 
 ### P6-02 — README/runbook and migration notes
 
 | الحقل | القيمة |
 | --- | --- |
 | المعرف | `P6-02` |
-| الحالة | `NOT_STARTED` |
+| الحالة | `BLOCKED` |
 | المالك | `Tech Lead` |
 | الحجم | `S` |
 | موجة التنفيذ | `WAVE-012` |
@@ -78,8 +81,11 @@
   - تحقق: `review` | إجراء: README updated and reviewed.
   - أدلة: E-DOC-001 | نجاح: README updated and reviewed.
 
+- **نتيجة التنفيذ:** أُحدّث [README](../../../../README.md)، وأُضيف [دليل التشغيل](../../../../docs/runbook.md)، ووُثقت الترحيلات والاستعادة في [ملاحظات migration](../evidence/migration-notes.md). راجع [E-DOC-001](../evidence/p6-02-documentation-review.md) للتحقق الثابت من التوثيق مقابل التنفيذ.
+- **حالة المهمة:** `BLOCKED` — التوثيق جاهز للمراجعة، لكن P6-01 ما زالت محجوبة، كما أن مراجعة cold-start مستقلة من مطور جديد لم تُجرَ؛ لذلك لم يُعتمد AC-029 رسميًا.
+
 **المخاطر/الأدلة:**
 
 - Risk details, calibrated factors, owner, contingency, and residual risk are maintained in the canonical `execution-plan.json` risk register; use the linked RISK IDs below.
 - Risk IDs: لا يوجد
-- Evidence: implementation evidence is pending; planned evidence is not a test result.
+- Evidence: E-DOC-001 — توثيق ومراجعة ثابتة؛ لا تمثل تحقق جهاز أو مراجعة cold-start مستقلة، ولا ترفع اعتماد P6-01.

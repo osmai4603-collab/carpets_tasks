@@ -1,11 +1,11 @@
 {
   "schema_version": "1.1.0",
   "plan_id": "PLAN-CARPETS-FUNCTIONAL-REMEDIATION",
-  "plan_version": "1.6.2",
+  "plan_version": "1.6.3",
   "title": "معالجة شاملة للفجوات الوظيفية في carpets_tasks",
   "status": "READY_WITH_OPEN_ITEMS",
   "created_at": "2026-12-27T00:00:00Z",
-  "updated_at": "2026-12-28T00:59:35Z",
+  "updated_at": "2026-12-28T01:34:48Z",
   "sources": [
     {
       "source_id": "SRC-001",
@@ -2978,7 +2978,7 @@
         },
         {
           "criterion_id": "AC-028",
-          "statement": "سيناريوهات SCN-001..006 و039..043 موثقة.",
+          "statement": "سيناريوهات SCN-001..006 و039..042 موثقة؛ SCN-043 مؤجل رسميًا بموجب DEC-009 ولا يُحتسب نجاحًا.",
           "requirement_ids": [
             "REQ-001",
             "REQ-002",
@@ -2990,8 +2990,8 @@
           "evidence_artifacts": [
             "E-MANUAL-001"
           ],
-          "pass_criteria": "Manual checklist with pass/fail evidence.",
-          "expected_evidence": "Evidence: E-MANUAL-001; pass when: Manual checklist with pass/fail evidence."
+          "pass_criteria": "Manual checklist contains results for SCN-001..006 and SCN-039..042; Product Owner deferral of SCN-043 is recorded as DEC-009; QA and Tech Lead closure reviews are independently recorded.",
+          "expected_evidence": "Evidence: E-MANUAL-001; scenario results, DEC-009 approval, and independent QA/Tech Lead closure reviews."
         }
       ],
       "depends_on": [
@@ -3067,7 +3067,7 @@
       "prerequisites": [
         "The covered implementation tasks are accepted and test fixtures are isolated."
       ],
-      "completion_condition": "AC-027 and AC-028 pass with command logs; SCN-043 is defined or formally deferred by the Product Owner with acceptance-criteria/trace updates as needed; the device checklist is signed by the QA Engineer; and QA and Tech Lead review closure evidence independently.",
+      "completion_condition": "AC-027 and AC-028 pass with command logs; SCN-043 is formally deferred by the Product Owner under DEC-009 and excluded from the current-release pass criteria; the device checklist is signed by the QA Engineer; and QA and Tech Lead review closure evidence independently.",
       "effort": {
         "estimated_range": "2-4 engineer-days",
         "confidence": "LOW",
@@ -3424,13 +3424,17 @@
       ],
       "parallel_classification": "SEQUENTIAL_REQUIRED",
       "parallel_conditions": [],
-      "completion_evidence_refs": [],
-      "verified_acceptance_criterion_ids": [],
+      "completion_evidence_refs": [
+        "E-TEST-003"
+      ],
+      "verified_acceptance_criterion_ids": [
+        "AC-107"
+      ],
       "conflict_domains": [
         "repo"
       ],
       "risk_ids": [],
-      "status": "NOT_STARTED",
+      "status": "BLOCKED",
       "owner_role": "Tech Lead",
       "size": "S",
       "owned_paths": [
@@ -3505,13 +3509,15 @@
       ],
       "parallel_classification": "SEQUENTIAL_REQUIRED",
       "parallel_conditions": [],
-      "completion_evidence_refs": [],
+      "completion_evidence_refs": [
+        "E-DOC-001"
+      ],
       "verified_acceptance_criterion_ids": [],
       "conflict_domains": [
         "docs"
       ],
       "risk_ids": [],
-      "status": "NOT_STARTED",
+      "status": "BLOCKED",
       "owner_role": "Tech Lead",
       "size": "S",
       "owned_paths": [
@@ -3998,6 +4004,14 @@
       "impact": "REQ-002, P1-02, P2-03, AC-115",
       "owner_role": "Product Owner",
       "approval_reference": "docs/plans/functional_remediation_2026-12-27/decisions.md#DEC-008"
+    },
+    {
+      "decision_id": "DEC-009",
+      "status": "APPROVED",
+      "statement": "تأجيل SCN-043 رسميًا إلى ما بعد الإصدار الحالي؛ لا يُعامل السيناريو على أنه منفذ أو ناجح. يتطلب إدخاله لاحقًا تعريف السلوك ومعيار القبول وتحديث التتبع قبل التنفيذ.",
+      "impact": "P5-01, AC-028, E-MANUAL-001",
+      "owner_role": "Product Owner",
+      "approval_reference": "docs/plans/functional_remediation_2026-12-27/decisions.md#DEC-009"
     }
   ],
   "assumptions": [
@@ -4452,6 +4466,24 @@
         "REQ-021",
         "REQ-024",
         "E-TEST-002"
+      ]
+    },
+    {
+      "version": "1.6.3",
+      "date": "2026-12-28",
+      "summary": "Completed P6-01 static analysis and automated verification evidence; recorded Product Owner deferral of SCN-043; documented a blocked Android retest and remaining P5/QA dependencies.",
+      "impacted_ids": [
+        "P5-01",
+        "P5-03",
+        "P6-01",
+        "AC-028",
+        "AC-106",
+        "AC-107",
+        "AC-110",
+        "DEC-009",
+        "E-TEST-003",
+        "E-DEVICE-003",
+        "E-MANUAL-001"
       ]
     }
   ],
@@ -5131,10 +5163,10 @@
       "evidence_type": "TEST_REPORT",
       "locator": "docs/plans/functional_remediation_2026-12-27/evidence/p5-01-test-report.md",
       "command": "flutter test --reporter=compact --concurrency=1 --timeout 2m test/features/auth/data/auth_local_service_test.dart test/features/auth/presentation/auth_gate_test.dart test/features/auth/presentation/auto_lock_test.dart test/features/control/data/datasources/backup_local_data_source_impl_test.dart test/features/control/data/datasources/backup_local_data_source_restore_test.dart test/features/control/presentation/widgets/restore_picker_widget_test.dart test/features/control/presentation/settings_application_test.dart test/features/control/presentation/cubit/dashboard_cubit_test.dart test/features/control/presentation/pages/dashboard_navigation_test.dart test/features/execution/presentation/pages/dashboard_localization_test.dart",
-      "created_at": "2026-12-28T00:35:39Z",
+      "created_at": "2026-12-28T01:25:43Z",
       "produced_by": "automated-test-run",
-      "environment": "Flutter test runner, Linux x64",
-      "code_revision": null,
+      "environment": "Flutter 3.44.6 / Dart 3.12.2; Flutter test runner, Linux x64; current worktree",
+      "code_revision": "ade95239a26641b1ddf5c24bc8f11e2859c51287 (verified with uncommitted analyzer fixes)",
       "status": "CURRENT",
       "result": "PASS",
       "requirement_ids": [
@@ -5194,19 +5226,21 @@
     {
       "evidence_id": "E-TEST-003",
       "evidence_type": "COMMAND_OUTPUT",
-      "locator": "docs/plans/functional_remediation_2026-12-27/verification-log.md",
-      "command": null,
-      "created_at": "2026-12-27T00:00:00Z",
-      "produced_by": "planner/static-audit",
-      "environment": "local-static-review",
-      "code_revision": null,
-      "status": "INCOMPLETE",
-      "result": "NOT_RUN",
+      "locator": "docs/plans/functional_remediation_2026-12-27/evidence/verification-log.md",
+      "command": "flutter analyze && flutter test",
+      "created_at": "2026-12-28T01:34:48Z",
+      "produced_by": "automated-verification",
+      "environment": "Flutter 3.44.6 / Dart 3.12.2, Linux x64; current worktree",
+      "code_revision": "ade95239a26641b1ddf5c24bc8f11e2859c51287 (verified with uncommitted analyzer fixes)",
+      "status": "CURRENT",
+      "result": "PASS",
       "requirement_ids": [
         "REQ-021",
         "REQ-015"
       ],
-      "acceptance_criterion_ids": [],
+      "acceptance_criterion_ids": [
+        "AC-107"
+      ],
       "task_ids": [
         "P6-01"
       ],
@@ -5215,7 +5249,9 @@
         "PG8"
       ],
       "limitations": [
-        "Not run"
+        "flutter test passed all 87 tests across the 32 current test files.",
+        "flutter analyze reported no issues; the focused P5-01 suite passed all 32 tests.",
+        "P5-01 remains IN_PROGRESS and P5-03 remains BLOCKED; P6-01 cannot close until its declared prerequisites are accepted."
       ]
     },
     {
@@ -5534,20 +5570,25 @@
     {
       "evidence_id": "E-DEVICE-003",
       "evidence_type": "OTHER",
-      "locator": "docs/plans/functional_remediation_2026-12-27/verification-log.md",
-      "command": null,
-      "created_at": "2026-12-27T00:00:00Z",
-      "produced_by": "planner/static-audit",
-      "environment": "local-static-review",
-      "code_revision": null,
-      "status": "INCOMPLETE",
-      "result": "NOT_RUN",
+      "locator": "docs/plans/functional_remediation_2026-12-27/evidence/device-logs/2026-12-28-p5-03.md",
+      "command": "flutter build apk --debug --no-pub; adb install -r build/app/outputs/flutter-apk/app-debug.apk; flutter run -d 28c051c5dd3f7ece --debug --no-pub --use-application-binary build/app/outputs/flutter-apk/app-debug.apk",
+      "created_at": "2026-12-28T01:31:16Z",
+      "produced_by": "authorized Android device retest",
+      "environment": "Samsung SM-N960U, Android 10 / API 29; Flutter 3.44.6 / Dart 3.12.2; debug ARM64 APK SHA-256 845a4243eaa29a7b4485af70787bd67e1eb7458cc44ea4700e435a084b648136",
+      "code_revision": "ade95239a26641b1ddf5c24bc8f11e2859c51287 (verified with uncommitted analyzer fixes)",
+      "status": "CURRENT",
+      "result": "PARTIAL",
       "requirement_ids": [
-        "REQ-013",
+        "REQ-001",
+        "REQ-002",
         "REQ-016",
-        "REQ-019"
+        "REQ-017",
+        "REQ-021"
       ],
-      "acceptance_criterion_ids": [],
+      "acceptance_criterion_ids": [
+        "AC-106",
+        "AC-110"
+      ],
       "task_ids": [
         "P5-03"
       ],
@@ -5555,7 +5596,10 @@
         "PG7"
       ],
       "limitations": [
-        "Device needed"
+        "Updated APK installed with adb install -r; app data was not cleared or replaced.",
+        "Existing lock screen remained after the documented synthetic test credential was rejected once; no additional attempts were made.",
+        "User attempted local unlock, but a fresh screenshot and accessibility tree still showed App Lock.",
+        "No language change, backup/share, or restore scenario was performed; AC-106 and AC-110 remain BLOCKED."
       ]
     },
     {
@@ -5587,21 +5631,21 @@
       "limitations": [
         "See the checklist for PASS/PARTIAL/BLOCKED outcomes; SCN-003/042 passed after five minutes of foreground inactivity, and SCN-039 was repeated on the final tested localization build.",
         "The checklist remains unsigned by the QA Engineer; Product Owner approval is not QA sign-off.",
-        "SCN-043 remains blocked pending Product Owner definition or formal deferral with acceptance-criteria/trace updates as needed.",
+        "SCN-043 is formally deferred by Product Owner decision DEC-009 and is not counted as passed; independent QA signature and Tech Lead review remain open.",
         "Tech Lead review of closure evidence is a separate required gate; P5-01 remains IN_PROGRESS until all closure conditions are met."
       ]
     },
     {
       "evidence_id": "E-DOC-001",
       "evidence_type": "FILE",
-      "locator": "README.md",
+      "locator": "docs/plans/functional_remediation_2026-12-27/evidence/p6-02-documentation-review.md",
       "command": null,
-      "created_at": "2026-12-27T00:00:00Z",
-      "produced_by": "planner/static-audit",
-      "environment": "local-static-review",
+      "created_at": "2026-12-28T04:31:46+03:00",
+      "produced_by": "P6-02 documentation-to-implementation review",
+      "environment": "Current repository source/configuration; static documentation review",
       "code_revision": null,
-      "status": "INCOMPLETE",
-      "result": "NOT_RUN",
+      "status": "CURRENT",
+      "result": "PARTIAL",
       "requirement_ids": [
         "REQ-022"
       ],
@@ -5613,7 +5657,9 @@
         "PG8"
       ],
       "limitations": [
-        "Not updated"
+        "README, operator runbook, migration notes, and password-reset guidance are updated and reviewed against current source/configuration.",
+        "Independent cold-start review by a developer unfamiliar with the repository has not been performed.",
+        "P6-01 remains BLOCKED, so AC-029 is not formally accepted."
       ]
     },
     {

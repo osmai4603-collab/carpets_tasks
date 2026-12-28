@@ -111,6 +111,7 @@ class _PurchaseFormPageState extends State<PurchaseFormPage> {
         await context.read<PurchasesCubit>().updatePurchase(newPurchase);
       }
 
+      if (!mounted) return;
       Navigator.of(context).pop();
     }
   }
@@ -131,7 +132,7 @@ class _PurchaseFormPageState extends State<PurchaseFormPage> {
               onSurface: colors.onSurface,
             ),
           ),
-          child: child!,
+          child: child ?? const SizedBox.shrink(),
         );
       },
     );
@@ -144,7 +145,7 @@ class _PurchaseFormPageState extends State<PurchaseFormPage> {
 
   @override
   Widget build(BuildContext context) {
-    final localization = AppLocalizations.of(context)!;
+    final localization = AppLocalizations.of(context);
     final colors = Theme.of(context).colorScheme;
     final isEditing = widget.purchase != null;
 
@@ -333,7 +334,9 @@ class _PurchaseFormPageState extends State<PurchaseFormPage> {
                 : colors.onSurfaceVariant,
             fontWeight: isSelected ? FontWeight.bold : FontWeight.normal,
           ),
-          backgroundColor: colors.surfaceContainerHighest.withValues(alpha: 0.5),
+          backgroundColor: colors.surfaceContainerHighest.withValues(
+            alpha: 0.5,
+          ),
           shape: RoundedRectangleBorder(
             borderRadius: AppRadius.mediumBorderRadius,
             side: BorderSide(
@@ -389,11 +392,15 @@ class _PurchaseFormPageState extends State<PurchaseFormPage> {
           prefixIcon: Icon(AppIcons.calendar, color: colors.primary),
           border: OutlineInputBorder(
             borderRadius: AppRadius.mediumBorderRadius,
-            borderSide: BorderSide(color: colors.outline.withValues(alpha: 0.3)),
+            borderSide: BorderSide(
+              color: colors.outline.withValues(alpha: 0.3),
+            ),
           ),
           enabledBorder: OutlineInputBorder(
             borderRadius: AppRadius.mediumBorderRadius,
-            borderSide: BorderSide(color: colors.outline.withValues(alpha: 0.3)),
+            borderSide: BorderSide(
+              color: colors.outline.withValues(alpha: 0.3),
+            ),
           ),
           focusedBorder: OutlineInputBorder(
             borderRadius: AppRadius.mediumBorderRadius,

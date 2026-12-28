@@ -42,7 +42,7 @@ final class SqliteService {
 
   Future<void> close() async {
     if (_database != null) {
-      _database!.dispose();
+      _database!.close();
       _database = null;
     }
   }
@@ -108,8 +108,8 @@ final class SqliteService {
     } catch (error) {
       throw FormatException('Invalid SQLite database: $error');
     } finally {
-      candidate?.dispose();
-      expectedSchema?.dispose();
+      candidate?.close();
+      expectedSchema?.close();
     }
   }
 

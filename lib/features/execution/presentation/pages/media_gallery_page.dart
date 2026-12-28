@@ -34,10 +34,10 @@ class MediaGalleryView extends StatefulWidget {
   final String mosqueName;
 
   const MediaGalleryView({
-    Key? key,
+    super.key,
     required this.mosqueId,
     required this.mosqueName,
-  }) : super(key: key);
+  });
 
   @override
   State<MediaGalleryView> createState() => _MediaGalleryViewState();
@@ -48,7 +48,7 @@ class _MediaGalleryViewState extends State<MediaGalleryView> {
 
   @override
   Widget build(BuildContext context) {
-    final localization = AppLocalizations.of(context)!;
+    final localization = AppLocalizations.of(context);
     final colors = Theme.of(context).colorScheme;
 
     return Scaffold(
@@ -457,7 +457,9 @@ class _MediaGalleryViewState extends State<MediaGalleryView> {
             Container(
               padding: const EdgeInsets.all(4),
               decoration: BoxDecoration(
-                color: isActive ? colors.primary : colors.surfaceContainerHighest,
+                color: isActive
+                    ? colors.primary
+                    : colors.surfaceContainerHighest,
                 shape: BoxShape.circle,
               ),
               child: Text(

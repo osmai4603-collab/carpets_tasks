@@ -35,7 +35,7 @@ void main() {
     });
 
     tearDown(() {
-      db.dispose();
+      db.close();
     });
 
     test('maps representative v13 rows and preserves count values and IDs', () {
@@ -51,22 +51,29 @@ void main() {
 
       SqliteService.migratePurchaseMaterialTypes(db);
 
-      final migrated = db.select(
-        'SELECT * FROM purchases ORDER BY id',
-      );
+      final migrated = db.select('SELECT * FROM purchases ORDER BY id');
       expect(migrated.map((row) => row['id']).toList(), [101, 205, 309]);
-      expect(migrated.map((row) => row['material_type']).toList(),
-          ['carpet', 'insulation', 'glue']);
+      expect(migrated.map((row) => row['material_type']).toList(), [
+        'carpet',
+        'insulation',
+        'glue',
+      ]);
       expect(migrated.map((row) => row['quantity']).toList(), [2.5, 3.0, 4.0]);
-      expect(migrated.map((row) => row['total_price']).toList(),
-          [25.0, 60.0, 20.0]);
+      expect(migrated.map((row) => row['total_price']).toList(), [
+        25.0,
+        60.0,
+        20.0,
+      ]);
 
       final backup = db.select(
         'SELECT id, material_type FROM purchases_v13_backup ORDER BY id',
       );
       expect(backup.map((row) => row['id']).toList(), [101, 205, 309]);
-      expect(backup.map((row) => row['material_type']).toList(),
-          ['سجاد', 'عازل', 'glue']);
+      expect(backup.map((row) => row['material_type']).toList(), [
+        'سجاد',
+        'عازل',
+        'glue',
+      ]);
 
       final mapping = db.select(
         'SELECT legacy_value, canonical_value '

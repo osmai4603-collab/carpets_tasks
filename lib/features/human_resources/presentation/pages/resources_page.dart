@@ -74,9 +74,12 @@ class _ResourcesPageState extends State<ResourcesPage> {
             IconButton(
               icon: Icon(AppIcons.settings, color: colors.onSurfaceVariant),
               onPressed: () {
-                Navigator.push(context, MaterialPageRoute(builder: (_) => SettingsPage()));
+                Navigator.push(
+                  context,
+                  MaterialPageRoute(builder: (_) => SettingsPage()),
+                );
               },
-            )
+            ),
           ],
         ),
         body: Directionality(
@@ -231,9 +234,9 @@ class _ResourcesPageState extends State<ResourcesPage> {
       ),
     );
     if (confirmed == true && transporter.id != null && mounted) {
-      await context
-          .read<TransportersCubit>()
-          .deleteTransporter(transporter.id!);
+      await context.read<TransportersCubit>().deleteTransporter(
+        transporter.id!,
+      );
     }
   }
 
@@ -292,7 +295,7 @@ class _ResourcesPageState extends State<ResourcesPage> {
           BoxShadow(
             color: colors.shadow.withValues(alpha: 0.03),
             blurRadius: 10,
-          )
+          ),
         ],
       ),
       child: Column(
@@ -315,10 +318,7 @@ class _ResourcesPageState extends State<ResourcesPage> {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Text(
-                      worker.name,
-                      style: AppTextTheme.titleMedium,
-                    ),
+                    Text(worker.name, style: AppTextTheme.titleMedium),
                     Text(
                       localization.roleLabel,
                       style: AppTextTheme.bodySmall.copyWith(
@@ -336,10 +336,7 @@ class _ResourcesPageState extends State<ResourcesPage> {
                 ),
                 child: Row(
                   children: [
-                    CircleAvatar(
-                      radius: 3,
-                      backgroundColor: colors.primary,
-                    ),
+                    CircleAvatar(radius: 3, backgroundColor: colors.primary),
                     Spacing.horizontalSpaceTiny,
                     Text(
                       localization.availableStatusLabel,
@@ -371,10 +368,7 @@ class _ResourcesPageState extends State<ResourcesPage> {
                 color: colors.onSurfaceVariant,
               ),
               Spacing.horizontalSpaceSmall,
-              Text(
-                worker.phone,
-                style: AppTextTheme.bodyMedium,
-              ),
+              Text(worker.phone, style: AppTextTheme.bodyMedium),
             ],
           ),
           Spacing.verticalSpaceSmall,
@@ -401,7 +395,10 @@ class _ResourcesPageState extends State<ResourcesPage> {
               backgroundColor: colors.primaryContainer,
               foregroundColor: colors.onPrimaryContainer,
               elevation: 0,
-              minimumSize: const Size(double.infinity, AppSizes.smallButtonHeight),
+              minimumSize: const Size(
+                double.infinity,
+                AppSizes.smallButtonHeight,
+              ),
               shape: RoundedRectangleBorder(
                 borderRadius: AppRadius.smllBorderRadius,
               ),
@@ -463,8 +460,8 @@ class _ResourcesPageState extends State<ResourcesPage> {
     typeLabel = transporter.type.name == 'pickup'
         ? localization.transporterTypePickup
         : transporter.type.name == 'dina'
-            ? localization.transporterTypeDina
-            : localization.transporterTypeTrailer;
+        ? localization.transporterTypeDina
+        : localization.transporterTypeTrailer;
 
     return Container(
       margin: const EdgeInsets.only(bottom: Spacing.medium),
@@ -476,7 +473,7 @@ class _ResourcesPageState extends State<ResourcesPage> {
           BoxShadow(
             color: colors.shadow.withValues(alpha: 0.03),
             blurRadius: 10,
-          )
+          ),
         ],
       ),
       child: Column(
@@ -499,10 +496,7 @@ class _ResourcesPageState extends State<ResourcesPage> {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Text(
-                      transporter.name,
-                      style: AppTextTheme.titleMedium,
-                    ),
+                    Text(transporter.name, style: AppTextTheme.titleMedium),
                     Text(
                       typeLabel,
                       style: AppTextTheme.bodySmall.copyWith(
@@ -520,10 +514,7 @@ class _ResourcesPageState extends State<ResourcesPage> {
                 ),
                 child: Row(
                   children: [
-                    CircleAvatar(
-                      radius: 3,
-                      backgroundColor: colors.primary,
-                    ),
+                    CircleAvatar(radius: 3, backgroundColor: colors.primary),
                     Spacing.horizontalSpaceTiny,
                     Text(
                       localization.availableStatusLabel,
@@ -555,10 +546,7 @@ class _ResourcesPageState extends State<ResourcesPage> {
                 color: colors.onSurfaceVariant,
               ),
               Spacing.horizontalSpaceSmall,
-              Text(
-                transporter.phone,
-                style: AppTextTheme.bodyMedium,
-              ),
+              Text(transporter.phone, style: AppTextTheme.bodyMedium),
             ],
           ),
           if (transporter.routes != null && transporter.routes!.isNotEmpty) ...[
@@ -589,7 +577,10 @@ class _ResourcesPageState extends State<ResourcesPage> {
               backgroundColor: colors.primaryContainer,
               foregroundColor: colors.onPrimaryContainer,
               elevation: 0,
-              minimumSize: const Size(double.infinity, AppSizes.smallButtonHeight),
+              minimumSize: const Size(
+                double.infinity,
+                AppSizes.smallButtonHeight,
+              ),
               shape: RoundedRectangleBorder(
                 borderRadius: AppRadius.smllBorderRadius,
               ),
@@ -631,12 +622,9 @@ class _ResourcesPageState extends State<ResourcesPage> {
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
+                          Text(donor.name, style: AppTextTheme.titleMedium),
                           Text(
-                            donor.name,
-                            style: AppTextTheme.titleMedium,
-                          ),
-                          Text(
-                            '${localization.donorsTitle}',
+                            localization.donorsTitle,
                             style: AppTextTheme.bodySmall.copyWith(
                               color: colors.onSurfaceVariant,
                             ),
@@ -655,10 +643,7 @@ class _ResourcesPageState extends State<ResourcesPage> {
                       color: colors.onSurfaceVariant,
                     ),
                     Spacing.horizontalSpaceSmall,
-                    Text(
-                      donor.phone,
-                      style: AppTextTheme.bodyMedium,
-                    ),
+                    Text(donor.phone, style: AppTextTheme.bodyMedium),
                   ],
                 ),
                 Spacing.verticalSpaceSmall,
@@ -686,7 +671,10 @@ class _ResourcesPageState extends State<ResourcesPage> {
                     backgroundColor: colors.primaryContainer,
                     foregroundColor: colors.onPrimaryContainer,
                     elevation: 0,
-                    minimumSize: const Size(double.infinity, AppSizes.smallButtonHeight),
+                    minimumSize: const Size(
+                      double.infinity,
+                      AppSizes.smallButtonHeight,
+                    ),
                     shape: RoundedRectangleBorder(
                       borderRadius: AppRadius.smllBorderRadius,
                     ),

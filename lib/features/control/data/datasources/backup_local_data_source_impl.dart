@@ -70,8 +70,8 @@ class BackupLocalDataSourceImpl implements BackupLocalDataSource {
       destination = sqlite3.open(stagedPath);
       await source.backup(destination).drain();
     } finally {
-      destination?.dispose();
-      source?.dispose();
+      destination?.close();
+      source?.close();
     }
   }
 
@@ -95,7 +95,7 @@ class BackupLocalDataSourceImpl implements BackupLocalDataSource {
       try {
         await source.backup(destination).drain();
       } finally {
-        destination.dispose();
+        destination.close();
       }
     } catch (_) {
       final partialBackup = File(backupPath);

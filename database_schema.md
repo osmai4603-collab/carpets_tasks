@@ -28,6 +28,7 @@ erDiagram
 ## 📋 تفاصيل الجداول والقيود
 
 ### 1. جدول المتبرعين (`donors`)
+
 يخزن البيانات التعريفية للمتبرعين والجهات الداعمة.
 
 | اسم الحقل | نوع البيانات | القيود | الوصف |
@@ -43,6 +44,7 @@ erDiagram
 ---
 
 ### 2. جدول العمال (`workers`)
+
 بيانات الفنيين والعمال المسؤولين عن تنفيذ عمليات الفرش والتركيب.
 
 | اسم الحقل | نوع البيانات | القيود | الوصف |
@@ -57,6 +59,7 @@ erDiagram
 ---
 
 ### 3. جدول المعاملات المالية للعمال (`worker_transactions`)
+
 توثيق المستحقات المالية والسلف للعمال المرتبطة بكل حملة.
 
 | اسم الحقل | نوع البيانات | القيود | الوصف |
@@ -71,13 +74,14 @@ erDiagram
 | `updated_at` | `TEXT` | `NOT NULL` | تاريخ آخر تحديث |
 | `is_deleted` | `INTEGER` | `NOT NULL` | مؤشر الحذف المنطقي |
 
-*   **العلاقات:**
-    *   `FOREIGN KEY (worker_id) REFERENCES workers(id) ON DELETE CASCADE`
-    *   `FOREIGN KEY (mission_id) REFERENCES missions(id) ON DELETE CASCADE`
+* **العلاقات:**
+  * `FOREIGN KEY (worker_id) REFERENCES workers(id) ON DELETE CASCADE`
+  * `FOREIGN KEY (mission_id) REFERENCES missions(id) ON DELETE CASCADE`
 
 ---
 
 ### 4. جدول الناقلين (`transporters`)
+
 بيانات مقدمي خدمات الشحن والنقل للمواد أو الطواقم.
 
 | اسم الحقل | نوع البيانات | القيود | الوصف |
@@ -96,6 +100,7 @@ erDiagram
 ---
 
 ### 5. جدول المعاملات المالية للناقلين (`transporter_transactions`)
+
 تسجيل المبالغ المالية المصروفة للناقلين لقاء خدماتهم.
 
 | اسم الحقل | نوع البيانات | القيود | الوصف |
@@ -110,13 +115,14 @@ erDiagram
 | `updated_at` | `TEXT` | `NOT NULL` | تاريخ آخر تحديث |
 | `is_deleted` | `INTEGER` | `NOT NULL` | مؤشر الحذف المنطقي |
 
-*   **العلاقات:**
-    *   `FOREIGN KEY (transporter_id) REFERENCES transporters(id) ON DELETE CASCADE`
-    *   `FOREIGN KEY (mission_id) REFERENCES missions(id) ON DELETE CASCADE`
+* **العلاقات:**
+  * `FOREIGN KEY (transporter_id) REFERENCES transporters(id) ON DELETE CASCADE`
+  * `FOREIGN KEY (mission_id) REFERENCES missions(id) ON DELETE CASCADE`
 
 ---
 
 ### 6. جدول الحملات الكبرى (`missions`)
+
 يمثل المشاريع أو الحملات الشاملة المخططة لفرش المساجد.
 
 | اسم الحقل | نوع البيانات | القيود | الوصف |
@@ -134,12 +140,13 @@ erDiagram
 | `updated_at` | `TEXT` | `NOT NULL` | تاريخ آخر تحديث |
 | `is_deleted` | `INTEGER` | `NOT NULL` | مؤشر الحذف المنطقي |
 
-*   **القيم المقبولة للحالة (`status`):**
+* **القيم المقبولة للحالة (`status`):**
     الحالات الثماني لسير العمل: `surveying` (معاينة) - `estimating` (تقدير تكلفة) - `pendingApproval` (بانتظار الموافقة) - `approved` (معتمدة) - `purchasing` (مرحلة الشراء) - `executing` (مرحلة التنفيذ) - `settling` (مرحلة التسوية والتدقيق المالي) - `completed` (مكتملة). وتبقى `canceled` (ملغاة) مدعومة للحفاظ على السجلات القديمة.
 
 ---
 
 ### 7. جدول تبرعات الحملة (`mission_donors`)
+
 يربط المتبرعين بالمهام لتوثيق المساهمات المالية المخصصة لكل حملة.
 
 | اسم الحقل | نوع البيانات | القيود | الوصف |
@@ -152,14 +159,15 @@ erDiagram
 | `updated_at` | `TEXT` | `NOT NULL` | تاريخ آخر تحديث |
 | `is_deleted` | `INTEGER` | `NOT NULL` | مؤشر الحذف المنطقي |
 
-*   **القيود الفريدة والعلاقات:**
-    *   `UNIQUE(mission_id, donor_id)`: يمنع تكرار نفس المتبرع في نفس الحملة.
-    *   `FOREIGN KEY (mission_id) REFERENCES missions(id) ON DELETE CASCADE`
-    *   `FOREIGN KEY (donor_id) REFERENCES donors(id) ON DELETE CASCADE`
+* **القيود الفريدة والعلاقات:**
+  * `UNIQUE(mission_id, donor_id)`: يمنع تكرار نفس المتبرع في نفس الحملة.
+  * `FOREIGN KEY (mission_id) REFERENCES missions(id) ON DELETE CASCADE`
+  * `FOREIGN KEY (donor_id) REFERENCES donors(id) ON DELETE CASCADE`
 
 ---
 
 ### 8. جدول المساجد (`mosques`)
+
 تخزين معلومات المساجد المستهدفة.
 
 | اسم الحقل | نوع البيانات | القيود | الوصف |
@@ -180,6 +188,7 @@ erDiagram
 ---
 
 ### 9. جدول مهام الحملة (`mission_tasks`)
+
 يربط المسجد المستهدف بالحملة الكبرى لتوثيق تفاصيل المساحة والاحتياجات.
 
 | اسم الحقل | نوع البيانات | القيود | الوصف |
@@ -200,15 +209,16 @@ erDiagram
 | `updated_at` | `TEXT` | `NOT NULL` | تاريخ آخر تحديث |
 | `is_deleted` | `INTEGER` | `NOT NULL` | مؤشر الحذف المنطقي |
 
-*   **القيود (Constraints):**
-    *   `CHECK(priority IN ('important', 'normal'))`
-    *   `CHECK(task_status IN ('pending', 'inProgress', 'completed'))`
-    *   `FOREIGN KEY (mission_id) REFERENCES missions(id) ON DELETE CASCADE`
-    *   `FOREIGN KEY (mosque_id) REFERENCES mosques(id) ON DELETE CASCADE`
+* **القيود (Constraints):**
+  * `CHECK(priority IN ('important', 'normal'))`
+  * `CHECK(task_status IN ('pending', 'inProgress', 'completed'))`
+  * `FOREIGN KEY (mission_id) REFERENCES missions(id) ON DELETE CASCADE`
+  * `FOREIGN KEY (mosque_id) REFERENCES mosques(id) ON DELETE CASCADE`
 
 ---
 
 ### 10. جدول عمال مهام الحملة (`mission_task_workers`)
+
 تخصيص المساحات وتوزيع الأجور على العمال المساهمين في تنفيذ فرش كل مسجد.
 
 | اسم الحقل | نوع البيانات | القيود | الوصف |
@@ -222,14 +232,15 @@ erDiagram
 | `updated_at` | `TEXT` | `NOT NULL` | تاريخ آخر تحديث |
 | `is_deleted` | `INTEGER` | `NOT NULL` | مؤشر الحذف المنطقي |
 
-*   **الروابط والقيود:**
-    *   `UNIQUE(mission_task_id, worker_id)`: يمنع تكرار تكليف نفس العامل بنفس المهمة.
-    *   `FOREIGN KEY (mission_task_id) REFERENCES mission_tasks(id) ON DELETE CASCADE`
-    *   `FOREIGN KEY (worker_id) REFERENCES workers(id) ON DELETE CASCADE`
+* **الروابط والقيود:**
+  * `UNIQUE(mission_task_id, worker_id)`: يمنع تكرار تكليف نفس العامل بنفس المهمة.
+  * `FOREIGN KEY (mission_task_id) REFERENCES mission_tasks(id) ON DELETE CASCADE`
+  * `FOREIGN KEY (worker_id) REFERENCES workers(id) ON DELETE CASCADE`
 
 ---
 
 ### 11. جدول التكاليف التقديرية (`cost_estimates`)
+
 تسجيل الميزانية التقديرية وأسعار الوحدات المتوقعة لتنفيذ كامل ألعاب الحملة.
 
 | اسم الحقل | نوع البيانات | القيود | الوصف |
@@ -247,12 +258,13 @@ erDiagram
 | `updated_at` | `TEXT` | `NOT NULL` | تاريخ آخر تحديث |
 | `is_deleted` | `INTEGER` | `NOT NULL` | مؤشر الحذف المنطقي |
 
-*   **العلاقات:**
-    *   `FOREIGN KEY (mission_id) REFERENCES missions(id) ON DELETE CASCADE`
+* **العلاقات:**
+  * `FOREIGN KEY (mission_id) REFERENCES missions(id) ON DELETE CASCADE`
 
 ---
 
 ### 12. جدول المشتريات الفعلية (`purchases`)
+
 تسجيل المواد والقطع التي تم شراؤها فعلياً من الأسواق أو الموردين لصالح المشروع.
 
 | اسم الحقل | نوع البيانات | القيود | الوصف |
@@ -270,13 +282,14 @@ erDiagram
 | `updated_at` | `TEXT` | `NOT NULL` | تاريخ آخر تحديث |
 | `is_deleted` | `INTEGER` | `NOT NULL` | مؤشر الحذف المنطقي |
 
-*   **القيود والعلاقات:**
-    *   `CHECK(material_type IN ('carpet', 'insulation', 'glue'))`
-    *   `FOREIGN KEY (mission_id) REFERENCES missions(id) ON DELETE CASCADE`
+* **القيود والعلاقات:**
+  * `CHECK(material_type IN ('carpet', 'insulation', 'glue'))`
+  * `FOREIGN KEY (mission_id) REFERENCES missions(id) ON DELETE CASCADE`
 
 ---
 
 ### 13. جدول المرفقات والوسائط (`media`)
+
 يربط الصور واللقطات بالمعاينات الجغرافية للمساجد.
 
 | اسم الحقل | نوع البيانات | القيود | الوصف |
@@ -290,12 +303,13 @@ erDiagram
 | `updated_at` | `TEXT` | `NOT NULL` | تاريخ آخر تحديث |
 | `is_deleted` | `INTEGER` | `NOT NULL` | مؤشر الحذف المنطقي |
 
-*   **العلاقات:**
-    *   `FOREIGN KEY (mosque_id) REFERENCES mosques(id) ON DELETE CASCADE`
+* **العلاقات:**
+  * `FOREIGN KEY (mosque_id) REFERENCES mosques(id) ON DELETE CASCADE`
 
 ---
 
 ### 14. جدول الإشعارات (`notifications`)
+
 تخزين وإدارة تنبيهات النظام داخل التطبيق.
 
 | اسم الحقل | نوع البيانات | القيود | الوصف |

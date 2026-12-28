@@ -91,7 +91,7 @@ class ExecutionRepositoryImpl implements ExecutionRepository {
   ) async {
     try {
       await localDataSource.updateMissionTaskStatus(taskId, status);
-      return const Right(unit);
+      return const Right(null);
     } catch (e) {
       return Left(DatabaseFailure('Failed to update task status: $e'));
     }
@@ -111,7 +111,7 @@ class ExecutionRepositoryImpl implements ExecutionRepository {
         insulationArea,
         glueCount,
       );
-      return const Right(unit);
+      return const Right(null);
     } catch (e) {
       return Left(DatabaseFailure('Failed to update delivered quantities: $e'));
     }
@@ -185,7 +185,7 @@ class ExecutionRepositoryImpl implements ExecutionRepository {
   Future<Either<Failure, void>> removeWorkerFromTask(int assignmentId) async {
     try {
       await localDataSource.removeWorkerFromTask(assignmentId);
-      return const Right(unit);
+      return const Right(null);
     } catch (e) {
       return Left(DatabaseFailure('Failed to remove worker from task: $e'));
     }
@@ -233,7 +233,7 @@ class ExecutionRepositoryImpl implements ExecutionRepository {
   Future<Either<Failure, void>> deleteMedia(int mediaId) async {
     try {
       await localDataSource.deleteMedia(mediaId);
-      return const Right(unit);
+      return const Right(null);
     } catch (e) {
       return Left(DatabaseFailure('Failed to delete media: $e'));
     }

@@ -63,7 +63,7 @@ class _PurchasesListViewState extends State<PurchasesListView> {
 
   @override
   Widget build(BuildContext context) {
-    final localization = AppLocalizations.of(context)!;
+    final localization = AppLocalizations.of(context);
     final colors = Theme.of(context).colorScheme;
 
     return Scaffold(
@@ -116,6 +116,7 @@ class _PurchasesListViewState extends State<PurchasesListView> {
                 ),
               )
               .then((_) {
+                if (!context.mounted) return;
                 context
                     .read<FinancialSummaryCubit>()
                     .getMissionFinancialSummary(widget.missionId);
@@ -352,6 +353,8 @@ class _PurchasesListViewState extends State<PurchasesListView> {
                   icon: Icon(AppIcons.more, color: colors.onSurfaceVariant),
                   onSelected: (value) {
                     if (value == 'edit') {
+                      final financialSummaryCubit = context
+                          .read<FinancialSummaryCubit>();
                       Navigator.of(context)
                           .push(
                             MaterialPageRoute(
@@ -365,9 +368,9 @@ class _PurchasesListViewState extends State<PurchasesListView> {
                             ),
                           )
                           .then((_) {
-                            context
-                                .read<FinancialSummaryCubit>()
-                                .getMissionFinancialSummary(widget.missionId);
+                            financialSummaryCubit.getMissionFinancialSummary(
+                              widget.missionId,
+                            );
                           });
                     } else if (value == 'delete') {
                       _showDeleteDialog(
@@ -503,6 +506,7 @@ class _PurchasesListViewState extends State<PurchasesListView> {
                 purchase.id!,
                 purchase.missionId,
               );
+              if (!context.mounted) return;
               await context
                   .read<FinancialSummaryCubit>()
                   .getMissionFinancialSummary(purchase.missionId);

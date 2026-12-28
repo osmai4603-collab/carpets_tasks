@@ -54,7 +54,7 @@ void main() {
     final targetPath = path.join(scratch.path, filename);
     final target = sqlite3.open(targetPath);
     await source.backup(target).drain();
-    target.dispose();
+    target.close();
     return targetPath;
   }
 
@@ -66,7 +66,7 @@ void main() {
       picked.execute(
         "UPDATE restore_probe SET value = 'restored' WHERE id = 1",
       );
-      picked.dispose();
+      picked.close();
 
       await dataSource.restoreDatabase(pickedPath);
 
@@ -92,7 +92,7 @@ void main() {
         safetyDatabase.select('SELECT value FROM restore_probe').first['value'],
         'original',
       );
-      safetyDatabase.dispose();
+      safetyDatabase.close();
 
       await dataSource.restoreDatabase(safetyCopies.single.path);
       expect(
@@ -133,7 +133,7 @@ void main() {
       final incompatible = sqlite3.open(incompatiblePath);
       incompatible.execute('CREATE TABLE unrelated (id INTEGER PRIMARY KEY)');
       incompatible.userVersion = 14;
-      incompatible.dispose();
+      incompatible.close();
 
       await expectLater(
         dataSource.restoreDatabase(incompatiblePath),
@@ -171,7 +171,7 @@ void main() {
       staged.execute(
         "UPDATE restore_probe SET value = 'replacement' WHERE id = 1",
       );
-      staged.dispose();
+      staged.close();
 
       await expectLater(
         sqliteService.replaceDatabaseAtomically(

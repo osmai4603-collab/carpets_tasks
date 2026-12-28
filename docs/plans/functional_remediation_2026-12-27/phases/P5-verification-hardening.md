@@ -2,7 +2,7 @@
 
 ## بيانات المرحلة
 
-- **Plan ID:** `PLAN-CARPETS-FUNCTIONAL-REMEDIATION` v1.4.9
+- **Plan ID:** `PLAN-CARPETS-FUNCTIONAL-REMEDIATION` v1.6.3
 - **Phase ID:** `P5`
 - **الهدف:** إثبات السلوك بالأدلة.
 - **بوابة الإغلاق/DoD:** QA/Tech lead review
@@ -50,7 +50,7 @@
 - `AC-027` (REQ-021) — اختبارات آلية للمسارات الحرجة المنفذة تمر.
   - تحقق: `test` | إجراء: flutter test passes for targeted suites.
   - أدلة: E-TEST-001 | نجاح: flutter test passes for targeted suites.
-- `AC-028` (REQ-001, REQ-002, REQ-004, REQ-016) — سيناريوهات SCN-001..006 و039..043 موثقة.
+- `AC-028` (REQ-001, REQ-002, REQ-004, REQ-016) — سيناريوهات SCN-001..006 و039..042 موثقة، وSCN-043 مؤجل رسميًا بموجب DEC-009 دون اعتباره نجاحًا.
   - تحقق: `manual` | إجراء: Manual checklist with pass/fail evidence.
   - أدلة: E-MANUAL-001 | نجاح: Manual checklist with pass/fail evidence.
 
