@@ -1,7 +1,7 @@
 # خطة معالجة الفجوات الوظيفية
 
 - **Plan ID:** `PLAN-CARPETS-FUNCTIONAL-REMEDIATION`
-- **الإصدار:** `1.4.5`
+- **الإصدار:** `1.5.0`
 - **الحالة:** `READY_WITH_OPEN_ITEMS`
 - **البيان المعياري:** [execution-plan.json](execution-plan.json)
 - **P0:** مكتملة؛ مهامها ومعايير قبولها موثقة في [P0](phases/P0-code-level-baseline-product-decisions.md).
@@ -23,7 +23,7 @@
 
 | المتطلب | النطاق/الحالة في manifest | قرار المنتج | مرحلة التنفيذ والتحقق |
 | --- | --- | --- | --- |
-| REQ-024 | `IN_SCOPE` / `CAPTURED` | ترتيب يدوي للمساجد/الزيارات وترقيم تلقائي في MVP؛ الخرائط وGPS خارج النطاق (DEC-007, Q-003) | `P3-09` / `WAVE-007`؛ اختبارات AC-113/114 ناجحة؛ تحقق Android اليدوي في `P5-02` ما زال مطلوبًا |
+| REQ-024 | `IN_SCOPE` / `CAPTURED` | ترتيب يدوي للمساجد/الزيارات وترقيم تلقائي في MVP؛ الخرائط وGPS خارج النطاق (DEC-007, Q-003) | `P3-09` / `WAVE-007`؛ AC-113/114 وAC-105 اجتازت الاختبارات الآلية؛ لم يُجر تحقق Android يدوي |
 
 ## المراحل
 
@@ -32,9 +32,9 @@
 | P0 | تثبيت baseline وحسم قرارات النطاق — مكتملة | P0-01, P0-02 (`DONE`) |
 | P1 | حماية الدخول والنسخ والاستعادة | P1-01..P1-04 |
 | P2 | سلامة نموذج البيانات والإعدادات — مكتملة | P2-01..P2-03 |
-| P3 | CRUD والتدفقات الميدانية وترتيب الزيارات | P3-01..P3-03, P3-05..P3-09 |
+| P3 | CRUD والتدفقات الميدانية وترتيب الزيارات — اعتمدت آليًا 2026-12-28 (`44/44`) | P3-01..P3-03, P3-05..P3-09 |
 | P4 | وظائف داعمة مؤجلة بقرار | لا مهام تنفيذية في هذا الإصدار |
-| P5 | الاختبارات والتحقق على Android | P5-01..P5-03 |
+| P5 | الاختبارات والتحقق على Android | P5-02 مكتملة (85/85)؛ AC-027 لـP5-01 ناجح، بينما AC-028/P5-01 وP5-03 ما زالت مفتوحة |
 | P6 | التحقق النهائي والتسليم | P6-01..P6-02 |
 
 تفاصيل كل مرحلة: [P0](phases/P0-code-level-baseline-product-decisions.md)، [P1](phases/P1-data-safety-access-control.md)، [P2](phases/P2-data-model-settings-consistency.md)، [P3](phases/P3-core-crud-execution-flows.md)، [P4](phases/P4-supporting-finance-media-notifications-reports.md)، [P5](phases/P5-verification-hardening.md)، [P6](phases/P6-documentation-release-readiness.md).

@@ -1,11 +1,11 @@
 {
   "schema_version": "1.1.0",
   "plan_id": "PLAN-CARPETS-FUNCTIONAL-REMEDIATION",
-  "plan_version": "1.4.5",
+  "plan_version": "1.5.0",
   "title": "معالجة شاملة للفجوات الوظيفية في carpets_tasks",
   "status": "READY_WITH_OPEN_ITEMS",
   "created_at": "2026-12-27T00:00:00Z",
-  "updated_at": "2026-12-27T23:12:13Z",
+  "updated_at": "2026-12-28T00:00:28Z",
   "sources": [
     {
       "source_id": "SRC-001",
@@ -1119,7 +1119,7 @@
         "docs"
       ],
       "risk_ids": [],
-      "status": "DONE",
+      "status": "NOT_STARTED",
       "owner_role": "Tech Lead",
       "size": "M",
       "owned_paths": [
@@ -2670,14 +2670,20 @@
       "parallel_conditions": [
         "Do not edit task_details_page.dart; provide task_workers_section.dart for Tech Lead integration after P3-08."
       ],
-      "completion_evidence_refs": [],
-      "verified_acceptance_criterion_ids": [],
+      "completion_evidence_refs": [
+        "E-CODE-013",
+        "E-TEST-013"
+      ],
+      "verified_acceptance_criterion_ids": [
+        "AC-017",
+        "AC-103"
+      ],
       "conflict_domains": [
         "execution-ui",
         "execution-data"
       ],
       "risk_ids": [],
-      "status": "NOT_STARTED",
+      "status": "DONE",
       "owner_role": "Flutter Engineer",
       "size": "M",
       "owned_paths": [
@@ -2759,8 +2765,13 @@
         "Coordinate shared files per wave merge order",
         "Run module verification before integration"
       ],
-      "completion_evidence_refs": [],
-      "verified_acceptance_criterion_ids": [],
+      "completion_evidence_refs": [
+        "E-CODE-009",
+        "E-TEST-013"
+      ],
+      "verified_acceptance_criterion_ids": [
+        "AC-104"
+      ],
       "conflict_domains": [
         "execution-ui",
         "validation"
@@ -3184,14 +3195,18 @@
       "parallel_conditions": [
         "يمكن موازاة مع P5-01"
       ],
-      "completion_evidence_refs": [],
-      "verified_acceptance_criterion_ids": [],
+      "completion_evidence_refs": [
+        "E-TEST-002"
+      ],
+      "verified_acceptance_criterion_ids": [
+        "AC-105"
+      ],
       "conflict_domains": [
         "tests",
         "crud-flows"
       ],
       "risk_ids": [],
-      "status": "NOT_STARTED",
+      "status": "DONE",
       "owner_role": "QA Engineer",
       "size": "L",
       "owned_paths": [
@@ -4389,6 +4404,55 @@
         "AC-114",
         "E-ROUTE-001"
       ]
+    },
+    {
+      "version": "1.4.8",
+      "date": "2026-12-28",
+      "summary": "Approved P3 after a 44-test focused acceptance run covering dashboard, campaigns, mosques, workers/transporters, tasks, worker assignments, route ordering, and migrations.",
+      "impacted_ids": [
+        "P3",
+        "P3-01",
+        "P3-02",
+        "P3-03",
+        "P3-05",
+        "P3-06",
+        "P3-07",
+        "P3-08",
+        "P3-09",
+        "AC-010",
+        "AC-011",
+        "AC-012",
+        "AC-013",
+        "AC-015",
+        "AC-016",
+        "AC-017",
+        "AC-019",
+        "AC-103",
+        "AC-104",
+        "AC-109",
+        "AC-113",
+        "AC-114"
+      ]
+    },
+    {
+      "version": "1.4.9",
+      "date": "2026-12-28",
+      "summary": "Completed P5-02 after the complete Flutter test suite passed; documented AC-105 coverage and deferred cases.",
+      "impacted_ids": [
+        "P5-02",
+        "AC-105",
+        "REQ-003",
+        "REQ-005",
+        "REQ-006",
+        "REQ-008",
+        "REQ-009",
+        "REQ-010",
+        "REQ-011",
+        "REQ-015",
+        "REQ-021",
+        "REQ-024",
+        "E-TEST-002"
+      ]
     }
   ],
   "planning_readiness_gates": [
@@ -4966,17 +5030,20 @@
       "evidence_id": "E-CODE-013",
       "evidence_type": "FILE",
       "locator": "lib/features/execution/",
-      "command": null,
-      "created_at": "2026-12-27T00:00:00Z",
-      "produced_by": "planner/static-audit",
-      "environment": "local-static-review",
-      "code_revision": null,
-      "status": "INCOMPLETE",
-      "result": "NOT_RUN",
+      "command": "flutter test --concurrency=1 --timeout 2m test/features/execution/data/mission_task_worker_assignment_integration_test.dart",
+      "created_at": "2026-12-28T02:44:02Z",
+      "produced_by": "Copilot SDK verification",
+      "environment": "local-flutter-test",
+      "code_revision": "worktree",
+      "status": "CURRENT",
+      "result": "PASS",
       "requirement_ids": [
         "REQ-010"
       ],
-      "acceptance_criterion_ids": [],
+      "acceptance_criterion_ids": [
+        "AC-017",
+        "AC-103"
+      ],
       "task_ids": [
         "P3-07"
       ],
@@ -4984,7 +5051,7 @@
         "PG7"
       ],
       "limitations": [
-        "Not implemented"
+        "Android device verification was not performed."
       ]
     },
     {
@@ -5086,37 +5153,42 @@
       "planning_gate_ids": [],
       "limitations": [
         "Default parallel execution exposed unstable SQLite FFI/native asset initialization; serial run passed.",
-        "Android UI behavior is not covered; the installed app was not opened."
+        "Manual Android scenarios are documented separately in E-MANUAL-001; AC-028 remains incomplete."
       ]
     },
     {
       "evidence_id": "E-TEST-002",
       "evidence_type": "TEST_REPORT",
-      "locator": "test/",
-      "command": null,
-      "created_at": "2026-12-27T00:00:00Z",
-      "produced_by": "planner/static-audit",
-      "environment": "local-static-review",
+      "locator": "docs/plans/functional_remediation_2026-12-27/evidence/p5-02-test-report.md",
+      "command": "flutter test",
+      "created_at": "2026-12-28T02:50:00Z",
+      "produced_by": "automated-test-run",
+      "environment": "Flutter test runner, Linux x64; current worktree",
       "code_revision": null,
-      "status": "INCOMPLETE",
-      "result": "NOT_RUN",
+      "status": "CURRENT",
+      "result": "PASS",
       "requirement_ids": [
-        "REQ-021",
+        "REQ-003",
+        "REQ-005",
         "REQ-006",
         "REQ-008",
         "REQ-009",
-        "REQ-011"
+        "REQ-010",
+        "REQ-011",
+        "REQ-015",
+        "REQ-021",
+        "REQ-024"
       ],
-      "acceptance_criterion_ids": [],
+      "acceptance_criterion_ids": [
+        "AC-105"
+      ],
       "task_ids": [
         "P5-02"
       ],
-      "planning_gate_ids": [
-        "PG7",
-        "PG8"
-      ],
+      "planning_gate_ids": [],
       "limitations": [
-        "Not run"
+        "85 tests passed across all 31 test files in the current worktree.",
+        "No Android device-level verification was performed; manual device checks remain separate."
       ]
     },
     {
@@ -5491,12 +5563,12 @@
       "evidence_type": "OTHER",
       "locator": "docs/plans/functional_remediation_2026-12-27/evidence/p5-01-manual-checklist.md",
       "command": null,
-      "created_at": "2026-12-27T22:56:14Z",
-      "produced_by": "checklist-preparation",
-      "environment": "Samsung SM N960U, Android 10 connected; installed app data not approved for modification",
+      "created_at": "2026-12-28T00:00:28Z",
+      "produced_by": "Android manual validation with adb",
+      "environment": "Samsung SM-N960U (crownqltesq), Android 10; com.osm.carpets_tasks APK Debug ARM64; SHA-256 a35a138d48adb763ed811157d4e1fadc530eb6af07af7c6bb7fcf21f59e7df80; test app data cleared with user authorization",
       "code_revision": null,
       "status": "INCOMPLETE",
-      "result": "NOT_RUN",
+      "result": "PARTIAL",
       "requirement_ids": [
         "REQ-001",
         "REQ-002",
@@ -5513,7 +5585,8 @@
         "PG7"
       ],
       "limitations": [
-        "Device checklist is unsigned; awaiting confirmation that app data may be modified or a separate test installation.",
+        "See the checklist for PASS/PARTIAL/NOT RUN outcomes; SCN-005 and SCN-006 remain unverified, and SCN-039/041/042 are partial.",
+        "The checklist remains unsigned by QA.",
         "SCN-043 has no documented expected behavior in the available plan/audit sources."
       ]
     },
@@ -5566,7 +5639,7 @@
       ],
       "planning_gate_ids": [],
       "limitations": [
-        "No Android device-level verification was performed; P5-02 and AC-105 remain unverified."
+        "No Android device-level verification was performed; AC-105 was subsequently verified by E-TEST-002."
       ]
     }
   ]

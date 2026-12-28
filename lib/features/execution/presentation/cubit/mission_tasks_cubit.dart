@@ -108,6 +108,23 @@ class MissionTasksCubit extends Cubit<MissionTasksState> {
       emit(const MissionTasksError(message: 'Mission task status is invalid'));
       return false;
     }
+    final details = await getMissionTaskDetailsUseCase(taskId);
+    final canTransition = details.fold(
+      (_) => false,
+      (task) =>
+          task.taskStatus == MissionTaskStatus.pending &&
+              status == MissionTaskStatus.inProgress.name ||
+          task.taskStatus == MissionTaskStatus.inProgress &&
+              status == MissionTaskStatus.completed.name,
+    );
+    if (!canTransition) {
+      emit(
+        const MissionTasksError(
+          message: 'Mission task status transition is invalid',
+        ),
+      );
+      return false;
+    }
     emit(MissionTasksLoading());
     final result = await updateMissionTaskStatusUseCase(
       UpdateMissionTaskStatusParams(taskId: taskId, status: status),
@@ -137,6 +154,22 @@ class MissionTasksCubit extends Cubit<MissionTasksState> {
       emit(
         const MissionTasksError(
           message: 'Delivered quantities must be non-negative values',
+        ),
+      );
+      return false;
+    }
+    final details = await getMissionTaskDetailsUseCase(taskId);
+    final exceedsPlanned = details.fold(
+      (_) => true,
+      (task) =>
+          carpetArea > task.carpetArea ||
+          insulationArea > task.insulationArea ||
+          glueCount > task.glueCount,
+    );
+    if (exceedsPlanned) {
+      emit(
+        const MissionTasksError(
+          message: 'Delivered quantities cannot exceed planned quantities',
         ),
       );
       return false;
@@ -171,7 +204,10 @@ class MissionTasksCubit extends Cubit<MissionTasksState> {
         task.glueCount >= 0 &&
         _isValidQuantity(task.deliveredCarpetArea) &&
         _isValidQuantity(task.deliveredInsulationArea) &&
-        task.deliveredGlueCount >= 0;
+        task.deliveredGlueCount >= 0 &&
+        task.deliveredCarpetArea <= task.carpetArea &&
+        task.deliveredInsulationArea <= task.insulationArea &&
+        task.deliveredGlueCount <= task.glueCount;
   }
 
   bool _isValidQuantity(double value) => value.isFinite && value >= 0;

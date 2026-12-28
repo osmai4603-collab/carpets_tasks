@@ -188,12 +188,24 @@ class ExecutionLocalDataSourceImpl implements ExecutionLocalDataSource {
     final db = await _sqliteService.database;
     final table = MissionTasksTable();
     final existingTask = db.select(
-      'SELECT ${table.id} FROM ${table.tableName} '
+      'SELECT ${table.id}, ${table.taskStatus} FROM ${table.tableName} '
       'WHERE ${table.id} = ? AND ${table.isDeleted} = 0',
       [taskId],
     );
     if (existingTask.isEmpty) {
       throw StateError('Mission task not found');
+    }
+    final tableRow = existingTask.first;
+    final currentStatus = MissionTaskStatus.fromName(
+      tableRow[table.taskStatus] as String,
+    );
+    final nextStatus = MissionTaskStatus.fromName(status);
+    if (!currentStatus.canTransitionTo(nextStatus)) {
+      throw ArgumentError.value(
+        status,
+        'status',
+        'Invalid mission task status transition',
+      );
     }
 
     db.execute(
@@ -220,12 +232,25 @@ class ExecutionLocalDataSourceImpl implements ExecutionLocalDataSource {
     final db = await _sqliteService.database;
     final table = MissionTasksTable();
     final existingTask = db.select(
-      'SELECT ${table.id} FROM ${table.tableName} '
+      'SELECT ${table.id}, ${table.carpetArea}, ${table.insulationArea}, '
+      '${table.glueCount} FROM ${table.tableName} '
       'WHERE ${table.id} = ? AND ${table.isDeleted} = 0',
       [taskId],
     );
     if (existingTask.isEmpty) {
       throw StateError('Mission task not found');
+    }
+    final tableRow = existingTask.first;
+    final plannedCarpetArea = (tableRow[table.carpetArea] as num).toDouble();
+    final plannedInsulationArea = (tableRow[table.insulationArea] as num)
+        .toDouble();
+    final plannedGlueCount = tableRow[table.glueCount] as int;
+    if (carpetArea > plannedCarpetArea ||
+        insulationArea > plannedInsulationArea ||
+        glueCount > plannedGlueCount) {
+      throw ArgumentError(
+        'Delivered quantities cannot exceed planned quantities',
+      );
     }
 
     db.execute(
@@ -255,6 +280,13 @@ class ExecutionLocalDataSourceImpl implements ExecutionLocalDataSource {
       glueCount: task.deliveredGlueCount,
       prefix: 'delivered',
     );
+    if (task.deliveredCarpetArea > task.carpetArea ||
+        task.deliveredInsulationArea > task.insulationArea ||
+        task.deliveredGlueCount > task.glueCount) {
+      throw ArgumentError(
+        'Delivered quantities cannot exceed planned quantities',
+      );
+    }
     if (task.priority != 'normal' && task.priority != 'important') {
       throw ArgumentError.value(
         task.priority,
@@ -321,12 +353,75 @@ class ExecutionLocalDataSourceImpl implements ExecutionLocalDataSource {
   Future<MissionTaskWorkerModel> assignWorkerToTask(
     MissionTaskWorkerModel workerModel,
   ) async {
+    if (workerModel.assignedArea <= 0) {
+      throw ArgumentError('مساحة التخصيص يجب أن تكون أكبر من صفر');
+    }
+    if (workerModel.earnedAmount < 0) {
+      throw ArgumentError('الأجر المتوقع لا يمكن أن يكون بالسالب');
+    }
+
     final table = MissionTaskWorkersTable();
+    final db = await _sqliteService.database;
+    final activeDuplicate = db.select(
+      'SELECT ${table.id} FROM ${table.tableName} '
+      'WHERE ${table.missionTaskId} = ? AND ${table.workerId} = ? '
+      'AND ${table.isDeleted} = 0',
+      [workerModel.missionTaskId, workerModel.workerId],
+    );
+    if (activeDuplicate.isNotEmpty) {
+      throw StateError('هذا العامل معيّن بالفعل لهذه المهمة');
+    }
+
+    final deletedAssignment = db.select(
+      'SELECT ${table.id} FROM ${table.tableName} '
+      'WHERE ${table.missionTaskId} = ? AND ${table.workerId} = ? '
+      'AND ${table.isDeleted} = 1',
+      [workerModel.missionTaskId, workerModel.workerId],
+    );
+    if (deletedAssignment.isNotEmpty) {
+      final assignmentId = deletedAssignment.first[table.id] as int;
+      await _sqliteService.update(
+        table: table.tableName,
+        data: {
+          table.assignedArea: workerModel.assignedArea,
+          table.earnedAmount: workerModel.earnedAmount,
+          table.updatedAt: DateTime.now().toIso8601String(),
+          table.isDeleted: 0,
+        },
+        where: {table.id: assignmentId},
+      );
+      return workerModel.copyWith(id: assignmentId);
+    }
+
     final map = workerModel.toJson();
     map.remove('id'); // Remove id to let DB auto-generate
 
     final id = await _sqliteService.insert(table: table.tableName, data: map);
     return workerModel.copyWith(id: id);
+  }
+
+  @override
+  Future<MissionTaskWorkerModel> updateWorkerAssignment(
+    MissionTaskWorkerModel workerModel,
+  ) async {
+    if (workerModel.assignedArea <= 0) {
+      throw ArgumentError('مساحة التخصيص يجب أن تكون أكبر من صفر');
+    }
+    if (workerModel.earnedAmount < 0) {
+      throw ArgumentError('الأجر المتوقع لا يمكن أن يكون بالسالب');
+    }
+
+    final table = MissionTaskWorkersTable();
+    await _sqliteService.update(
+      table: table.tableName,
+      data: {
+        table.assignedArea: workerModel.assignedArea,
+        table.earnedAmount: workerModel.earnedAmount,
+        table.updatedAt: DateTime.now().toIso8601String(),
+      },
+      where: {table.id: workerModel.id},
+    );
+    return workerModel;
   }
 
   @override

@@ -152,8 +152,32 @@ class ExecutionRepositoryImpl implements ExecutionRepository {
       );
       final assigned = await localDataSource.assignWorkerToTask(workerModel);
       return Right(assigned);
+    } on StateError catch (e) {
+      return Left(DatabaseFailure(e.message));
     } catch (e) {
       return Left(DatabaseFailure('Failed to assign worker: $e'));
+    }
+  }
+
+  @override
+  Future<Either<Failure, MissionTaskWorkerEntity>> updateWorkerAssignment(
+    MissionTaskWorkerEntity worker,
+  ) async {
+    try {
+      final workerModel = MissionTaskWorkerModel(
+        id: worker.id,
+        missionTaskId: worker.missionTaskId,
+        workerId: worker.workerId,
+        assignedArea: worker.assignedArea,
+        earnedAmount: worker.earnedAmount,
+        createdAt: worker.createdAt,
+        updatedAt: worker.updatedAt,
+        isDeleted: worker.isDeleted,
+      );
+      final updated = await localDataSource.updateWorkerAssignment(workerModel);
+      return Right(updated);
+    } catch (e) {
+      return Left(DatabaseFailure('Failed to update worker assignment: $e'));
     }
   }
 

@@ -30,6 +30,9 @@ abstract class ExecutionLocalDataSource {
   Future<MissionTaskWorkerModel> assignWorkerToTask(
     MissionTaskWorkerModel workerModel,
   );
+  Future<MissionTaskWorkerModel> updateWorkerAssignment(
+    MissionTaskWorkerModel workerModel,
+  );
   Future<void> removeWorkerFromTask(int assignmentId);
 
   // Media

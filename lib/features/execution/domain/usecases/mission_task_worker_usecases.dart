@@ -47,6 +47,18 @@ class AssignWorkerToTaskUseCase {
   }
 }
 
+class UpdateWorkerAssignmentUseCase {
+  final ExecutionRepository repository;
+
+  UpdateWorkerAssignmentUseCase(this.repository);
+
+  Future<Either<Failure, MissionTaskWorkerEntity>> call(
+    MissionTaskWorkerEntity worker,
+  ) {
+    return repository.updateWorkerAssignment(worker);
+  }
+}
+
 class RemoveWorkerFromTaskUseCase {
   final ExecutionRepository repository;
 

@@ -2,12 +2,14 @@
 
 ## بيانات المرحلة
 
-- **Plan ID:** `PLAN-CARPETS-FUNCTIONAL-REMEDIATION` v1.4.1
+- **Plan ID:** `PLAN-CARPETS-FUNCTIONAL-REMEDIATION` v1.4.9
 - **Phase ID:** `P3`
 - **الهدف:** إكمال التدفقات الأساسية الناقصة.
 - **بوابة الإغلاق/DoD:** Product+QA review
 - **معيار الدخول:** P0-02 decisions DEC-003/DEC-004
 - **معيار الخروج:** AC-010..AC-019 وAC-103 وAC-104 وAC-109 وAC-113 وAC-114 pass، بما فيها ترحيل route order.
+- **حالة الاعتماد:** `APPROVED` — اعتماد تحقق آلي ومراجعة السجل في 2026-12-28 بعد نجاح مجموعة P3 المركزة 44/44.
+- **حدود الاعتماد:** لا تغطي مجموعة P3 الآلية التحقق اليدوي على Android؛ اجتازت P5-02 اختبارات AC-105 الآلية، بينما يبقى تحقق الجهاز ضمن P5-01/P5-03.
 - **المتطلبات ضمن النطاق:** REQ-003, REQ-006, REQ-007, REQ-008, REQ-009, REQ-010, REQ-011, REQ-024
 - **خارج النطاق:** Advanced reporting
 
@@ -51,6 +53,7 @@
 
 - Risk details, calibrated factors, owner, contingency, and residual risk are maintained in the canonical `execution-plan.json` risk register; use the linked RISK IDs below.
 - Risk IDs: لا يوجد
+- Evidence: `E-CODE-009` و`E-TEST-013`؛ اجتازت اختبارات الكميات والحالات وحدود التجاوز والتحقق بالبيانات ضمن مجموعة P3 المركزة 44/44.
 - Evidence: implementation evidence is recorded in `execution-plan.json`; 12 focused tests passed. No Android device-level verification was performed.
 
 ### P3-02 — Mission create/edit form and status workflow
@@ -235,14 +238,14 @@
   - تحقق: `integration` | إجراء: قارن fixture قبل/بعد migration واختبر الإضافة/الحذف وفشل الترحيل.
   - دليل: E-ROUTE-001.
 
-**المخاطر/الأدلة:** RISK-001 في سجل المخاطر المركزي؛ نجحت اختبارات AC-113/114 الموثقة في [E-ROUTE-001](../evidence/route-order-test-report.md). لم يُجر تحقق Android يدوي، ولا يغلق ذلك P5-02 أو AC-105.
+**المخاطر/الأدلة:** RISK-001 في سجل المخاطر المركزي؛ نجحت اختبارات AC-113/114 الموثقة في [E-ROUTE-001](../evidence/route-order-test-report.md)، كما اجتازت AC-105 التشغيل الكامل المسجل في [E-TEST-002](../evidence/p5-02-test-report.md). لم يُجر تحقق Android يدوي.
 
 ### P3-07 — Task worker assignment management
 
 | الحقل | القيمة |
 | --- | --- |
 | المعرف | `P3-07` |
-| الحالة | `NOT_STARTED` |
+| الحالة | `DONE` |
 | المالك | `Flutter Engineer` |
 | الحجم | `M` |
 | موجة التنفيذ | `WAVE-008` |
@@ -274,14 +277,14 @@
 
 - Risk details, calibrated factors, owner, contingency, and residual risk are maintained in the canonical `execution-plan.json` risk register; use the linked RISK IDs below.
 - Risk IDs: لا يوجد
-- Evidence: implementation evidence is pending; planned evidence is not a test result.
+- Evidence: `E-CODE-009` و`E-TEST-013`؛ اجتازت اختبارات الكميات والحالات وحدود التجاوز والتحقق بالبيانات.
 
 ### P3-08 — Task status/quantity validation hardening
 
 | الحقل | القيمة |
 | --- | --- |
 | المعرف | `P3-08` |
-| الحالة | `NOT_STARTED` |
+| الحالة | `DONE` |
 | المالك | `Flutter Engineer` |
 | الحجم | `S` |
 | موجة التنفيذ | `WAVE-008` |

@@ -862,7 +862,7 @@
 | P3-04 | P0-02,P3-02,P4-01? | SEQUENTIAL (soft) | يفضل بعد donors UI; يمكن تصميم مبكر |
 | P3-05 | P0-01 | TECHNICAL | مستقل نسبياً |
 | P3-06 | P0-01 | TECHNICAL | مستقل نسبياً |
-| P3-07 | P3-06,P3-03 | TECHNICAL | يحتاج workers + tasks |
+| P3-07 | P3-06,P3-03 | TECHNICAL | DONE — إدارة تعيين/تعديل/إزالة وتكرار التخصيص |
 | P3-08 | P3-03 | TECHNICAL | hardening بعد flow |
 | P4-01 | P0-02,P3-02 | TECHNICAL | donors مرتبط بالحملات |
 | P4-02 | P3-06,P3-02 | TECHNICAL | معاملات مرتبطة بكيانات |

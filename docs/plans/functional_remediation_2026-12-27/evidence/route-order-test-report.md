@@ -24,6 +24,6 @@ The integration suite also includes AC-019 task CRUD/status/quantity checks; tho
 
 ## Limitations
 
-These automated tests do not constitute Android device-level verification. P5-02 and AC-105 remain unverified and must not be inferred as passed from this report.
+These automated tests do not constitute Android device-level verification. AC-105 was subsequently verified by the complete P5-02 run documented in [p5-02-test-report.md](p5-02-test-report.md); no Android device-level verification is claimed.
 
-The focused `flutter analyze` command reported no errors but exited non-zero for seven informational diagnostics: three `dispose` deprecation notices in `sqlite_service.dart` and four `void_checks` notices in `execution_repository_impl.dart`.
+The latest focused `flutter analyze --no-fatal-infos` run completed successfully with no errors or warnings. It reported three informational `dispose` deprecation notices in `sqlite_service.dart`; the earlier four `void_checks` notices in `execution_repository_impl.dart` no longer reproduce.

@@ -3,6 +3,7 @@ import 'dart:io';
 import 'package:carpets_tasks/core/enums/mosque_task_status.dart';
 import 'package:carpets_tasks/core/database/sqlite_service.dart';
 import 'package:carpets_tasks/features/execution/data/datasources/execution_local_datasource_impl.dart';
+import 'package:carpets_tasks/features/execution/data/models/mission_task_worker_model.dart';
 import 'package:carpets_tasks/features/execution/data/repositories/execution_repository_impl.dart';
 import 'package:carpets_tasks/features/execution/domain/entities/mission_task_entity.dart';
 import 'package:carpets_tasks/features/execution/domain/usecases/mission_task_usecases.dart';
@@ -55,8 +56,82 @@ void main() {
       VALUES (101, 7, 1), (102, 7, 2), (103, 7, 3),
              (201, 8, 4), (202, 8, 5)
     ''');
+    db.execute(
+      "INSERT INTO workers (id, name, phone) VALUES (1, 'Worker 1', '555'), (2, 'Worker 2', '666')",
+    );
     dataSource = ExecutionLocalDataSourceImpl(sqliteService: sqliteService);
   });
+
+  test(
+    'P3-07 assigns, updates, removes, and rejects duplicate workers',
+    () async {
+      final now = DateTime.utc(2026, 1, 1);
+      final assignment = MissionTaskWorkerModel(
+        id: 0,
+        missionTaskId: 101,
+        workerId: 1,
+        assignedArea: 25,
+        earnedAmount: 250,
+        createdAt: now,
+        updatedAt: now,
+        isDeleted: false,
+      );
+
+      final assigned = await dataSource.assignWorkerToTask(assignment);
+      expect(assigned.id, isPositive);
+      expect(
+        (await dataSource.getTaskWorkers(101, limit: 100)).single.id,
+        assigned.id,
+      );
+
+      await expectLater(
+        dataSource.assignWorkerToTask(assignment),
+        throwsA(
+          isA<StateError>().having(
+            (error) => error.message,
+            'message',
+            'هذا العامل معيّن بالفعل لهذه المهمة',
+          ),
+        ),
+      );
+
+      await dataSource.updateWorkerAssignment(
+        MissionTaskWorkerModel(
+          id: assigned.id,
+          missionTaskId: assigned.missionTaskId,
+          workerId: assigned.workerId,
+          assignedArea: 30,
+          earnedAmount: 300,
+          createdAt: assigned.createdAt,
+          updatedAt: now,
+          isDeleted: false,
+        ),
+      );
+      var workers = await dataSource.getTaskWorkers(101, limit: 100);
+      expect(workers.single.assignedArea, 30);
+      expect(workers.single.earnedAmount, 300);
+
+      await dataSource.removeWorkerFromTask(assigned.id);
+      workers = await dataSource.getTaskWorkers(101, limit: 100);
+      expect(workers, isEmpty);
+
+      await expectLater(
+        dataSource.assignWorkerToTask(
+          MissionTaskWorkerModel(
+            id: 0,
+            missionTaskId: 101,
+            workerId: 1,
+            assignedArea: 0,
+            earnedAmount: 100,
+            createdAt: now,
+            updatedAt: now,
+            isDeleted: false,
+          ),
+        ),
+        throwsArgumentError,
+      );
+    },
+  );
 
   tearDown(() async {
     await sqliteService.close();
@@ -252,6 +327,44 @@ void main() {
             0,
             0,
             -1,
+            successMessage: 'saved',
+          ),
+          isFalse,
+        );
+        expect(
+          await cubit.updateTaskDeliveredQuantities(
+            created.id,
+            31,
+            10,
+            3,
+            successMessage: 'saved',
+          ),
+          isFalse,
+        );
+        expect(
+          await cubit.updateTaskDeliveredQuantities(
+            created.id,
+            30,
+            11,
+            3,
+            successMessage: 'saved',
+          ),
+          isFalse,
+        );
+        expect(
+          await cubit.updateTaskDeliveredQuantities(
+            created.id,
+            30,
+            10,
+            4,
+            successMessage: 'saved',
+          ),
+          isFalse,
+        );
+        expect(
+          await cubit.updateTaskStatus(
+            created.id,
+            MissionTaskStatus.completed.name,
             successMessage: 'saved',
           ),
           isFalse,

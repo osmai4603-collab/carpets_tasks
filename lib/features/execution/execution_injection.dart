@@ -38,6 +38,7 @@ Future<void> initExecutionDependencies() async {
 
   sl.registerLazySingleton(() => GetTaskWorkersUseCase(sl()));
   sl.registerLazySingleton(() => AssignWorkerToTaskUseCase(sl()));
+  sl.registerLazySingleton(() => UpdateWorkerAssignmentUseCase(sl()));
   sl.registerLazySingleton(() => RemoveWorkerFromTaskUseCase(sl()));
 
   sl.registerLazySingleton(() => GetMosqueMediaUseCase(sl()));
@@ -61,6 +62,7 @@ Future<void> initExecutionDependencies() async {
     () => TaskWorkersCubit(
       getTaskWorkersUseCase: sl(),
       assignWorkerToTaskUseCase: sl(),
+      updateWorkerAssignmentUseCase: sl(),
       removeWorkerFromTaskUseCase: sl(),
     ),
   );

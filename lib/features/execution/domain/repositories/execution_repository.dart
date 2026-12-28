@@ -43,6 +43,9 @@ abstract class ExecutionRepository {
   Future<Either<Failure, MissionTaskWorkerEntity>> assignWorkerToTask(
     MissionTaskWorkerEntity worker,
   );
+  Future<Either<Failure, MissionTaskWorkerEntity>> updateWorkerAssignment(
+    MissionTaskWorkerEntity worker,
+  );
   Future<Either<Failure, void>> removeWorkerFromTask(int assignmentId);
 
   // Media

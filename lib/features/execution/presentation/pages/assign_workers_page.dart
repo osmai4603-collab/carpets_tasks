@@ -330,90 +330,137 @@ class _AssignWorkersViewState extends State<AssignWorkersView> {
                     padding: Spacing.mediumPadding,
                     itemBuilder: (context, index) {
                       final worker = filteredWorkers[index];
-                      return Container(
-                        margin: const EdgeInsets.only(bottom: Spacing.small),
-                        padding: Spacing.smallPadding,
-                        decoration: BoxDecoration(
-                          color: colors.surface,
-                          borderRadius: AppRadius.mediumBorderRadius,
-                          boxShadow: [
-                            BoxShadow(
-                              color: Colors.black.withValues(alpha: 0.02),
-                              blurRadius: 6,
-                              offset: const Offset(0, 2),
+                      return BlocBuilder<TaskWorkersCubit, TaskWorkersState>(
+                        builder: (context, assignmentsState) {
+                          MissionTaskWorkerEntity? assignment;
+                          if (assignmentsState is TaskWorkersLoaded) {
+                            for (final item in assignmentsState.workers) {
+                              if (item.workerId == worker.id) {
+                                assignment = item;
+                                break;
+                              }
+                            }
+                          }
+
+                          return Container(
+                            margin: const EdgeInsets.only(
+                              bottom: Spacing.small,
                             ),
-                          ],
-                        ),
-                        child: Row(
-                          children: [
-                            CircleAvatar(
-                              radius: AppSizes.avatarMedium / 2,
-                              backgroundColor: colors.primaryContainer,
-                              child: Text(
-                                worker.name.isNotEmpty ? worker.name[0] : 'W',
-                                style: TextStyle(
-                                  color: colors.onPrimaryContainer,
-                                  fontWeight: FontWeight.bold,
+                            padding: Spacing.smallPadding,
+                            decoration: BoxDecoration(
+                              color: colors.surface,
+                              borderRadius: AppRadius.mediumBorderRadius,
+                              boxShadow: [
+                                BoxShadow(
+                                  color: Colors.black.withValues(alpha: 0.02),
+                                  blurRadius: 6,
+                                  offset: const Offset(0, 2),
                                 ),
-                              ),
+                              ],
                             ),
-                            Spacing.horizontalSpaceMedium,
-                            Expanded(
-                              child: Column(
-                                crossAxisAlignment: CrossAxisAlignment.start,
-                                children: [
-                                  Text(
-                                    worker.name,
+                            child: Row(
+                              children: [
+                                CircleAvatar(
+                                  radius: AppSizes.avatarMedium / 2,
+                                  backgroundColor: colors.primaryContainer,
+                                  child: Text(
+                                    worker.name.isNotEmpty
+                                        ? worker.name[0]
+                                        : 'W',
                                     style: TextStyle(
+                                      color: colors.onPrimaryContainer,
                                       fontWeight: FontWeight.bold,
-                                      color: colors.onSurface,
-                                      fontSize: 15,
                                     ),
                                   ),
-                                  Spacing.verticalSpaceTiny,
-                                  Row(
+                                ),
+                                Spacing.horizontalSpaceMedium,
+                                Expanded(
+                                  child: Column(
+                                    crossAxisAlignment:
+                                        CrossAxisAlignment.start,
                                     children: [
-                                      const Icon(
-                                        AppIcons.call,
-                                        color: Colors.grey,
-                                        size: 14,
-                                      ),
-                                      Spacing.horizontalSpaceSmall,
                                       Text(
-                                        worker.phone,
-                                        style: const TextStyle(
-                                          color: Colors.grey,
-                                          fontSize: 12,
+                                        worker.name,
+                                        style: TextStyle(
+                                          fontWeight: FontWeight.bold,
+                                          color: colors.onSurface,
+                                          fontSize: 15,
                                         ),
+                                      ),
+                                      Spacing.verticalSpaceTiny,
+                                      Row(
+                                        children: [
+                                          const Icon(
+                                            AppIcons.call,
+                                            color: Colors.grey,
+                                            size: 14,
+                                          ),
+                                          Spacing.horizontalSpaceSmall,
+                                          Text(
+                                            worker.phone,
+                                            style: const TextStyle(
+                                              color: Colors.grey,
+                                              fontSize: 12,
+                                            ),
+                                          ),
+                                        ],
                                       ),
                                     ],
                                   ),
-                                ],
-                              ),
+                                ),
+                                if (assignment == null)
+                                  ElevatedButton(
+                                    onPressed: () =>
+                                        _showAssignDialog(context, worker),
+                                    style: ElevatedButton.styleFrom(
+                                      backgroundColor: colors.secondary,
+                                      shape: RoundedRectangleBorder(
+                                        borderRadius:
+                                            AppRadius.smallBorderRadius,
+                                      ),
+                                      elevation: 0,
+                                      padding: const EdgeInsets.symmetric(
+                                        horizontal: Spacing.medium,
+                                      ),
+                                    ),
+                                    child: Text(
+                                      localization.allocateButton,
+                                      style: const TextStyle(
+                                        color: Colors.white,
+                                        fontWeight: FontWeight.bold,
+                                      ),
+                                    ),
+                                  )
+                                else
+                                  Row(
+                                    mainAxisSize: MainAxisSize.min,
+                                    children: [
+                                      IconButton(
+                                        tooltip: 'تعديل التعيين',
+                                        onPressed: () => _showEditDialog(
+                                          context,
+                                          worker,
+                                          assignment!,
+                                        ),
+                                        icon: const Icon(AppIcons.edit),
+                                        color: colors.primary,
+                                      ),
+                                      IconButton(
+                                        tooltip: 'إزالة التعيين',
+                                        onPressed: () => _confirmRemove(
+                                          context,
+                                          worker,
+                                          assignment!,
+                                        ),
+                                        icon: const Icon(AppIcons.delete),
+                                        color: colors.error,
+                                      ),
+                                    ],
+                                  ),
+                              ],
                             ),
-                            ElevatedButton(
-                              onPressed: () =>
-                                  _showAssignDialog(context, worker),
-                              style: ElevatedButton.styleFrom(
-                                backgroundColor: colors.secondary,
-                                shape: RoundedRectangleBorder(
-                                  borderRadius: AppRadius.smallBorderRadius,
-                                ),
-                                elevation: 0,
-                                padding: const EdgeInsets.symmetric(
-                                  horizontal: Spacing.medium,
-                                ),
-                              ),
-                              child: Text(
-                                localization.allocateButton,
-                                style: const TextStyle(
-                                  color: Colors.white,
-                                  fontWeight: FontWeight.bold,
-                                ),
-                              ),
-                            ),
-                          ],
-                        ),
+                          );
+                        },
                       );
                     },
                   );
@@ -528,6 +575,118 @@ class _AssignWorkersViewState extends State<AssignWorkersView> {
     );
   }
 
+  void _showEditDialog(
+    BuildContext context,
+    WorkerEntity worker,
+    MissionTaskWorkerEntity assignment,
+  ) {
+    final colors = Theme.of(context).colorScheme;
+    final areaController = TextEditingController(
+      text: assignment.assignedArea.toString(),
+    );
+    final earnedController = TextEditingController(
+      text: assignment.earnedAmount.toString(),
+    );
+
+    showDialog(
+      context: context,
+      builder: (dialogContext) => AlertDialog(
+        title: Text('تعديل تعيين ${worker.name}'),
+        content: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            TextField(
+              controller: areaController,
+              keyboardType: const TextInputType.numberWithOptions(
+                decimal: true,
+              ),
+              decoration: const InputDecoration(
+                labelText: 'المساحة المخصصة',
+                suffixText: 'م²',
+              ),
+            ),
+            Spacing.verticalSpaceSmall,
+            TextField(
+              controller: earnedController,
+              keyboardType: const TextInputType.numberWithOptions(
+                decimal: true,
+              ),
+              decoration: const InputDecoration(
+                labelText: 'الأجر المتوقع',
+                suffixText: 'ر.س',
+              ),
+            ),
+          ],
+        ),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.of(dialogContext).pop(),
+            child: const Text('إلغاء'),
+          ),
+          ElevatedButton(
+            onPressed: () {
+              final area = double.tryParse(areaController.text);
+              final earned = double.tryParse(earnedController.text);
+              if (area == null || area <= 0 || earned == null || earned < 0) {
+                ScaffoldMessenger.of(context).showSnackBar(
+                  SnackBar(
+                    content: const Text('يجب إدخال مساحة وأجر غير سالبين'),
+                    backgroundColor: colors.error,
+                  ),
+                );
+                return;
+              }
+              context.read<TaskWorkersCubit>().updateAssignment(
+                MissionTaskWorkerEntity(
+                  id: assignment.id,
+                  missionTaskId: assignment.missionTaskId,
+                  workerId: assignment.workerId,
+                  assignedArea: area,
+                  earnedAmount: earned,
+                  createdAt: assignment.createdAt,
+                  updatedAt: DateTime.now(),
+                  isDeleted: false,
+                ),
+              );
+              Navigator.of(dialogContext).pop();
+            },
+            child: const Text('حفظ'),
+          ),
+        ],
+      ),
+    );
+  }
+
+  void _confirmRemove(
+    BuildContext context,
+    WorkerEntity worker,
+    MissionTaskWorkerEntity assignment,
+  ) {
+    showDialog(
+      context: context,
+      builder: (dialogContext) => AlertDialog(
+        title: const Text('إزالة التعيين'),
+        content: Text('هل تريد إزالة ${worker.name} من هذه المهمة؟'),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.of(dialogContext).pop(),
+            child: const Text('إلغاء'),
+          ),
+          TextButton(
+            onPressed: () {
+              context.read<TaskWorkersCubit>().removeWorker(assignment.id);
+              Navigator.of(dialogContext).pop();
+            },
+            child: Text(
+              'إزالة',
+              style: TextStyle(color: Theme.of(context).colorScheme.error),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+
   void _showAssignDialog(BuildContext context, WorkerEntity worker) {
     final localization = AppLocalizations.of(context)!;
     final colors = Theme.of(context).colorScheme;
@@ -592,23 +751,32 @@ class _AssignWorkersViewState extends State<AssignWorkersView> {
             ),
             ElevatedButton(
               onPressed: () {
-                final area = double.tryParse(areaController.text) ?? 0;
-                final earned = double.tryParse(earnedController.text) ?? 0;
+                final area = double.tryParse(areaController.text);
+                final earned = double.tryParse(earnedController.text);
 
-                if (area > 0) {
-                  context.read<TaskWorkersCubit>().assignWorker(
-                    MissionTaskWorkerEntity(
-                      id: 0,
-                      missionTaskId: widget.task.id,
-                      workerId: worker.id!,
-                      assignedArea: area,
-                      earnedAmount: earned,
-                      createdAt: DateTime.now(),
-                      updatedAt: DateTime.now(),
-                      isDeleted: false,
+                if (area == null || area <= 0 || earned == null || earned < 0) {
+                  ScaffoldMessenger.of(context).showSnackBar(
+                    SnackBar(
+                      content: const Text(
+                        'يجب أن تكون المساحة أكبر من صفر والأجر غير سالب',
+                      ),
+                      backgroundColor: colors.error,
                     ),
                   );
+                  return;
                 }
+                context.read<TaskWorkersCubit>().assignWorker(
+                  MissionTaskWorkerEntity(
+                    id: 0,
+                    missionTaskId: widget.task.id,
+                    workerId: worker.id!,
+                    assignedArea: area,
+                    earnedAmount: earned,
+                    createdAt: DateTime.now(),
+                    updatedAt: DateTime.now(),
+                    isDeleted: false,
+                  ),
+                );
                 Navigator.of(dialContext).pop();
               },
               style: ElevatedButton.styleFrom(backgroundColor: colors.primary),
