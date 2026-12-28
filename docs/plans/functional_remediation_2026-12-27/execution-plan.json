@@ -1,11 +1,11 @@
 {
   "schema_version": "1.1.0",
   "plan_id": "PLAN-CARPETS-FUNCTIONAL-REMEDIATION",
-  "plan_version": "1.5.0",
+  "plan_version": "1.6.0",
   "title": "معالجة شاملة للفجوات الوظيفية في carpets_tasks",
   "status": "READY_WITH_OPEN_ITEMS",
   "created_at": "2026-12-27T00:00:00Z",
-  "updated_at": "2026-12-28T00:00:28Z",
+  "updated_at": "2026-12-28T00:14:06Z",
   "sources": [
     {
       "source_id": "SRC-001",
@@ -5585,7 +5585,7 @@
         "PG7"
       ],
       "limitations": [
-        "See the checklist for PASS/PARTIAL/NOT RUN outcomes; SCN-005 and SCN-006 remain unverified, and SCN-039/041/042 are partial.",
+        "See the checklist for PASS/PARTIAL/NOT RUN outcomes; SCN-003/042 idle-timeout run is in progress and the current export flow is being repeated on the updated localization build.",
         "The checklist remains unsigned by QA.",
         "SCN-043 has no documented expected behavior in the available plan/audit sources."
       ]

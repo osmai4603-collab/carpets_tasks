@@ -1,7 +1,7 @@
 # خطة معالجة الفجوات الوظيفية
 
 - **Plan ID:** `PLAN-CARPETS-FUNCTIONAL-REMEDIATION`
-- **الإصدار:** `1.5.0`
+- **الإصدار:** `1.6.0`
 - **الحالة:** `READY_WITH_OPEN_ITEMS`
 - **البيان المعياري:** [execution-plan.json](execution-plan.json)
 - **P0:** مكتملة؛ مهامها ومعايير قبولها موثقة في [P0](phases/P0-code-level-baseline-product-decisions.md).
@@ -34,7 +34,7 @@
 | P2 | سلامة نموذج البيانات والإعدادات — مكتملة | P2-01..P2-03 |
 | P3 | CRUD والتدفقات الميدانية وترتيب الزيارات — اعتمدت آليًا 2026-12-28 (`44/44`) | P3-01..P3-03, P3-05..P3-09 |
 | P4 | وظائف داعمة مؤجلة بقرار | لا مهام تنفيذية في هذا الإصدار |
-| P5 | الاختبارات والتحقق على Android | P5-02 مكتملة (85/85)؛ AC-027 لـP5-01 ناجح، بينما AC-028/P5-01 وP5-03 ما زالت مفتوحة |
+| P5 | الاختبارات والتحقق على Android | P5-02 مكتملة (85/85)؛ AC-027 لـP5-01 ناجح (31/31)، وAC-028/P5-01 وP5-03 ما زالت مفتوحة |
 | P6 | التحقق النهائي والتسليم | P6-01..P6-02 |
 
 تفاصيل كل مرحلة: [P0](phases/P0-code-level-baseline-product-decisions.md)، [P1](phases/P1-data-safety-access-control.md)، [P2](phases/P2-data-model-settings-consistency.md)، [P3](phases/P3-core-crud-execution-flows.md)، [P4](phases/P4-supporting-finance-media-notifications-reports.md)، [P5](phases/P5-verification-hardening.md)، [P6](phases/P6-documentation-release-readiness.md).
