@@ -2,6 +2,7 @@ import 'package:file_picker/file_picker.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
+import '../../../../l10n/app_localizations.dart';
 import '../cubit/settings_cubit.dart';
 
 class RestorePickerWidget extends StatefulWidget {
@@ -27,26 +28,25 @@ class _RestorePickerWidgetState extends State<RestorePickerWidget> {
 
       final path = file.path;
       if (path == null) {
-        _showError('تعذر الوصول إلى الملف المحدد');
+        _showError(AppLocalizations.of(context).restoreFileAccessError);
         return;
       }
 
       final confirmed = await showDialog<bool>(
         context: context,
         builder: (dialogContext) => AlertDialog(
-          title: const Text('تأكيد استعادة البيانات'),
-          content: const Text(
-            'سيتم استبدال قاعدة البيانات الحالية. '
-            'ستُنشأ نسخة أمان تلقائية قبل الاستبدال. هل تريد المتابعة؟',
+          title: Text(AppLocalizations.of(context).restoreConfirmationTitle),
+          content: Text(
+            AppLocalizations.of(context).restoreConfirmationMessage,
           ),
           actions: [
             TextButton(
               onPressed: () => Navigator.of(dialogContext).pop(false),
-              child: const Text('إلغاء'),
+              child: Text(AppLocalizations.of(context).cancelButton),
             ),
             FilledButton(
               onPressed: () => Navigator.of(dialogContext).pop(true),
-              child: const Text('استعادة'),
+              child: Text(AppLocalizations.of(context).restoreButton),
             ),
           ],
         ),
@@ -56,7 +56,7 @@ class _RestorePickerWidgetState extends State<RestorePickerWidget> {
       }
     } catch (_) {
       if (mounted) {
-        _showError('تعذر اختيار ملف النسخة الاحتياطية');
+        _showError(AppLocalizations.of(context).restorePickerError);
       }
     } finally {
       if (mounted) {
@@ -73,10 +73,11 @@ class _RestorePickerWidgetState extends State<RestorePickerWidget> {
 
   @override
   Widget build(BuildContext context) {
+    final localization = AppLocalizations.of(context);
     return ListTile(
       leading: const Icon(Icons.settings_backup_restore),
-      title: const Text('استعادة البيانات'),
-      subtitle: const Text('اختر ملف نسخة احتياطية صالحًا'),
+      title: Text(localization.restoreDataLabel),
+      subtitle: Text(localization.restorePickerSubtitle),
       trailing: _isPicking
           ? const SizedBox(
               width: 20,

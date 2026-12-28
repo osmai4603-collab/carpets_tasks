@@ -1254,6 +1254,55 @@ class AppLocalizationsEn extends AppLocalizations {
   String get generalSettingsTitle => 'General Settings';
 
   @override
+  String get autoLockWalletTitle => 'Automatic wallet lock';
+
+  @override
+  String get backupLocalSubtitle => 'Create a secure local backup of all data';
+
+  @override
+  String get backupShareLabel => 'Share / Save';
+
+  @override
+  String get backupShareSubject => 'Carpets Tasks SQLite backup';
+
+  @override
+  String get backupShareText => 'Carpets Tasks database backup';
+
+  @override
+  String get backupShareError => 'Unable to share the backup';
+
+  @override
+  String get backLabel => 'Back';
+
+  @override
+  String get processingPleaseWait => 'Processing... please wait';
+
+  @override
+  String get reloadSettingsButton => 'Reload settings';
+
+  @override
+  String get restoreFileAccessError => 'Unable to access the selected file';
+
+  @override
+  String get restorePickerError => 'Unable to select the backup file';
+
+  @override
+  String get restoreConfirmationTitle => 'Confirm data restore';
+
+  @override
+  String get restoreConfirmationMessage =>
+      'The current database will be replaced. An automatic safety backup will be created first. Continue?';
+
+  @override
+  String get restoreButton => 'Restore';
+
+  @override
+  String get restorePickerSubtitle => 'Choose a valid backup file';
+
+  @override
+  String get yemeniRialLabel => 'Yemeni Rial (YER)';
+
+  @override
   String get profileLabel => 'Profile';
 
   @override

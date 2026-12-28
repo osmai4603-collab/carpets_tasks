@@ -1248,6 +1248,56 @@ class AppLocalizationsAr extends AppLocalizations {
   String get generalSettingsTitle => 'الإعدادات العامة';
 
   @override
+  String get autoLockWalletTitle => 'قفل المحفظة تلقائياً';
+
+  @override
+  String get backupLocalSubtitle =>
+      'إنشاء نسخة احتياطية محلية آمنة لكافة البيانات';
+
+  @override
+  String get backupShareLabel => 'مشاركة / حفظ';
+
+  @override
+  String get backupShareSubject => 'نسخة احتياطية لقاعدة بيانات Carpets Tasks';
+
+  @override
+  String get backupShareText => 'نسخة احتياطية لقاعدة بيانات التطبيق';
+
+  @override
+  String get backupShareError => 'تعذرت مشاركة النسخة الاحتياطية';
+
+  @override
+  String get backLabel => 'رجوع';
+
+  @override
+  String get processingPleaseWait => 'جاري المعالجة... يرجى الانتظار';
+
+  @override
+  String get reloadSettingsButton => 'إعادة تحميل الإعدادات';
+
+  @override
+  String get restoreFileAccessError => 'تعذر الوصول إلى الملف المحدد';
+
+  @override
+  String get restorePickerError => 'تعذر اختيار ملف النسخة الاحتياطية';
+
+  @override
+  String get restoreConfirmationTitle => 'تأكيد استعادة البيانات';
+
+  @override
+  String get restoreConfirmationMessage =>
+      'سيتم استبدال قاعدة البيانات الحالية. ستُنشأ نسخة أمان تلقائية قبل الاستبدال. هل تريد المتابعة؟';
+
+  @override
+  String get restoreButton => 'استعادة';
+
+  @override
+  String get restorePickerSubtitle => 'اختر ملف نسخة احتياطية صالحاً';
+
+  @override
+  String get yemeniRialLabel => 'ريال يمني (YER)';
+
+  @override
   String get profileLabel => 'الملف الشخصي';
 
   @override

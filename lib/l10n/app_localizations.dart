@@ -2522,6 +2522,102 @@ abstract class AppLocalizations {
   /// **'الإعدادات العامة'**
   String get generalSettingsTitle;
 
+  /// No description provided for @autoLockWalletTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'قفل المحفظة تلقائياً'**
+  String get autoLockWalletTitle;
+
+  /// No description provided for @backupLocalSubtitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'إنشاء نسخة احتياطية محلية آمنة لكافة البيانات'**
+  String get backupLocalSubtitle;
+
+  /// No description provided for @backupShareLabel.
+  ///
+  /// In ar, this message translates to:
+  /// **'مشاركة / حفظ'**
+  String get backupShareLabel;
+
+  /// No description provided for @backupShareSubject.
+  ///
+  /// In ar, this message translates to:
+  /// **'نسخة احتياطية لقاعدة بيانات Carpets Tasks'**
+  String get backupShareSubject;
+
+  /// No description provided for @backupShareText.
+  ///
+  /// In ar, this message translates to:
+  /// **'نسخة احتياطية لقاعدة بيانات التطبيق'**
+  String get backupShareText;
+
+  /// No description provided for @backupShareError.
+  ///
+  /// In ar, this message translates to:
+  /// **'تعذرت مشاركة النسخة الاحتياطية'**
+  String get backupShareError;
+
+  /// No description provided for @backLabel.
+  ///
+  /// In ar, this message translates to:
+  /// **'رجوع'**
+  String get backLabel;
+
+  /// No description provided for @processingPleaseWait.
+  ///
+  /// In ar, this message translates to:
+  /// **'جاري المعالجة... يرجى الانتظار'**
+  String get processingPleaseWait;
+
+  /// No description provided for @reloadSettingsButton.
+  ///
+  /// In ar, this message translates to:
+  /// **'إعادة تحميل الإعدادات'**
+  String get reloadSettingsButton;
+
+  /// No description provided for @restoreFileAccessError.
+  ///
+  /// In ar, this message translates to:
+  /// **'تعذر الوصول إلى الملف المحدد'**
+  String get restoreFileAccessError;
+
+  /// No description provided for @restorePickerError.
+  ///
+  /// In ar, this message translates to:
+  /// **'تعذر اختيار ملف النسخة الاحتياطية'**
+  String get restorePickerError;
+
+  /// No description provided for @restoreConfirmationTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'تأكيد استعادة البيانات'**
+  String get restoreConfirmationTitle;
+
+  /// No description provided for @restoreConfirmationMessage.
+  ///
+  /// In ar, this message translates to:
+  /// **'سيتم استبدال قاعدة البيانات الحالية. ستُنشأ نسخة أمان تلقائية قبل الاستبدال. هل تريد المتابعة؟'**
+  String get restoreConfirmationMessage;
+
+  /// No description provided for @restoreButton.
+  ///
+  /// In ar, this message translates to:
+  /// **'استعادة'**
+  String get restoreButton;
+
+  /// No description provided for @restorePickerSubtitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'اختر ملف نسخة احتياطية صالحاً'**
+  String get restorePickerSubtitle;
+
+  /// No description provided for @yemeniRialLabel.
+  ///
+  /// In ar, this message translates to:
+  /// **'ريال يمني (YER)'**
+  String get yemeniRialLabel;
+
   /// No description provided for @profileLabel.
   ///
   /// In ar, this message translates to:

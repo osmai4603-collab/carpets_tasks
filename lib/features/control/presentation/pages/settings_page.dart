@@ -34,8 +34,8 @@ class SettingsView extends StatelessWidget {
       await SharePlus.instance.share(
         ShareParams(
           files: [XFile(filePath)],
-          subject: 'Carpets Tasks SQLite backup',
-          text: 'قاعدة بيانات النسخة الاحتياطية',
+          subject: AppLocalizations.of(context).backupShareSubject,
+          text: AppLocalizations.of(context).backupShareText,
         ),
       );
     } on PlatformException {
@@ -54,7 +54,7 @@ class SettingsView extends StatelessWidget {
       return;
     }
     ScaffoldMessenger.of(context).showSnackBar(
-      const SnackBar(content: Text('تعذرت مشاركة النسخة الاحتياطية')),
+      SnackBar(content: Text(AppLocalizations.of(context).backupShareError)),
     );
   }
 
@@ -88,11 +88,11 @@ class SettingsView extends StatelessWidget {
             FilledButton.icon(
               onPressed: () => _shareBackup(context, state.filePath),
               icon: const Icon(Icons.share),
-              label: const Text('مشاركة / حفظ'),
+              label: Text(localization.backupShareLabel),
             ),
             TextButton(
               onPressed: () => context.read<SettingsCubit>().loadSettings(),
-              child: const Text('رجوع'),
+              child: Text(localization.backLabel),
             ),
           ],
         ),
@@ -150,13 +150,13 @@ class SettingsView extends StatelessWidget {
               colors,
             );
           } else if (state is BackupInProgress || state is RestoreInProgress) {
-            return const Center(
+            return Center(
               child: Column(
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [
-                  CircularProgressIndicator(),
+                  const CircularProgressIndicator(),
                   Spacing.verticalSpaceMedium,
-                  Text('جاري المعالجة... يرجى الانتظار'),
+                  Text(localization.processingPleaseWait),
                 ],
               ),
             );
@@ -174,7 +174,7 @@ class SettingsView extends StatelessWidget {
           return Center(
             child: ElevatedButton(
               onPressed: () => context.read<SettingsCubit>().loadSettings(),
-              child: const Text('إعادة تحميل الإعدادات'),
+              child: Text(localization.reloadSettingsButton),
             ),
           );
         },
@@ -218,21 +218,30 @@ class SettingsView extends StatelessWidget {
           children: [
             ListTile(
               leading: Icon(AppIcons.theme, color: colors.primary),
-              title: const Text('المظهر (الثيم)'),
+              title: Text(localization.theme),
               subtitle: Text(
                 settings.theme == 'dark'
-                    ? 'داكن'
+                    ? localization.themeModeDark
                     : settings.theme == 'system'
-                    ? 'تلقائي'
-                    : 'فاتح',
+                    ? localization.themeModeSystem
+                    : localization.themeModeLight,
               ),
               trailing: DropdownButton<String>(
                 value: settings.theme,
                 underline: const SizedBox(),
-                items: const [
-                  DropdownMenuItem(value: 'light', child: Text('فاتح')),
-                  DropdownMenuItem(value: 'dark', child: Text('داكن')),
-                  DropdownMenuItem(value: 'system', child: Text('تلقائي')),
+                items: [
+                  DropdownMenuItem(
+                    value: 'light',
+                    child: Text(localization.themeModeLight),
+                  ),
+                  DropdownMenuItem(
+                    value: 'dark',
+                    child: Text(localization.themeModeDark),
+                  ),
+                  DropdownMenuItem(
+                    value: 'system',
+                    child: Text(localization.themeModeSystem),
+                  ),
                 ],
                 onChanged: (val) {
                   if (val != null) {
@@ -288,11 +297,7 @@ class SettingsView extends StatelessWidget {
             ListTile(
               leading: Icon(AppIcons.currency, color: colors.primary),
               title: Text(localization.defaultCurrencyLabel),
-              subtitle: Text(
-                settings.locale == 'en'
-                    ? 'Yemeni Rial (YER)'
-                    : 'ريال يمني (YER)',
-              ),
+              subtitle: Text(localization.yemeniRialLabel),
               trailing: const SizedBox.shrink(),
             ),
           ],
@@ -306,7 +311,7 @@ class SettingsView extends StatelessWidget {
           children: [
             SwitchListTile(
               secondary: Icon(AppIcons.security, color: colors.primary),
-              title: const Text('قفل أمان تلقائي للمحفظة'),
+              title: Text(localization.autoLockWalletTitle),
               value: settings.isAutoLockEnabled,
               onChanged: (val) {
                 context.read<SettingsCubit>().updateSettings(
@@ -360,7 +365,7 @@ class SettingsView extends StatelessWidget {
             const Divider(height: 1),
             ListTile(
               leading: Icon(AppIcons.security, color: colors.primary),
-              title: const Text('تغيير كلمة مرور التطبيق'),
+              title: Text(localization.changePassword),
               trailing: Icon(
                 AppIcons.arrowForward,
                 size: 16,
@@ -384,9 +389,7 @@ class SettingsView extends StatelessWidget {
             ListTile(
               leading: Icon(AppIcons.backup, color: colors.primary),
               title: Text(localization.backupNowLabel),
-              subtitle: const Text(
-                'إنشاء نسخة احتياطية محلية آمنة لكافة البيانات',
-              ),
+              subtitle: Text(localization.backupLocalSubtitle),
               trailing: Icon(
                 AppIcons.arrowForward,
                 size: 16,
