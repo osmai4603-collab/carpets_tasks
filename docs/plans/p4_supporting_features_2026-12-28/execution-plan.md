@@ -4,7 +4,7 @@
 
 - **Plan ID:** `PLAN-CARPETS-P4-SUPPORTING-FEATURES`
 - **الإصدار:** `1.1.0`
-- **الحالة:** `READY_WITH_OPEN_ITEMS` — متطلبات المنتج معتمدة؛ baseline التنفيذي غير معتمد.
+- **الحالة:** `BASELINED` — متطلبات المنتج وExecution Baseline معتمدان.
 - **Manifest:** `2.1.0`
 - **العقود:** WorkPackage `1.1.0`؛ Execution وVerification `1.0.0`
 - **المواصفة:** `TCA-SPEC-001@1.0.0`

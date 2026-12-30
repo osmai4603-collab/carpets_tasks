@@ -2,9 +2,9 @@
   "contract_type": "VERIFICATION",
   "schema_version": "1.0.0",
   "contract_revision": 1,
-  "contract_status": "DRAFT",
+  "contract_status": "APPROVED",
   "created_at": "2026-12-28T03:58:01+03:00",
-  "updated_at": "2026-12-28T03:58:01+03:00",
+  "updated_at": "2026-12-31",
   "verification_contract_id": "VC-P4-BACKUP-001",
   "work_package_ref": {
     "contract_type": "WORK_PACKAGE",
@@ -15,32 +15,53 @@
   "criterion_coverage": [
     {
       "criterion_id": "AC-P4-BACKUP-01",
-      "verification_method_refs": ["VM-BACKUP-ARCHIVE"],
-      "required_evidence_refs": ["EV-BACKUP-CONTENTS"],
+      "verification_method_refs": [
+        "VM-BACKUP-ARCHIVE"
+      ],
+      "required_evidence_refs": [
+        "EV-BACKUP-CONTENTS"
+      ],
       "result_rule": "تطابق جرد archive مع DB والأصول والمشتقات، وتبقى النسخة صالحة بعد نقلها خارج مساحة التطبيق."
     },
     {
       "criterion_id": "AC-P4-BACKUP-02",
-      "verification_method_refs": ["VM-BACKUP-RESTORE"],
-      "required_evidence_refs": ["EV-BACKUP-RESTORE-TRIAL"],
+      "verification_method_refs": [
+        "VM-BACKUP-RESTORE"
+      ],
+      "required_evidence_refs": [
+        "EV-BACKUP-RESTORE-TRIAL"
+      ],
       "result_rule": "تستعيد النسخة السليمة DB والملفات على تثبيت/جهاز آخر بعد التحقق."
     },
     {
       "criterion_id": "AC-P4-BACKUP-03",
-      "verification_method_refs": ["VM-BACKUP-FAULTS"],
-      "required_evidence_refs": ["EV-BACKUP-FAILURE-CASES"],
+      "verification_method_refs": [
+        "VM-BACKUP-FAULTS"
+      ],
+      "required_evidence_refs": [
+        "EV-BACKUP-FAILURE-CASES"
+      ],
       "result_rule": "تظل البيانات الحالية سليمة بعد فساد أو نقص أو نفاد مساحة أو فشل commit ويثبت rollback."
     },
     {
       "criterion_id": "AC-P4-BACKUP-04",
-      "verification_method_refs": ["VM-BACKUP-LEGACY"],
-      "required_evidence_refs": ["EV-BACKUP-LEGACY-COMPAT"],
+      "verification_method_refs": [
+        "VM-BACKUP-LEGACY"
+      ],
+      "required_evidence_refs": [
+        "EV-BACKUP-LEGACY-COMPAT"
+      ],
       "result_rule": "توثق نتيجة استعادة DB القديمة ونقص الوسائط ولا يحذف التطبيق أي نسخة خارجية."
     }
   ],
   "verification_scope": {
-    "included_outputs": ["P4-VERSIONED-BACKUP-RESTORE"],
-    "excluded_items": ["خدمات التخزين السحابي", "بيانات المستخدم الحقيقية"]
+    "included_outputs": [
+      "P4-VERSIONED-BACKUP-RESTORE"
+    ],
+    "excluded_items": [
+      "خدمات التخزين السحابي",
+      "بيانات المستخدم الحقيقية"
+    ]
   },
   "verification_strategy": {
     "mode": "CRITERION_BASED",
@@ -72,22 +93,30 @@
     {
       "procedure_id": "VP-BACKUP-01",
       "description": "أنشئ archive اختبارًا وانقله عبر واجهة اختيار/حفظ خارج مساحة التطبيق ثم افحص جرده وسلامته.",
-      "method_refs": ["VM-BACKUP-ARCHIVE"]
+      "method_refs": [
+        "VM-BACKUP-ARCHIVE"
+      ]
     },
     {
       "procedure_id": "VP-BACKUP-02",
       "description": "أزل تثبيت الاختبار أو استخدم جهازًا ممثلًا، ثم استعد DB والأصول والمشتقات وطابقها.",
-      "method_refs": ["VM-BACKUP-RESTORE"]
+      "method_refs": [
+        "VM-BACKUP-RESTORE"
+      ]
     },
     {
       "procedure_id": "VP-BACKUP-03",
       "description": "أعد الاستعادة مع corruption ونقص ملف ونقص مساحة وفشل مرحلي؛ أثبت بقاء الحالة السابقة.",
-      "method_refs": ["VM-BACKUP-FAULTS"]
+      "method_refs": [
+        "VM-BACKUP-FAULTS"
+      ]
     },
     {
       "procedure_id": "VP-BACKUP-04",
       "description": "استعد نسخة DB قديمة وفق القرار الموثق، واحذف سجلًا داخليًا وتحقق من بقاء archive الخارجي.",
-      "method_refs": ["VM-BACKUP-LEGACY"]
+      "method_refs": [
+        "VM-BACKUP-LEGACY"
+      ]
     }
   ],
   "verification_role": "INDEPENDENT_BACKUP_RESTORE_REVIEWER",
@@ -100,25 +129,33 @@
       "evidence_id": "EV-BACKUP-CONTENTS",
       "evidence_type": "INSPECTION_REPORT",
       "description": "جرد الأرشيف وفحوص السلامة بعد نقله خارج مساحة التطبيق.",
-      "criterion_ids": ["AC-P4-BACKUP-01"]
+      "criterion_ids": [
+        "AC-P4-BACKUP-01"
+      ]
     },
     {
       "evidence_id": "EV-BACKUP-RESTORE-TRIAL",
       "evidence_type": "DEVICE_TRIAL_REPORT",
       "description": "نتائج استعادة DB والأصل والمشتق بعد إعادة تثبيت/على جهاز آخر.",
-      "criterion_ids": ["AC-P4-BACKUP-02"]
+      "criterion_ids": [
+        "AC-P4-BACKUP-02"
+      ]
     },
     {
       "evidence_id": "EV-BACKUP-FAILURE-CASES",
       "evidence_type": "TEST_REPORT",
       "description": "نتائج فساد/نقص/مساحة/انقطاع وrollback وعدم استبدال الحالة الحالية.",
-      "criterion_ids": ["AC-P4-BACKUP-03"]
+      "criterion_ids": [
+        "AC-P4-BACKUP-03"
+      ]
     },
     {
       "evidence_id": "EV-BACKUP-LEGACY-COMPAT",
       "evidence_type": "TEST_REPORT",
       "description": "توافق استعادة DB القديمة وتوثيق الوسائط المفقودة واستقلال النسخ الخارجية.",
-      "criterion_ids": ["AC-P4-BACKUP-04"]
+      "criterion_ids": [
+        "AC-P4-BACKUP-04"
+      ]
     }
   ],
   "evidence_integrity": {

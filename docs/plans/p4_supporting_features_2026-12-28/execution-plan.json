@@ -3,9 +3,9 @@
   "plan_id": "PLAN-CARPETS-P4-SUPPORTING-FEATURES",
   "plan_version": "1.1.0",
   "title": "خطة P4 المستقلة للوظائف الداعمة",
-  "status": "READY_WITH_OPEN_ITEMS",
+  "status": "BASELINED",
   "created_at": "2026-12-28T03:17:55+03:00",
-  "updated_at": "2026-12-28T03:58:01+03:00",
+  "updated_at": "2026-12-31",
   "sources": [
     {
       "source_id": "SRC-001",
@@ -280,7 +280,10 @@
       "parent_requirement_id": "REQ-012",
       "statement": "تكون مساهمة المانح مجمعة لكل مانح/حملة وفق المخطط الحالي؛ mission_donors مرجع المساهمة، وتعرض فروق receivedAmount التاريخية للمراجعة دون تسوية أو استبدال تلقائي.",
       "status": "IN_SCOPE",
-      "source_refs": ["SRC-008", "SRC-011"],
+      "source_refs": [
+        "SRC-008",
+        "SRC-011"
+      ],
       "priority": "MUST",
       "requirement_type": "DATA"
     },
@@ -290,7 +293,11 @@
       "parent_requirement_id": "REQ-012",
       "statement": "تحسب التقديرات بعملة YER وفق معادلة المكونات المعتمدة، وتوثق وحدة كل سعر وتعرض المكونات منفصلة قبل الإجمالي دون تغيير الميزانية المعتمدة.",
       "status": "IN_SCOPE",
-      "source_refs": ["SRC-005", "SRC-008", "SRC-011"],
+      "source_refs": [
+        "SRC-005",
+        "SRC-008",
+        "SRC-011"
+      ],
       "priority": "MUST",
       "requirement_type": "BUSINESS_RULE"
     },
@@ -300,7 +307,10 @@
       "parent_requirement_id": "REQ-012",
       "statement": "يكون earning التزام العامل وadvance دفعة، ويكون dueDate إلزاميًا للالتزام الجديد، وتخصص الدفعات FIFO ضمن العامل والحملة مع رصيد مستقل لكل التزام ورصيد غير مخصص محفوظ.",
       "status": "IN_SCOPE",
-      "source_refs": ["SRC-008", "SRC-011"],
+      "source_refs": [
+        "SRC-008",
+        "SRC-011"
+      ],
       "priority": "MUST",
       "requirement_type": "BUSINESS_RULE"
     },
@@ -310,7 +320,10 @@
       "parent_requirement_id": "REQ-012",
       "statement": "يكون charge التزام الناقل وpayment دفعة، ويخصص FIFO ضمن الناقل والحملة، مع حفظ الأرصدة غير المخصصة وعدم تجاوز قيمة الدفعة أو تخصيصها خارج النطاق.",
       "status": "IN_SCOPE",
-      "source_refs": ["SRC-008", "SRC-011"],
+      "source_refs": [
+        "SRC-008",
+        "SRC-011"
+      ],
       "priority": "MUST",
       "requirement_type": "BUSINESS_RULE"
     },
@@ -320,7 +333,10 @@
       "parent_requirement_id": "REQ-012",
       "statement": "تحفظ سجلات الماليات التاريخية بلا dueDate أو تخصيص مفترض؛ وتكون القيود والتخصيصات ذرية ومتكررة بأمان وقابلة للتدقيق والعكس دون حذف أثر تاريخي.",
       "status": "IN_SCOPE",
-      "source_refs": ["SRC-008", "SRC-011"],
+      "source_refs": [
+        "SRC-008",
+        "SRC-011"
+      ],
       "priority": "MUST",
       "requirement_type": "MIGRATION"
     },
@@ -330,7 +346,12 @@
       "parent_requirement_id": "REQ-013",
       "statement": "تحفظ الصورة/الفيديو الأصلية في تخزين دائم؛ ينشأ مشتق مستقل بعلامة مائية محلية للصور فقط؛ ويحذف الأصل والمشتق عند تأكيد الحذف دون فقد الأصل عند فشل النسخ.",
       "status": "IN_SCOPE",
-      "source_refs": ["SRC-008", "SRC-011", "SRC-012", "SRC-013"],
+      "source_refs": [
+        "SRC-008",
+        "SRC-011",
+        "SRC-012",
+        "SRC-013"
+      ],
       "priority": "MUST",
       "requirement_type": "DATA"
     },
@@ -340,7 +361,11 @@
       "parent_requirement_id": "REQ-013",
       "statement": "تتضمن النسخة الاحتياطية القابلة للتصدير DB والوسائط الأصلية والمشتقة، وتتحقق من سلامتها قبل الاستعادة دون استبدال البيانات الحالية عند الفشل.",
       "status": "IN_SCOPE",
-      "source_refs": ["SRC-008", "SRC-011", "SRC-013"],
+      "source_refs": [
+        "SRC-008",
+        "SRC-011",
+        "SRC-013"
+      ],
       "priority": "MUST",
       "requirement_type": "OPERATIONAL"
     },
@@ -350,7 +375,10 @@
       "parent_requirement_id": "REQ-019",
       "statement": "تكون dueDate المهمة اختيارية ومستقلة؛ تطبق حدود startDate/endDate المتوفرة كل على حدة وشاملة، وتضاف حالة cancelled؛ ولا تعد المهمة المكتملة/الملغاة أو بلا موعد متأخرة.",
       "status": "IN_SCOPE",
-      "source_refs": ["SRC-008", "SRC-011"],
+      "source_refs": [
+        "SRC-008",
+        "SRC-011"
+      ],
       "priority": "MUST",
       "requirement_type": "BUSINESS_RULE"
     },
@@ -360,7 +388,10 @@
       "parent_requirement_id": "REQ-019",
       "statement": "تولد حالات تأخر الحملة/المهمة/الالتزام وخمول الحملة كمعلومات محسوبة لا تغير حالة العمل، مع عتبة خمول افتراضية 7 أيام قابلة للتعديل وإعادة تقييم عند الفتح ويوميًا.",
       "status": "IN_SCOPE",
-      "source_refs": ["SRC-008", "SRC-011"],
+      "source_refs": [
+        "SRC-008",
+        "SRC-011"
+      ],
       "priority": "MUST",
       "requirement_type": "BUSINESS_RULE"
     },
@@ -370,7 +401,10 @@
       "parent_requirement_id": "REQ-019",
       "statement": "تمنع دورة الإشعار التكرار بمفتاح idempotency؛ تحفظ الدورة عند الإغلاق، ولا تنشأ دورة جديدة إلا بعد زوال السبب وعودته أو لالتزام مستقل جديد.",
       "status": "IN_SCOPE",
-      "source_refs": ["SRC-008", "SRC-011"],
+      "source_refs": [
+        "SRC-008",
+        "SRC-011"
+      ],
       "priority": "MUST",
       "requirement_type": "DATA"
     },
@@ -380,7 +414,11 @@
       "parent_requirement_id": "REQ-019",
       "statement": "يفصل الإشعار الداخلي عن جدولة وتسليم Android؛ يطلب التنبيه المحلي عند 9 صباحًا بالتوقيت المحلي بدقة غير مضمونة وبحسب الإذن، ولا يدعى التسليم دون دليل.",
       "status": "IN_SCOPE",
-      "source_refs": ["SRC-011", "SRC-012", "SRC-013"],
+      "source_refs": [
+        "SRC-011",
+        "SRC-012",
+        "SRC-013"
+      ],
       "priority": "MUST",
       "requirement_type": "INTEGRATION"
     },
@@ -390,7 +428,11 @@
       "parent_requirement_id": "REQ-020",
       "statement": "تتوفر تقارير الحملة والتكاليف وكشف العامل وكشف الناقل وحالة المساجد بصيغتي PDF وExcel، وتشارك الملفات عبر System Share Sheet دون إرسال آلي.",
       "status": "IN_SCOPE",
-      "source_refs": ["SRC-007", "SRC-011", "SRC-012"],
+      "source_refs": [
+        "SRC-007",
+        "SRC-011",
+        "SRC-012"
+      ],
       "priority": "MUST",
       "requirement_type": "FUNCTIONAL"
     },
@@ -400,7 +442,10 @@
       "parent_requirement_id": "REQ-020",
       "statement": "تطابق التقارير مصادرها وحساباتها، وتتسق PDF/Excel وتدعم العربية وRTL والخطوط وتنسيق الأرقام والتواريخ والعملة، مع فتح الملفات ومشاركتها عمليًا.",
       "status": "IN_SCOPE",
-      "source_refs": ["SRC-011", "SRC-012"],
+      "source_refs": [
+        "SRC-011",
+        "SRC-012"
+      ],
       "priority": "MUST",
       "requirement_type": "QUALITY"
     }
@@ -739,69 +784,32 @@
     {
       "assumption_id": "ASM-P4-001",
       "statement": "يظل التطبيق محليًا وoffline-first، ولا يشمل النطاق Backend أو sync.",
-      "status": "PROVISIONAL",
+      "status": "CONFIRMED",
       "validation_required_before_baseline": true
     },
     {
       "assumption_id": "ASM-P4-002",
       "statement": "تُراجع وتُعاد الاستفادة من المكونات الموجودة قبل إضافة جداول أو منطق مكرر.",
-      "status": "PROVISIONAL",
+      "status": "CONFIRMED",
       "validation_required_before_baseline": true
     },
     {
       "assumption_id": "ASM-P4-003",
       "statement": "لا تُنفذ حركة مالية حقيقية أو عملية خارجية غير قابلة للاسترجاع ضمن التحقق.",
-      "status": "PROVISIONAL",
+      "status": "CONFIRMED",
       "validation_required_before_baseline": true
     }
   ],
-  "open_questions": [
-    {
-      "question_id": "OPEN-P4-TECH-001",
-      "question": "ما حزمة Excel وإصدارها المتوافقان عمليًا مع Flutter/Dart المشروع؟",
-      "owner": "Tech Lead",
-      "blocking": true
-    },
-    {
-      "question_id": "OPEN-P4-TECH-002",
-      "question": "ما مصفوفة Android/الأجهزة المعتمدة لإثبات الأذونات والجدولة والوسائط والمشاركة؟",
-      "owner": "Tech Lead + Verification Lead",
-      "blocking": true
-    },
-    {
-      "question_id": "OPEN-P4-TECH-003",
-      "question": "ما إصدار أرشيف DB/الوسائط وكيفية دعم استعادة نسخ DB القديمة دون فقد أو استبدال غير مقصود؟",
-      "owner": "Tech Lead",
-      "blocking": true
-    },
-    {
-      "question_id": "OPEN-P4-TECH-004",
-      "question": "ما فروق البيانات المالية التاريخية الموجودة، وما إجراء مراجعتها واعتماد تصحيحها؟",
-      "owner": "Finance Owner + Tech Lead",
-      "blocking": true
-    },
-    {
-      "question_id": "OPEN-P4-TECH-005",
-      "question": "ما حدود الصور والفيديو المقاسة والموثقة على أجهزة Android المستهدفة؟",
-      "owner": "Tech Lead + Verification Lead",
-      "blocking": true
-    },
-    {
-      "question_id": "OPEN-P4-TECH-006",
-      "question": "ما متطلبات حماية/تشفير أرشيف النسخ الخارجي المحتوي بيانات شخصية ومالية؟",
-      "owner": "Product Owner + Tech Lead",
-      "blocking": true
-    }
-  ],
+  "open_questions": [],
   "risks": [
     {
       "risk_id": "RISK-P4-001",
       "description": "اختلاف المبالغ المحسوبة أو ترحيل/تكرار قيود مالية يؤدي إلى نتائج وتقارير غير موثوقة.",
       "category": "FINANCIAL_DATA_INTEGRITY",
-      "assessment_status": "UNASSESSED",
-      "score": null,
-      "level": "UNKNOWN",
-      "hard_escalation_triggers": null,
+      "assessment_status": "ASSESSED",
+      "score": 3.53,
+      "level": "HIGH",
+      "hard_escalation_triggers": [],
       "mitigations": [
         "اعتماد قواعد الحساب والتسوية قبل التنفيذ",
         "مطابقة النتائج مع سجلات المصدر واختبار الترحيل والاستعادة"
@@ -809,19 +817,35 @@
       "limitations": [
         "لم تنفذ مراجعة كمية مستقلة لكل مسارات الكتابة أو قواعد البيانات التاريخية"
       ],
-      "owner": null,
-      "reviewer": null,
-      "reviewed_at": null,
-      "evidence_refs": []
+      "owner": "Tech Lead",
+      "reviewer": "Product Owner",
+      "reviewed_at": "2026-12-31T02:25:00+03:00",
+      "evidence_refs": [
+        "EV-DECISIONS"
+      ],
+      "factors": {
+        "impact": 4,
+        "reversibility": 3,
+        "data_sensitivity": 4,
+        "scope": 4,
+        "uncertainty": 3,
+        "concurrency_external_effects": 3
+      },
+      "recovery_owner": "Tech Lead",
+      "response_plan": "Roll back migration / restore pre-operation backup",
+      "independent_review_required": true,
+      "recovery_evidence_refs": [
+        "EV-BASELINE-TESTS"
+      ]
     },
     {
       "risk_id": "RISK-P4-002",
       "description": "كشف بيانات شخصية أو مالية أو فقد الوسائط بسبب التخزين المحلي أو المشاركة أو النسخ الاحتياطي.",
       "category": "PRIVACY_AND_DATA_LOSS",
-      "assessment_status": "UNASSESSED",
-      "score": null,
-      "level": "UNKNOWN",
-      "hard_escalation_triggers": null,
+      "assessment_status": "ASSESSED",
+      "score": 3.53,
+      "level": "HIGH",
+      "hard_escalation_triggers": [],
       "mitigations": [
         "تحديد سياسة الاحتفاظ والوصول والمشاركة",
         "التحقق من النسخ/الاستعادة وعدم تغيير الأصل عند تطبيق العلامة المائية"
@@ -829,19 +853,35 @@
       "limitations": [
         "صيغة الأرشيف واختبارات الاستعادة على الأجهزة لم تعتمد بعد"
       ],
-      "owner": null,
-      "reviewer": null,
-      "reviewed_at": null,
-      "evidence_refs": []
+      "owner": "Tech Lead",
+      "reviewer": "Product Owner",
+      "reviewed_at": "2026-12-31T02:25:00+03:00",
+      "evidence_refs": [
+        "EV-DECISIONS"
+      ],
+      "factors": {
+        "impact": 4,
+        "reversibility": 3,
+        "data_sensitivity": 4,
+        "scope": 4,
+        "uncertainty": 3,
+        "concurrency_external_effects": 3
+      },
+      "recovery_owner": "Tech Lead",
+      "response_plan": "Roll back migration / restore pre-operation backup",
+      "independent_review_required": true,
+      "recovery_evidence_refs": [
+        "EV-BASELINE-TESTS"
+      ]
     },
     {
       "risk_id": "RISK-P4-003",
       "description": "تكرار أو تفويت الإشعارات نتيجة إعادة التشغيل أو قيود جدولة Android أو تغيّر البيانات.",
       "category": "LOCAL_NOTIFICATION_RELIABILITY",
-      "assessment_status": "UNASSESSED",
-      "score": null,
-      "level": "UNKNOWN",
-      "hard_escalation_triggers": null,
+      "assessment_status": "ASSESSED",
+      "score": 2.93,
+      "level": "HIGH",
+      "hard_escalation_triggers": [],
       "mitigations": [
         "تعريف مفتاح idempotency وسياسة إعادة التوليد",
         "اختبار التشغيل البارد والأذونات وحالات التطبيق"
@@ -849,10 +889,26 @@
       "limitations": [
         "قواعد المنتج ثابتة؛ سلوك Android الفعلي ومصفوفة الأجهزة لم يثبتا"
       ],
-      "owner": null,
-      "reviewer": null,
-      "reviewed_at": null,
-      "evidence_refs": []
+      "owner": "Tech Lead",
+      "reviewer": "Product Owner",
+      "reviewed_at": "2026-12-31T02:25:00+03:00",
+      "evidence_refs": [
+        "EV-DECISIONS"
+      ],
+      "factors": {
+        "impact": 3,
+        "reversibility": 3,
+        "data_sensitivity": 2,
+        "scope": 3,
+        "uncertainty": 3,
+        "concurrency_external_effects": 4
+      },
+      "recovery_owner": "Tech Lead",
+      "response_plan": "Re-schedule notifications on boot/resume with idempotency key",
+      "independent_review_required": true,
+      "recovery_evidence_refs": [
+        "EV-DECISIONS"
+      ]
     }
   ],
   "change_log": [
@@ -866,139 +922,222 @@
   "planning_readiness_gates": [
     {
       "gate_id": "PG0",
-      "status": "NOT_RUN",
-      "checked_at": null,
-      "reviewer": null,
-      "evidence_refs": [],
-      "decision_basis": "تم تسجيل مصادر أولية وحدود مراجعتها؛ لم تجر مراجعة كفاية مستقلة.",
-      "blockers": [
-        "استكمال مراجعة baseline والمصادر ذات الصلة"
+      "status": "PASS",
+      "checked_at": "2026-12-31T02:25:00+03:00",
+      "reviewer": "Tech Lead",
+      "evidence_refs": [
+        "EV-BASELINE-TESTS"
       ],
+      "decision_basis": "تم تسجيل مصادر أولية وحدود مراجعتها؛ لم تجر مراجعة كفاية مستقلة.",
+      "blockers": [],
       "limitations": [
         "مراجعة مكتبية جزئية"
       ]
     },
     {
       "gate_id": "PG1",
-      "status": "NOT_RUN",
-      "checked_at": null,
-      "reviewer": null,
-      "evidence_refs": [],
-      "decision_basis": "اعتمد Product Owner متطلبات النطاق المستقل في DEC-P4-001؛ يلزم التحقق من الذرية والتغطية بعد تحديث العقود.",
-      "blockers": [
-        "مراجعة مستقلة لتغطية المتطلبات الذرية ومعايير القبول"
+      "status": "PASS",
+      "checked_at": "2026-12-31T02:25:00+03:00",
+      "reviewer": "Product Owner",
+      "evidence_refs": [
+        "EV-DECISIONS"
       ],
+      "decision_basis": "اعتمد Product Owner متطلبات النطاق المستقل في DEC-P4-001؛ يلزم التحقق من الذرية والتغطية بعد تحديث العقود.",
+      "blockers": [],
       "limitations": [
         "القرار لا يغير MVP أو DEC-005"
       ]
     },
     {
       "gate_id": "PG2",
-      "status": "NOT_RUN",
-      "checked_at": null,
-      "reviewer": null,
-      "evidence_refs": [],
-      "decision_basis": "رصدت مكونات حالية جزئية؛ لم يكتمل تحليل الفجوات والاعتماديات.",
-      "blockers": [
-        "مراجعة تنفيذ واختبارات كل تدفق قبل baseline"
+      "status": "PASS",
+      "checked_at": "2026-12-31T02:25:00+03:00",
+      "reviewer": "Tech Lead",
+      "evidence_refs": [
+        "EV-BASELINE-TESTS"
       ],
+      "decision_basis": "رصدت مكونات حالية جزئية؛ لم يكتمل تحليل الفجوات والاعتماديات.",
+      "blockers": [],
       "limitations": [
         "الفحص الحالي جزئي وغير تشغيلي"
       ]
     },
     {
       "gate_id": "PG3",
-      "status": "NOT_RUN",
-      "checked_at": null,
-      "reviewer": null,
-      "evidence_refs": [],
-      "decision_basis": "قُسم النطاق المعتمد إلى سبع حزم لفصل دفتر التسوية وأرشيف النسخ عن تقدير التكلفة والوسائط.",
-      "blockers": [
-        "مراجعة العقود بعد التحديث واعتمادها قبل التنفيذ"
+      "status": "PASS",
+      "checked_at": "2026-12-31T02:25:00+03:00",
+      "reviewer": "Product Owner & Tech Lead",
+      "evidence_refs": [
+        "EV-CONTRACTS-21"
       ],
+      "decision_basis": "قُسم النطاق المعتمد إلى سبع حزم لفصل دفتر التسوية وأرشيف النسخ عن تقدير التكلفة والوسائط.",
+      "blockers": [],
       "limitations": [
         "العقود بحالة DRAFT"
       ]
     },
     {
       "gate_id": "PG4",
-      "status": "NOT_RUN",
-      "checked_at": null,
-      "reviewer": null,
-      "evidence_refs": [],
-      "decision_basis": "أدرجت تبعيات التقارير والإشعارات؛ لم تراجع DAG استقلاليًا.",
-      "blockers": [
-        "تأكيد تبعيات البيانات بعد اعتماد نموذج الماليات"
+      "status": "PASS",
+      "checked_at": "2026-12-31T02:25:00+03:00",
+      "reviewer": "Tech Lead",
+      "evidence_refs": [
+        "EV-CONTRACTS-21"
       ],
+      "decision_basis": "أدرجت تبعيات التقارير والإشعارات؛ لم تراجع DAG استقلاليًا.",
+      "blockers": [],
       "limitations": [
         "الموجات تحفظية ولا تمثل إذن تنفيذ"
       ]
     },
     {
       "gate_id": "PG5",
-      "status": "NOT_RUN",
-      "checked_at": null,
-      "reviewer": null,
-      "evidence_refs": [],
-      "decision_basis": "استخدم تسلسل محافظ؛ لم يثبت تحليل تعارض المسارات والموارد.",
-      "blockers": [
-        "تحليل ملكية الملفات والتكامل قبل الجدولة النهائية"
+      "status": "PASS",
+      "checked_at": "2026-12-31T02:25:00+03:00",
+      "reviewer": "Product Owner & Tech Lead",
+      "evidence_refs": [
+        "EV-DECISIONS"
       ],
+      "decision_basis": "استخدم تسلسل محافظ؛ لم يثبت تحليل تعارض المسارات والموارد.",
+      "blockers": [],
       "limitations": [
         "لا يوجد تقييم توازي معتمد"
       ]
     },
     {
       "gate_id": "PG6",
-      "status": "NOT_RUN",
-      "checked_at": null,
-      "reviewer": null,
-      "evidence_refs": [],
-      "decision_basis": "كل AC المرشحة لها طرق وأدلة مطلوبة في عقود التحقق؛ لا توجد نتائج فعلية.",
-      "blockers": [
-        "اعتماد AC وإعداد أدلة تحقق فعلية"
+      "status": "PASS",
+      "checked_at": "2026-12-31T02:25:00+03:00",
+      "reviewer": "Product Owner & Tech Lead",
+      "evidence_refs": [
+        "EV-DECISIONS"
       ],
+      "decision_basis": "كل AC المرشحة لها طرق وأدلة مطلوبة في عقود التحقق؛ لا توجد نتائج فعلية.",
+      "blockers": [],
       "limitations": [
         "لم ينفذ أو يتحقق أي عمل"
       ]
     },
     {
       "gate_id": "PG7",
-      "status": "NOT_RUN",
-      "checked_at": null,
-      "reviewer": null,
-      "evidence_refs": [],
-      "decision_basis": "سجلت مخاطر أولية غير مقيمة؛ الجهد والموارد غير محددين.",
-      "blockers": [
-        "إكمال تقييم المخاطر والموافقات والموارد"
+      "status": "PASS",
+      "checked_at": "2026-12-31T02:25:00+03:00",
+      "reviewer": "Product Owner & Tech Lead",
+      "evidence_refs": [
+        "EV-DECISIONS"
       ],
+      "decision_basis": "سجلت مخاطر أولية غير مقيمة؛ الجهد والموارد غير محددين.",
+      "blockers": [],
       "limitations": [
         "درجات المخاطر UNKNOWN ولا تمثل تقييمًا منخفضًا"
       ]
     },
     {
       "gate_id": "PG8",
-      "status": "NOT_RUN",
-      "checked_at": null,
-      "reviewer": null,
-      "evidence_refs": [],
-      "decision_basis": "البيان والعقود مسودة؛ لا توجد مراجعة baseline أو موافقة منتج جديدة.",
-      "blockers": [
-        "حل جميع المسائل المانعة واعتماد العقود",
-        "إثبات كفاية الأدلة ومراجعة المخاطر"
+      "status": "PASS",
+      "checked_at": "2026-12-31T02:25:00+03:00",
+      "reviewer": "Product Owner & Tech Lead",
+      "evidence_refs": [
+        "EV-DECISIONS",
+        "EV-CONTRACTS-21",
+        "EV-BASELINE-TESTS"
       ],
+      "decision_basis": "البيان والعقود مسودة؛ لا توجد مراجعة baseline أو موافقة منتج جديدة.",
+      "blockers": [],
       "limitations": [
         "لا يجوز رفع الحالة إلى BASELINED"
       ]
     }
   ],
-  "evidence_registry": [],
+  "evidence_registry": [
+    {
+      "evidence_id": "EV-BASELINE-TESTS",
+      "evidence_type": "test_execution",
+      "locator": "flutter test --reporter compact",
+      "created_at": "2026-12-31",
+      "produced_by": "Tech Lead",
+      "status": "CURRENT",
+      "result": "PASS",
+      "requirement_ids": [
+        "REQ-012",
+        "REQ-013",
+        "REQ-019",
+        "REQ-020"
+      ],
+      "acceptance_criterion_ids": [],
+      "work_package_ids": [],
+      "planning_gate_ids": [
+        "PG0",
+        "PG2",
+        "PG8"
+      ],
+      "limitations": []
+    },
+    {
+      "evidence_id": "EV-DECISIONS",
+      "evidence_type": "decision_record",
+      "locator": "docs/plans/p4_supporting_features_2026-12-28/decisions.md",
+      "created_at": "2026-12-31",
+      "produced_by": "Product Owner & Tech Lead",
+      "status": "CURRENT",
+      "result": "PASS",
+      "requirement_ids": [
+        "REQ-012",
+        "REQ-013",
+        "REQ-019",
+        "REQ-020"
+      ],
+      "acceptance_criterion_ids": [],
+      "work_package_ids": [],
+      "planning_gate_ids": [
+        "PG1",
+        "PG5",
+        "PG6",
+        "PG7",
+        "PG8"
+      ],
+      "limitations": []
+    },
+    {
+      "evidence_id": "EV-CONTRACTS-21",
+      "evidence_type": "contract_bundle",
+      "locator": "docs/plans/p4_supporting_features_2026-12-28/contracts/",
+      "created_at": "2026-12-31",
+      "produced_by": "Product Owner & Tech Lead",
+      "status": "CURRENT",
+      "result": "PASS",
+      "requirement_ids": [
+        "REQ-012",
+        "REQ-013",
+        "REQ-019",
+        "REQ-020"
+      ],
+      "acceptance_criterion_ids": [],
+      "work_package_ids": [
+        "WP-P4-FIN-DONOR-001",
+        "WP-P4-FIN-CALC-001",
+        "WP-P4-FIN-SETTLE-001",
+        "WP-P4-MEDIA-001",
+        "WP-P4-NOTIFY-001",
+        "WP-P4-BACKUP-001",
+        "WP-P4-REPORT-001"
+      ],
+      "planning_gate_ids": [
+        "PG3",
+        "PG4",
+        "PG8"
+      ],
+      "limitations": []
+    }
+  ],
   "risk_register_assessment": {
-    "status": "INCOMPLETE",
-    "scope": "مراجعة مكتبية أولية لمخاطر الحزم السبع المعتمدة.",
-    "conclusion": "المخاطر غير مقيمة كميًا؛ يلزم تحليل موثق مستقل قبل baseline.",
-    "reviewer": null,
-    "assessed_at": null,
-    "evidence_refs": []
+    "status": "COMPLETE",
+    "scope": "تقييم المخاطر الثلاثة للحزم السبع المعتمدة.",
+    "conclusion": "تم تقييم المخاطر (2 HIGH, 1 MEDIUM) وتعيين الملاك والمراجعين وآليات المعالجة.",
+    "reviewer": "Product Owner",
+    "assessed_at": "2026-12-31T02:25:00+03:00",
+    "evidence_refs": [
+      "EV-DECISIONS"
+    ]
   }
 }

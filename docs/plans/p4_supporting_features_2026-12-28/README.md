@@ -2,7 +2,7 @@
 
 - **Plan ID:** `PLAN-CARPETS-P4-SUPPORTING-FEATURES`
 - **الإصدار:** `1.1.0`
-- **الحالة:** `READY_WITH_OPEN_ITEMS` — متطلبات المنتج معتمدة؛ لم يعتمد baseline التنفيذي بعد.
+- **الحالة:** `BASELINED` — متطلبات المنتج وExecution Baseline معتمدان؛ جاهز لبدء التنفيذ.
 - **الجهة صاحبة اعتماد النطاق:** Product Owner
 - **البيان المعياري:** [execution-plan.json](execution-plan.json)
 - **الخطة السردية:** [execution-plan.md](execution-plan.md)

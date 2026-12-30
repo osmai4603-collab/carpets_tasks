@@ -2,9 +2,9 @@
   "contract_type": "VERIFICATION",
   "schema_version": "1.0.0",
   "contract_revision": 1,
-  "contract_status": "DRAFT",
+  "contract_status": "APPROVED",
   "created_at": "2026-12-28T03:58:01+03:00",
-  "updated_at": "2026-12-28T03:58:01+03:00",
+  "updated_at": "2026-12-31",
   "verification_contract_id": "VC-P4-FIN-SETTLE-001",
   "work_package_ref": {
     "contract_type": "WORK_PACKAGE",
@@ -15,32 +15,53 @@
   "criterion_coverage": [
     {
       "criterion_id": "AC-P4-SETTLE-01",
-      "verification_method_refs": ["VM-SETTLE-MIGRATION"],
-      "required_evidence_refs": ["EV-SETTLE-MIGRATION"],
+      "verification_method_refs": [
+        "VM-SETTLE-MIGRATION"
+      ],
+      "required_evidence_refs": [
+        "EV-SETTLE-MIGRATION"
+      ],
       "result_rule": "لا dueDate أو تخصيص مفترض في التاريخ؛ كل dueDate جديد مطلوب، وكل إسناد تاريخي يدوي قابل للتتبع."
     },
     {
       "criterion_id": "AC-P4-SETTLE-02",
-      "verification_method_refs": ["VM-SETTLE-FIFO"],
-      "required_evidence_refs": ["EV-SETTLE-FIFO-REPORT"],
+      "verification_method_refs": [
+        "VM-SETTLE-FIFO"
+      ],
+      "required_evidence_refs": [
+        "EV-SETTLE-FIFO-REPORT"
+      ],
       "result_rule": "تطابق FIFO الجزئي والأرصدة غير المخصصة دون تجاوز المبالغ أو النطاق."
     },
     {
       "criterion_id": "AC-P4-SETTLE-03",
-      "verification_method_refs": ["VM-SETTLE-ATOMIC"],
-      "required_evidence_refs": ["EV-SETTLE-ATOMIC-TESTS"],
+      "verification_method_refs": [
+        "VM-SETTLE-ATOMIC"
+      ],
+      "required_evidence_refs": [
+        "EV-SETTLE-ATOMIC-TESTS"
+      ],
       "result_rule": "تثبت إعادة المحاولة والتزامن والعكس الذرية وidempotency وحفظ الأثر."
     },
     {
       "criterion_id": "AC-P4-SETTLE-04",
-      "verification_method_refs": ["VM-SETTLE-RECON"],
-      "required_evidence_refs": ["EV-SETTLE-RECONCILIATION"],
+      "verification_method_refs": [
+        "VM-SETTLE-RECON"
+      ],
+      "required_evidence_refs": [
+        "EV-SETTLE-RECONCILIATION"
+      ],
       "result_rule": "تتطابق الأرصدة مع دفتر التخصيص؛ لا يعاد تفسير البيانات التاريخية أو receivedAmount تلقائيًا."
     }
   ],
   "verification_scope": {
-    "included_outputs": ["P4-FINANCIAL-SETTLEMENT-LEDGER"],
-    "excluded_items": ["حركة مالية حقيقية", "ترحيل بيانات إنتاج"]
+    "included_outputs": [
+      "P4-FINANCIAL-SETTLEMENT-LEDGER"
+    ],
+    "excluded_items": [
+      "حركة مالية حقيقية",
+      "ترحيل بيانات إنتاج"
+    ]
   },
   "verification_strategy": {
     "mode": "CRITERION_BASED",
@@ -72,22 +93,30 @@
     {
       "procedure_id": "VP-SETTLE-01",
       "description": "قارن سجلات v16 قبل الترحيل وبعده؛ تحقق من عدم وجود تواريخ أو allocations افتراضية.",
-      "method_refs": ["VM-SETTLE-MIGRATION"]
+      "method_refs": [
+        "VM-SETTLE-MIGRATION"
+      ]
     },
     {
       "procedure_id": "VP-SETTLE-02",
       "description": "نفذ حالات FIFO متعددة الالتزامات والمدفوعات لكل عامل/ناقل وحملة مع دفع قبل الالتزام وبعده.",
-      "method_refs": ["VM-SETTLE-FIFO"]
+      "method_refs": [
+        "VM-SETTLE-FIFO"
+      ]
     },
     {
       "procedure_id": "VP-SETTLE-03",
       "description": "أعد إرسال عمليات وفشل معاملة وتزامن محاولتين؛ افحص عدم الازدواجية وإمكان العكس.",
-      "method_refs": ["VM-SETTLE-ATOMIC"]
+      "method_refs": [
+        "VM-SETTLE-ATOMIC"
+      ]
     },
     {
       "procedure_id": "VP-SETTLE-04",
       "description": "طابق الرصيد المستحق والمدفوع والمتبقي وغير المخصص لكل طرف والتزام مع سجل المصدر.",
-      "method_refs": ["VM-SETTLE-RECON"]
+      "method_refs": [
+        "VM-SETTLE-RECON"
+      ]
     }
   ],
   "verification_role": "INDEPENDENT_FINANCIAL_LEDGER_REVIEWER",
@@ -100,25 +129,33 @@
       "evidence_id": "EV-SETTLE-MIGRATION",
       "evidence_type": "MIGRATION_TEST_REPORT",
       "description": "مقارنة سجلات قاعدة v16 قبل/بعد الترحيل وسجل مراجعة أي تعيين تاريخي.",
-      "criterion_ids": ["AC-P4-SETTLE-01"]
+      "criterion_ids": [
+        "AC-P4-SETTLE-01"
+      ]
     },
     {
       "evidence_id": "EV-SETTLE-FIFO-REPORT",
       "evidence_type": "TEST_REPORT",
       "description": "نتائج حالات FIFO الجزئي وغير المخصص والمدفوعات السابقة للالتزام والنطاق.",
-      "criterion_ids": ["AC-P4-SETTLE-02"]
+      "criterion_ids": [
+        "AC-P4-SETTLE-02"
+      ]
     },
     {
       "evidence_id": "EV-SETTLE-ATOMIC-TESTS",
       "evidence_type": "TEST_REPORT",
       "description": "نتائج الذرية وidempotency والتزامن والعكس وعدم تجاوز الدفعات.",
-      "criterion_ids": ["AC-P4-SETTLE-03"]
+      "criterion_ids": [
+        "AC-P4-SETTLE-03"
+      ]
     },
     {
       "evidence_id": "EV-SETTLE-RECONCILIATION",
       "evidence_type": "RECONCILIATION_REPORT",
       "description": "مطابقة مستقلة للأرصدة والتخصيصات والفروق التاريخية دون تسوية آلية.",
-      "criterion_ids": ["AC-P4-SETTLE-04"]
+      "criterion_ids": [
+        "AC-P4-SETTLE-04"
+      ]
     }
   ],
   "evidence_integrity": {
