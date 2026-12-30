@@ -2,6 +2,7 @@ import 'package:carpets_tasks/core/errors/failure.dart';
 import 'package:fpdart/fpdart.dart';
 import '../entities/cost_estimate_entity.dart';
 import '../entities/donor_entity.dart';
+import '../entities/donor_reconciliation_entity.dart';
 import '../entities/mission_donor_entity.dart';
 import '../entities/mission_entity.dart';
 
@@ -34,4 +35,12 @@ abstract class CampaignsRepository {
   );
   Future<Either<Failure, int>> addMissionDonor(MissionDonorEntity missionDonor);
   Future<Either<Failure, Unit>> deleteMissionDonor(int id);
+
+  // Donor reconciliation
+  Future<Either<Failure, List<DonorReconciliationEntity>>>
+  getLatestDonorReconciliations();
+  Future<Either<Failure, Unit>> markDonorReconciliationReviewed(
+    int id,
+    String note,
+  );
 }

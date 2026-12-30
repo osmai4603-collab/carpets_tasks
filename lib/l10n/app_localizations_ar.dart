@@ -24,6 +24,106 @@ class AppLocalizationsAr extends AppLocalizations {
   String get donorsTitle => 'فاعلو الخير';
 
   @override
+  String get donorManagementTitle => 'إدارة فاعلي الخير';
+
+  @override
+  String get donorReviewTab => 'مراجعة الفروقات';
+
+  @override
+  String get donorRecordsTab => 'فاعلو الخير';
+
+  @override
+  String get donorAddAction => 'إضافة فاعل خير';
+
+  @override
+  String get donorEditAction => 'تعديل فاعل خير';
+
+  @override
+  String get donorDeleteConfirm =>
+      'هل تريد حذف فاعل الخير؟ ستبقى مساهماته المسجلة في الحملات محفوظة.';
+
+  @override
+  String get donorRequiredField => 'هذا الحقل مطلوب';
+
+  @override
+  String get donorContributionAction => 'مساهمات الحملات';
+
+  @override
+  String get donorContributionTitle => 'مساهمة في حملة';
+
+  @override
+  String get donorCampaignLabel => 'الحملة';
+
+  @override
+  String get donorContributionAmountLabel => 'مبلغ المساهمة';
+
+  @override
+  String get donorContributionInvalid => 'أدخل مبلغًا صالحًا غير سالب';
+
+  @override
+  String get donorContributionSaved => 'تم حفظ المساهمة';
+
+  @override
+  String get donorNoCampaigns => 'أنشئ حملة قبل تسجيل مساهمة.';
+
+  @override
+  String get campaignsLoadingLabel => 'لا تزال الحملات قيد التحميل.';
+
+  @override
+  String get donorNoRecords => 'لم تتم إضافة فاعلي خير بعد.';
+
+  @override
+  String get donorReconciliationLoading => 'جارٍ تحميل تقرير المطابقة...';
+
+  @override
+  String get donorReconciliationEmpty => 'لا توجد حملات لمراجعتها.';
+
+  @override
+  String get donorReconciliationReferenceAmount => 'مجموع mission_donors';
+
+  @override
+  String get donorReconciliationComparedAmount => 'المبلغ المستلم في الحملة';
+
+  @override
+  String get donorReconciliationSourceReference =>
+      'المصدر المرجعي: مساهمات فاعلي الخير بالحملة';
+
+  @override
+  String get donorReconciliationSourceCompared =>
+      'المقارنة مع: المبلغ المستلم في الحملة';
+
+  @override
+  String get donorReconciliationPending => 'بحاجة إلى مراجعة';
+
+  @override
+  String get donorReconciliationMatched => 'متطابق';
+
+  @override
+  String get donorReconciliationReviewed => 'تمت المراجعة';
+
+  @override
+  String get donorReconciliationMarkReviewed => 'تحديد كمُراجع';
+
+  @override
+  String get donorReconciliationNoteTitle => 'ملاحظة المراجعة';
+
+  @override
+  String get donorReconciliationNoteHint =>
+      'اشرح القرار اليدوي. لن تُعدّل قيم المصادر.';
+
+  @override
+  String get donorReconciliationNoteRequired => 'ملاحظة المراجعة مطلوبة';
+
+  @override
+  String get donorReconciliationReviewSaved => 'تم حفظ المراجعة';
+
+  @override
+  String get donorReconciliationMissingAmount => 'غير مسجل';
+
+  @override
+  String get donorOpenManagementTooltip => 'إدارة فاعلي الخير والمساهمات';
+
+  @override
   String get workersTitle => 'المفرشون';
 
   @override

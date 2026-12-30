@@ -3,10 +3,12 @@ import 'package:carpets_tasks/core/errors/exception.dart';
 
 import '../../../../core/tables/cost_estimates_table.dart';
 import '../../../../core/tables/donors_table.dart';
+import '../../../../core/tables/donor_reconciliations_table.dart';
 import '../../../../core/tables/mission_donors_table.dart';
 import '../../../../core/tables/missions_table.dart';
 import '../models/cost_estimate_model.dart';
 import '../models/donor_model.dart';
+import '../models/donor_reconciliation_model.dart';
 import '../models/mission_donor_model.dart';
 import '../models/mission_model.dart';
 import 'campaigns_local_datasource.dart';
@@ -214,10 +216,33 @@ class CampaignsLocalDataSourceImpl implements CampaignsLocalDataSource {
   @override
   Future<int> addMissionDonor(MissionDonorModel missionDonor) async {
     try {
-      return await sqliteService.insert(
-        table: MissionDonorsTable().tableName,
-        data: missionDonor.toJson(),
+      final table = MissionDonorsTable();
+      final existing = await sqliteService.query(
+        table: table.tableName,
+        where: {
+          table.missionId: missionDonor.missionId,
+          table.donorId: missionDonor.donorId,
+        },
+        includeDeleted: true,
       );
+      if (existing.isEmpty) {
+        return await sqliteService.insert(
+          table: table.tableName,
+          data: missionDonor.toJson(),
+        );
+      }
+
+      final existingId = existing.first[table.id] as int;
+      await sqliteService.update(
+        table: table.tableName,
+        data: {
+          table.contributionAmount: missionDonor.contributionAmount,
+          table.isDeleted: 0,
+          table.updatedAt: DateTime.now().toIso8601String(),
+        },
+        where: {table.id: existingId},
+      );
+      return existingId;
     } catch (e) {
       throw DatabaseException('Failed to add mission donor: $e');
     }
@@ -239,4 +264,210 @@ class CampaignsLocalDataSourceImpl implements CampaignsLocalDataSource {
       throw DatabaseException('Failed to delete mission donor: $e');
     }
   }
+
+  @override
+  Future<List<DonorReconciliationModel>> getLatestDonorReconciliations() async {
+    try {
+      final db = await sqliteService.database;
+      final table = DonorReconciliationsTable();
+      db.execute('BEGIN IMMEDIATE');
+      try {
+        final missions = db.select('''
+            SELECT m.id, m.title, m.received_amount,
+              COALESCE(SUM(
+                CASE WHEN md.is_deleted = 0
+                  THEN COALESCE(md.contribution_amount, 0)
+                  ELSE 0
+                END
+              ), 0) AS mission_donors_amount
+            FROM missions m
+            LEFT JOIN mission_donors md ON md.mission_id = m.id
+            WHERE m.is_deleted = 0
+            GROUP BY m.id
+            ORDER BY m.title COLLATE NOCASE
+          ''');
+        final latestByMission = db.prepare('''
+            SELECT id, mission_title, mission_donors_amount, received_amount
+            FROM ${table.tableName}
+            WHERE ${table.missionId} = ?
+            ORDER BY ${table.id} DESC
+            LIMIT 1
+          ''');
+        final insertSnapshot = db.prepare('''
+            INSERT INTO ${table.tableName} (
+              ${table.missionId}, ${table.missionTitle},
+              ${table.missionDonorsAmount}, ${table.receivedAmount},
+              ${table.referenceSource}, ${table.comparisonSource}, ${table.status},
+              ${table.reviewNote}, ${table.createdAt}, ${table.updatedAt}
+            ) VALUES (?, ?, ?, ?, ?, ?, ?, NULL, ?, ?)
+          ''');
+        final insertEvent = db.prepare('''
+            INSERT INTO ${table.eventsTableName} (
+              ${table.reconciliationId}, ${table.eventType},
+              ${table.previousStatus}, ${table.newStatus}, ${table.eventNote},
+              ${table.eventCreatedAt}
+            ) VALUES (?, 'snapshot_created', NULL, ?, NULL, ?)
+          ''');
+        try {
+          for (final mission in missions) {
+            final missionId = mission['id'] as int;
+            final missionTitle = mission['title'] as String;
+            final referenceAmount = (mission['mission_donors_amount'] as num)
+                .toDouble();
+            final receivedAmount = (mission['received_amount'] as num?)
+                ?.toDouble();
+            final previousRows = latestByMission.select([missionId]);
+            final previous = previousRows.isEmpty ? null : previousRows.first;
+            if (previous != null &&
+                _sameNullableAmount(
+                  (previous['mission_donors_amount'] as num).toDouble(),
+                  referenceAmount,
+                ) &&
+                _sameNullableAmount(
+                  (previous['received_amount'] as num?)?.toDouble(),
+                  receivedAmount,
+                )) {
+              continue;
+            }
+
+            final status = _amountsMatch(referenceAmount, receivedAmount)
+                ? 'matched'
+                : 'pending';
+            final now = DateTime.now().toIso8601String();
+            insertSnapshot.execute([
+              missionId,
+              missionTitle,
+              referenceAmount,
+              receivedAmount,
+              'mission_donors.contribution_amount',
+              'missions.received_amount',
+              status,
+              now,
+              now,
+            ]);
+            insertEvent.execute([db.lastInsertRowId, status, now]);
+          }
+        } finally {
+          latestByMission.close();
+          insertSnapshot.close();
+          insertEvent.close();
+        }
+        db.execute('COMMIT');
+      } catch (error, stackTrace) {
+        try {
+          db.execute('ROLLBACK');
+        } catch (rollbackError) {
+          Error.throwWithStackTrace(
+            DatabaseException(
+              'Donor reconciliation failed ($error); '
+              'rollback failed ($rollbackError).',
+            ),
+            stackTrace,
+          );
+        }
+        Error.throwWithStackTrace(error, stackTrace);
+      }
+
+      final rows = db.select('''
+          SELECT reconciliation.*
+          FROM ${table.tableName} reconciliation
+          JOIN (
+            SELECT ${table.missionId}, MAX(${table.id}) AS latest_id
+            FROM ${table.tableName}
+            GROUP BY ${table.missionId}
+          ) latest ON latest.latest_id = reconciliation.${table.id}
+          JOIN missions ON missions.id = reconciliation.${table.missionId}
+          WHERE missions.is_deleted = 0
+          ORDER BY reconciliation.${table.missionTitle} COLLATE NOCASE
+        ''');
+      return rows
+          .map(
+            (row) => DonorReconciliationModel.fromJson(
+              Map<String, Object?>.from(row),
+            ),
+          )
+          .toList();
+    } catch (e) {
+      if (e is DatabaseException) rethrow;
+      throw DatabaseException('Failed to reconcile donor contributions: $e');
+    }
+  }
+
+  @override
+  Future<void> markDonorReconciliationReviewed(int id, String note) async {
+    final trimmedNote = note.trim();
+    if (trimmedNote.isEmpty) {
+      throw DatabaseException('A review note is required');
+    }
+
+    try {
+      final db = await sqliteService.database;
+      final table = DonorReconciliationsTable();
+      db.execute('BEGIN IMMEDIATE');
+      try {
+        final records = db.select(
+          'SELECT ${table.status} FROM ${table.tableName} WHERE ${table.id} = ?',
+          [id],
+        );
+        if (records.isEmpty) {
+          throw DatabaseException('Donor reconciliation record not found');
+        }
+        final previousStatus = records.first[table.status] as String;
+        if (previousStatus != 'pending') {
+          throw DatabaseException(
+            'Only pending donor reconciliations can be reviewed',
+          );
+        }
+        final now = DateTime.now().toIso8601String();
+        final updateRecord = db.prepare('''
+            UPDATE ${table.tableName}
+            SET ${table.status} = 'reviewed',
+                ${table.reviewNote} = ?,
+                ${table.updatedAt} = ?
+            WHERE ${table.id} = ?
+          ''');
+        final insertEvent = db.prepare('''
+            INSERT INTO ${table.eventsTableName} (
+              ${table.reconciliationId}, ${table.eventType},
+              ${table.previousStatus}, ${table.newStatus}, ${table.eventNote},
+              ${table.eventCreatedAt}
+            ) VALUES (?, 'reviewed', ?, 'reviewed', ?, ?)
+          ''');
+        try {
+          updateRecord.execute([trimmedNote, now, id]);
+          insertEvent.execute([id, previousStatus, trimmedNote, now]);
+        } finally {
+          updateRecord.close();
+          insertEvent.close();
+        }
+        db.execute('COMMIT');
+      } catch (error, stackTrace) {
+        try {
+          db.execute('ROLLBACK');
+        } catch (rollbackError) {
+          Error.throwWithStackTrace(
+            DatabaseException(
+              'Marking donor reconciliation reviewed failed ($error); '
+              'rollback failed ($rollbackError).',
+            ),
+            stackTrace,
+          );
+        }
+        Error.throwWithStackTrace(error, stackTrace);
+      }
+    } catch (e) {
+      if (e is DatabaseException) rethrow;
+      throw DatabaseException(
+        'Failed to mark donor reconciliation reviewed: $e',
+      );
+    }
+  }
+
+  bool _amountsMatch(double referenceAmount, double? receivedAmount) =>
+      receivedAmount != null &&
+      (referenceAmount - receivedAmount).abs() <= 0.000001;
+
+  bool _sameNullableAmount(double? first, double? second) => first == null
+      ? second == null
+      : second != null && (first - second).abs() <= 0.000001;
 }

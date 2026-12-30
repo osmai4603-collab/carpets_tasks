@@ -18,6 +18,7 @@ import 'package:carpets_tasks/core/tables/media_table.dart';
 import 'package:carpets_tasks/core/tables/notifications_table.dart';
 import 'package:carpets_tasks/core/tables/mission_tasks_table.dart';
 import 'package:carpets_tasks/core/tables/mission_donors_table.dart';
+import 'package:carpets_tasks/core/tables/donor_reconciliations_table.dart';
 
 final class SqliteService {
   static SqliteService? _instance;
@@ -26,7 +27,8 @@ final class SqliteService {
   factory SqliteService() => instance;
 
   static Database? _database;
-  static const int _version = 16;
+  static const int _version = 17;
+  static const int _previousVersion = 16;
   static const String _dbName = 'carpets_tasks.db';
 
   Future<Database> get database async {
@@ -62,15 +64,26 @@ final class SqliteService {
           integrity.first.values.first?.toString().toLowerCase() != 'ok') {
         throw FormatException('SQLite integrity check failed');
       }
-      if (candidate.userVersion != _version) {
+      final candidateVersion = candidate.userVersion;
+      if (candidateVersion != _version &&
+          candidateVersion != _previousVersion) {
         throw FormatException(
-          'Unsupported database version ${candidate.userVersion}; '
-          'expected $_version',
+          'Unsupported database version $candidateVersion; '
+          'expected $_previousVersion or $_version',
         );
       }
 
       expectedSchema = sqlite3.openInMemory();
       _onCreate(expectedSchema);
+      if (candidateVersion == _previousVersion) {
+        expectedSchema.execute(
+          'DROP TABLE IF EXISTS '
+          '${DonorReconciliationsTable().eventsTableName}',
+        );
+        expectedSchema.execute(
+          'DROP TABLE IF EXISTS ${DonorReconciliationsTable().tableName}',
+        );
+      }
       final expectedTables = expectedSchema
           .select(
             "SELECT name FROM sqlite_master "
@@ -252,6 +265,7 @@ final class SqliteService {
     _createMediaTable(db);
     _createNotificationsTable(db);
     _createMissionDonorsTable(db);
+    _createDonorReconciliationTables(db);
     _createIndexes(db);
     _createMissionTaskRouteOrderObjects(db);
   }
@@ -381,6 +395,46 @@ final class SqliteService {
         FOREIGN KEY (${table.donorId}) REFERENCES ${DonorsTable().tableName}(${DonorsTable().id}) ON DELETE CASCADE
       )
     ''');
+  }
+
+  static void _createDonorReconciliationTables(Database db) {
+    final table = DonorReconciliationsTable();
+    db.execute('''
+      CREATE TABLE IF NOT EXISTS ${table.tableName} (
+        ${table.id} INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL,
+        ${table.missionId} INTEGER NOT NULL,
+        ${table.missionTitle} TEXT NOT NULL,
+        ${table.missionDonorsAmount} REAL NOT NULL CHECK(${table.missionDonorsAmount} >= 0),
+        ${table.receivedAmount} REAL CHECK(${table.receivedAmount} >= 0),
+        ${table.referenceSource} TEXT NOT NULL,
+        ${table.comparisonSource} TEXT NOT NULL,
+        ${table.status} TEXT NOT NULL CHECK(${table.status} IN ('matched', 'pending', 'reviewed')),
+        ${table.reviewNote} TEXT,
+        ${table.createdAt} TEXT NOT NULL DEFAULT (DATETIME('now', 'localtime')),
+        ${table.updatedAt} TEXT NOT NULL DEFAULT (DATETIME('now', 'localtime')),
+        FOREIGN KEY (${table.missionId}) REFERENCES ${MissionsTable().tableName}(${MissionsTable().id}) ON DELETE CASCADE
+      )
+    ''');
+    db.execute('''
+      CREATE TABLE IF NOT EXISTS ${table.eventsTableName} (
+        ${table.eventId} INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL,
+        ${table.reconciliationId} INTEGER NOT NULL,
+        ${table.eventType} TEXT NOT NULL CHECK(${table.eventType} IN ('snapshot_created', 'reviewed')),
+        ${table.previousStatus} TEXT,
+        ${table.newStatus} TEXT NOT NULL,
+        ${table.eventNote} TEXT,
+        ${table.eventCreatedAt} TEXT NOT NULL DEFAULT (DATETIME('now', 'localtime')),
+        FOREIGN KEY (${table.reconciliationId}) REFERENCES ${table.tableName}(${table.id}) ON DELETE CASCADE
+      )
+    ''');
+    db.execute(
+      'CREATE INDEX IF NOT EXISTS idx_donor_reconciliations_mission_id '
+      'ON ${table.tableName}(${table.missionId}, ${table.id})',
+    );
+    db.execute(
+      'CREATE INDEX IF NOT EXISTS idx_donor_reconciliation_events_record_id '
+      'ON ${table.eventsTableName}(${table.reconciliationId}, ${table.eventId})',
+    );
   }
 
   void _createMosquesTable(Database db) {
@@ -843,6 +897,30 @@ final class SqliteService {
     }
     if (oldVersion < 16) {
       migrateMissionTaskRouteOrder(db);
+    }
+    if (oldVersion < 17) {
+      migrateDonorReconciliations(db);
+    }
+  }
+
+  static void migrateDonorReconciliations(Database db) {
+    db.execute('BEGIN IMMEDIATE');
+    try {
+      _createDonorReconciliationTables(db);
+      db.execute('COMMIT');
+    } catch (error, stackTrace) {
+      try {
+        db.execute('ROLLBACK');
+      } catch (rollbackError) {
+        Error.throwWithStackTrace(
+          StateError(
+            'Donor reconciliation migration failed ($error); '
+            'rollback failed ($rollbackError).',
+          ),
+          stackTrace,
+        );
+      }
+      Error.throwWithStackTrace(error, stackTrace);
     }
   }
 

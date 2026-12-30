@@ -9,6 +9,7 @@ import 'package:carpets_tasks/l10n/app_localizations.dart';
 import 'package:carpets_tasks/features/campaigns/domain/entities/mission_entity.dart';
 import 'package:carpets_tasks/features/campaigns/presentation/cubit/missions_cubit.dart';
 import 'package:carpets_tasks/features/campaigns/presentation/cubit/missions_state.dart';
+import 'package:carpets_tasks/features/campaigns/presentation/pages/donors_management_page.dart';
 import 'package:carpets_tasks/features/execution/presentation/pages/mission_tasks_page.dart';
 import 'package:carpets_tasks/core/enums/mission_status_enum.dart';
 
@@ -80,6 +81,17 @@ class _MissionsPageState extends State<MissionsPage> {
         backgroundColor: colors.surface,
         elevation: 0.5,
         centerTitle: true,
+        actions: [
+          IconButton(
+            tooltip: localization.donorOpenManagementTooltip,
+            icon: const Icon(AppIcons.donors),
+            onPressed: () {
+              Navigator.of(context).push(
+                MaterialPageRoute(builder: (_) => const DonorsManagementPage()),
+              );
+            },
+          ),
+        ],
         leading: Navigator.of(context).canPop()
             ? IconButton(
                 icon: const Icon(AppIcons.back),

@@ -1,5 +1,6 @@
 import '../../data/models/cost_estimate_model.dart';
 import '../../data/models/donor_model.dart';
+import '../../data/models/donor_reconciliation_model.dart';
 import '../../data/models/mission_donor_model.dart';
 import '../../data/models/mission_model.dart';
 
@@ -26,4 +27,8 @@ abstract class CampaignsLocalDataSource {
   Future<List<MissionDonorModel>> getMissionDonors(int missionId);
   Future<int> addMissionDonor(MissionDonorModel missionDonor);
   Future<void> deleteMissionDonor(int id);
+
+  // Donor reconciliation
+  Future<List<DonorReconciliationModel>> getLatestDonorReconciliations();
+  Future<void> markDonorReconciliationReviewed(int id, String note);
 }

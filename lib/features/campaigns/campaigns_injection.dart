@@ -7,10 +7,12 @@ import 'data/repositories/campaigns_repository_impl.dart';
 import 'domain/repositories/campaigns_repository.dart';
 import 'domain/usecases/cost_estimate_usecases.dart';
 import 'domain/usecases/donor_usecases.dart';
+import 'domain/usecases/donor_reconciliation_usecases.dart';
 import 'domain/usecases/mission_donor_usecases.dart';
 import 'domain/usecases/mission_usecases.dart';
 import 'presentation/cubit/cost_estimate_cubit.dart';
 import 'presentation/cubit/donors_cubit.dart';
+import 'presentation/cubit/donor_reconciliation_cubit.dart';
 import 'presentation/cubit/mission_donors_cubit.dart';
 import 'presentation/cubit/missions_cubit.dart';
 
@@ -50,6 +52,10 @@ Future<void> initCampaignsDependencies() async {
   sl.registerLazySingleton(() => AddMissionDonorUseCase(sl()));
   sl.registerLazySingleton(() => DeleteMissionDonorUseCase(sl()));
 
+  // Donor reconciliation
+  sl.registerLazySingleton(() => GetLatestDonorReconciliationsUseCase(sl()));
+  sl.registerLazySingleton(() => MarkDonorReconciliationReviewedUseCase(sl()));
+
   // Cubits
   sl.registerFactory(
     () => MissionsCubit(
@@ -82,6 +88,13 @@ Future<void> initCampaignsDependencies() async {
       getMissionDonorsUseCase: sl(),
       addMissionDonorUseCase: sl(),
       deleteMissionDonorUseCase: sl(),
+    ),
+  );
+
+  sl.registerFactory(
+    () => DonorReconciliationCubit(
+      getReconciliationsUseCase: sl(),
+      markReviewedUseCase: sl(),
     ),
   );
 }

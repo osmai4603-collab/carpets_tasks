@@ -3,6 +3,7 @@ import 'package:carpets_tasks/core/errors/failure.dart';
 import 'package:fpdart/fpdart.dart';
 import '../../domain/entities/cost_estimate_entity.dart';
 import '../../domain/entities/donor_entity.dart';
+import '../../domain/entities/donor_reconciliation_entity.dart';
 import '../../domain/entities/mission_donor_entity.dart';
 import '../../domain/entities/mission_entity.dart';
 import '../../domain/repositories/campaigns_repository.dart';
@@ -181,6 +182,31 @@ class CampaignsRepositoryImpl implements CampaignsRepository {
   Future<Either<Failure, Unit>> deleteMissionDonor(int id) async {
     try {
       await localDataSource.deleteMissionDonor(id);
+      return const Right(unit);
+    } on DatabaseException catch (e) {
+      return Left(LocalDatabaseFailure(e.message));
+    }
+  }
+
+  @override
+  Future<Either<Failure, List<DonorReconciliationEntity>>>
+  getLatestDonorReconciliations() async {
+    try {
+      final reconciliations = await localDataSource
+          .getLatestDonorReconciliations();
+      return Right(reconciliations);
+    } on DatabaseException catch (e) {
+      return Left(LocalDatabaseFailure(e.message));
+    }
+  }
+
+  @override
+  Future<Either<Failure, Unit>> markDonorReconciliationReviewed(
+    int id,
+    String note,
+  ) async {
+    try {
+      await localDataSource.markDonorReconciliationReviewed(id, note);
       return const Right(unit);
     } on DatabaseException catch (e) {
       return Left(LocalDatabaseFailure(e.message));

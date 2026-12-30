@@ -24,6 +24,108 @@ class AppLocalizationsEn extends AppLocalizations {
   String get donorsTitle => 'Donors';
 
   @override
+  String get donorManagementTitle => 'Donor management';
+
+  @override
+  String get donorReviewTab => 'Review differences';
+
+  @override
+  String get donorRecordsTab => 'Donors';
+
+  @override
+  String get donorAddAction => 'Add donor';
+
+  @override
+  String get donorEditAction => 'Edit donor';
+
+  @override
+  String get donorDeleteConfirm =>
+      'Delete this donor? Their saved campaign contributions will be retained.';
+
+  @override
+  String get donorRequiredField => 'This field is required';
+
+  @override
+  String get donorContributionAction => 'Campaign contributions';
+
+  @override
+  String get donorContributionTitle => 'Campaign contribution';
+
+  @override
+  String get donorCampaignLabel => 'Campaign';
+
+  @override
+  String get donorContributionAmountLabel => 'Contribution amount';
+
+  @override
+  String get donorContributionInvalid => 'Enter a valid non-negative amount';
+
+  @override
+  String get donorContributionSaved => 'Contribution saved';
+
+  @override
+  String get donorNoCampaigns =>
+      'Create a campaign before recording a contribution.';
+
+  @override
+  String get campaignsLoadingLabel => 'Campaigns are still loading.';
+
+  @override
+  String get donorNoRecords => 'No donors have been added.';
+
+  @override
+  String get donorReconciliationLoading => 'Loading reconciliation report...';
+
+  @override
+  String get donorReconciliationEmpty =>
+      'No campaigns are available to review.';
+
+  @override
+  String get donorReconciliationReferenceAmount => 'mission_donors total';
+
+  @override
+  String get donorReconciliationComparedAmount => 'Campaign receivedAmount';
+
+  @override
+  String get donorReconciliationSourceReference =>
+      'Reference: campaign donor contributions';
+
+  @override
+  String get donorReconciliationSourceCompared =>
+      'Compared with: campaign received amount';
+
+  @override
+  String get donorReconciliationPending => 'Needs review';
+
+  @override
+  String get donorReconciliationMatched => 'Matched';
+
+  @override
+  String get donorReconciliationReviewed => 'Reviewed';
+
+  @override
+  String get donorReconciliationMarkReviewed => 'Mark as reviewed';
+
+  @override
+  String get donorReconciliationNoteTitle => 'Review note';
+
+  @override
+  String get donorReconciliationNoteHint =>
+      'Describe the manual decision. No source values will be changed.';
+
+  @override
+  String get donorReconciliationNoteRequired => 'A review note is required';
+
+  @override
+  String get donorReconciliationReviewSaved => 'Review saved';
+
+  @override
+  String get donorReconciliationMissingAmount => 'Not recorded';
+
+  @override
+  String get donorOpenManagementTooltip => 'Manage donors and contributions';
+
+  @override
   String get workersTitle => 'Workers';
 
   @override

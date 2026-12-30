@@ -161,7 +161,7 @@ void main() {
     expect(otherCampaign.map((task) => task.taskNumber).toList(), [1, 2]);
   });
 
-  test('upgrades v15 route sequence to v16 without losing visits', () async {
+  test('upgrades v15 route sequence to v17 without losing visits', () async {
     await sqliteService.close();
     final databasePath = await sqliteService.getDatabasePath();
     final legacyDb = sqlite3.open(databasePath);
@@ -183,7 +183,7 @@ void main() {
 
     final migratedDb = await sqliteService.database;
     final tasks = await dataSource.getMissionTasks(7, limit: null);
-    expect(migratedDb.userVersion, 16);
+    expect(migratedDb.userVersion, 17);
     expect(tasks.map((task) => task.id).toList(), [101, 102, 103]);
     expect(tasks.map((task) => task.taskNumber).toList(), [1, 2, 3]);
   });

@@ -128,6 +128,198 @@ abstract class AppLocalizations {
   /// **'فاعلو الخير'**
   String get donorsTitle;
 
+  /// No description provided for @donorManagementTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'إدارة فاعلي الخير'**
+  String get donorManagementTitle;
+
+  /// No description provided for @donorReviewTab.
+  ///
+  /// In ar, this message translates to:
+  /// **'مراجعة الفروقات'**
+  String get donorReviewTab;
+
+  /// No description provided for @donorRecordsTab.
+  ///
+  /// In ar, this message translates to:
+  /// **'فاعلو الخير'**
+  String get donorRecordsTab;
+
+  /// No description provided for @donorAddAction.
+  ///
+  /// In ar, this message translates to:
+  /// **'إضافة فاعل خير'**
+  String get donorAddAction;
+
+  /// No description provided for @donorEditAction.
+  ///
+  /// In ar, this message translates to:
+  /// **'تعديل فاعل خير'**
+  String get donorEditAction;
+
+  /// No description provided for @donorDeleteConfirm.
+  ///
+  /// In ar, this message translates to:
+  /// **'هل تريد حذف فاعل الخير؟ ستبقى مساهماته المسجلة في الحملات محفوظة.'**
+  String get donorDeleteConfirm;
+
+  /// No description provided for @donorRequiredField.
+  ///
+  /// In ar, this message translates to:
+  /// **'هذا الحقل مطلوب'**
+  String get donorRequiredField;
+
+  /// No description provided for @donorContributionAction.
+  ///
+  /// In ar, this message translates to:
+  /// **'مساهمات الحملات'**
+  String get donorContributionAction;
+
+  /// No description provided for @donorContributionTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'مساهمة في حملة'**
+  String get donorContributionTitle;
+
+  /// No description provided for @donorCampaignLabel.
+  ///
+  /// In ar, this message translates to:
+  /// **'الحملة'**
+  String get donorCampaignLabel;
+
+  /// No description provided for @donorContributionAmountLabel.
+  ///
+  /// In ar, this message translates to:
+  /// **'مبلغ المساهمة'**
+  String get donorContributionAmountLabel;
+
+  /// No description provided for @donorContributionInvalid.
+  ///
+  /// In ar, this message translates to:
+  /// **'أدخل مبلغًا صالحًا غير سالب'**
+  String get donorContributionInvalid;
+
+  /// No description provided for @donorContributionSaved.
+  ///
+  /// In ar, this message translates to:
+  /// **'تم حفظ المساهمة'**
+  String get donorContributionSaved;
+
+  /// No description provided for @donorNoCampaigns.
+  ///
+  /// In ar, this message translates to:
+  /// **'أنشئ حملة قبل تسجيل مساهمة.'**
+  String get donorNoCampaigns;
+
+  /// No description provided for @campaignsLoadingLabel.
+  ///
+  /// In ar, this message translates to:
+  /// **'لا تزال الحملات قيد التحميل.'**
+  String get campaignsLoadingLabel;
+
+  /// No description provided for @donorNoRecords.
+  ///
+  /// In ar, this message translates to:
+  /// **'لم تتم إضافة فاعلي خير بعد.'**
+  String get donorNoRecords;
+
+  /// No description provided for @donorReconciliationLoading.
+  ///
+  /// In ar, this message translates to:
+  /// **'جارٍ تحميل تقرير المطابقة...'**
+  String get donorReconciliationLoading;
+
+  /// No description provided for @donorReconciliationEmpty.
+  ///
+  /// In ar, this message translates to:
+  /// **'لا توجد حملات لمراجعتها.'**
+  String get donorReconciliationEmpty;
+
+  /// No description provided for @donorReconciliationReferenceAmount.
+  ///
+  /// In ar, this message translates to:
+  /// **'مجموع mission_donors'**
+  String get donorReconciliationReferenceAmount;
+
+  /// No description provided for @donorReconciliationComparedAmount.
+  ///
+  /// In ar, this message translates to:
+  /// **'المبلغ المستلم في الحملة'**
+  String get donorReconciliationComparedAmount;
+
+  /// No description provided for @donorReconciliationSourceReference.
+  ///
+  /// In ar, this message translates to:
+  /// **'المصدر المرجعي: مساهمات فاعلي الخير بالحملة'**
+  String get donorReconciliationSourceReference;
+
+  /// No description provided for @donorReconciliationSourceCompared.
+  ///
+  /// In ar, this message translates to:
+  /// **'المقارنة مع: المبلغ المستلم في الحملة'**
+  String get donorReconciliationSourceCompared;
+
+  /// No description provided for @donorReconciliationPending.
+  ///
+  /// In ar, this message translates to:
+  /// **'بحاجة إلى مراجعة'**
+  String get donorReconciliationPending;
+
+  /// No description provided for @donorReconciliationMatched.
+  ///
+  /// In ar, this message translates to:
+  /// **'متطابق'**
+  String get donorReconciliationMatched;
+
+  /// No description provided for @donorReconciliationReviewed.
+  ///
+  /// In ar, this message translates to:
+  /// **'تمت المراجعة'**
+  String get donorReconciliationReviewed;
+
+  /// No description provided for @donorReconciliationMarkReviewed.
+  ///
+  /// In ar, this message translates to:
+  /// **'تحديد كمُراجع'**
+  String get donorReconciliationMarkReviewed;
+
+  /// No description provided for @donorReconciliationNoteTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'ملاحظة المراجعة'**
+  String get donorReconciliationNoteTitle;
+
+  /// No description provided for @donorReconciliationNoteHint.
+  ///
+  /// In ar, this message translates to:
+  /// **'اشرح القرار اليدوي. لن تُعدّل قيم المصادر.'**
+  String get donorReconciliationNoteHint;
+
+  /// No description provided for @donorReconciliationNoteRequired.
+  ///
+  /// In ar, this message translates to:
+  /// **'ملاحظة المراجعة مطلوبة'**
+  String get donorReconciliationNoteRequired;
+
+  /// No description provided for @donorReconciliationReviewSaved.
+  ///
+  /// In ar, this message translates to:
+  /// **'تم حفظ المراجعة'**
+  String get donorReconciliationReviewSaved;
+
+  /// No description provided for @donorReconciliationMissingAmount.
+  ///
+  /// In ar, this message translates to:
+  /// **'غير مسجل'**
+  String get donorReconciliationMissingAmount;
+
+  /// No description provided for @donorOpenManagementTooltip.
+  ///
+  /// In ar, this message translates to:
+  /// **'إدارة فاعلي الخير والمساهمات'**
+  String get donorOpenManagementTooltip;
+
   /// No description provided for @workersTitle.
   ///
   /// In ar, this message translates to:
