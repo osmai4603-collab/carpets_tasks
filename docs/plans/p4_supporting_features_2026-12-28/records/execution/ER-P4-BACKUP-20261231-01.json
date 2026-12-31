@@ -25,7 +25,9 @@
     "Implemented staged restore, database and media reference verification, and rollback protection.",
     "Added password collection, legacy database restore messaging, and system share-sheet export flow.",
     "Added tests for encrypted round-trip, media restoration, wrong-password and short-password rejection, corrupted ZIP rejection, and database/media rollback when media-reference verification fails.",
-    "Ran full Flutter test suite, analyzer, formatter, diff check, and debug APK build."
+    "Ran full Flutter test suite, analyzer, formatter, diff check, and debug APK build.",
+    "On 2027-01-01 installed the debug APK under isolated package com.osm.carpets_tasks.p4verify on SM-N960U / Android 10, created synthetic campaign, mosque, task, and image records, then created and transferred an encrypted backup archive.",
+    "Removed and reinstalled only the isolated package, restored the backup from Android Downloads, verified SQLite integrity and one campaign, mosque, task, and media row, and confirmed the task image remained visible after a cold process restart."
   ],
   "change_set": [
     {"resource": "lib/features/control/**", "operation": "MODIFY"},
@@ -43,6 +45,11 @@
     {
       "output_id": "P4-BACKUP-LOCAL-EVIDENCE",
       "artifact_ref": "evidence/P4-local-execution-2026-12-31.md"
+    },
+    {
+      "output_id": "P4-BACKUP-ANDROID-RESTORE-EVIDENCE",
+      "artifact_ref": "evidence/device-backup-restore-cold-launch-gallery.png",
+      "revision": "2027-01-01; archive SHA-256 b3088b09696458bad6444a1f47c361437e0f46b0892a9a9d23475e96a2112ba3"
     }
   ],
   "deviations": [
@@ -53,6 +60,7 @@
     }
   ],
   "checkpoint_refs": [
-    "evidence/P4-local-execution-2026-12-31.md"
+    "evidence/P4-local-execution-2026-12-31.md",
+    "evidence/device-backup-restore-cold-launch-gallery.png"
   ]
 }
