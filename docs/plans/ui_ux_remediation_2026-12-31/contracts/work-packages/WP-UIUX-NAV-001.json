@@ -1,0 +1,159 @@
+{
+  "contract_type": "WORK_PACKAGE",
+  "schema_version": "1.1.0",
+  "contract_revision": 1,
+  "contract_status": "APPROVED",
+  "created_at": "2026-12-31T03:00:00+03:00",
+  "updated_at": "2026-12-31",
+  "work_package_id": "WP-UIUX-NAV-001",
+  "title": "بنية التنقل، النماذج الموحدة، إصلاح المتبرعين، ونموذج المسجد المتعدد",
+  "description": "تفعيل AppRouter، نقل نماذج الإدخال من Dialogs إلى صفحات مستقلة، إصلاح زر إضافة المتبرع، بناء قالب النموذج الموحد، ودعم تعدد الأئمة والوكلاء في نموذج المسجد وSQLite.",
+  "work_type": "NAVIGATION_AND_FORMS_REMEDIATION",
+  "priority": "CRITICAL",
+  "criticality": "CRITICAL",
+  "objective": "توحيد التنقل والنماذج في صفحات مستقلة مع الحفاظ على الحالة، ودعم علاقة One-to-Many للمسجد والأئمة والوكلاء.",
+  "expected_outcome": "مسارات مسجلة، صفحات نموذج موحدة، دورة متبرع مكتملة، وجدول mosque_personnel مع ترحيل آمن.",
+  "scope": {
+    "in_scope": [
+      "تفعيل AppRouter وربطه بـ MaterialApp وAppRouteKeys",
+      "نقل نماذج المتبرعين والحملات والمساجد والمشتريات وتعيين العمال والمهام من showDialog إلى صفحات مستقلة",
+      "إصلاح زر إضافة المتبرع ودورة الحفظ والتحديث المحلي",
+      "إنشاء قالب النموذج الموحد (12 عنصراً قياسياً)",
+      "تقسيم نموذج المسجد إلى قسمين وإضافة جدول mosque_personnel لدعم تعدد الأئمة والوكلاء"
+    ],
+    "out_of_scope": [
+      "منع النوافذ المنبثقة للتأكيدات البسيطة مثل تأكيد الحذف"
+    ]
+  },
+  "requirement_refs": [
+    {
+      "id": "REQ-UIUX-006",
+      "revision": 1
+    },
+    {
+      "id": "REQ-UIUX-007",
+      "revision": 1
+    },
+    {
+      "id": "REQ-UIUX-008",
+      "revision": 1
+    },
+    {
+      "id": "REQ-UIUX-009",
+      "revision": 1
+    },
+    {
+      "id": "REQ-UIUX-010",
+      "revision": 1
+    }
+  ],
+  "decision_refs": [
+    {
+      "id": "DEC-UIUX-001",
+      "revision": 1
+    },
+    {
+      "id": "DEC-UIUX-002",
+      "revision": 1
+    },
+    {
+      "id": "DEC-UIUX-003",
+      "revision": 1
+    },
+    {
+      "id": "DEC-UIUX-004",
+      "revision": 1
+    },
+    {
+      "id": "DEC-UIUX-005",
+      "revision": 1
+    },
+    {
+      "id": "DEC-UIUX-006",
+      "revision": 1
+    }
+  ],
+  "dependency_refs": [
+    {
+      "id": "WP-UIUX-DS-001",
+      "revision": 1,
+      "dependency_type": "FINISH_TO_START",
+      "reason": "تستخدم صفحات النماذج الموحدة مكونات وحقول نظام التصميم"
+    }
+  ],
+  "required_inputs": [
+    {
+      "input_id": "IN-WP-UIUX-NAV-001",
+      "description": "خط الأساس وقرارات فض التعارض مع P4 وقواعد المشروع.",
+      "required": true,
+      "validation_requirements": [
+        "التحقق من وجود الملفات المصدرية والقرارات المعتمدة"
+      ]
+    }
+  ],
+  "expected_outputs": [
+    {
+      "output_id": "OUT-WP-UIUX-NAV-001",
+      "description": "مسارات مسجلة، صفحات نموذج موحدة، دورة متبرع مكتملة، وجدول mosque_personnel مع ترحيل آمن.",
+      "artifact_type": "APPLICATION_FEATURE",
+      "required": true,
+      "expected_properties": [
+        "متوافق مع معايير الجودة والترجمة والثيمات"
+      ]
+    }
+  ],
+  "acceptance_criteria": [
+    {
+      "criterion_id": "AC-UIUX-NAV-01",
+      "statement": "عدم وجود أي Dialog أو BottomSheet لنموذج إدخال/تعديل سجل رئيسي، مع الحفاظ على حالة الصفحة السابقة عند الرجوع.",
+      "requirement_level": "MANDATORY",
+      "applicability": "دائماً",
+      "requirement_refs": [
+        "REQ-UIUX-006"
+      ]
+    },
+    {
+      "criterion_id": "AC-UIUX-NAV-02",
+      "statement": "زر إضافة المتبرع يفتح صفحة إنشاء مستقلة ويحفظ المتبرع ويعود لتحديث القائمة فوراً.",
+      "requirement_level": "MANDATORY",
+      "applicability": "دائماً",
+      "requirement_refs": [
+        "REQ-UIUX-007"
+      ]
+    },
+    {
+      "criterion_id": "AC-UIUX-NAV-03",
+      "statement": "جميع أزرار التنقل والإضافة والتعديل والعودة مسجلة في AppRouter وتعمل دون تكرار في Stack.",
+      "requirement_level": "MANDATORY",
+      "applicability": "دائماً",
+      "requirement_refs": [
+        "REQ-UIUX-008"
+      ]
+    },
+    {
+      "criterion_id": "AC-UIUX-NAV-04",
+      "statement": "جميع النماذج تستخدم قالب النموذج الموحد بالمسافات والعناوين وأزرار الحفظ والإلغاء القياسية.",
+      "requirement_level": "MANDATORY",
+      "applicability": "دائماً",
+      "requirement_refs": [
+        "REQ-UIUX-009"
+      ]
+    },
+    {
+      "criterion_id": "AC-UIUX-NAV-05",
+      "statement": "نموذج المسجد يعرض قسمين مستقلين ويدعم إضافة وتعديل وحذف إمامين ووكيلين فأكثر مع حفظهم في SQLite.",
+      "requirement_level": "MANDATORY",
+      "applicability": "دائماً",
+      "requirement_refs": [
+        "REQ-UIUX-010"
+      ]
+    }
+  ],
+  "risk_refs": [],
+  "tags": [
+    "forms-ux-auditor",
+    "usability-heuristics-auditor",
+    "sqlite3_management"
+  ],
+  "work_purpose": "DELIVERY"
+}

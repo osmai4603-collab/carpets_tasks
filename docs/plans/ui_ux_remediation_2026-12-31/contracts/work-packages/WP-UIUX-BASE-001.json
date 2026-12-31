@@ -1,0 +1,107 @@
+{
+  "contract_type": "WORK_PACKAGE",
+  "schema_version": "1.1.0",
+  "contract_revision": 1,
+  "contract_status": "APPROVED",
+  "created_at": "2026-12-31T03:00:00+03:00",
+  "updated_at": "2026-12-31",
+  "work_package_id": "WP-UIUX-BASE-001",
+  "title": "الفحص المرجعي وتحليل الأسباب الجذرية (Baseline & RCA)",
+  "description": "فحص معمارية التطبيق الحالية، حصر جميع الصفحات والنماذج ومشاكل الثيم والتوطين والحالة والعملات، وإصدار وثيقة UI_UX_BASELINE_ASSESSMENT.md.",
+  "work_type": "ARCHITECTURE_AND_BASELINE_AUDIT",
+  "priority": "CRITICAL",
+  "criticality": "HIGH",
+  "objective": "تثبيت خط أساس موثق بالأدلة لكل عيوب الواجهة والوظائف وأسبابها الجذرية وتبعياتها قبل بدء التعديل.",
+  "expected_outcome": "تقرير مرجعي شامل وسجل مشكلات مرتب حسب الأولوية والتبعيات.",
+  "scope": {
+    "in_scope": [
+      "فحص بنية المشروع والمكونات المشتركة والصفحات والنماذج",
+      "تحديد الأسباب الجذرية لمشاكل التباين، النماذج المنبثقة، المتبرعين، الإعدادات، خارطة الطريق، الحملات، والعملات",
+      "إعداد سجل المشكلات ISSUE-### وربطه بأدلة BASE-###"
+    ],
+    "out_of_scope": [
+      "تعديل كود التطبيق في lib/ أو مخطط SQLite قبل اعتماد سجل الأسباب الجذرية"
+    ]
+  },
+  "requirement_refs": [
+    {
+      "id": "REQ-UIUX-001",
+      "revision": 1
+    }
+  ],
+  "decision_refs": [
+    {
+      "id": "DEC-UIUX-001",
+      "revision": 1
+    },
+    {
+      "id": "DEC-UIUX-002",
+      "revision": 1
+    },
+    {
+      "id": "DEC-UIUX-003",
+      "revision": 1
+    },
+    {
+      "id": "DEC-UIUX-004",
+      "revision": 1
+    },
+    {
+      "id": "DEC-UIUX-005",
+      "revision": 1
+    },
+    {
+      "id": "DEC-UIUX-006",
+      "revision": 1
+    }
+  ],
+  "dependency_refs": [],
+  "required_inputs": [
+    {
+      "input_id": "IN-WP-UIUX-BASE-001",
+      "description": "خط الأساس وقرارات فض التعارض مع P4 وقواعد المشروع.",
+      "required": true,
+      "validation_requirements": [
+        "التحقق من وجود الملفات المصدرية والقرارات المعتمدة"
+      ]
+    }
+  ],
+  "expected_outputs": [
+    {
+      "output_id": "OUT-WP-UIUX-BASE-001",
+      "description": "تقرير مرجعي شامل وسجل مشكلات مرتب حسب الأولوية والتبعيات.",
+      "artifact_type": "APPLICATION_FEATURE",
+      "required": true,
+      "expected_properties": [
+        "متوافق مع معايير الجودة والترجمة والثيمات"
+      ]
+    }
+  ],
+  "acceptance_criteria": [
+    {
+      "criterion_id": "AC-UIUX-BASE-01",
+      "statement": "توثيق جرد كامل لصفحات التطبيق ونماذجه ومكوناته المشتركة وأسبابه الجذرية في UI_UX_BASELINE_ASSESSMENT.md.",
+      "requirement_level": "MANDATORY",
+      "applicability": "دائماً",
+      "requirement_refs": [
+        "REQ-UIUX-001"
+      ]
+    },
+    {
+      "criterion_id": "AC-UIUX-BASE-02",
+      "statement": "ترتيب سجل المشكلات حسب الأولوية والتبعيات مع توثيق قرارات فض التعارض مع P4.",
+      "requirement_level": "MANDATORY",
+      "applicability": "دائماً",
+      "requirement_refs": [
+        "REQ-UIUX-001"
+      ]
+    }
+  ],
+  "risk_refs": [],
+  "tags": [
+    "architecture-auditor",
+    "design-system-tokens-auditor",
+    "usability-heuristics-auditor"
+  ],
+  "work_purpose": "DELIVERY"
+}

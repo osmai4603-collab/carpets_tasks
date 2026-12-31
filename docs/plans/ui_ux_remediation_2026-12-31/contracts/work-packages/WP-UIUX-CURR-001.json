@@ -1,0 +1,124 @@
+{
+  "contract_type": "WORK_PACKAGE",
+  "schema_version": "1.1.0",
+  "contract_revision": 1,
+  "contract_status": "APPROVED",
+  "created_at": "2026-12-31T03:00:00+03:00",
+  "updated_at": "2026-12-31",
+  "work_package_id": "WP-UIUX-CURR-001",
+  "title": "دعم تعدد العملات وسلامة البيانات المالية والترحيل",
+  "description": "إضافة كيان وجدول currencies (ISO 4217)، وربط currency_code بجداول وواجهات وتقارير الماليات، وإلغاء فرض YER القسري، ومنع جمع العملات المختلطة، مع ترحيل SQLite وتوافق النسخ الاحتياطي.",
+  "work_type": "MULTI_CURRENCY_AND_MIGRATION",
+  "priority": "CRITICAL",
+  "criticality": "CRITICAL",
+  "objective": "دعم تعدد العملات بدقة مالية تامة على مستوى قاعدة البيانات والمنطق والواجهات وتقارير P4 دون المساس بمعنى السجلات التاريخية.",
+  "expected_outcome": "نظام متعدد العملات متكامل ومختبر مع تقرير MULTI_CURRENCY_IMPLEMENTATION_REPORT.md.",
+  "scope": {
+    "in_scope": [
+      "إنشاء جدول currencies ونموذج العملة وفق ISO 4217 مع الدقة العشرية",
+      "إضافة currency_code لجداول الماليات والحسابات والتقارير",
+      "إزالة تحويل SAR -> YER في lib/app.dart وإزالة تثبيت currencyRial",
+      "منع جمع مبالغ بعملات مختلفة وتجنب أخطاء Floating Point",
+      "ترحيل SQLite آمن وتحديث توافق استعادة النسخ الاحتياطي P4"
+    ],
+    "out_of_scope": [
+      "تنفيذ تحويل عملات تلقائي بأسعار صرف افتراضية"
+    ]
+  },
+  "requirement_refs": [
+    {
+      "id": "REQ-UIUX-018",
+      "revision": 1
+    }
+  ],
+  "decision_refs": [
+    {
+      "id": "DEC-UIUX-001",
+      "revision": 1
+    },
+    {
+      "id": "DEC-UIUX-002",
+      "revision": 1
+    },
+    {
+      "id": "DEC-UIUX-003",
+      "revision": 1
+    },
+    {
+      "id": "DEC-UIUX-004",
+      "revision": 1
+    },
+    {
+      "id": "DEC-UIUX-005",
+      "revision": 1
+    },
+    {
+      "id": "DEC-UIUX-006",
+      "revision": 1
+    }
+  ],
+  "dependency_refs": [
+    {
+      "id": "WP-UIUX-FUNC-001",
+      "revision": 1,
+      "dependency_type": "FINISH_TO_START",
+      "reason": "استقرار الشاشات والـ Cubits وإدارة الإعدادات قبل ربط العملات"
+    }
+  ],
+  "required_inputs": [
+    {
+      "input_id": "IN-WP-UIUX-CURR-001",
+      "description": "خط الأساس وقرارات فض التعارض مع P4 وقواعد المشروع.",
+      "required": true,
+      "validation_requirements": [
+        "التحقق من وجود الملفات المصدرية والقرارات المعتمدة"
+      ]
+    }
+  ],
+  "expected_outputs": [
+    {
+      "output_id": "OUT-WP-UIUX-CURR-001",
+      "description": "نظام متعدد العملات متكامل ومختبر مع تقرير MULTI_CURRENCY_IMPLEMENTATION_REPORT.md.",
+      "artifact_type": "APPLICATION_FEATURE",
+      "required": true,
+      "expected_properties": [
+        "متوافق مع معايير الجودة والترجمة والثيمات"
+      ]
+    }
+  ],
+  "acceptance_criteria": [
+    {
+      "criterion_id": "AC-UIUX-CURR-01",
+      "statement": "إمكانية تعريف عملات برمز ISO 4217 من 3 أحرف كبيرة وحفظها وربطها بالمعاملات المالية.",
+      "requirement_level": "MANDATORY",
+      "applicability": "دائماً",
+      "requirement_refs": [
+        "REQ-UIUX-018"
+      ]
+    },
+    {
+      "criterion_id": "AC-UIUX-CURR-02",
+      "statement": "ظهور رمز العملة الصحيح بجانب كل مبلغ مالي في الحسابات والتقارير وتفاصيل المعاملات.",
+      "requirement_level": "MANDATORY",
+      "applicability": "دائماً",
+      "requirement_refs": [
+        "REQ-UIUX-018"
+      ]
+    },
+    {
+      "criterion_id": "AC-UIUX-CURR-03",
+      "statement": "منع جمع عملات مختلفة في مجموع واحد دون تحويل موثق، والحفاظ على الدقة العشرية وسلامة الترحيل للبيانات القديمة.",
+      "requirement_level": "MANDATORY",
+      "applicability": "دائماً",
+      "requirement_refs": [
+        "REQ-UIUX-018"
+      ]
+    }
+  ],
+  "risk_refs": [],
+  "tags": [
+    "sqlite3_management",
+    "functional-auditor"
+  ],
+  "work_purpose": "DELIVERY"
+}

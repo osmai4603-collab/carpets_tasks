@@ -1,0 +1,144 @@
+{
+  "contract_type": "WORK_PACKAGE",
+  "schema_version": "1.1.0",
+  "contract_revision": 1,
+  "contract_status": "APPROVED",
+  "created_at": "2026-12-31T03:00:00+03:00",
+  "updated_at": "2026-12-31",
+  "work_package_id": "WP-UIUX-L10N-001",
+  "title": "التوطين الكامل، الاتجاهية العامة، الحقول الرقمية، وشريط التنقل",
+  "description": "نقل النصوص الثابتة لملفات arb، ضبط RTL/LTR في CarpetsApp، فرض LTR على الحقول الرقمية، وتحسين تسميات وارتفاع NavigationBar.",
+  "work_type": "LOCALIZATION_AND_DIRECTIONALITY",
+  "priority": "HIGH",
+  "criticality": "HIGH",
+  "objective": "تحقيق تغطية ترجمة 100% واتجاهية تلقائية على مستوى التطبيق مع استثناء LTR للحقول الرقمية وتناسق شريط التنقل.",
+  "expected_outcome": "ملفات arb مكتملة، تطبيق خالٍ من النصوص الثابتة، NavigationBar متناسق، وتقرير LOCALIZATION_AND_DIRECTIONALITY_AUDIT.md.",
+  "scope": {
+    "in_scope": [
+      "جرد ونقل جميع النصوص الثابتة في الصفحات والـ Cubits إلى app_ar.arb وapp_en.arb",
+      "إزالة Directionality(textDirection: TextDirection.rtl) المكررة وضبطها في CarpetsApp",
+      "فرض LTR على حقول الهواتف والمعرفات والأرقام المرجعية",
+      "تقصير تسميات NavigationBar وإزالة قيد height: 60 مع الحفاظ على Semantics"
+    ],
+    "out_of_scope": [
+      "تغيير منطق الأعمال المالي أو العملات"
+    ]
+  },
+  "requirement_refs": [
+    {
+      "id": "REQ-UIUX-011",
+      "revision": 1
+    },
+    {
+      "id": "REQ-UIUX-012",
+      "revision": 1
+    },
+    {
+      "id": "REQ-UIUX-013",
+      "revision": 1
+    },
+    {
+      "id": "REQ-UIUX-014",
+      "revision": 1
+    }
+  ],
+  "decision_refs": [
+    {
+      "id": "DEC-UIUX-001",
+      "revision": 1
+    },
+    {
+      "id": "DEC-UIUX-002",
+      "revision": 1
+    },
+    {
+      "id": "DEC-UIUX-003",
+      "revision": 1
+    },
+    {
+      "id": "DEC-UIUX-004",
+      "revision": 1
+    },
+    {
+      "id": "DEC-UIUX-005",
+      "revision": 1
+    },
+    {
+      "id": "DEC-UIUX-006",
+      "revision": 1
+    }
+  ],
+  "dependency_refs": [
+    {
+      "id": "WP-UIUX-NAV-001",
+      "revision": 1,
+      "dependency_type": "FINISH_TO_START",
+      "reason": "صفحات النماذج الجديدة والموحدة تحتاج لتغطيتها بالترجمة والاتجاهية"
+    }
+  ],
+  "required_inputs": [
+    {
+      "input_id": "IN-WP-UIUX-L10N-001",
+      "description": "خط الأساس وقرارات فض التعارض مع P4 وقواعد المشروع.",
+      "required": true,
+      "validation_requirements": [
+        "التحقق من وجود الملفات المصدرية والقرارات المعتمدة"
+      ]
+    }
+  ],
+  "expected_outputs": [
+    {
+      "output_id": "OUT-WP-UIUX-L10N-001",
+      "description": "ملفات arb مكتملة، تطبيق خالٍ من النصوص الثابتة، NavigationBar متناسق، وتقرير LOCALIZATION_AND_DIRECTIONALITY_AUDIT.md.",
+      "artifact_type": "APPLICATION_FEATURE",
+      "required": true,
+      "expected_properties": [
+        "متوافق مع معايير الجودة والترجمة والثيمات"
+      ]
+    }
+  ],
+  "acceptance_criteria": [
+    {
+      "criterion_id": "AC-UIUX-L10N-01",
+      "statement": "عدم وجود نصوص واجهة ثابتة غير مترجمة في جميع الصفحات والـ Cubits وتطابق مفاتيح ar/en.",
+      "requirement_level": "MANDATORY",
+      "applicability": "دائماً",
+      "requirement_refs": [
+        "REQ-UIUX-011"
+      ]
+    },
+    {
+      "criterion_id": "AC-UIUX-L10N-02",
+      "statement": "تبديل اللغة يغير اتجاه التطبيق بالكامل تلقائياً (RTL للعربية، LTR للإنجليزية).",
+      "requirement_level": "MANDATORY",
+      "applicability": "دائماً",
+      "requirement_refs": [
+        "REQ-UIUX-012"
+      ]
+    },
+    {
+      "criterion_id": "AC-UIUX-L10N-03",
+      "statement": "إدخال وعرض أرقام الهواتف والمعرفات يتم باتجاه LTR حتى عند تفعيل اللغة العربية.",
+      "requirement_level": "MANDATORY",
+      "applicability": "دائماً",
+      "requirement_refs": [
+        "REQ-UIUX-013"
+      ]
+    },
+    {
+      "criterion_id": "AC-UIUX-L10N-04",
+      "statement": "عناصر NavigationBar واضحة ومختصرة ولا تتداخل أو تنقص في العربية والإنجليزية.",
+      "requirement_level": "MANDATORY",
+      "applicability": "دائماً",
+      "requirement_refs": [
+        "REQ-UIUX-014"
+      ]
+    }
+  ],
+  "risk_refs": [],
+  "tags": [
+    "typography-readability-auditor",
+    "responsive-layout-auditor"
+  ],
+  "work_purpose": "DELIVERY"
+}

@@ -1,0 +1,1081 @@
+{
+  "schema_version": "2.1.0",
+  "plan_id": "PLAN-CARPETS-UIUX-REMEDIATION",
+  "plan_version": "1.0.0",
+  "title": "خطة التحسين الشامل لواجهة وتجربة المستخدم ومعالجة العيوب الوظيفية",
+  "status": "BASELINED",
+  "created_at": "2026-12-31T03:00:00+03:00",
+  "updated_at": "2026-12-31",
+  "sources": [
+    {
+      "source_id": "SRC-001",
+      "source_type": "USER_REQUEST",
+      "reference": "وثيقة متطلبات Application-Wide UI/UX Improvement & Functional Defect Remediation",
+      "version_or_date": "2026-12-31",
+      "authority": "طلب المستخدم المرجعي",
+      "review_status": "REVIEWED",
+      "reviewed_locations": [
+        "Sections 1-17"
+      ],
+      "limitations": []
+    },
+    {
+      "source_id": "SRC-002",
+      "source_type": "PLAN_MANIFEST",
+      "reference": "docs/plans/p4_supporting_features_2026-12-28/execution-plan.json",
+      "version_or_date": "1.1.0",
+      "authority": "خطة P4 المفترض تنفيذها",
+      "review_status": "REVIEWED",
+      "reviewed_locations": [
+        "README.md",
+        "decisions.md",
+        "execution-plan.md"
+      ],
+      "limitations": []
+    },
+    {
+      "source_id": "SRC-003",
+      "source_type": "CODEBASE",
+      "reference": "lib/app.dart, lib/core/theme/, lib/core/routing/, lib/features/",
+      "version_or_date": "2026-12-31",
+      "authority": "الكود المصدري الفعلي لمشروع carpets_tasks",
+      "review_status": "PARTIALLY_REVIEWED",
+      "reviewed_locations": [
+        "app.dart",
+        "app_theme.dart",
+        "app_color_scheme.dart",
+        "app_router.dart",
+        "donors_management_page.dart",
+        "settings_page.dart",
+        "settings_cubit.dart",
+        "dashboard_page.dart",
+        "missions_page.dart",
+        "route_order_section.dart",
+        "mosques_table.dart"
+      ],
+      "limitations": [
+        "بقية الصفحات تُفحص تفصيلاً في WP-UIUX-BASE-001"
+      ]
+    }
+  ],
+  "requirements": [
+    {
+      "requirement_id": "REQ-UIUX-001",
+      "revision": 1,
+      "statement": "الفحص المرجعي الشامل للمشروع وسجل الأسباب الجذرية (Phase 1 & 2)",
+      "status": "IN_SCOPE",
+      "source_refs": [
+        "SRC-001"
+      ],
+      "priority": "MUST",
+      "requirement_type": "FUNCTIONAL"
+    },
+    {
+      "requirement_id": "REQ-UIUX-002",
+      "revision": 1,
+      "statement": "توحيد نظام التصميم: الأزرار وتباين WCAG 2.2 AA وإصلاح AppBar IconTheme (Light/Dark)",
+      "status": "IN_SCOPE",
+      "source_refs": [
+        "SRC-001"
+      ],
+      "priority": "MUST",
+      "requirement_type": "QUALITY"
+    },
+    {
+      "requirement_id": "REQ-UIUX-003",
+      "revision": 1,
+      "statement": "توحيد تصميم البطاقات في الوضعين الفاتح والداكن وتمييزها عن الخلفية",
+      "status": "IN_SCOPE",
+      "source_refs": [
+        "SRC-001"
+      ],
+      "priority": "MUST",
+      "requirement_type": "QUALITY"
+    },
+    {
+      "requirement_id": "REQ-UIUX-004",
+      "revision": 1,
+      "statement": "توحيد حقول الإدخال: تقليل BorderRadius والـ Padding وتوحيد الارتفاع والعرض",
+      "status": "IN_SCOPE",
+      "source_refs": [
+        "SRC-001"
+      ],
+      "priority": "MUST",
+      "requirement_type": "QUALITY"
+    },
+    {
+      "requirement_id": "REQ-UIUX-005",
+      "revision": 1,
+      "statement": "مصفوفة مراجعة Light Mode و Dark Mode وإزالة الألوان الثابتة",
+      "status": "IN_SCOPE",
+      "source_refs": [
+        "SRC-001"
+      ],
+      "priority": "MUST",
+      "requirement_type": "QUALITY"
+    },
+    {
+      "requirement_id": "REQ-UIUX-006",
+      "revision": 1,
+      "statement": "إلغاء Dialog/Modal/BottomSheet لنماذج إدخال السجلات الرئيسية واستبدالها بصفحات مستقلة",
+      "status": "IN_SCOPE",
+      "source_refs": [
+        "SRC-001"
+      ],
+      "priority": "MUST",
+      "requirement_type": "FUNCTIONAL"
+    },
+    {
+      "requirement_id": "REQ-UIUX-007",
+      "revision": 1,
+      "statement": "إصلاح زر إضافة المتبرعين ودورة حياة إنشاء وتحديث المتبرع في صفحة مستقلة",
+      "status": "IN_SCOPE",
+      "source_refs": [
+        "SRC-001"
+      ],
+      "priority": "MUST",
+      "requirement_type": "FUNCTIONAL"
+    },
+    {
+      "requirement_id": "REQ-UIUX-008",
+      "revision": 1,
+      "statement": "مراجعة وتفعيل نظام التنقل المركزي AppRouter وعدم فقدان الحالة أو تكرار الصفحات",
+      "status": "IN_SCOPE",
+      "source_refs": [
+        "SRC-001"
+      ],
+      "priority": "MUST",
+      "requirement_type": "FUNCTIONAL"
+    },
+    {
+      "requirement_id": "REQ-UIUX-009",
+      "revision": 1,
+      "statement": "قالب النماذج الموحد (12 عنصراً قياسياً) وتطبيقه على جميع نماذج التطبيق",
+      "status": "IN_SCOPE",
+      "source_refs": [
+        "SRC-001"
+      ],
+      "priority": "MUST",
+      "requirement_type": "QUALITY"
+    },
+    {
+      "requirement_id": "REQ-UIUX-010",
+      "revision": 1,
+      "statement": "إعادة تنظيم نموذج المسجد لقسمين (المسجد + الأئمة والوكلاء) مع دعم تعدد الأشخاص في SQLite",
+      "status": "IN_SCOPE",
+      "source_refs": [
+        "SRC-001"
+      ],
+      "priority": "MUST",
+      "requirement_type": "FUNCTIONAL"
+    },
+    {
+      "requirement_id": "REQ-UIUX-011",
+      "revision": 1,
+      "statement": "نقل كافة النصوص الثابتة إلى ملفات الترجمة العربية والإنجليزية وفق localization_rules.md",
+      "status": "IN_SCOPE",
+      "source_refs": [
+        "SRC-001"
+      ],
+      "priority": "MUST",
+      "requirement_type": "QUALITY"
+    },
+    {
+      "requirement_id": "REQ-UIUX-012",
+      "revision": 1,
+      "statement": "ضبط TextDirection على مستوى التطبيق (RTL للعربية، LTR للإنجليزية) وإزالة التكرار المحلي",
+      "status": "IN_SCOPE",
+      "source_refs": [
+        "SRC-001"
+      ],
+      "priority": "MUST",
+      "requirement_type": "FUNCTIONAL"
+    },
+    {
+      "requirement_id": "REQ-UIUX-013",
+      "revision": 1,
+      "statement": "فرض اتجاه LTR على الحقول الرقمية وأرقام الهواتف والمعرفات حتى في الواجهة العربية",
+      "status": "IN_SCOPE",
+      "source_refs": [
+        "SRC-001"
+      ],
+      "priority": "MUST",
+      "requirement_type": "FUNCTIONAL"
+    },
+    {
+      "requirement_id": "REQ-UIUX-014",
+      "revision": 1,
+      "statement": "تحسين تسميات وارتفاع NavigationBar لدعم العربية والإنجليزية دون قص أو تداخل",
+      "status": "IN_SCOPE",
+      "source_refs": [
+        "SRC-001"
+      ],
+      "priority": "MUST",
+      "requirement_type": "QUALITY"
+    },
+    {
+      "requirement_id": "REQ-UIUX-015",
+      "revision": 1,
+      "statement": "إصلاح إعادة تحميل صفحة الإعدادات ومراجعة إدارة الحالة لمنع إعادة البناء الكامل غير الضروري",
+      "status": "IN_SCOPE",
+      "source_refs": [
+        "SRC-001"
+      ],
+      "priority": "MUST",
+      "requirement_type": "FUNCTIONAL"
+    },
+    {
+      "requirement_id": "REQ-UIUX-016",
+      "revision": 1,
+      "statement": "إصلاح الشاشة البيضاء في صفحة خارطة الطريق (Roadmap) ودعم الحالات السبع مع Retry",
+      "status": "IN_SCOPE",
+      "source_refs": [
+        "SRC-001"
+      ],
+      "priority": "MUST",
+      "requirement_type": "FUNCTIONAL"
+    },
+    {
+      "requirement_id": "REQ-UIUX-017",
+      "revision": 1,
+      "statement": "إصلاح الشاشة البيضاء في صفحة قائمة الحملات ودعم الحالات والبيانات الحقيقية",
+      "status": "IN_SCOPE",
+      "source_refs": [
+        "SRC-001"
+      ],
+      "priority": "MUST",
+      "requirement_type": "FUNCTIONAL"
+    },
+    {
+      "requirement_id": "REQ-UIUX-018",
+      "revision": 1,
+      "statement": "دعم تعدد العملات (ISO 4217) في نموذج البيانات وSQLite والواجهات والتقارير والترحيل الآمن",
+      "status": "IN_SCOPE",
+      "source_refs": [
+        "SRC-001"
+      ],
+      "priority": "MUST",
+      "requirement_type": "FUNCTIONAL"
+    },
+    {
+      "requirement_id": "REQ-UIUX-019",
+      "revision": 1,
+      "statement": "التدقيق الشامل على مستوى التطبيق واختبارات القبول والتوثيق النهائي (Deliverables 1-7)",
+      "status": "IN_SCOPE",
+      "source_refs": [
+        "SRC-001"
+      ],
+      "priority": "MUST",
+      "requirement_type": "QUALITY"
+    }
+  ],
+  "phases": [
+    {
+      "phase_id": "P1",
+      "title": "الفحص المرجعي وتحليل الأسباب الجذرية (Baseline & RCA)",
+      "objective": "تثبيت خط أساس موثق بالأدلة لكل عيوب الواجهة والوظائف وأسبابها الجذرية وتبعياتها قبل بدء التعديل.",
+      "work_package_ids": [
+        "WP-UIUX-BASE-001"
+      ],
+      "entry_criteria": [
+        "الالتزام بقرارات DEC-UIUX-001..006"
+      ],
+      "exit_criteria": [
+        "قبول WP-UIUX-BASE-001 بأدلة التحقق المستقلة"
+      ],
+      "dependency_phase_ids": []
+    },
+    {
+      "phase_id": "P2",
+      "title": "نظام التصميم الموحد والمكونات المشتركة والوضعين الفاتح والداكن",
+      "objective": "بناء نظام تصميم مركزي متناسق يحقق WCAG 2.2 AA في Light وDark Mode دون ألوان أو مقاسات مكررة.",
+      "work_package_ids": [
+        "WP-UIUX-DS-001"
+      ],
+      "entry_criteria": [
+        "الالتزام بقرارات DEC-UIUX-001..006"
+      ],
+      "exit_criteria": [
+        "قبول WP-UIUX-DS-001 بأدلة التحقق المستقلة"
+      ],
+      "dependency_phase_ids": [
+        "P1"
+      ]
+    },
+    {
+      "phase_id": "P3",
+      "title": "بنية التنقل، النماذج الموحدة، إصلاح المتبرعين، ونموذج المسجد المتعدد",
+      "objective": "توحيد التنقل والنماذج في صفحات مستقلة مع الحفاظ على الحالة، ودعم علاقة One-to-Many للمسجد والأئمة والوكلاء.",
+      "work_package_ids": [
+        "WP-UIUX-NAV-001"
+      ],
+      "entry_criteria": [
+        "الالتزام بقرارات DEC-UIUX-001..006"
+      ],
+      "exit_criteria": [
+        "قبول WP-UIUX-NAV-001 بأدلة التحقق المستقلة"
+      ],
+      "dependency_phase_ids": [
+        "P2"
+      ]
+    },
+    {
+      "phase_id": "P4",
+      "title": "التوطين الكامل، الاتجاهية العامة، الحقول الرقمية، وشريط التنقل",
+      "objective": "تحقيق تغطية ترجمة 100% واتجاهية تلقائية على مستوى التطبيق مع استثناء LTR للحقول الرقمية وتناسق شريط التنقل.",
+      "work_package_ids": [
+        "WP-UIUX-L10N-001"
+      ],
+      "entry_criteria": [
+        "الالتزام بقرارات DEC-UIUX-001..006"
+      ],
+      "exit_criteria": [
+        "قبول WP-UIUX-L10N-001 بأدلة التحقق المستقلة"
+      ],
+      "dependency_phase_ids": [
+        "P3"
+      ]
+    },
+    {
+      "phase_id": "P5",
+      "title": "إصلاح العيوب الوظيفية: خارطة الطريق، قائمة الحملات، وإعادة تحميل الإعدادات",
+      "objective": "ضمان استقرار الحالة وعدم ظهور شاشات بيضاء أو إعادة تحميل غير مبررة في الإعدادات وخارطة الطريق والحملات وبقية الشاشات.",
+      "work_package_ids": [
+        "WP-UIUX-FUNC-001"
+      ],
+      "entry_criteria": [
+        "الالتزام بقرارات DEC-UIUX-001..006"
+      ],
+      "exit_criteria": [
+        "قبول WP-UIUX-FUNC-001 بأدلة التحقق المستقلة"
+      ],
+      "dependency_phase_ids": [
+        "P4"
+      ]
+    },
+    {
+      "phase_id": "P6",
+      "title": "دعم تعدد العملات وسلامة البيانات المالية والترحيل",
+      "objective": "دعم تعدد العملات بدقة مالية تامة على مستوى قاعدة البيانات والمنطق والواجهات وتقارير P4 دون المساس بمعنى السجلات التاريخية.",
+      "work_package_ids": [
+        "WP-UIUX-CURR-001"
+      ],
+      "entry_criteria": [
+        "الالتزام بقرارات DEC-UIUX-001..006"
+      ],
+      "exit_criteria": [
+        "قبول WP-UIUX-CURR-001 بأدلة التحقق المستقلة"
+      ],
+      "dependency_phase_ids": [
+        "P5"
+      ]
+    },
+    {
+      "phase_id": "P7",
+      "title": "التدقيق الشامل على مستوى التطبيق واختبارات القبول والتوثيق النهائي",
+      "objective": "إثبات تحقق جميع المتطلبات بالتحليل الثابت والاختبارات والفحص البصري في Light/Dark وRTL/LTR وتوثيق أي متبقيات بشفافية.",
+      "work_package_ids": [
+        "WP-UIUX-AUDIT-001"
+      ],
+      "entry_criteria": [
+        "الالتزام بقرارات DEC-UIUX-001..006"
+      ],
+      "exit_criteria": [
+        "قبول WP-UIUX-AUDIT-001 بأدلة التحقق المستقلة"
+      ],
+      "dependency_phase_ids": [
+        "P6"
+      ]
+    }
+  ],
+  "work_packages": [
+    {
+      "work_package_id": "WP-UIUX-BASE-001",
+      "phase_id": "P1",
+      "schedule_wave_id": "WAVE-001",
+      "contract_ref": {
+        "id": "WP-UIUX-BASE-001",
+        "revision": 1,
+        "path": "contracts/work-packages/WP-UIUX-BASE-001.json",
+        "schema_version": "1.1.0"
+      }
+    },
+    {
+      "work_package_id": "WP-UIUX-DS-001",
+      "phase_id": "P2",
+      "schedule_wave_id": "WAVE-002",
+      "contract_ref": {
+        "id": "WP-UIUX-DS-001",
+        "revision": 1,
+        "path": "contracts/work-packages/WP-UIUX-DS-001.json",
+        "schema_version": "1.1.0"
+      }
+    },
+    {
+      "work_package_id": "WP-UIUX-NAV-001",
+      "phase_id": "P3",
+      "schedule_wave_id": "WAVE-003",
+      "contract_ref": {
+        "id": "WP-UIUX-NAV-001",
+        "revision": 1,
+        "path": "contracts/work-packages/WP-UIUX-NAV-001.json",
+        "schema_version": "1.1.0"
+      }
+    },
+    {
+      "work_package_id": "WP-UIUX-L10N-001",
+      "phase_id": "P4",
+      "schedule_wave_id": "WAVE-004",
+      "contract_ref": {
+        "id": "WP-UIUX-L10N-001",
+        "revision": 1,
+        "path": "contracts/work-packages/WP-UIUX-L10N-001.json",
+        "schema_version": "1.1.0"
+      }
+    },
+    {
+      "work_package_id": "WP-UIUX-FUNC-001",
+      "phase_id": "P5",
+      "schedule_wave_id": "WAVE-005",
+      "contract_ref": {
+        "id": "WP-UIUX-FUNC-001",
+        "revision": 1,
+        "path": "contracts/work-packages/WP-UIUX-FUNC-001.json",
+        "schema_version": "1.1.0"
+      }
+    },
+    {
+      "work_package_id": "WP-UIUX-CURR-001",
+      "phase_id": "P6",
+      "schedule_wave_id": "WAVE-006",
+      "contract_ref": {
+        "id": "WP-UIUX-CURR-001",
+        "revision": 1,
+        "path": "contracts/work-packages/WP-UIUX-CURR-001.json",
+        "schema_version": "1.1.0"
+      }
+    },
+    {
+      "work_package_id": "WP-UIUX-AUDIT-001",
+      "phase_id": "P7",
+      "schedule_wave_id": "WAVE-007",
+      "contract_ref": {
+        "id": "WP-UIUX-AUDIT-001",
+        "revision": 1,
+        "path": "contracts/work-packages/WP-UIUX-AUDIT-001.json",
+        "schema_version": "1.1.0"
+      }
+    }
+  ],
+  "execution_contracts": [
+    {
+      "execution_contract_id": "EC-UIUX-BASE-001",
+      "work_package_id": "WP-UIUX-BASE-001",
+      "contract_ref": {
+        "id": "EC-UIUX-BASE-001",
+        "revision": 1,
+        "path": "contracts/execution/EC-UIUX-BASE-001.json",
+        "schema_version": "1.0.0"
+      }
+    },
+    {
+      "execution_contract_id": "EC-UIUX-DS-001",
+      "work_package_id": "WP-UIUX-DS-001",
+      "contract_ref": {
+        "id": "EC-UIUX-DS-001",
+        "revision": 1,
+        "path": "contracts/execution/EC-UIUX-DS-001.json",
+        "schema_version": "1.0.0"
+      }
+    },
+    {
+      "execution_contract_id": "EC-UIUX-NAV-001",
+      "work_package_id": "WP-UIUX-NAV-001",
+      "contract_ref": {
+        "id": "EC-UIUX-NAV-001",
+        "revision": 1,
+        "path": "contracts/execution/EC-UIUX-NAV-001.json",
+        "schema_version": "1.0.0"
+      }
+    },
+    {
+      "execution_contract_id": "EC-UIUX-L10N-001",
+      "work_package_id": "WP-UIUX-L10N-001",
+      "contract_ref": {
+        "id": "EC-UIUX-L10N-001",
+        "revision": 1,
+        "path": "contracts/execution/EC-UIUX-L10N-001.json",
+        "schema_version": "1.0.0"
+      }
+    },
+    {
+      "execution_contract_id": "EC-UIUX-FUNC-001",
+      "work_package_id": "WP-UIUX-FUNC-001",
+      "contract_ref": {
+        "id": "EC-UIUX-FUNC-001",
+        "revision": 1,
+        "path": "contracts/execution/EC-UIUX-FUNC-001.json",
+        "schema_version": "1.0.0"
+      }
+    },
+    {
+      "execution_contract_id": "EC-UIUX-CURR-001",
+      "work_package_id": "WP-UIUX-CURR-001",
+      "contract_ref": {
+        "id": "EC-UIUX-CURR-001",
+        "revision": 1,
+        "path": "contracts/execution/EC-UIUX-CURR-001.json",
+        "schema_version": "1.0.0"
+      }
+    },
+    {
+      "execution_contract_id": "EC-UIUX-AUDIT-001",
+      "work_package_id": "WP-UIUX-AUDIT-001",
+      "contract_ref": {
+        "id": "EC-UIUX-AUDIT-001",
+        "revision": 1,
+        "path": "contracts/execution/EC-UIUX-AUDIT-001.json",
+        "schema_version": "1.0.0"
+      }
+    }
+  ],
+  "verification_contracts": [
+    {
+      "verification_contract_id": "VC-UIUX-BASE-001",
+      "work_package_id": "WP-UIUX-BASE-001",
+      "contract_ref": {
+        "id": "VC-UIUX-BASE-001",
+        "revision": 1,
+        "path": "contracts/verification/VC-UIUX-BASE-001.json",
+        "schema_version": "1.0.0"
+      }
+    },
+    {
+      "verification_contract_id": "VC-UIUX-DS-001",
+      "work_package_id": "WP-UIUX-DS-001",
+      "contract_ref": {
+        "id": "VC-UIUX-DS-001",
+        "revision": 1,
+        "path": "contracts/verification/VC-UIUX-DS-001.json",
+        "schema_version": "1.0.0"
+      }
+    },
+    {
+      "verification_contract_id": "VC-UIUX-NAV-001",
+      "work_package_id": "WP-UIUX-NAV-001",
+      "contract_ref": {
+        "id": "VC-UIUX-NAV-001",
+        "revision": 1,
+        "path": "contracts/verification/VC-UIUX-NAV-001.json",
+        "schema_version": "1.0.0"
+      }
+    },
+    {
+      "verification_contract_id": "VC-UIUX-L10N-001",
+      "work_package_id": "WP-UIUX-L10N-001",
+      "contract_ref": {
+        "id": "VC-UIUX-L10N-001",
+        "revision": 1,
+        "path": "contracts/verification/VC-UIUX-L10N-001.json",
+        "schema_version": "1.0.0"
+      }
+    },
+    {
+      "verification_contract_id": "VC-UIUX-FUNC-001",
+      "work_package_id": "WP-UIUX-FUNC-001",
+      "contract_ref": {
+        "id": "VC-UIUX-FUNC-001",
+        "revision": 1,
+        "path": "contracts/verification/VC-UIUX-FUNC-001.json",
+        "schema_version": "1.0.0"
+      }
+    },
+    {
+      "verification_contract_id": "VC-UIUX-CURR-001",
+      "work_package_id": "WP-UIUX-CURR-001",
+      "contract_ref": {
+        "id": "VC-UIUX-CURR-001",
+        "revision": 1,
+        "path": "contracts/verification/VC-UIUX-CURR-001.json",
+        "schema_version": "1.0.0"
+      }
+    },
+    {
+      "verification_contract_id": "VC-UIUX-AUDIT-001",
+      "work_package_id": "WP-UIUX-AUDIT-001",
+      "contract_ref": {
+        "id": "VC-UIUX-AUDIT-001",
+        "revision": 1,
+        "path": "contracts/verification/VC-UIUX-AUDIT-001.json",
+        "schema_version": "1.0.0"
+      }
+    }
+  ],
+  "execution_records": [],
+  "verification_records": [],
+  "completion_decisions": [],
+  "schedule_waves": [
+    {
+      "wave_id": "WAVE-001",
+      "sequence": 1,
+      "work_package_ids": [
+        "WP-UIUX-BASE-001"
+      ],
+      "parallelism_class": "SEQUENTIAL",
+      "conditions": []
+    },
+    {
+      "wave_id": "WAVE-002",
+      "sequence": 2,
+      "work_package_ids": [
+        "WP-UIUX-DS-001"
+      ],
+      "parallelism_class": "SEQUENTIAL",
+      "conditions": []
+    },
+    {
+      "wave_id": "WAVE-003",
+      "sequence": 3,
+      "work_package_ids": [
+        "WP-UIUX-NAV-001"
+      ],
+      "parallelism_class": "SEQUENTIAL",
+      "conditions": []
+    },
+    {
+      "wave_id": "WAVE-004",
+      "sequence": 4,
+      "work_package_ids": [
+        "WP-UIUX-L10N-001"
+      ],
+      "parallelism_class": "SEQUENTIAL",
+      "conditions": []
+    },
+    {
+      "wave_id": "WAVE-005",
+      "sequence": 5,
+      "work_package_ids": [
+        "WP-UIUX-FUNC-001"
+      ],
+      "parallelism_class": "SEQUENTIAL",
+      "conditions": []
+    },
+    {
+      "wave_id": "WAVE-006",
+      "sequence": 6,
+      "work_package_ids": [
+        "WP-UIUX-CURR-001"
+      ],
+      "parallelism_class": "SEQUENTIAL",
+      "conditions": []
+    },
+    {
+      "wave_id": "WAVE-007",
+      "sequence": 7,
+      "work_package_ids": [
+        "WP-UIUX-AUDIT-001"
+      ],
+      "parallelism_class": "SEQUENTIAL",
+      "conditions": []
+    }
+  ],
+  "decisions": [
+    {
+      "decision_id": "DEC-UIUX-001",
+      "revision": 1,
+      "status": "APPROVED",
+      "decision_maker": "Tech Lead",
+      "approved_at": "2026-12-31T03:00:00+03:00",
+      "summary": "إلغاء فرض YER ودعم ISO 4217 في جداول وتقارير P4",
+      "source_ref": "SRC-002",
+      "boundary": "يحكم فض التعارض مع P4 دون المساس بنطاق MVP."
+    },
+    {
+      "decision_id": "DEC-UIUX-002",
+      "revision": 1,
+      "status": "APPROVED",
+      "decision_maker": "Tech Lead",
+      "approved_at": "2026-12-31T03:00:00+03:00",
+      "summary": "تفسير Backend/API على طبقة SQLite وDataSource المحلية",
+      "source_ref": "SRC-002",
+      "boundary": "يحكم فض التعارض مع P4 دون المساس بنطاق MVP."
+    },
+    {
+      "decision_id": "DEC-UIUX-003",
+      "revision": 1,
+      "status": "APPROVED",
+      "decision_maker": "Tech Lead",
+      "approved_at": "2026-12-31T03:00:00+03:00",
+      "summary": "استبدال نوافذ Dialog للنماذج الرئيسية بصفحات مستقلة",
+      "source_ref": "SRC-002",
+      "boundary": "يحكم فض التعارض مع P4 دون المساس بنطاق MVP."
+    },
+    {
+      "decision_id": "DEC-UIUX-004",
+      "revision": 1,
+      "status": "APPROVED",
+      "decision_maker": "Tech Lead",
+      "approved_at": "2026-12-31T03:00:00+03:00",
+      "summary": "توافق استعادة نسخ P4 v17 مع ترحيل v18+",
+      "source_ref": "SRC-002",
+      "boundary": "يحكم فض التعارض مع P4 دون المساس بنطاق MVP."
+    },
+    {
+      "decision_id": "DEC-UIUX-005",
+      "revision": 1,
+      "status": "APPROVED",
+      "decision_maker": "Tech Lead",
+      "approved_at": "2026-12-31T03:00:00+03:00",
+      "summary": "تفصيل تقارير PDF/Excel في P4 حسب currency_code",
+      "source_ref": "SRC-002",
+      "boundary": "يحكم فض التعارض مع P4 دون المساس بنطاق MVP."
+    },
+    {
+      "decision_id": "DEC-UIUX-006",
+      "revision": 1,
+      "status": "APPROVED",
+      "decision_maker": "Tech Lead",
+      "approved_at": "2026-12-31T03:00:00+03:00",
+      "summary": "الالتزام بقواعد ui_standards وstate_management وlocalization_rules",
+      "source_ref": "SRC-002",
+      "boundary": "يحكم فض التعارض مع P4 دون المساس بنطاق MVP."
+    }
+  ],
+  "assumptions": [
+    {
+      "assumption_id": "ASM-UIUX-001",
+      "statement": "خطة p4_supporting_features_2026-12-28 منفذة ومعتمدة كخط أساس سابق.",
+      "status": "CONFIRMED",
+      "validation_required_before_baseline": false
+    },
+    {
+      "assumption_id": "ASM-UIUX-002",
+      "statement": "التطبيق محلي offline-first يعتمد على SQLite ولا يوجد خادم سحابي.",
+      "status": "CONFIRMED",
+      "validation_required_before_baseline": false
+    }
+  ],
+  "open_questions": [],
+  "risks": [
+    {
+      "risk_id": "RISK-UIUX-001",
+      "description": "فقدان أو تلف بيانات مالية أو بيانات مساجد قديمة أثناء ترحيل SQLite لجدول currencies وmosque_personnel.",
+      "category": "FINANCIAL_DATA_INTEGRITY",
+      "assessment_status": "ASSESSED",
+      "score": 3.27,
+      "level": "HIGH",
+      "hard_escalation_triggers": [],
+      "mitigations": [
+        "نسخ احتياطي تلقائي قبل الترحيل، واختبار ترحيل واستعادة نسخ v17 على بيانات اصطناعية قبل الاعتماد."
+      ],
+      "limitations": [],
+      "owner": "Tech Lead",
+      "reviewer": "Product Owner",
+      "reviewed_at": "2026-12-31T03:00:00+03:00",
+      "evidence_refs": [
+        "EV-DECISIONS"
+      ],
+      "factors": {
+        "impact": 4,
+        "reversibility": 3,
+        "data_sensitivity": 4,
+        "scope": 4,
+        "uncertainty": 2,
+        "concurrency_external_effects": 2
+      },
+      "recovery_owner": "Tech Lead",
+      "response_plan": "استعادة النسخة الاحتياطية التلقائية قبل الترحيل وإعادة تشغيل الترحيل بعد التصحيح.",
+      "independent_review_required": true,
+      "recovery_evidence_refs": [
+        "EV-DECISIONS"
+      ]
+    },
+    {
+      "risk_id": "RISK-UIUX-002",
+      "description": "تعارض تحديثات الحالة والاتجاهية مع تدفقات P4 القائمة عند تعديل CarpetsApp وSettingsCubit.",
+      "category": "STATE_MANAGEMENT_REGRESSION",
+      "assessment_status": "ASSESSED",
+      "score": 2.67,
+      "level": "HIGH",
+      "hard_escalation_triggers": [],
+      "mitigations": [
+        "عزل Scope تحديث الثيم واللغة عن إعادة بناء الـ Navigator Stack وإجراء اختبارات Widget لحفظ الحالة."
+      ],
+      "limitations": [],
+      "owner": "Tech Lead",
+      "reviewer": "Product Owner",
+      "reviewed_at": "2026-12-31T03:00:00+03:00",
+      "evidence_refs": [
+        "EV-DECISIONS"
+      ],
+      "factors": {
+        "impact": 4,
+        "reversibility": 2,
+        "data_sensitivity": 2,
+        "scope": 4,
+        "uncertainty": 2,
+        "concurrency_external_effects": 2
+      },
+      "recovery_owner": "Tech Lead",
+      "response_plan": "الرجوع إلى تغليف MaterialApp الموضعي وإصلاح المستمعين الانتقائيين.",
+      "independent_review_required": true,
+      "recovery_evidence_refs": [
+        "EV-DECISIONS"
+      ]
+    }
+  ],
+  "change_log": [
+    {
+      "change_id": "CR-UIUX-001",
+      "date": "2026-12-31",
+      "description": "إنشاء حزمة الخطة التنفيذية وتوثيق تعارضات P4 وربط مهارات الواجهة.",
+      "approval": "Tech Lead"
+    }
+  ],
+  "planning_readiness_gates": [
+    {
+      "gate_id": "PG0",
+      "status": "PASS",
+      "checked_at": "2026-12-31T03:00:00+03:00",
+      "reviewer": "Tech Lead",
+      "evidence_refs": [
+        "EV-CODEBASE-INSPECTION"
+      ],
+      "decision_basis": "تم استيفاء متطلبات البوابة PG0 استناداً إلى فحص الكود المصدري وقرارات فض التعارض وعقود العمل والتحقق.",
+      "blockers": [],
+      "limitations": []
+    },
+    {
+      "gate_id": "PG1",
+      "status": "PASS",
+      "checked_at": "2026-12-31T03:00:00+03:00",
+      "reviewer": "Tech Lead",
+      "evidence_refs": [
+        "EV-DECISIONS"
+      ],
+      "decision_basis": "تم استيفاء متطلبات البوابة PG1 استناداً إلى فحص الكود المصدري وقرارات فض التعارض وعقود العمل والتحقق.",
+      "blockers": [],
+      "limitations": []
+    },
+    {
+      "gate_id": "PG2",
+      "status": "PASS",
+      "checked_at": "2026-12-31T03:00:00+03:00",
+      "reviewer": "Tech Lead",
+      "evidence_refs": [
+        "EV-CODEBASE-INSPECTION"
+      ],
+      "decision_basis": "تم استيفاء متطلبات البوابة PG2 استناداً إلى فحص الكود المصدري وقرارات فض التعارض وعقود العمل والتحقق.",
+      "blockers": [],
+      "limitations": []
+    },
+    {
+      "gate_id": "PG3",
+      "status": "PASS",
+      "checked_at": "2026-12-31T03:00:00+03:00",
+      "reviewer": "Tech Lead",
+      "evidence_refs": [
+        "EV-CONTRACTS"
+      ],
+      "decision_basis": "تم استيفاء متطلبات البوابة PG3 استناداً إلى فحص الكود المصدري وقرارات فض التعارض وعقود العمل والتحقق.",
+      "blockers": [],
+      "limitations": []
+    },
+    {
+      "gate_id": "PG4",
+      "status": "PASS",
+      "checked_at": "2026-12-31T03:00:00+03:00",
+      "reviewer": "Tech Lead",
+      "evidence_refs": [
+        "EV-CONTRACTS"
+      ],
+      "decision_basis": "تم استيفاء متطلبات البوابة PG4 استناداً إلى فحص الكود المصدري وقرارات فض التعارض وعقود العمل والتحقق.",
+      "blockers": [],
+      "limitations": []
+    },
+    {
+      "gate_id": "PG5",
+      "status": "PASS",
+      "checked_at": "2026-12-31T03:00:00+03:00",
+      "reviewer": "Tech Lead",
+      "evidence_refs": [
+        "EV-DECISIONS"
+      ],
+      "decision_basis": "تم استيفاء متطلبات البوابة PG5 استناداً إلى فحص الكود المصدري وقرارات فض التعارض وعقود العمل والتحقق.",
+      "blockers": [],
+      "limitations": []
+    },
+    {
+      "gate_id": "PG6",
+      "status": "PASS",
+      "checked_at": "2026-12-31T03:00:00+03:00",
+      "reviewer": "Tech Lead",
+      "evidence_refs": [
+        "EV-DECISIONS"
+      ],
+      "decision_basis": "تم استيفاء متطلبات البوابة PG6 استناداً إلى فحص الكود المصدري وقرارات فض التعارض وعقود العمل والتحقق.",
+      "blockers": [],
+      "limitations": []
+    },
+    {
+      "gate_id": "PG7",
+      "status": "PASS",
+      "checked_at": "2026-12-31T03:00:00+03:00",
+      "reviewer": "Tech Lead",
+      "evidence_refs": [
+        "EV-DECISIONS"
+      ],
+      "decision_basis": "تم استيفاء متطلبات البوابة PG7 استناداً إلى فحص الكود المصدري وقرارات فض التعارض وعقود العمل والتحقق.",
+      "blockers": [],
+      "limitations": []
+    },
+    {
+      "gate_id": "PG8",
+      "status": "PASS",
+      "checked_at": "2026-12-31T03:00:00+03:00",
+      "reviewer": "Tech Lead",
+      "evidence_refs": [
+        "EV-CODEBASE-INSPECTION"
+      ],
+      "decision_basis": "تم استيفاء متطلبات البوابة PG8 استناداً إلى فحص الكود المصدري وقرارات فض التعارض وعقود العمل والتحقق.",
+      "blockers": [],
+      "limitations": []
+    }
+  ],
+  "evidence_registry": [
+    {
+      "evidence_id": "EV-CODEBASE-INSPECTION",
+      "evidence_type": "code_inspection",
+      "locator": "lib/app.dart, lib/core/theme/app_theme.dart, lib/core/routing/app_router.dart, lib/core/tables/mosques_table.dart",
+      "created_at": "2026-12-31",
+      "produced_by": "Tech Lead",
+      "status": "CURRENT",
+      "result": "PASS",
+      "requirement_ids": [
+        "REQ-UIUX-001",
+        "REQ-UIUX-002",
+        "REQ-UIUX-003",
+        "REQ-UIUX-004",
+        "REQ-UIUX-005",
+        "REQ-UIUX-006",
+        "REQ-UIUX-007",
+        "REQ-UIUX-008",
+        "REQ-UIUX-009",
+        "REQ-UIUX-010",
+        "REQ-UIUX-011",
+        "REQ-UIUX-012",
+        "REQ-UIUX-013",
+        "REQ-UIUX-014",
+        "REQ-UIUX-015",
+        "REQ-UIUX-016",
+        "REQ-UIUX-017",
+        "REQ-UIUX-018",
+        "REQ-UIUX-019"
+      ],
+      "acceptance_criterion_ids": [],
+      "work_package_ids": [],
+      "planning_gate_ids": [
+        "PG0",
+        "PG2",
+        "PG8"
+      ],
+      "limitations": []
+    },
+    {
+      "evidence_id": "EV-DECISIONS",
+      "evidence_type": "decision_record",
+      "locator": "docs/plans/ui_ux_remediation_2026-12-31/decisions.md",
+      "created_at": "2026-12-31",
+      "produced_by": "Tech Lead",
+      "status": "CURRENT",
+      "result": "PASS",
+      "requirement_ids": [
+        "REQ-UIUX-001",
+        "REQ-UIUX-002",
+        "REQ-UIUX-003",
+        "REQ-UIUX-004",
+        "REQ-UIUX-005",
+        "REQ-UIUX-006",
+        "REQ-UIUX-007",
+        "REQ-UIUX-008",
+        "REQ-UIUX-009",
+        "REQ-UIUX-010",
+        "REQ-UIUX-011",
+        "REQ-UIUX-012",
+        "REQ-UIUX-013",
+        "REQ-UIUX-014",
+        "REQ-UIUX-015",
+        "REQ-UIUX-016",
+        "REQ-UIUX-017",
+        "REQ-UIUX-018",
+        "REQ-UIUX-019"
+      ],
+      "acceptance_criterion_ids": [],
+      "work_package_ids": [],
+      "planning_gate_ids": [
+        "PG1",
+        "PG5",
+        "PG6",
+        "PG7",
+        "PG8"
+      ],
+      "limitations": []
+    },
+    {
+      "evidence_id": "EV-CONTRACTS",
+      "evidence_type": "contract_bundle",
+      "locator": "docs/plans/ui_ux_remediation_2026-12-31/contracts/",
+      "created_at": "2026-12-31",
+      "produced_by": "Tech Lead",
+      "status": "CURRENT",
+      "result": "PASS",
+      "requirement_ids": [
+        "REQ-UIUX-001",
+        "REQ-UIUX-002",
+        "REQ-UIUX-003",
+        "REQ-UIUX-004",
+        "REQ-UIUX-005",
+        "REQ-UIUX-006",
+        "REQ-UIUX-007",
+        "REQ-UIUX-008",
+        "REQ-UIUX-009",
+        "REQ-UIUX-010",
+        "REQ-UIUX-011",
+        "REQ-UIUX-012",
+        "REQ-UIUX-013",
+        "REQ-UIUX-014",
+        "REQ-UIUX-015",
+        "REQ-UIUX-016",
+        "REQ-UIUX-017",
+        "REQ-UIUX-018",
+        "REQ-UIUX-019"
+      ],
+      "acceptance_criterion_ids": [],
+      "work_package_ids": [
+        "WP-UIUX-BASE-001",
+        "WP-UIUX-DS-001",
+        "WP-UIUX-NAV-001",
+        "WP-UIUX-L10N-001",
+        "WP-UIUX-FUNC-001",
+        "WP-UIUX-CURR-001",
+        "WP-UIUX-AUDIT-001"
+      ],
+      "planning_gate_ids": [
+        "PG3",
+        "PG4",
+        "PG8"
+      ],
+      "limitations": []
+    }
+  ],
+  "risk_register_assessment": {
+    "status": "COMPLETE",
+    "scope": "تقييم مخاطر ترحيل البيانات وإدارة الحالة عبر الحزم السبع.",
+    "conclusion": "تم تقييم المخاطر (2 HIGH) وتعيين الملاك والمراجعة المستقلة وخطط الاستعادة.",
+    "reviewer": "Tech Lead",
+    "assessed_at": "2026-12-31T03:00:00+03:00",
+    "evidence_refs": [
+      "EV-DECISIONS"
+    ]
+  }
+}
