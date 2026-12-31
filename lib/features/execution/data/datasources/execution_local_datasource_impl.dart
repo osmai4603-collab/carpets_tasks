@@ -1,6 +1,7 @@
 import '../../../../core/database/sqlite_service.dart';
 import '../../../../core/enums/mosque_task_status.dart';
 import '../../../../core/tables/media_table.dart';
+import '../../../../core/tables/missions_table.dart';
 import '../../../../core/tables/mission_task_workers_table.dart';
 import '../../../../core/tables/mission_tasks_table.dart';
 import '../models/media_model.dart';
@@ -102,6 +103,7 @@ class ExecutionLocalDataSourceImpl implements ExecutionLocalDataSource {
     MissionTaskModel missionTask,
   ) async {
     _validateMissionTask(missionTask);
+    await _validateMissionTaskDueDate(missionTask);
     final table = MissionTasksTable();
     final values = missionTask.toJson()..remove(table.id);
     final id = await _sqliteService.insert(
@@ -126,6 +128,7 @@ class ExecutionLocalDataSourceImpl implements ExecutionLocalDataSource {
   @override
   Future<void> updateMissionTask(MissionTaskModel missionTask) async {
     _validateMissionTask(missionTask);
+    await _validateMissionTaskDueDate(missionTask);
     final db = await _sqliteService.database;
     final table = MissionTasksTable();
     final existingTask = db.select(
@@ -142,7 +145,7 @@ class ExecutionLocalDataSourceImpl implements ExecutionLocalDataSource {
       'UPDATE ${table.tableName} SET '
       '${table.mosqueId} = ?, ${table.priority} = ?, '
       '${table.carpetArea} = ?, ${table.insulationArea} = ?, '
-      '${table.glueCount} = ?, ${table.updatedAt} = ? '
+      '${table.glueCount} = ?, ${table.dueDate} = ?, ${table.updatedAt} = ? '
       'WHERE ${table.id} = ? AND ${table.missionId} = ? '
       'AND ${table.isDeleted} = 0',
       [
@@ -151,6 +154,7 @@ class ExecutionLocalDataSourceImpl implements ExecutionLocalDataSource {
         missionTask.carpetArea,
         missionTask.insulationArea,
         missionTask.glueCount,
+        missionTask.toJson()[table.dueDate],
         missionTask.updatedAt.toIso8601String(),
         missionTask.id,
         missionTask.missionId,
@@ -287,6 +291,7 @@ class ExecutionLocalDataSourceImpl implements ExecutionLocalDataSource {
         'Delivered quantities cannot exceed planned quantities',
       );
     }
+
     if (task.priority != 'normal' && task.priority != 'important') {
       throw ArgumentError.value(
         task.priority,
@@ -303,6 +308,42 @@ class ExecutionLocalDataSourceImpl implements ExecutionLocalDataSource {
         'Unknown mission task status',
       );
     }
+  }
+
+  Future<void> _validateMissionTaskDueDate(MissionTaskModel task) async {
+    final dueDate = task.dueDate;
+    if (dueDate == null) return;
+
+    final db = await _sqliteService.database;
+    final missionTable = MissionsTable();
+    final missions = db.select(
+      'SELECT ${missionTable.startDate}, ${missionTable.endDate} '
+      'FROM ${missionTable.tableName} WHERE ${missionTable.id} = ?',
+      [task.missionId],
+    );
+    if (missions.isEmpty) {
+      throw StateError('Mission not found for task due-date validation');
+    }
+
+    final dueDay = DateTime(dueDate.year, dueDate.month, dueDate.day);
+    final mission = missions.single;
+    final startValue = mission[missionTable.startDate] as String?;
+    if (startValue != null && dueDay.isBefore(_dateOnly(startValue))) {
+      throw ArgumentError(
+        'Task due date cannot be before the campaign start date',
+      );
+    }
+    final endValue = mission[missionTable.endDate] as String?;
+    if (endValue != null && dueDay.isAfter(_dateOnly(endValue))) {
+      throw ArgumentError(
+        'Task due date cannot be after the campaign end date',
+      );
+    }
+  }
+
+  DateTime _dateOnly(String value) {
+    final parsed = DateTime.parse(value);
+    return DateTime(parsed.year, parsed.month, parsed.day);
   }
 
   void _validateQuantities({
@@ -440,14 +481,18 @@ class ExecutionLocalDataSourceImpl implements ExecutionLocalDataSource {
   @override
   Future<List<MediaModel>> getMosqueMedia(
     int mosqueId, {
+    int? missionTaskId,
     int limit = 20,
     int offset = 0,
   }) async {
     final db = await _sqliteService.database;
     final table = MediaTable();
     final result = db.select(
-      'SELECT * FROM ${table.tableName} WHERE ${table.mosqueId} = ? AND ${table.isDeleted} = 0 ORDER BY ${table.createdAt} DESC LIMIT ? OFFSET ?',
-      [mosqueId, limit, offset],
+      'SELECT * FROM ${table.tableName} WHERE ${table.mosqueId} = ? '
+      'AND ${table.isDeleted} = 0 AND (? IS NULL OR '
+      '${table.missionTaskId} IS NULL OR ${table.missionTaskId} = ?) '
+      'ORDER BY ${table.createdAt} DESC LIMIT ? OFFSET ?',
+      [mosqueId, missionTaskId, missionTaskId, limit, offset],
     );
     return result.map((json) => MediaModel.fromJson(json)).toList();
   }
@@ -455,6 +500,17 @@ class ExecutionLocalDataSourceImpl implements ExecutionLocalDataSource {
   @override
   Future<MediaModel> addMedia(MediaModel mediaModel) async {
     final table = MediaTable();
+    if (mediaModel.captureToken != null) {
+      final db = await _sqliteService.database;
+      final existing = db.select(
+        'SELECT * FROM ${table.tableName} '
+        'WHERE ${table.captureToken} = ?',
+        [mediaModel.captureToken],
+      );
+      if (existing.isNotEmpty) {
+        return MediaModel.fromJson(existing.single);
+      }
+    }
     final map = mediaModel.toJson();
     map.remove('id');
 

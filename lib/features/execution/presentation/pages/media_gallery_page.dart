@@ -1,11 +1,17 @@
+import 'dart:io';
+
 import 'package:carpets_tasks/l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:intl/intl.dart';
+import 'package:video_player/video_player.dart';
 import '../../../../core/constants/app_icons.dart';
 import '../../../../core/constants/app_radius.dart';
 import '../../../../core/constants/app_spacing.dart';
 import '../../../../core/enums/media_type_enum.dart';
 import '../../../../init_dependencies.dart';
+import '../../data/services/media_capture_service.dart';
+import '../../data/services/media_storage_service.dart';
 import '../../domain/entities/media_entity.dart';
 import '../cubit/media_cubit.dart';
 import '../cubit/media_state.dart';
@@ -13,18 +19,29 @@ import '../cubit/media_state.dart';
 class MediaGalleryPage extends StatelessWidget {
   final int mosqueId;
   final String mosqueName;
+  final int missionTaskId;
+  final int taskNumber;
 
   const MediaGalleryPage({
     super.key,
     required this.mosqueId,
     required this.mosqueName,
+    required this.missionTaskId,
+    required this.taskNumber,
   });
 
   @override
   Widget build(BuildContext context) {
     return BlocProvider<MediaCubit>(
-      create: (context) => sl<MediaCubit>()..fetchMosqueMedia(mosqueId),
-      child: MediaGalleryView(mosqueId: mosqueId, mosqueName: mosqueName),
+      create: (context) =>
+          sl<MediaCubit>()
+            ..fetchMosqueMedia(mosqueId, missionTaskId: missionTaskId),
+      child: MediaGalleryView(
+        mosqueId: mosqueId,
+        mosqueName: mosqueName,
+        missionTaskId: missionTaskId,
+        taskNumber: taskNumber,
+      ),
     );
   }
 }
@@ -32,11 +49,15 @@ class MediaGalleryPage extends StatelessWidget {
 class MediaGalleryView extends StatefulWidget {
   final int mosqueId;
   final String mosqueName;
+  final int missionTaskId;
+  final int taskNumber;
 
   const MediaGalleryView({
     super.key,
     required this.mosqueId,
     required this.mosqueName,
+    required this.missionTaskId,
+    required this.taskNumber,
   });
 
   @override
@@ -44,7 +65,36 @@ class MediaGalleryView extends StatefulWidget {
 }
 
 class _MediaGalleryViewState extends State<MediaGalleryView> {
-  int _activeSegmentIndex = 0; // 0: All, 1: Images, 2: Videos
+  int _activeSegmentIndex = 0;
+  bool _isPickingMedia = false;
+
+  @override
+  void initState() {
+    super.initState();
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      _recoverLostMedia();
+    });
+  }
+
+  Future<void> _recoverLostMedia() async {
+    if (!mounted || _isPickingMedia) return;
+    setState(() => _isPickingMedia = true);
+    try {
+      final captured = await sl<MediaCaptureService>().retrieveLostMedia();
+      if (captured != null && mounted) {
+        await _saveCapturedMedia(captured);
+      }
+    } catch (error) {
+      if (mounted) {
+        _showMessage(
+          '${AppLocalizations.of(context).mediaPickerFailed}\n$error',
+          isError: true,
+        );
+      }
+    } finally {
+      if (mounted) setState(() => _isPickingMedia = false);
+    }
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -68,7 +118,7 @@ class _MediaGalleryViewState extends State<MediaGalleryView> {
         actions: [
           IconButton(
             icon: Icon(AppIcons.add, color: colors.primary),
-            onPressed: () => _showAddMediaDialog(context),
+            onPressed: _isPickingMedia ? null : _showAddMediaDialog,
           ),
         ],
       ),
@@ -77,15 +127,23 @@ class _MediaGalleryViewState extends State<MediaGalleryView> {
           if (state is MediaOperationSuccess) {
             ScaffoldMessenger.of(context).showSnackBar(
               SnackBar(
-                content: Text(state.message),
+                content: Text(_localizedMessage(state.message)),
                 backgroundColor: colors.primary,
               ),
             );
-            context.read<MediaCubit>().fetchMosqueMedia(widget.mosqueId);
+            context.read<MediaCubit>().fetchMosqueMedia(
+              widget.mosqueId,
+              missionTaskId: widget.missionTaskId,
+            );
           } else if (state is MediaError) {
             ScaffoldMessenger.of(context).showSnackBar(
               SnackBar(
-                content: Text(state.message),
+                content: Text(
+                  state.localizedMessageKey == null
+                      ? state.message
+                      : '${_localizedMessage(state.localizedMessageKey!)}\n'
+                            '${state.message}',
+                ),
                 backgroundColor: colors.error,
               ),
             );
@@ -141,19 +199,19 @@ class _MediaGalleryViewState extends State<MediaGalleryView> {
                     mainAxisAlignment: MainAxisAlignment.spaceAround,
                     children: [
                       _buildSegmentTab(
-                        'الكل',
+                        localization.mediaGalleryAll,
                         _activeSegmentIndex == 0,
                         totalCount,
                         0,
                       ),
                       _buildSegmentTab(
-                        'الصور',
+                        localization.mediaGalleryImages,
                         _activeSegmentIndex == 1,
                         imagesCount,
                         1,
                       ),
                       _buildSegmentTab(
-                        'الفيديو',
+                        localization.mediaGalleryVideos,
                         _activeSegmentIndex == 2,
                         videosCount,
                         2,
@@ -171,7 +229,15 @@ class _MediaGalleryViewState extends State<MediaGalleryView> {
                   if (state is MediaLoading) {
                     return const Center(child: CircularProgressIndicator());
                   } else if (state is MediaError) {
-                    return Center(child: Text(state.message));
+                    return Center(
+                      child: Text(
+                        state.localizedMessageKey == null
+                            ? state.message
+                            : '${_localizedMessage(state.localizedMessageKey!)}'
+                                  '\n${state.message}',
+                        textAlign: TextAlign.center,
+                      ),
+                    );
                   } else if (state is MediaLoaded) {
                     final allItems = state.mediaList;
                     final filteredItems = allItems.where((item) {
@@ -194,16 +260,16 @@ class _MediaGalleryViewState extends State<MediaGalleryView> {
                               color: colors.secondary.withValues(alpha: 0.4),
                             ),
                             Spacing.verticalSpaceMedium,
-                            const Text(
-                              'لا توجد وثائق وسائط بعد.',
+                            Text(
+                              localization.mediaEmptyTitle,
                               style: TextStyle(
                                 color: Colors.grey,
                                 fontWeight: FontWeight.bold,
                               ),
                             ),
                             Spacing.verticalSpaceSmall,
-                            const Text(
-                              'اضغط على زر الإضافة (+) لتوثيق أعمال المسجد بالصور أو الفيديو.',
+                            Text(
+                              localization.mediaEmptyBody,
                               style: TextStyle(
                                 color: Colors.grey,
                                 fontSize: 12,
@@ -227,20 +293,6 @@ class _MediaGalleryViewState extends State<MediaGalleryView> {
                       itemBuilder: (context, index) {
                         final item = filteredItems[index];
                         final isImage = item.type == MediaTypeEnum.image;
-
-                        // Mock status labels based on caption length
-                        String statusLabel = 'بانتظار المراجعة';
-                        Color statusColor = colors.secondary;
-                        if (item.caption.contains('مقبول') ||
-                            item.caption.contains('تم') ||
-                            item.caption.length > 15) {
-                          statusLabel = 'معتمد';
-                          statusColor = colors.primary;
-                        } else if (item.caption.contains('ملاحظة') ||
-                            item.caption.contains('تعديل')) {
-                          statusLabel = 'ملحوظة فنية';
-                          statusColor = colors.error;
-                        }
 
                         return Container(
                           decoration: BoxDecoration(
@@ -267,50 +319,31 @@ class _MediaGalleryViewState extends State<MediaGalleryView> {
                                   child: Stack(
                                     fit: StackFit.expand,
                                     children: [
-                                      _buildMediaThumbnail(item, colors),
-                                      Positioned(
-                                        top: 8,
-                                        right: 8,
-                                        child: Container(
-                                          padding: const EdgeInsets.symmetric(
-                                            horizontal: 8,
-                                            vertical: 4,
-                                          ),
-                                          decoration: BoxDecoration(
-                                            color: statusColor,
-                                            borderRadius:
-                                                AppRadius.borderRadiusMedium,
-                                          ),
-                                          child: Text(
-                                            statusLabel,
-                                            style: const TextStyle(
-                                              color: Colors.white,
-                                              fontSize: 9,
-                                              fontWeight: FontWeight.bold,
-                                            ),
+                                      Material(
+                                        color: Colors.transparent,
+                                        child: InkWell(
+                                          onTap: () => _openMedia(item),
+                                          child: _buildMediaThumbnail(
+                                            item,
+                                            colors,
                                           ),
                                         ),
                                       ),
                                       Positioned(
                                         bottom: 8,
                                         left: 8,
-                                        child: GestureDetector(
-                                          onTap: () {
-                                            context
-                                                .read<MediaCubit>()
-                                                .deleteMedia(item.id);
-                                          },
-                                          child: Container(
+                                        child: IconButton(
+                                          onPressed: () =>
+                                              _confirmDeleteMedia(item),
+                                          style: IconButton.styleFrom(
+                                            backgroundColor: Colors.black54,
+                                            foregroundColor: Colors.white,
+                                            minimumSize: const Size(32, 32),
                                             padding: const EdgeInsets.all(6),
-                                            decoration: const BoxDecoration(
-                                              color: Colors.black54,
-                                              shape: BoxShape.circle,
-                                            ),
-                                            child: const Icon(
-                                              AppIcons.delete,
-                                              color: Colors.white,
-                                              size: 14,
-                                            ),
+                                          ),
+                                          icon: const Icon(
+                                            AppIcons.delete,
+                                            size: 14,
                                           ),
                                         ),
                                       ),
@@ -376,22 +409,36 @@ class _MediaGalleryViewState extends State<MediaGalleryView> {
   }
 
   Widget _buildMediaThumbnail(MediaEntity item, ColorScheme colors) {
-    // If it's a web URL
-    if (item.filePath.startsWith('http')) {
-      return Image.network(
-        item.filePath,
-        fit: BoxFit.cover,
-        errorBuilder: (context, error, stackTrace) =>
-            _buildPlaceholderThumbnail(item, colors),
+    if (item.type == MediaTypeEnum.video) {
+      return Stack(
+        fit: StackFit.expand,
+        children: [
+          _buildPlaceholderThumbnail(item, colors),
+          const Center(
+            child: Icon(Icons.play_circle_fill, color: Colors.white, size: 52),
+          ),
+        ],
       );
     }
 
-    // Fallback: A super gorgeous visual design with a premium gradient representing the media!
-    return _buildPlaceholderThumbnail(item, colors);
+    return item.filePath.startsWith('http')
+        ? Image.network(
+            item.filePath,
+            fit: BoxFit.cover,
+            errorBuilder: (context, error, stackTrace) =>
+                _buildPlaceholderThumbnail(item, colors),
+          )
+        : Image.file(
+            File(item.filePath),
+            fit: BoxFit.cover,
+            errorBuilder: (context, error, stackTrace) =>
+                _buildPlaceholderThumbnail(item, colors),
+          );
   }
 
   Widget _buildPlaceholderThumbnail(MediaEntity item, ColorScheme colors) {
     final isImage = item.type == MediaTypeEnum.image;
+    final localization = AppLocalizations.of(context);
     return Container(
       decoration: BoxDecoration(
         gradient: LinearGradient(
@@ -414,7 +461,9 @@ class _MediaGalleryViewState extends State<MediaGalleryView> {
             ),
             Spacing.verticalSpaceTiny,
             Text(
-              isImage ? 'صورة توثيقية' : 'مقطع فيديو',
+              isImage
+                  ? localization.mediaTypeImage
+                  : localization.mediaTypeVideo,
               style: TextStyle(
                 color: Colors.white.withValues(alpha: 0.9),
                 fontSize: 10,
@@ -477,110 +526,307 @@ class _MediaGalleryViewState extends State<MediaGalleryView> {
     );
   }
 
-  void _showAddMediaDialog(BuildContext context) {
+  String _localizedMessage(String key) {
+    final localization = AppLocalizations.of(context);
+    return switch (key) {
+      'mediaAddedSuccess' => localization.mediaAddedSuccess,
+      'mediaDeletedSuccess' => localization.mediaDeletedSuccess,
+      'mediaInsufficientStorage' => localization.mediaInsufficientStorage,
+      'mediaSaveFailed' => localization.mediaSaveFailed,
+      'mediaDeleteFailed' => localization.mediaDeleteFailed,
+      'mediaPickerFailed' => localization.mediaPickerFailed,
+      _ => key,
+    };
+  }
+
+  void _showMessage(String message, {required bool isError}) {
     final colors = Theme.of(context).colorScheme;
+    ScaffoldMessenger.of(context).showSnackBar(
+      SnackBar(
+        content: Text(message),
+        backgroundColor: isError ? colors.error : colors.primary,
+      ),
+    );
+  }
+
+  Future<void> _confirmDeleteMedia(MediaEntity media) async {
+    final localization = AppLocalizations.of(context);
+    final shouldDelete = await showDialog<bool>(
+      context: context,
+      builder: (dialogContext) => AlertDialog(
+        title: Text(localization.deleteMediaTitle),
+        content: Text(localization.deleteMediaConfirmation),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.of(dialogContext).pop(false),
+            child: Text(localization.cancel),
+          ),
+          TextButton(
+            onPressed: () => Navigator.of(dialogContext).pop(true),
+            child: Text(localization.confirm),
+          ),
+        ],
+      ),
+    );
+    if (shouldDelete == true && mounted) {
+      await context.read<MediaCubit>().deleteMedia(media);
+    }
+  }
+
+  Future<void> _openMedia(MediaEntity media) {
+    return showDialog<void>(
+      context: context,
+      builder: (dialogContext) => Dialog(
+        child: media.type == MediaTypeEnum.video
+            ? _MediaVideoPlayer(media: media)
+            : InteractiveViewer(
+                child: media.filePath.startsWith('http')
+                    ? Image.network(media.filePath)
+                    : Image.file(File(media.filePath)),
+              ),
+      ),
+    );
+  }
+
+  Future<void> _showAddMediaDialog() async {
     final localization = AppLocalizations.of(context);
     final captionController = TextEditingController();
     MediaTypeEnum selectedType = MediaTypeEnum.image;
-    String mockPath =
-        'https://images.unsplash.com/photo-1542838132-92c53300491e?w=500';
-
-    showDialog(
-      context: context,
-      builder: (dialContext) {
-        return StatefulBuilder(
-          builder: (stContext, setStateDialog) {
-            return AlertDialog(
-              shape: RoundedRectangleBorder(
-                borderRadius: AppRadius.mediumBorderRadius,
-              ),
-              title: const Text(
-                'توثيق عمل جديد',
-                style: TextStyle(fontWeight: FontWeight.bold),
-              ),
-              content: Column(
-                mainAxisSize: MainAxisSize.min,
-                children: [
-                  Row(
-                    mainAxisAlignment: MainAxisAlignment.spaceAround,
-                    children: [
-                      ChoiceChip(
-                        label: const Text('صورة'),
-                        selected: selectedType == MediaTypeEnum.image,
-                        onSelected: (selected) {
-                          if (selected) {
-                            setStateDialog(() {
-                              selectedType = MediaTypeEnum.image;
-                              mockPath =
-                                  'https://images.unsplash.com/photo-1542838132-92c53300491e?w=500';
-                            });
-                          }
-                        },
-                      ),
-                      ChoiceChip(
-                        label: const Text('فيديو'),
-                        selected: selectedType == MediaTypeEnum.video,
-                        onSelected: (selected) {
-                          if (selected) {
-                            setStateDialog(() {
-                              selectedType = MediaTypeEnum.video;
-                              mockPath =
-                                  'https://www.w3schools.com/html/mov_bbb.mp4';
-                            });
-                          }
-                        },
-                      ),
-                    ],
-                  ),
-                  Spacing.verticalSpaceSmall,
-                  TextField(
-                    controller: captionController,
-                    decoration: const InputDecoration(
-                      labelText: 'ملاحظة / وصف التوثيق',
-                      hintText: 'مثال: تم إكمال فرد السجاد بنجاح',
+    _MediaCaptureSelection? selection;
+    try {
+      selection = await showDialog<_MediaCaptureSelection>(
+        context: context,
+        builder: (dialogContext) => StatefulBuilder(
+          builder: (context, setStateDialog) => AlertDialog(
+            shape: RoundedRectangleBorder(
+              borderRadius: AppRadius.mediumBorderRadius,
+            ),
+            title: Text(localization.addFieldMediaTitle),
+            content: Column(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                Wrap(
+                  spacing: Spacing.small,
+                  children: [
+                    ChoiceChip(
+                      label: Text(localization.mediaTypeImage),
+                      selected: selectedType == MediaTypeEnum.image,
+                      onSelected: (selected) {
+                        if (selected) {
+                          setStateDialog(
+                            () => selectedType = MediaTypeEnum.image,
+                          );
+                        }
+                      },
                     ),
-                  ),
-                ],
-              ),
-              actions: [
-                TextButton(
-                  onPressed: () => Navigator.of(dialContext).pop(),
-                  child: Text(
-                    localization.cancel,
-                    style: const TextStyle(color: Colors.grey),
+                    ChoiceChip(
+                      label: Text(localization.mediaTypeVideo),
+                      selected: selectedType == MediaTypeEnum.video,
+                      onSelected: (selected) {
+                        if (selected) {
+                          setStateDialog(
+                            () => selectedType = MediaTypeEnum.video,
+                          );
+                        }
+                      },
+                    ),
+                  ],
+                ),
+                Spacing.verticalSpaceSmall,
+                TextField(
+                  controller: captionController,
+                  decoration: InputDecoration(
+                    labelText: localization.mediaCaptionLabel,
+                    hintText: localization.mediaCaptionHint,
                   ),
                 ),
-                ElevatedButton(
-                  onPressed: () {
-                    final media = MediaEntity(
-                      id: 0,
-                      mosqueId: widget.mosqueId,
-                      type: selectedType,
-                      filePath: mockPath,
-                      caption: captionController.text.trim().isEmpty
-                          ? 'توثيق ميداني لأعمال الفرش'
-                          : captionController.text.trim(),
-                      createdAt: DateTime.now(),
-                      updatedAt: DateTime.now(),
-                      isDeleted: false,
-                    );
-
-                    context.read<MediaCubit>().addMedia(media);
-                    Navigator.of(dialContext).pop();
-                  },
-                  style: ElevatedButton.styleFrom(
-                    backgroundColor: colors.primary,
-                  ),
-                  child: Text(
-                    localization.confirm,
-                    style: const TextStyle(color: Colors.white),
-                  ),
+                Spacing.verticalSpaceSmall,
+                Wrap(
+                  alignment: WrapAlignment.center,
+                  spacing: Spacing.small,
+                  runSpacing: Spacing.small,
+                  children: [
+                    OutlinedButton.icon(
+                      onPressed: () => Navigator.of(dialogContext).pop(
+                        _MediaCaptureSelection(
+                          type: selectedType,
+                          source: MediaCaptureSource.camera,
+                          caption: captionController.text.trim(),
+                        ),
+                      ),
+                      icon: const Icon(Icons.camera_alt_outlined),
+                      label: Text(
+                        selectedType == MediaTypeEnum.image
+                            ? localization.takePhoto
+                            : localization.recordVideo,
+                      ),
+                    ),
+                    ElevatedButton.icon(
+                      onPressed: () => Navigator.of(dialogContext).pop(
+                        _MediaCaptureSelection(
+                          type: selectedType,
+                          source: MediaCaptureSource.gallery,
+                          caption: captionController.text.trim(),
+                        ),
+                      ),
+                      icon: const Icon(Icons.photo_library_outlined),
+                      label: Text(localization.chooseFromGallery),
+                    ),
+                  ],
                 ),
               ],
-            );
-          },
+            ),
+            actions: [
+              TextButton(
+                onPressed: () => Navigator.of(dialogContext).pop(),
+                child: Text(localization.cancel),
+              ),
+            ],
+          ),
+        ),
+      );
+    } finally {
+      captionController.dispose();
+    }
+
+    if (selection == null || !mounted) return;
+    final now = DateTime.now();
+    final date = DateFormat('yMd', localization.localeName).format(now);
+    final request = MediaCaptureRequest(
+      mosqueId: widget.mosqueId,
+      mosqueName: widget.mosqueName,
+      missionTaskId: widget.missionTaskId,
+      taskNumber: widget.taskNumber,
+      type: selection.type,
+      caption: selection.caption,
+      watermark: localization.watermarkFormat(
+        date,
+        widget.mosqueName,
+        widget.taskNumber,
+      ),
+      captureToken: sl<MediaStorageService>().createCaptureToken(),
+    );
+
+    setState(() => _isPickingMedia = true);
+    try {
+      final captured = await sl<MediaCaptureService>().pickMedia(
+        request: request,
+        source: selection.source,
+      );
+      if (captured != null && mounted) {
+        await _saveCapturedMedia(captured);
+      }
+    } catch (error) {
+      if (mounted) {
+        _showMessage(
+          '${localization.mediaPickerFailed}\n$error',
+          isError: true,
         );
-      },
+      }
+    } finally {
+      if (mounted) setState(() => _isPickingMedia = false);
+    }
+  }
+
+  Future<void> _saveCapturedMedia(CapturedMedia captured) async {
+    await context.read<MediaCubit>().addPickedMedia(captured);
+    await sl<MediaCaptureService>().clearPendingCapture();
+  }
+}
+
+class _MediaCaptureSelection {
+  final MediaTypeEnum type;
+  final MediaCaptureSource source;
+  final String caption;
+
+  const _MediaCaptureSelection({
+    required this.type,
+    required this.source,
+    required this.caption,
+  });
+}
+
+class _MediaVideoPlayer extends StatefulWidget {
+  final MediaEntity media;
+
+  const _MediaVideoPlayer({required this.media});
+
+  @override
+  State<_MediaVideoPlayer> createState() => _MediaVideoPlayerState();
+}
+
+class _MediaVideoPlayerState extends State<_MediaVideoPlayer> {
+  late final VideoPlayerController _controller;
+  String? _error;
+
+  @override
+  void initState() {
+    super.initState();
+    final path = widget.media.filePath;
+    _controller = path.startsWith('http')
+        ? VideoPlayerController.networkUrl(Uri.parse(path))
+        : VideoPlayerController.file(File(path));
+    _initializePlayer();
+  }
+
+  Future<void> _initializePlayer() async {
+    try {
+      await _controller.initialize();
+      if (mounted) setState(() {});
+    } catch (error) {
+      if (mounted) setState(() => _error = error.toString());
+    }
+  }
+
+  @override
+  void dispose() {
+    _controller.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final localization = AppLocalizations.of(context);
+    if (_error != null) {
+      return Padding(
+        padding: Spacing.mediumPadding,
+        child: Text(
+          '${localization.mediaUnavailable}\n$_error',
+          textAlign: TextAlign.center,
+        ),
+      );
+    }
+    if (!_controller.value.isInitialized) {
+      return const Padding(
+        padding: Spacing.largePadding,
+        child: Center(child: CircularProgressIndicator()),
+      );
+    }
+
+    return Padding(
+      padding: Spacing.mediumPadding,
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          AspectRatio(
+            aspectRatio: _controller.value.aspectRatio,
+            child: VideoPlayer(_controller),
+          ),
+          VideoProgressIndicator(_controller, allowScrubbing: true),
+          IconButton(
+            onPressed: () {
+              setState(() {
+                _controller.value.isPlaying
+                    ? _controller.pause()
+                    : _controller.play();
+              });
+            },
+            icon: Icon(
+              _controller.value.isPlaying ? Icons.pause : Icons.play_arrow,
+            ),
+          ),
+        ],
+      ),
     );
   }
 }

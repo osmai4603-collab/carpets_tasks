@@ -12,6 +12,7 @@ class SettlementEntry {
   final int missionId;
   final String entryKind;
   final double amount;
+  final String currencyCode;
   final int effect;
   final DateTime? dueDate;
   final String source;
@@ -27,6 +28,7 @@ class SettlementEntry {
     required this.missionId,
     required this.entryKind,
     required this.amount,
+    required this.currencyCode,
     required this.effect,
     required this.dueDate,
     required this.source,
@@ -44,6 +46,7 @@ class SettlementEntry {
       missionId: json['mission_id'] as int,
       entryKind: json['entry_kind'] as String,
       amount: (json['amount'] as num).toDouble(),
+      currencyCode: json['currency_code'] as String? ?? 'YER',
       effect: json['effect'] as int,
       dueDate: json['due_date'] == null
           ? null
@@ -63,6 +66,7 @@ class SettlementAuditEvent {
   final String? note;
   final DateTime createdAt;
   final double? amount;
+  final String currencyCode;
 
   const SettlementAuditEvent({
     required this.eventType,
@@ -70,6 +74,7 @@ class SettlementAuditEvent {
     required this.note,
     required this.createdAt,
     required this.amount,
+    required this.currencyCode,
   });
 
   factory SettlementAuditEvent.fromJson(Map<String, Object?> json) {
@@ -79,6 +84,7 @@ class SettlementAuditEvent {
       note: json['note'] as String?,
       createdAt: DateTime.parse(json['created_at'] as String),
       amount: (json['amount'] as num?)?.toDouble(),
+      currencyCode: json['currency_code'] as String? ?? 'YER',
     );
   }
 }
@@ -91,6 +97,7 @@ class LegacySettlementRecord {
   final int missionId;
   final String originalType;
   final double amount;
+  final String currencyCode;
   final String? description;
   final DateTime? recordCreatedAt;
   final bool isDeleted;
@@ -106,6 +113,7 @@ class LegacySettlementRecord {
     required this.missionId,
     required this.originalType,
     required this.amount,
+    required this.currencyCode,
     required this.description,
     required this.recordCreatedAt,
     required this.isDeleted,
@@ -123,6 +131,7 @@ class LegacySettlementRecord {
       missionId: json['mission_id'] as int,
       originalType: json['original_type'] as String,
       amount: (json['amount'] as num).toDouble(),
+      currencyCode: json['currency_code'] as String? ?? 'YER',
       description: json['description'] as String?,
       recordCreatedAt: json['record_created_at'] == null
           ? null

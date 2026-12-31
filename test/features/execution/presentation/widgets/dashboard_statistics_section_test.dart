@@ -1,4 +1,5 @@
 import 'package:carpets_tasks/core/localization/app_locale.dart';
+import 'package:carpets_tasks/core/currency/currency_info.dart';
 import 'package:carpets_tasks/features/control/domain/entities/statistics_entity.dart';
 import 'package:carpets_tasks/features/control/domain/use_cases/get_executive_statistics_use_case.dart';
 import 'package:carpets_tasks/features/control/presentation/cubit/dashboard_cubit.dart';
@@ -27,9 +28,8 @@ void main() {
       completedTasksCount: 32,
       pendingTasksCount: 33,
       inProgressTasksCount: 34,
-      totalBudget: 1000,
-      totalExpenses: 250,
-      remainingBudget: 750,
+      budgetByCurrency: {'YER': 1000},
+      expensesByCurrency: {'YER': 250},
     );
     when(
       () => getStatistics(),
@@ -54,9 +54,12 @@ void main() {
     expect(find.text('32'), findsOneWidget);
     expect(find.text('33'), findsOneWidget);
     expect(find.text('34'), findsOneWidget);
-    expect(find.text('1000'), findsOneWidget);
-    expect(find.text('250'), findsOneWidget);
-    expect(find.text('750'), findsOneWidget);
+    expect(
+      find.text(currencyInfoFor('YER').format(1000, 'ar')),
+      findsOneWidget,
+    );
+    expect(find.text(currencyInfoFor('YER').format(250, 'ar')), findsOneWidget);
+    expect(find.text(currencyInfoFor('YER').format(750, 'ar')), findsOneWidget);
     expect(find.text('YER'), findsOneWidget);
     expect(find.text('إجمالي الحملات'), findsOneWidget);
     expect(find.text('المهام قيد التنفيذ'), findsOneWidget);

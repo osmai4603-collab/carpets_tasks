@@ -17,6 +17,7 @@ final class WorkerTransactionsTable {
   /// - 'earning' : استحقاق مالي (تضاف لحساب العامل كأجر عمل)
   final String type = 'type';
   final String amount = 'amount';
+  final String currencyCode = 'currency_code';
   final String description = 'description';
   final String createdAt = 'created_at';
   final String updatedAt = 'updated_at';
@@ -28,6 +29,7 @@ final class WorkerTransactionsTable {
     missionId,
     type,
     amount,
+    currencyCode,
     description,
     createdAt,
     updatedAt,

@@ -7,6 +7,7 @@ import '../../../../app.dart';
 import '../../../../core/constants/app_icons.dart';
 import '../../../../core/constants/app_radius.dart';
 import '../../../../core/constants/app_spacing.dart';
+import '../../../../core/currency/currency_info.dart';
 import '../../../../features/auth/presentation/pages/change_password_page.dart';
 import '../../../../init_dependencies.dart';
 import '../../../../l10n/app_localizations.dart';
@@ -280,7 +281,7 @@ class SettingsView extends StatelessWidget {
                   if (val != null) {
                     context.read<SettingsCubit>().updateSettings(
                       AppSettingsEntity(
-                        currency: 'YER',
+                        currency: settings.currency,
                         theme: settings.theme,
                         locale: val,
                         notificationsEnabled: settings.notificationsEnabled,
@@ -297,8 +298,39 @@ class SettingsView extends StatelessWidget {
             ListTile(
               leading: Icon(AppIcons.currency, color: colors.primary),
               title: Text(localization.defaultCurrencyLabel),
-              subtitle: Text(localization.yemeniRialLabel),
-              trailing: const SizedBox.shrink(),
+              subtitle: Text(localization.defaultCurrencyLabel),
+              trailing: DropdownButton<String>(
+                value: supportedCurrencies.any(
+                  (currency) => currency.code == settings.currency,
+                )
+                    ? settings.currency
+                    : 'YER',
+                underline: const SizedBox(),
+                items: supportedCurrencies
+                    .map(
+                      (currency) => DropdownMenuItem(
+                        value: currency.code,
+                        child: Text(
+                          '${currency.code} - ${currency.nameFor(settings.locale)}',
+                        ),
+                      ),
+                    )
+                    .toList(),
+                onChanged: (code) {
+                  if (code == null) return;
+                  context.read<SettingsCubit>().updateSettings(
+                    AppSettingsEntity(
+                      currency: code,
+                      theme: settings.theme,
+                      locale: settings.locale,
+                      notificationsEnabled: settings.notificationsEnabled,
+                      isAutoLockEnabled: settings.isAutoLockEnabled,
+                      autoLockDurationMinutes:
+                          settings.autoLockDurationMinutes,
+                    ),
+                  );
+                },
+              ),
             ),
           ],
         ),
@@ -309,6 +341,28 @@ class SettingsView extends StatelessWidget {
         _buildSettingsCard(
           colors,
           children: [
+            SwitchListTile(
+              secondary: Icon(
+                Icons.notifications_active,
+                color: colors.primary,
+              ),
+              title: Text(localization.localNotificationsEnabledTitle),
+              subtitle: Text(localization.localNotificationsEnabledDescription),
+              value: settings.notificationsEnabled,
+              onChanged: (enabled) {
+                context.read<SettingsCubit>().updateSettings(
+                  AppSettingsEntity(
+                    currency: settings.currency,
+                    theme: settings.theme,
+                    locale: settings.locale,
+                    notificationsEnabled: enabled,
+                    isAutoLockEnabled: settings.isAutoLockEnabled,
+                    autoLockDurationMinutes: settings.autoLockDurationMinutes,
+                  ),
+                );
+              },
+            ),
+            const Divider(height: 1),
             SwitchListTile(
               secondary: Icon(AppIcons.security, color: colors.primary),
               title: Text(localization.autoLockWalletTitle),

@@ -685,6 +685,70 @@ class AppLocalizationsAr extends AppLocalizations {
   String get mediaTypeVideo => 'فيديو';
 
   @override
+  String get mediaGalleryAll => 'الكل';
+
+  @override
+  String get mediaGalleryImages => 'الصور';
+
+  @override
+  String get mediaGalleryVideos => 'الفيديو';
+
+  @override
+  String get mediaEmptyTitle => 'لا توجد وسائط بعد.';
+
+  @override
+  String get mediaEmptyBody => 'أضف صورة أو فيديو لتوثيق العمل الميداني.';
+
+  @override
+  String get addFieldMediaTitle => 'توثيق عمل جديد';
+
+  @override
+  String get mediaCaptionLabel => 'ملاحظة / وصف التوثيق';
+
+  @override
+  String get mediaCaptionHint => 'اكتب وصفًا مختصرًا';
+
+  @override
+  String get takePhoto => 'التقاط صورة';
+
+  @override
+  String get recordVideo => 'تسجيل فيديو';
+
+  @override
+  String get chooseFromGallery => 'اختيار من المعرض';
+
+  @override
+  String get deleteMediaTitle => 'حذف الوسيط';
+
+  @override
+  String get deleteMediaConfirmation =>
+      'سيتم حذف الأصل والنسخة ذات العلامة المائية من الجهاز. هل تريد المتابعة؟';
+
+  @override
+  String get mediaInsufficientStorage =>
+      'المساحة المتاحة غير كافية لحفظ هذا الوسيط. أفرغ مساحة ثم حاول مجددًا.';
+
+  @override
+  String get mediaSaveFailed =>
+      'تعذر حفظ الوسيط. تحقق من المساحة وحاول مجددًا.';
+
+  @override
+  String get mediaDeleteFailed =>
+      'تعذر إكمال حذف الوسيط؛ قد يبقى ملف داخلي غير معروض.';
+
+  @override
+  String get mediaPickerFailed => 'تعذر فتح الكاميرا أو معرض الوسائط.';
+
+  @override
+  String get mediaUnavailable => 'الملف غير متاح أو تعذر فتحه.';
+
+  @override
+  String get mediaAddedSuccess => 'تم حفظ الوسيط بنجاح';
+
+  @override
+  String get mediaDeletedSuccess => 'تم حذف الوسيط بنجاح';
+
+  @override
   String get documentationTitle => 'التوثيق المرئي';
 
   @override
@@ -695,7 +759,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String watermarkFormat(Object date, Object mosqueName, Object taskNumber) {
-    return '$mosqueName - $date - مهمة $taskNumber';
+    return '$mosqueName - $date - رقم المهمة $taskNumber';
   }
 
   @override
@@ -851,6 +915,9 @@ class AppLocalizationsAr extends AppLocalizations {
   String get notificationTypeOverdueTask => 'مهمة متأخرة';
 
   @override
+  String get notificationTypeOverdueCampaign => 'حملة متأخرة';
+
+  @override
   String get notificationTypeUnpaidWorker => 'مستحقات عامل';
 
   @override
@@ -858,6 +925,69 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get notificationTypeStalledMission => 'مهمة متعثرة';
+
+  @override
+  String overdueCampaignNotificationBody(Object campaignName) {
+    return 'انتهى موعد حملة «$campaignName».';
+  }
+
+  @override
+  String stalledCampaignNotificationBody(Object campaignName, int days) {
+    return 'لم تُحدّث حملة «$campaignName» منذ $days أيام.';
+  }
+
+  @override
+  String overdueTaskNotificationBody(
+    int taskNumber,
+    Object mosqueName,
+    Object campaignName,
+  ) {
+    return 'المهمة $taskNumber في مسجد «$mosqueName» ضمن حملة «$campaignName» متأخرة.';
+  }
+
+  @override
+  String overdueWorkerSettlementNotificationBody(
+    Object partyName,
+    Object campaignName,
+    Object amount,
+  ) {
+    return 'للعامل «$partyName» مستحق متبقٍ قدره $amount في حملة «$campaignName».';
+  }
+
+  @override
+  String overdueTransporterSettlementNotificationBody(
+    Object partyName,
+    Object campaignName,
+    Object amount,
+  ) {
+    return 'للناقل «$partyName» مستحق متبقٍ قدره $amount في حملة «$campaignName».';
+  }
+
+  @override
+  String get taskDueDateLabel => 'تاريخ الاستحقاق';
+
+  @override
+  String get noTaskDueDate => 'دون موعد';
+
+  @override
+  String get selectDateLabel => 'اختيار تاريخ';
+
+  @override
+  String get clearDateLabel => 'مسح التاريخ';
+
+  @override
+  String get localNotificationsEnabledTitle => 'التنبيهات المحلية';
+
+  @override
+  String get localNotificationsEnabledDescription =>
+      'جدولة تذكير يومي للمواعيد المتأخرة عند توفر إذن Android.';
+
+  @override
+  String get localNotificationChannelName => 'تذكيرات المهام';
+
+  @override
+  String get localNotificationChannelDescription =>
+      'تذكير يومي بالحملات والمهام والمستحقات المتأخرة';
 
   @override
   String get notificationsEmpty => 'لا توجد إشعارات حالياً';
@@ -1223,9 +1353,6 @@ class AppLocalizationsAr extends AppLocalizations {
   String get taskFinishedSuccess => 'تم إكمال المهمة بنجاح';
 
   @override
-  String get mediaAddedSuccess => 'تم إضافة الصورة بنجاح';
-
-  @override
   String get missionTasksTitle => 'مهام المسجد الميدانية';
 
   @override
@@ -1547,7 +1674,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get settlementParty => 'العامل أو الناقل';
 
   @override
-  String get settlementAmount => 'المبلغ (ريال يمني)';
+  String get settlementAmount => 'المبلغ';
 
   @override
   String get settlementDueDate => 'تاريخ الاستحقاق';
@@ -1650,4 +1777,157 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get settlementAuditHistoricalReviewRecorded => 'مراجعة سجل تاريخي';
+
+  @override
+  String get currencyCodeLabel => 'رمز العملة';
+
+  @override
+  String get reportCampaign => 'تقرير الحملة';
+
+  @override
+  String get reportCosts => 'تقرير التكاليف';
+
+  @override
+  String get reportWorkerStatement => 'كشف العامل';
+
+  @override
+  String get reportTransporterStatement => 'كشف الناقل';
+
+  @override
+  String get reportMosqueStatus => 'حالة المساجد';
+
+  @override
+  String get reportSelectCampaign => 'اختر الحملة';
+
+  @override
+  String get reportSelectParty => 'اختر الاسم';
+
+  @override
+  String get reportGenerateButton => 'إنشاء التقرير';
+
+  @override
+  String get reportPreviewTitle => 'معاينة التقرير';
+
+  @override
+  String get reportExportExcelButton => 'تصدير Excel';
+
+  @override
+  String get reportShareButton => 'مشاركة الملف';
+
+  @override
+  String get reportGeneratedAt => 'تاريخ الإنشاء';
+
+  @override
+  String get reportNoData => 'لا توجد بيانات لهذا التقرير.';
+
+  @override
+  String get reportSectionCampaign => 'بيانات الحملة';
+
+  @override
+  String get reportSectionContributions => 'مساهمات فاعلي الخير';
+
+  @override
+  String get reportSectionEstimates => 'التقدير المعتمد';
+
+  @override
+  String get reportSectionPurchases => 'المشتريات الفعلية';
+
+  @override
+  String get reportSectionPurchaseTotals => 'إجمالي المشتريات حسب العملة';
+
+  @override
+  String get reportSectionAccount => 'الحساب';
+
+  @override
+  String get reportSectionLedger => 'قيود دفتر التسوية';
+
+  @override
+  String get reportSectionBalances => 'الأرصدة حسب العملة';
+
+  @override
+  String get reportSectionMosques => 'حالة زيارات المساجد';
+
+  @override
+  String get reportSectionTaskStatuses => 'ملخص حالات الزيارات';
+
+  @override
+  String get reportRecordIdLabel => 'المعرف';
+
+  @override
+  String get reportReceivedAmountLabel => 'المبلغ المستلم';
+
+  @override
+  String get reportStartDateLabel => 'تاريخ البدء';
+
+  @override
+  String get reportEndDateLabel => 'تاريخ الانتهاء';
+
+  @override
+  String get reportDonorNameLabel => 'فاعل الخير';
+
+  @override
+  String get reportCarpetQuantityLabel => 'كمية السجاد';
+
+  @override
+  String get reportInsulationQuantityLabel => 'كمية العازل';
+
+  @override
+  String get reportGlueQuantityLabel => 'كمية الغراء';
+
+  @override
+  String get reportEstimatedTotalLabel => 'إجمالي التقدير';
+
+  @override
+  String get reportMaterialTypeLabel => 'نوع المادة';
+
+  @override
+  String get reportUnitPriceLabel => 'سعر الوحدة';
+
+  @override
+  String get reportTotalLabel => 'الإجمالي';
+
+  @override
+  String get reportSupplierLabel => 'المورد';
+
+  @override
+  String get reportPurchaseDateLabel => 'تاريخ الشراء';
+
+  @override
+  String get reportPartyNameLabel => 'اسم الحساب';
+
+  @override
+  String get reportEntryKindLabel => 'نوع القيد';
+
+  @override
+  String get reportAllocatedAmountLabel => 'المبلغ المخصص';
+
+  @override
+  String get reportSourceLabel => 'المصدر';
+
+  @override
+  String get reportEffectLabel => 'الأثر';
+
+  @override
+  String get reportTaskStatusLabel => 'حالة الزيارة';
+
+  @override
+  String get reportStatusCountLabel => 'العدد';
+
+  @override
+  String get reportDeliveredCarpetLabel => 'السجاد المستلم';
+
+  @override
+  String get reportDeliveredInsulationLabel => 'العازل المستلم';
+
+  @override
+  String get reportDeliveredGlueLabel => 'الغراء المستلم';
+
+  @override
+  String get reportShareError => 'تعذرت مشاركة الملف.';
+
+  @override
+  String get reportSharePdf => 'إنشاء ومشاركة PDF';
+
+  @override
+  String get reportShareExcel => 'إنشاء ومشاركة Excel';
 }

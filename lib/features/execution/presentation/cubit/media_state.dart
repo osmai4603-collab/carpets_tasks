@@ -32,9 +32,10 @@ class MediaOperationSuccess extends MediaState {
 
 class MediaError extends MediaState {
   final String message;
+  final String? localizedMessageKey;
 
-  const MediaError({required this.message});
+  const MediaError({required this.message, this.localizedMessageKey});
 
   @override
-  List<Object?> get props => [message];
+  List<Object?> get props => [message, localizedMessageKey];
 }

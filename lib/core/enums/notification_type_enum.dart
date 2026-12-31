@@ -5,12 +5,14 @@ sealed class NotificationTypeEnum extends AppEnum {
   const NotificationTypeEnum();
 
   static const overdueTask = OverdueTaskNotificationType._();
+  static const overdueCampaign = OverdueCampaignNotificationType._();
   static const unpaidWorker = UnpaidWorkerNotificationType._();
   static const unpaidTransporter = UnpaidTransporterNotificationType._();
   static const stalledMission = StalledMissionNotificationType._();
 
   static List<NotificationTypeEnum> get values => [
     overdueTask,
+    overdueCampaign,
     unpaidWorker,
     unpaidTransporter,
     stalledMission,
@@ -22,6 +24,20 @@ sealed class NotificationTypeEnum extends AppEnum {
       orElse: () => throw ArgumentError('Unknown NotificationTypeEnum: $name'),
     );
   }
+}
+
+final class OverdueCampaignNotificationType extends NotificationTypeEnum {
+  const OverdueCampaignNotificationType._();
+
+  @override
+  String get name => 'overdue_campaign';
+
+  @override
+  int get index => 1;
+
+  @override
+  String displayName(AppLocalizations localization) =>
+      localization.notificationTypeOverdueCampaign;
 }
 
 final class OverdueTaskNotificationType extends NotificationTypeEnum {
@@ -45,7 +61,7 @@ final class UnpaidWorkerNotificationType extends NotificationTypeEnum {
   String get name => 'unpaid_worker';
 
   @override
-  int get index => 1;
+  int get index => 2;
 
   @override
   String displayName(AppLocalizations localization) =>
@@ -59,7 +75,7 @@ final class UnpaidTransporterNotificationType extends NotificationTypeEnum {
   String get name => 'unpaid_transporter';
 
   @override
-  int get index => 2;
+  int get index => 3;
 
   @override
   String displayName(AppLocalizations localization) =>
@@ -73,7 +89,7 @@ final class StalledMissionNotificationType extends NotificationTypeEnum {
   String get name => 'stalled_mission';
 
   @override
-  int get index => 3;
+  int get index => 4;
 
   @override
   String displayName(AppLocalizations localization) =>

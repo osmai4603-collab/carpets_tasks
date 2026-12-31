@@ -16,6 +16,7 @@ import 'package:carpets_tasks/features/campaigns/presentation/cubit/cost_estimat
 import 'package:carpets_tasks/features/campaigns/campaigns_injection.dart';
 import 'package:carpets_tasks/features/execution/presentation/pages/mission_tasks_page.dart';
 import 'package:carpets_tasks/core/enums/mission_status_enum.dart';
+import 'package:carpets_tasks/core/widgets/currency_selector.dart';
 
 class MissionsPage extends StatefulWidget {
   const MissionsPage({super.key});
@@ -788,6 +789,7 @@ class _MissionFormDialogState extends State<MissionFormDialog> {
   late final TextEditingController _descriptionController;
   late final TextEditingController _budgetController;
   late MissionStatusEnum _status;
+  late String _currencyCode;
 
   @override
   void initState() {
@@ -801,6 +803,7 @@ class _MissionFormDialogState extends State<MissionFormDialog> {
       text: mission?.totalBudget?.toString() ?? '',
     );
     _status = mission?.status ?? MissionStatusEnum.pendingApproval;
+    _currencyCode = mission?.currencyCode ?? 'YER';
   }
 
   @override
@@ -828,6 +831,7 @@ class _MissionFormDialogState extends State<MissionFormDialog> {
         installationPricePerMeter: mission?.installationPricePerMeter ?? 0,
         totalBudget: budgetText.isEmpty ? null : double.parse(budgetText),
         receivedAmount: mission?.receivedAmount,
+        currencyCode: _currencyCode,
         startDate: mission?.startDate,
         endDate: mission?.endDate,
         createdAt: mission?.createdAt ?? now,
@@ -893,6 +897,13 @@ class _MissionFormDialogState extends State<MissionFormDialog> {
                     return localization.campaignBudgetInvalid;
                   }
                   return null;
+                },
+              ),
+              const SizedBox(height: 12),
+              CurrencySelector(
+                value: _currencyCode,
+                onChanged: (currencyCode) {
+                  setState(() => _currencyCode = currencyCode);
                 },
               ),
               DropdownButtonFormField<MissionStatusEnum>(

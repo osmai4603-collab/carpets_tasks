@@ -331,19 +331,21 @@ class _MissionTasksViewState extends State<MissionTasksView> {
                         }
 
                         Widget buildTaskCard(MissionTaskEntity task) {
-                          final mosque = mosquesState.mosques.firstWhere(
-                            (m) => m.id == task.mosqueId,
-                            orElse: () => MosqueEntity(
-                              id: task.mosqueId,
-                              name: 'مسجد ميداني',
-                              district: 'الحي العام',
-                              city: 'صنعاء',
-                              imamName: 'احمد ناصر الراعي',
-                              imamPhone: '+967 774228355',
-                              createdAt: DateTime.now(),
-                              updatedAt: DateTime.now(),
-                            ),
-                          );
+                          final mosque = mosquesState.mosques
+                              .cast<MosqueEntity>()
+                              .firstWhere(
+                                (m) => m.id == task.mosqueId,
+                                orElse: () => MosqueEntity(
+                                  id: task.mosqueId,
+                                  name: 'مسجد ميداني',
+                                  district: 'الحي العام',
+                                  city: 'صنعاء',
+                                  imamName: 'احمد ناصر الراعي',
+                                  imamPhone: '+967 774228355',
+                                  createdAt: DateTime.now(),
+                                  updatedAt: DateTime.now(),
+                                ),
+                              );
                           return _buildTaskCard(
                             context,
                             task,
@@ -653,18 +655,18 @@ class _MissionTasksViewState extends State<MissionTasksView> {
                         }
                       },
                       items: [
-                        DropdownMenuItem(
-                          value: MissionTaskStatus.pending.name,
-                          child: const Text('معلق'),
-                        ),
-                        DropdownMenuItem(
-                          value: MissionTaskStatus.inProgress.name,
-                          child: const Text('قيد التنفيذ'),
-                        ),
-                        DropdownMenuItem(
-                          value: MissionTaskStatus.completed.name,
-                          child: const Text('مكتمل'),
-                        ),
+                        ...MissionTaskStatus.values
+                            .where(
+                              (status) =>
+                                  status == task.taskStatus ||
+                                  task.taskStatus.canTransitionTo(status),
+                            )
+                            .map(
+                              (status) => DropdownMenuItem(
+                                value: status.name,
+                                child: Text(status.displayName(localization)),
+                              ),
+                            ),
                       ],
                     ),
                   ],
@@ -731,6 +733,7 @@ class _MissionTaskFormDialogState extends State<MissionTaskFormDialog> {
   late final TextEditingController _glueCountController;
   late int? _selectedMosqueId;
   late String _priority;
+  DateTime? _dueDate;
   bool _saving = false;
 
   @override
@@ -741,6 +744,7 @@ class _MissionTaskFormDialogState extends State<MissionTaskFormDialog> {
         task?.mosqueId ??
         (widget.mosques.isEmpty ? null : widget.mosques.first.id);
     _priority = task?.priority ?? 'normal';
+    _dueDate = task?.dueDate;
     _carpetAreaController = TextEditingController(
       text: (task?.carpetArea ?? 0).toString(),
     );
@@ -777,6 +781,7 @@ class _MissionTaskFormDialogState extends State<MissionTaskFormDialog> {
       deliveredGlueCount: task?.deliveredGlueCount ?? 0,
       taskNumber: task?.taskNumber ?? 0,
       taskStatus: task?.taskStatus ?? MissionTaskStatus.pending,
+      dueDate: _dueDate,
       createdAt: task?.createdAt ?? now,
       updatedAt: now,
       isDeleted: false,
@@ -843,6 +848,33 @@ class _MissionTaskFormDialogState extends State<MissionTaskFormDialog> {
                   if (value != null) setState(() => _priority = value);
                 },
               ),
+              ListTile(
+                contentPadding: EdgeInsets.zero,
+                title: Text(localization.taskDueDateLabel),
+                subtitle: Text(
+                  _dueDate == null
+                      ? localization.noTaskDueDate
+                      : MaterialLocalizations.of(
+                          context,
+                        ).formatMediumDate(_dueDate!),
+                ),
+                trailing: Row(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    IconButton(
+                      tooltip: localization.selectDateLabel,
+                      onPressed: _selectDueDate,
+                      icon: const Icon(Icons.calendar_month),
+                    ),
+                    if (_dueDate != null)
+                      IconButton(
+                        tooltip: localization.clearDateLabel,
+                        onPressed: () => setState(() => _dueDate = null),
+                        icon: const Icon(Icons.clear),
+                      ),
+                  ],
+                ),
+              ),
               _nonNegativeDoubleField(
                 controller: _carpetAreaController,
                 label: localization.carpetAreaLabel,
@@ -905,5 +937,20 @@ class _MissionTaskFormDialogState extends State<MissionTaskFormDialog> {
             : null;
       },
     );
+  }
+
+  Future<void> _selectDueDate() async {
+    final now = DateTime.now();
+    final selected = await showDatePicker(
+      context: context,
+      initialDate: _dueDate ?? DateTime(now.year, now.month, now.day),
+      firstDate: DateTime(1900),
+      lastDate: DateTime(2100),
+    );
+    if (selected != null && mounted) {
+      setState(
+        () => _dueDate = DateTime(selected.year, selected.month, selected.day),
+      );
+    }
   }
 }

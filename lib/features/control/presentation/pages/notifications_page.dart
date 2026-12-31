@@ -45,7 +45,8 @@ class _NotificationsViewState extends State<NotificationsView> {
         actions: [
           IconButton(
             icon: Icon(AppIcons.sync, color: colors.primary),
-            onPressed: () => context.read<NotificationsCubit>().loadNotifications(),
+            onPressed: () =>
+                context.read<NotificationsCubit>().loadNotifications(),
           ),
         ],
       ),
@@ -62,12 +63,21 @@ class _NotificationsViewState extends State<NotificationsView> {
                     child: Column(
                       mainAxisAlignment: MainAxisAlignment.center,
                       children: [
-                        Icon(AppIcons.info, size: AppSizes.iconHuge, color: colors.error),
+                        Icon(
+                          AppIcons.info,
+                          size: AppSizes.iconHuge,
+                          color: colors.error,
+                        ),
                         Spacing.verticalSpaceMedium,
-                        Text(state.message, style: TextStyle(color: colors.error)),
+                        Text(
+                          state.message,
+                          style: TextStyle(color: colors.error),
+                        ),
                         Spacing.verticalSpaceMedium,
                         ElevatedButton(
-                          onPressed: () => context.read<NotificationsCubit>().loadNotifications(),
+                          onPressed: () => context
+                              .read<NotificationsCubit>()
+                              .loadNotifications(),
                           child: Text(localization.checkNotifications),
                         ),
                       ],
@@ -79,7 +89,9 @@ class _NotificationsViewState extends State<NotificationsView> {
                     return Center(
                       child: Text(
                         localization.notificationsEmpty,
-                        style: TextStyle(color: colors.onSurface.withAlpha(127)),
+                        style: TextStyle(
+                          color: colors.onSurface.withAlpha(127),
+                        ),
                       ),
                     );
                   }
@@ -88,7 +100,12 @@ class _NotificationsViewState extends State<NotificationsView> {
                     itemCount: filtered.length,
                     itemBuilder: (context, index) {
                       final notification = filtered[index];
-                      return _buildNotificationItem(context, notification, localization, colors);
+                      return _buildNotificationItem(
+                        context,
+                        notification,
+                        localization,
+                        colors,
+                      );
                     },
                   );
                 }
@@ -101,10 +118,16 @@ class _NotificationsViewState extends State<NotificationsView> {
     );
   }
 
-  Widget _buildCategoryFilter(AppLocalizations localization, ColorScheme colors) {
+  Widget _buildCategoryFilter(
+    AppLocalizations localization,
+    ColorScheme colors,
+  ) {
     final categories = [
       {'id': 'all', 'label': localization.notificationsCategoryAll},
-      {'id': 'operations', 'label': localization.notificationsCategoryOperations},
+      {
+        'id': 'operations',
+        'label': localization.notificationsCategoryOperations,
+      },
       {'id': 'finance', 'label': localization.notificationsCategoryFinance},
     ];
 
@@ -142,10 +165,21 @@ class _NotificationsViewState extends State<NotificationsView> {
   List<NotificationEntity> _filterNotifications(List<NotificationEntity> list) {
     if (_selectedCategory == 'all') return list;
     if (_selectedCategory == 'operations') {
-      return list.where((n) => n.type == 'overdue_task' || n.type == 'stalled_mission').toList();
+      return list
+          .where(
+            (n) =>
+                n.type == 'overdue_task' ||
+                n.type == 'overdue_campaign' ||
+                n.type == 'stalled_mission',
+          )
+          .toList();
     }
     if (_selectedCategory == 'finance') {
-      return list.where((n) => n.type == 'unpaid_worker' || n.type == 'unpaid_transporter').toList();
+      return list
+          .where(
+            (n) => n.type == 'unpaid_worker' || n.type == 'unpaid_transporter',
+          )
+          .toList();
     }
     return list;
   }
@@ -157,12 +191,14 @@ class _NotificationsViewState extends State<NotificationsView> {
     ColorScheme colors,
   ) {
     final typeEnum = _getTypeEnum(notification.type);
-    final displayTypeName = typeEnum?.displayName(localization) ?? notification.type;
+    final displayTypeName =
+        typeEnum?.displayName(localization) ?? notification.type;
     final isUnread = !notification.isRead;
 
     Color itemColor;
     IconData icon;
-    if (notification.type == 'overdue_task') {
+    if (notification.type == 'overdue_task' ||
+        notification.type == 'overdue_campaign') {
       itemColor = colors.error;
       icon = AppIcons.tasks;
     } else if (notification.type == 'stalled_mission') {
@@ -194,7 +230,9 @@ class _NotificationsViewState extends State<NotificationsView> {
           color: isUnread ? itemColor.withAlpha(20) : colors.surface,
           borderRadius: AppRadius.mediumBorderRadius,
           border: Border.all(
-            color: isUnread ? itemColor.withAlpha(127) : colors.outlineVariant.withAlpha(127),
+            color: isUnread
+                ? itemColor.withAlpha(127)
+                : colors.outlineVariant.withAlpha(127),
             width: isUnread ? 1.5 : 1.0,
           ),
         ),
@@ -226,14 +264,21 @@ class _NotificationsViewState extends State<NotificationsView> {
               ),
               if (isUnread)
                 Container(
-                  padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 6,
+                    vertical: 2,
+                  ),
                   decoration: BoxDecoration(
                     color: colors.primary,
                     borderRadius: AppRadius.smallBorderRadius,
                   ),
                   child: Text(
                     localization.newLabel,
-                    style: const TextStyle(color: Colors.white, fontSize: 8, fontWeight: FontWeight.bold),
+                    style: const TextStyle(
+                      color: Colors.white,
+                      fontSize: 8,
+                      fontWeight: FontWeight.bold,
+                    ),
                   ),
                 ),
             ],
@@ -275,7 +320,9 @@ class _NotificationsViewState extends State<NotificationsView> {
           trailing: IconButton(
             icon: Icon(AppIcons.delete, color: colors.error.withAlpha(153)),
             onPressed: () {
-              context.read<NotificationsCubit>().deleteNotification(notification.id);
+              context.read<NotificationsCubit>().deleteNotification(
+                notification.id,
+              );
             },
           ),
         ),

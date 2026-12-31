@@ -2,6 +2,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 import '../../../../core/constants/app_spacing.dart';
+import '../../../../core/currency/currency_info.dart';
+import '../../../../core/widgets/currency_selector.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../domain/entities/cost_estimate_breakdown.dart';
 import '../../domain/entities/cost_estimate_entity.dart';
@@ -33,6 +35,7 @@ class _CostEstimatePageState extends State<CostEstimatePage> {
     'workerTransport': TextEditingController(),
   };
   bool _fieldsLoaded = false;
+  String _currencyCode = 'YER';
 
   @override
   void dispose() {
@@ -45,6 +48,7 @@ class _CostEstimatePageState extends State<CostEstimatePage> {
   void _populateFields(CostEstimateEntity? estimate) {
     if (_fieldsLoaded) return;
     _fieldsLoaded = true;
+    _currencyCode = estimate?.currencyCode ?? 'YER';
     _controllers['carpet']!.text =
         estimate?.carpetPricePerMeter.toString() ?? '0';
     _controllers['insulation']!.text =
@@ -59,7 +63,10 @@ class _CostEstimatePageState extends State<CostEstimatePage> {
 
   double _price(String key) => double.tryParse(_controllers[key]!.text) ?? 0;
 
-  String _formatMoney(double amount) => amount.toStringAsFixed(2);
+  String _formatMoney(double amount) {
+    final locale = Localizations.localeOf(context).toLanguageTag();
+    return currencyInfoFor(_currencyCode).formatAmount(amount, locale);
+  }
 
   String _formatQuantity(num quantity) {
     if (quantity == quantity.roundToDouble()) {
@@ -79,6 +86,7 @@ class _CostEstimatePageState extends State<CostEstimatePage> {
       installationPricePerMeter: _price('installation'),
       transportCost: _price('transport'),
       workerTransportCost: _price('workerTransport'),
+      currencyCode: _currencyCode,
       notes: current?.notes,
       createdAt: current?.createdAt ?? now,
       updatedAt: now,
@@ -112,7 +120,7 @@ class _CostEstimatePageState extends State<CostEstimatePage> {
       ),
       decoration: InputDecoration(
         labelText: label,
-        suffixText: '${localization.currencyYER} / $unit',
+        suffixText: '$_currencyCode / $unit',
       ),
       validator: (value) {
         final price = double.tryParse(value?.trim() ?? '');
@@ -182,7 +190,7 @@ class _CostEstimatePageState extends State<CostEstimatePage> {
     const spacing = SizedBox(height: Spacing.medium);
     final squareMeter = localization.costEstimateSquareMeterUnit;
     final glueUnit = localization.costEstimateGlueUnit;
-    final currency = localization.currencyYER;
+    final currency = _currencyCode;
 
     return Form(
       key: _formKey,
@@ -192,6 +200,11 @@ class _CostEstimatePageState extends State<CostEstimatePage> {
           Text(
             localization.costEstimateQuantitySource,
             style: TextStyle(color: colors.onSurfaceVariant),
+          ),
+          spacing,
+          CurrencySelector(
+            value: _currencyCode,
+            onChanged: (code) => setState(() => _currencyCode = code),
           ),
           spacing,
           Text(

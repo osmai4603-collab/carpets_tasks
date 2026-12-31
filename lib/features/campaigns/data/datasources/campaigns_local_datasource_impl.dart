@@ -267,6 +267,7 @@ class CampaignsLocalDataSourceImpl implements CampaignsLocalDataSource {
         table: table.tableName,
         data: {
           table.contributionAmount: missionDonor.contributionAmount,
+          table.currencyCode: missionDonor.currencyCode,
           table.isDeleted: 0,
           table.updatedAt: DateTime.now().toIso8601String(),
         },
@@ -303,23 +304,20 @@ class CampaignsLocalDataSourceImpl implements CampaignsLocalDataSource {
       db.execute('BEGIN IMMEDIATE');
       try {
         final missions = db.select('''
-            SELECT m.id, m.title, m.received_amount,
-              COALESCE(SUM(
-                CASE WHEN md.is_deleted = 0
-                  THEN COALESCE(md.contribution_amount, 0)
-                  ELSE 0
-                END
-              ), 0) AS mission_donors_amount
+            SELECT m.id, m.title, m.received_amount, m.currency_code,
+              COALESCE(md.currency_code, m.currency_code) AS contribution_currency,
+              COALESCE(SUM(md.contribution_amount), 0) AS mission_donors_amount
             FROM missions m
-            LEFT JOIN mission_donors md ON md.mission_id = m.id
+            LEFT JOIN mission_donors md
+              ON md.mission_id = m.id AND md.is_deleted = 0
             WHERE m.is_deleted = 0
-            GROUP BY m.id
-            ORDER BY m.title COLLATE NOCASE
+            GROUP BY m.id, COALESCE(md.currency_code, m.currency_code)
+            ORDER BY m.title COLLATE NOCASE, contribution_currency
           ''');
         final latestByMission = db.prepare('''
             SELECT id, mission_title, mission_donors_amount, received_amount
             FROM ${table.tableName}
-            WHERE ${table.missionId} = ?
+            WHERE ${table.missionId} = ? AND ${table.currencyCode} = ?
             ORDER BY ${table.id} DESC
             LIMIT 1
           ''');
@@ -327,9 +325,10 @@ class CampaignsLocalDataSourceImpl implements CampaignsLocalDataSource {
             INSERT INTO ${table.tableName} (
               ${table.missionId}, ${table.missionTitle},
               ${table.missionDonorsAmount}, ${table.receivedAmount},
+              ${table.currencyCode},
               ${table.referenceSource}, ${table.comparisonSource}, ${table.status},
               ${table.reviewNote}, ${table.createdAt}, ${table.updatedAt}
-            ) VALUES (?, ?, ?, ?, ?, ?, ?, NULL, ?, ?)
+            ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, NULL, ?, ?)
           ''');
         final insertEvent = db.prepare('''
             INSERT INTO ${table.eventsTableName} (
@@ -342,11 +341,18 @@ class CampaignsLocalDataSourceImpl implements CampaignsLocalDataSource {
           for (final mission in missions) {
             final missionId = mission['id'] as int;
             final missionTitle = mission['title'] as String;
+            final contributionCurrency =
+                mission['contribution_currency'] as String;
+            final missionCurrency = mission['currency_code'] as String;
             final referenceAmount = (mission['mission_donors_amount'] as num)
                 .toDouble();
-            final receivedAmount = (mission['received_amount'] as num?)
-                ?.toDouble();
-            final previousRows = latestByMission.select([missionId]);
+            final receivedAmount = contributionCurrency == missionCurrency
+                ? (mission['received_amount'] as num?)?.toDouble()
+                : null;
+            final previousRows = latestByMission.select([
+              missionId,
+              contributionCurrency,
+            ]);
             final previous = previousRows.isEmpty ? null : previousRows.first;
             if (previous != null &&
                 _sameNullableAmount(
@@ -369,8 +375,11 @@ class CampaignsLocalDataSourceImpl implements CampaignsLocalDataSource {
               missionTitle,
               referenceAmount,
               receivedAmount,
+              contributionCurrency,
               'mission_donors.contribution_amount',
-              'missions.received_amount',
+              contributionCurrency == missionCurrency
+                  ? 'missions.received_amount'
+                  : 'no matching campaign received amount',
               status,
               now,
               now,
@@ -404,7 +413,7 @@ class CampaignsLocalDataSourceImpl implements CampaignsLocalDataSource {
           JOIN (
             SELECT ${table.missionId}, MAX(${table.id}) AS latest_id
             FROM ${table.tableName}
-            GROUP BY ${table.missionId}
+            GROUP BY ${table.missionId}, ${table.currencyCode}
           ) latest ON latest.latest_id = reconciliation.${table.id}
           JOIN missions ON missions.id = reconciliation.${table.missionId}
           WHERE missions.is_deleted = 0

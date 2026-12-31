@@ -16,9 +16,11 @@ import 'package:carpets_tasks/core/tables/cost_estimates_table.dart';
 import 'package:carpets_tasks/core/tables/purchases_table.dart';
 import 'package:carpets_tasks/core/tables/media_table.dart';
 import 'package:carpets_tasks/core/tables/notifications_table.dart';
+import 'package:carpets_tasks/core/tables/notification_cycles_table.dart';
 import 'package:carpets_tasks/core/tables/mission_tasks_table.dart';
 import 'package:carpets_tasks/core/tables/mission_donors_table.dart';
 import 'package:carpets_tasks/core/tables/donor_reconciliations_table.dart';
+import 'package:carpets_tasks/core/tables/currencies_table.dart';
 
 final class SqliteService {
   static SqliteService? _instance;
@@ -27,7 +29,7 @@ final class SqliteService {
   factory SqliteService() => instance;
 
   static Database? _database;
-  static const int _version = 18;
+  static const int _version = 22;
   static const int _minimumSupportedVersion = 16;
   static const String _dbName = 'carpets_tasks.db';
 
@@ -84,7 +86,7 @@ final class SqliteService {
           'DROP TABLE IF EXISTS ${DonorReconciliationsTable().tableName}',
         );
       }
-      if (candidateVersion < _version) {
+      if (candidateVersion < 18) {
         expectedSchema.execute('DROP TABLE IF EXISTS settlement_audit_events');
         expectedSchema.execute(
           'DROP TABLE IF EXISTS settlement_history_reviews',
@@ -93,6 +95,16 @@ final class SqliteService {
           'DROP TABLE IF EXISTS settlement_allocation_events',
         );
         expectedSchema.execute('DROP TABLE IF EXISTS settlement_entries');
+      }
+      if (candidateVersion < 20) {
+        expectedSchema.execute(
+          'DROP TABLE IF EXISTS ${NotificationCyclesTable().tableName}',
+        );
+      }
+      if (candidateVersion < 21) {
+        expectedSchema.execute(
+          'DROP TABLE IF EXISTS ${CurrenciesTable().tableName}',
+        );
       }
       final expectedTables = expectedSchema
           .select(
@@ -111,6 +123,34 @@ final class SqliteService {
         };
         for (final expectedColumn in expectedColumns) {
           final columnName = expectedColumn['name'] as String;
+          if (table == MediaTable().tableName &&
+              candidateVersion < 19 &&
+              {
+                MediaTable().originalFilePath,
+                MediaTable().missionTaskId,
+                MediaTable().captureToken,
+              }.contains(columnName)) {
+            continue;
+          }
+          if (table == MissionTasksTable().tableName &&
+              candidateVersion < 20 &&
+              columnName == MissionTasksTable().dueDate) {
+            continue;
+          }
+          if (candidateVersion < 21 &&
+              columnName == 'currency_code' &&
+              {
+                MissionsTable().tableName,
+                MissionDonorsTable().tableName,
+                DonorReconciliationsTable().tableName,
+                CostEstimatesTable().tableName,
+                PurchasesTable().tableName,
+                WorkerTransactionsTable().tableName,
+                TransporterTransactionsTable().tableName,
+                'settlement_entries',
+              }.contains(table)) {
+            continue;
+          }
           final actualColumn = actualColumns[columnName];
           if (actualColumn == null ||
               actualColumn['type'].toString().toUpperCase() !=
@@ -261,6 +301,7 @@ final class SqliteService {
 
   /// إنشاء جميع الجداول بترتيب الاعتمادية الصحيح.
   void _onCreate(Database db) {
+    _createCurrenciesTable(db);
     _createDonorsTable(db);
     _createWorkersTable(db);
     _createTransportersTable(db);
@@ -274,11 +315,14 @@ final class SqliteService {
     _createPurchasesTable(db);
     _createMediaTable(db);
     _createNotificationsTable(db);
+    _createNotificationCyclesTable(db);
     _createMissionDonorsTable(db);
     _createDonorReconciliationTables(db);
     _createFinancialSettlementTables(db);
     _createIndexes(db);
+    _createMissionTaskDueDateTriggers(db);
     _createMissionTaskRouteOrderObjects(db);
+    _createCurrencyValidationTriggers(db);
   }
 
   void _createDonorsTable(Database db) {
@@ -293,6 +337,80 @@ final class SqliteService {
         ${table.updatedAt} TEXT NOT NULL DEFAULT (DATETIME('now', 'localtime')),
         ${table.isDeleted} INTEGER NOT NULL DEFAULT 0
       )
+    ''');
+  }
+
+  static void _createCurrenciesTable(Database db) {
+    final table = CurrenciesTable();
+    db.execute('''
+      CREATE TABLE IF NOT EXISTS ${table.tableName} (
+        ${table.code} TEXT PRIMARY KEY NOT NULL
+          CHECK(length(${table.code}) = 3 AND ${table.code} GLOB '[A-Z][A-Z][A-Z]'),
+        ${table.nameEn} TEXT NOT NULL,
+        ${table.nameAr} TEXT NOT NULL,
+        ${table.symbol} TEXT NOT NULL,
+        ${table.decimalDigits} INTEGER NOT NULL CHECK(${table.decimalDigits} BETWEEN 0 AND 3),
+        ${table.isActive} INTEGER NOT NULL DEFAULT 1 CHECK(${table.isActive} IN (0, 1))
+      )
+    ''');
+    db.execute('''
+      INSERT OR IGNORE INTO ${table.tableName}
+        (${table.code}, ${table.nameEn}, ${table.nameAr}, ${table.symbol}, ${table.decimalDigits})
+      VALUES
+        ('YER', 'Yemeni Rial', 'ريال يمني', 'ر.ي', 0),
+        ('USD', 'US Dollar', 'دولار أمريكي', '\$', 2),
+        ('SAR', 'Saudi Riyal', 'ريال سعودي', 'ر.س', 2),
+        ('EUR', 'Euro', 'يورو', '€', 2)
+    ''');
+  }
+
+  static void _createCurrencyValidationTriggers(Database db) {
+    const financialTables = [
+      'mission_donors',
+      'donor_reconciliations',
+      'cost_estimates',
+      'purchases',
+      'worker_transactions',
+      'transporter_transactions',
+      'settlement_entries',
+    ];
+    for (final table in financialTables) {
+      db.execute('''
+        CREATE TRIGGER IF NOT EXISTS trg_${table}_currency_insert
+        BEFORE INSERT ON $table
+        WHEN NOT EXISTS (
+          SELECT 1 FROM currencies
+          WHERE code = NEW.currency_code AND is_active = 1
+        )
+        BEGIN
+          SELECT RAISE(ABORT, 'Currency must be active');
+        END
+      ''');
+      db.execute('''
+        CREATE TRIGGER IF NOT EXISTS trg_${table}_currency_update
+        BEFORE UPDATE OF currency_code ON $table
+        WHEN NOT EXISTS (
+          SELECT 1 FROM currencies
+          WHERE code = NEW.currency_code AND is_active = 1
+        )
+        BEGIN
+          SELECT RAISE(ABORT, 'Currency must be active');
+        END
+      ''');
+    }
+    db.execute('''
+      CREATE TRIGGER IF NOT EXISTS trg_settlement_allocation_currency_insert
+      BEFORE INSERT ON settlement_allocation_events
+      WHEN (
+        SELECT currency_code FROM settlement_entries
+        WHERE id = NEW.payment_entry_id
+      ) != (
+        SELECT currency_code FROM settlement_entries
+        WHERE id = NEW.obligation_entry_id
+      )
+      BEGIN
+        SELECT RAISE(ABORT, 'Settlement allocations cannot mix currencies');
+      END
     ''');
   }
 
@@ -319,6 +437,10 @@ final class SqliteService {
         ${table.missionId} INTEGER NOT NULL,
         ${table.type} TEXT NOT NULL CHECK(${table.type} IN ('advance', 'earning')),
         ${table.amount} REAL NOT NULL CHECK(${table.amount} > 0),
+        ${table.currencyCode} TEXT NOT NULL DEFAULT 'YER'
+          CHECK(length(${table.currencyCode}) = 3 AND
+            ${table.currencyCode} GLOB '[A-Z][A-Z][A-Z]')
+          REFERENCES ${CurrenciesTable().tableName}(${CurrenciesTable().code}),
         ${table.description} TEXT,
         ${table.createdAt} TEXT NOT NULL DEFAULT (DATETIME('now', 'localtime')),
         ${table.updatedAt} TEXT NOT NULL DEFAULT (DATETIME('now', 'localtime')),
@@ -356,6 +478,10 @@ final class SqliteService {
         ${table.missionId} INTEGER NOT NULL,
         ${table.type} TEXT NOT NULL CHECK(${table.type} IN ('advance', 'payment')),
         ${table.amount} REAL NOT NULL CHECK(${table.amount} > 0),
+        ${table.currencyCode} TEXT NOT NULL DEFAULT 'YER'
+          CHECK(length(${table.currencyCode}) = 3 AND
+            ${table.currencyCode} GLOB '[A-Z][A-Z][A-Z]')
+          REFERENCES ${CurrenciesTable().tableName}(${CurrenciesTable().code}),
         ${table.description} TEXT,
         ${table.createdAt} TEXT NOT NULL DEFAULT (DATETIME('now', 'localtime')),
         ${table.updatedAt} TEXT NOT NULL DEFAULT (DATETIME('now', 'localtime')),
@@ -381,6 +507,10 @@ final class SqliteService {
         ${table.installationPricePerMeter} REAL NOT NULL DEFAULT 0 CHECK(${table.installationPricePerMeter} >= 0),
         ${table.totalBudget} REAL CHECK(${table.totalBudget} >= 0),
         ${table.receivedAmount} REAL CHECK(${table.receivedAmount} >= 0),
+        ${table.currencyCode} TEXT NOT NULL DEFAULT 'YER'
+          CHECK(length(${table.currencyCode}) = 3 AND
+            ${table.currencyCode} GLOB '[A-Z][A-Z][A-Z]')
+          REFERENCES ${CurrenciesTable().tableName}(${CurrenciesTable().code}),
         ${table.startDate} TEXT,
         ${table.endDate} TEXT,
         ${table.createdAt} TEXT NOT NULL DEFAULT (DATETIME('now', 'localtime')),
@@ -398,6 +528,10 @@ final class SqliteService {
         ${table.missionId} INTEGER NOT NULL,
         ${table.donorId} INTEGER NOT NULL,
         ${table.contributionAmount} REAL CHECK(${table.contributionAmount} >= 0),
+        ${table.currencyCode} TEXT NOT NULL DEFAULT 'YER'
+          CHECK(length(${table.currencyCode}) = 3 AND
+            ${table.currencyCode} GLOB '[A-Z][A-Z][A-Z]')
+          REFERENCES ${CurrenciesTable().tableName}(${CurrenciesTable().code}),
         ${table.createdAt} TEXT NOT NULL DEFAULT (DATETIME('now', 'localtime')),
         ${table.updatedAt} TEXT NOT NULL DEFAULT (DATETIME('now', 'localtime')),
         ${table.isDeleted} INTEGER NOT NULL DEFAULT 0,
@@ -417,6 +551,10 @@ final class SqliteService {
         ${table.missionTitle} TEXT NOT NULL,
         ${table.missionDonorsAmount} REAL NOT NULL CHECK(${table.missionDonorsAmount} >= 0),
         ${table.receivedAmount} REAL CHECK(${table.receivedAmount} >= 0),
+        ${table.currencyCode} TEXT NOT NULL DEFAULT 'YER'
+          CHECK(length(${table.currencyCode}) = 3 AND
+            ${table.currencyCode} GLOB '[A-Z][A-Z][A-Z]')
+          REFERENCES ${CurrenciesTable().tableName}(${CurrenciesTable().code}),
         ${table.referenceSource} TEXT NOT NULL,
         ${table.comparisonSource} TEXT NOT NULL,
         ${table.status} TEXT NOT NULL CHECK(${table.status} IN ('matched', 'pending', 'reviewed')),
@@ -457,6 +595,10 @@ final class SqliteService {
         mission_id INTEGER NOT NULL,
         entry_kind TEXT NOT NULL CHECK(entry_kind IN ('obligation', 'payment')),
         amount REAL NOT NULL CHECK(amount > 0),
+        currency_code TEXT NOT NULL DEFAULT 'YER'
+          CHECK(length(currency_code) = 3 AND
+            currency_code GLOB '[A-Z][A-Z][A-Z]')
+          REFERENCES ${CurrenciesTable().tableName}(code),
         effect INTEGER NOT NULL DEFAULT 1 CHECK(effect IN (-1, 1)),
         due_date TEXT,
         source TEXT NOT NULL,
@@ -638,9 +780,13 @@ final class SqliteService {
   }
 
   void _createMissionTasksTable(Database db) {
+    _createMissionTasksTableNamed(db, MissionTasksTable().tableName);
+  }
+
+  static void _createMissionTasksTableNamed(Database db, String tableName) {
     final table = MissionTasksTable();
     db.execute('''
-      CREATE TABLE IF NOT EXISTS ${table.tableName} (
+      CREATE TABLE IF NOT EXISTS $tableName (
         ${table.id} INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL,
         ${table.missionId} INTEGER NOT NULL,
         ${table.mosqueId} INTEGER NOT NULL,
@@ -652,13 +798,92 @@ final class SqliteService {
         ${table.deliveredInsulationArea} REAL DEFAULT 0 CHECK(${table.deliveredInsulationArea} >= 0),
         ${table.deliveredGlueCount} INTEGER DEFAULT 0 CHECK(${table.deliveredGlueCount} >= 0),
         ${table.taskNumber} INTEGER,
-        ${table.taskStatus} TEXT NOT NULL DEFAULT 'pending' CHECK(${table.taskStatus} IN ('pending', 'inProgress', 'completed')),
+        ${table.taskStatus} TEXT NOT NULL DEFAULT 'pending' CHECK(${table.taskStatus} IN ('pending', 'inProgress', 'completed', 'cancelled')),
+        ${table.dueDate} TEXT CHECK(
+          ${table.dueDate} IS NULL OR (
+            date(${table.dueDate}) IS NOT NULL AND
+            ${table.dueDate} = date(${table.dueDate})
+          )
+        ),
         ${table.createdAt} TEXT NOT NULL DEFAULT (DATETIME('now', 'localtime')),
         ${table.updatedAt} TEXT NOT NULL DEFAULT (DATETIME('now', 'localtime')),
         ${table.isDeleted} INTEGER NOT NULL DEFAULT 0,
         FOREIGN KEY (${table.missionId}) REFERENCES ${MissionsTable().tableName}(${MissionsTable().id}) ON DELETE CASCADE,
         FOREIGN KEY (${table.mosqueId}) REFERENCES ${MosquesTable().tableName}(${MosquesTable().id}) ON DELETE CASCADE
       )
+    ''');
+  }
+
+  static void _createMissionTaskDueDateTriggers(Database db) {
+    final task = MissionTasksTable();
+    final mission = MissionsTable();
+    db.execute('''
+      CREATE TRIGGER IF NOT EXISTS trg_mission_tasks_due_date_insert
+      BEFORE INSERT ON ${task.tableName}
+      WHEN NEW.${task.dueDate} IS NOT NULL
+      BEGIN
+        SELECT CASE WHEN
+          (SELECT ${mission.startDate} FROM ${mission.tableName}
+           WHERE ${mission.id} = NEW.${task.missionId}) IS NOT NULL
+          AND date(NEW.${task.dueDate}) < date(
+            (SELECT ${mission.startDate} FROM ${mission.tableName}
+             WHERE ${mission.id} = NEW.${task.missionId})
+          )
+          THEN RAISE(ABORT, 'task_due_date_before_campaign_start') END;
+        SELECT CASE WHEN
+          (SELECT ${mission.endDate} FROM ${mission.tableName}
+           WHERE ${mission.id} = NEW.${task.missionId}) IS NOT NULL
+          AND date(NEW.${task.dueDate}) > date(
+            (SELECT ${mission.endDate} FROM ${mission.tableName}
+             WHERE ${mission.id} = NEW.${task.missionId})
+          )
+          THEN RAISE(ABORT, 'task_due_date_after_campaign_end') END;
+      END
+    ''');
+    db.execute('''
+      CREATE TRIGGER IF NOT EXISTS trg_mission_tasks_due_date_update
+      BEFORE UPDATE OF ${task.missionId}, ${task.dueDate}
+      ON ${task.tableName}
+      WHEN NEW.${task.dueDate} IS NOT NULL
+      BEGIN
+        SELECT CASE WHEN
+          (SELECT ${mission.startDate} FROM ${mission.tableName}
+           WHERE ${mission.id} = NEW.${task.missionId}) IS NOT NULL
+          AND date(NEW.${task.dueDate}) < date(
+            (SELECT ${mission.startDate} FROM ${mission.tableName}
+             WHERE ${mission.id} = NEW.${task.missionId})
+          )
+          THEN RAISE(ABORT, 'task_due_date_before_campaign_start') END;
+        SELECT CASE WHEN
+          (SELECT ${mission.endDate} FROM ${mission.tableName}
+           WHERE ${mission.id} = NEW.${task.missionId}) IS NOT NULL
+          AND date(NEW.${task.dueDate}) > date(
+            (SELECT ${mission.endDate} FROM ${mission.tableName}
+             WHERE ${mission.id} = NEW.${task.missionId})
+          )
+          THEN RAISE(ABORT, 'task_due_date_after_campaign_end') END;
+      END
+    ''');
+    db.execute('''
+      CREATE TRIGGER IF NOT EXISTS trg_missions_task_due_date_update
+      BEFORE UPDATE OF ${mission.startDate}, ${mission.endDate}
+      ON ${mission.tableName}
+      WHEN EXISTS (
+        SELECT 1 FROM ${task.tableName} t
+        WHERE t.${task.missionId} = OLD.${mission.id}
+          AND t.${task.isDeleted} = 0
+          AND t.${task.dueDate} IS NOT NULL
+          AND (
+            (NEW.${mission.startDate} IS NOT NULL
+              AND date(t.${task.dueDate}) < date(NEW.${mission.startDate}))
+            OR
+            (NEW.${mission.endDate} IS NOT NULL
+              AND date(t.${task.dueDate}) > date(NEW.${mission.endDate}))
+          )
+      )
+      BEGIN
+        SELECT RAISE(ABORT, 'campaign_dates_conflict_with_task_due_date');
+      END
     ''');
   }
 
@@ -693,6 +918,10 @@ final class SqliteService {
         ${table.installationPricePerMeter} REAL NOT NULL DEFAULT 0 CHECK(${table.installationPricePerMeter} >= 0),
         ${table.transportCost} REAL NOT NULL DEFAULT 0 CHECK(${table.transportCost} >= 0),
         ${table.workerTransportCost} REAL NOT NULL DEFAULT 0 CHECK(${table.workerTransportCost} >= 0),
+        ${table.currencyCode} TEXT NOT NULL DEFAULT 'YER'
+          CHECK(length(${table.currencyCode}) = 3 AND
+            ${table.currencyCode} GLOB '[A-Z][A-Z][A-Z]')
+          REFERENCES ${CurrenciesTable().tableName}(${CurrenciesTable().code}),
         ${table.notes} TEXT,
         ${table.createdAt} TEXT NOT NULL DEFAULT (DATETIME('now', 'localtime')),
         ${table.updatedAt} TEXT NOT NULL DEFAULT (DATETIME('now', 'localtime')),
@@ -712,6 +941,10 @@ final class SqliteService {
         ${table.quantity} REAL NOT NULL CHECK(${table.quantity} > 0),
         ${table.unitPrice} REAL NOT NULL CHECK(${table.unitPrice} >= 0),
         ${table.totalPrice} REAL NOT NULL CHECK(${table.totalPrice} >= 0),
+        ${table.currencyCode} TEXT NOT NULL DEFAULT 'YER'
+          CHECK(length(${table.currencyCode}) = 3 AND
+            ${table.currencyCode} GLOB '[A-Z][A-Z][A-Z]')
+          REFERENCES ${CurrenciesTable().tableName}(${CurrenciesTable().code}),
         ${table.supplierName} TEXT,
         ${table.notes} TEXT,
         ${table.purchaseDate} TEXT NOT NULL DEFAULT (DATETIME('now', 'localtime')),
@@ -731,13 +964,80 @@ final class SqliteService {
         ${table.mosqueId} INTEGER NOT NULL,
         ${table.type} TEXT NOT NULL CHECK(${table.type} IN ('image', 'video')),
         ${table.filePath} TEXT NOT NULL,
+        ${table.originalFilePath} TEXT,
+        ${table.missionTaskId} INTEGER,
+        ${table.captureToken} TEXT,
         ${table.caption} TEXT,
         ${table.createdAt} TEXT NOT NULL DEFAULT (DATETIME('now', 'localtime')),
         ${table.updatedAt} TEXT NOT NULL DEFAULT (DATETIME('now', 'localtime')),
         ${table.isDeleted} INTEGER NOT NULL DEFAULT 0,
-        FOREIGN KEY (${table.mosqueId}) REFERENCES ${MosquesTable().tableName}(${MosquesTable().id}) ON DELETE CASCADE
+        FOREIGN KEY (${table.mosqueId}) REFERENCES ${MosquesTable().tableName}(${MosquesTable().id}) ON DELETE CASCADE,
+        FOREIGN KEY (${table.missionTaskId}) REFERENCES ${MissionTasksTable().tableName}(${MissionTasksTable().id}) ON DELETE SET NULL
       )
     ''');
+    _createMediaIndexes(db);
+  }
+
+  static void _createMediaIndexes(Database db) {
+    final table = MediaTable();
+    db.execute(
+      'CREATE INDEX IF NOT EXISTS idx_media_mission_task_id '
+      'ON ${table.tableName}(${table.missionTaskId})',
+    );
+    db.execute(
+      'CREATE UNIQUE INDEX IF NOT EXISTS idx_media_capture_token '
+      'ON ${table.tableName}(${table.captureToken}) '
+      'WHERE ${table.captureToken} IS NOT NULL',
+    );
+  }
+
+  static void migrateMediaStorage(Database db) {
+    db.execute('BEGIN IMMEDIATE');
+    try {
+      final table = MediaTable();
+      final columns = {
+        for (final row in db.select('PRAGMA table_info("${table.tableName}")'))
+          row['name'] as String,
+      };
+      if (!columns.contains(table.originalFilePath)) {
+        db.execute(
+          'ALTER TABLE ${table.tableName} ADD COLUMN '
+          '${table.originalFilePath} TEXT',
+        );
+      }
+      if (!columns.contains(table.missionTaskId)) {
+        db.execute(
+          'ALTER TABLE ${table.tableName} ADD COLUMN ${table.missionTaskId} '
+          'INTEGER REFERENCES ${MissionTasksTable().tableName}'
+          '(${MissionTasksTable().id}) ON DELETE SET NULL',
+        );
+      }
+      if (!columns.contains(table.captureToken)) {
+        db.execute(
+          'ALTER TABLE ${table.tableName} ADD COLUMN ${table.captureToken} TEXT',
+        );
+      }
+      _createMediaIndexes(db);
+      if (db.select('PRAGMA foreign_key_check').isNotEmpty) {
+        throw StateError(
+          'Media storage migration found foreign-key violations',
+        );
+      }
+      db.execute('COMMIT');
+    } catch (error, stackTrace) {
+      try {
+        db.execute('ROLLBACK');
+      } catch (rollbackError) {
+        Error.throwWithStackTrace(
+          StateError(
+            'Media storage migration failed ($error); '
+            'rollback failed ($rollbackError).',
+          ),
+          stackTrace,
+        );
+      }
+      Error.throwWithStackTrace(error, stackTrace);
+    }
   }
 
   void _createNotificationsTable(Database db) {
@@ -758,6 +1058,43 @@ final class SqliteService {
     ''');
   }
 
+  static void _createNotificationCyclesTable(Database db) {
+    final table = NotificationCyclesTable();
+    db.execute('''
+      CREATE TABLE IF NOT EXISTS ${table.tableName} (
+        ${table.id} INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL,
+        ${table.ruleKey} TEXT NOT NULL,
+        ${table.entityType} TEXT NOT NULL,
+        ${table.entityId} INTEGER NOT NULL,
+        ${table.notificationId} INTEGER NOT NULL,
+        ${table.openedAt} TEXT NOT NULL,
+        ${table.closedAt} TEXT,
+        ${table.androidScheduleId} INTEGER NOT NULL UNIQUE,
+        ${table.androidScheduleStatus} TEXT NOT NULL DEFAULT 'not_scheduled'
+          CHECK(${table.androidScheduleStatus} IN (
+            'not_scheduled', 'scheduled', 'permission_denied',
+            'disabled', 'unsupported', 'failed', 'cancelled', 'cancel_failed'
+          )),
+        ${table.androidDeliveryStatus} TEXT NOT NULL DEFAULT 'unverified'
+          CHECK(${table.androidDeliveryStatus} IN ('unverified', 'observed')),
+        ${table.androidScheduledAt} TEXT,
+        ${table.androidError} TEXT,
+        FOREIGN KEY (${table.notificationId}) REFERENCES
+          ${NotificationsTable().tableName}(${NotificationsTable().id})
+          ON DELETE RESTRICT
+      )
+    ''');
+    db.execute(
+      'CREATE UNIQUE INDEX IF NOT EXISTS idx_notification_cycles_active '
+      'ON ${table.tableName}(${table.ruleKey}, ${table.entityType}, '
+      '${table.entityId}) WHERE ${table.closedAt} IS NULL',
+    );
+    db.execute(
+      'CREATE INDEX IF NOT EXISTS idx_notification_cycles_notification_id '
+      'ON ${table.tableName}(${table.notificationId})',
+    );
+  }
+
   void _createIndexes(Database db) {
     db.execute(
       'CREATE INDEX IF NOT EXISTS idx_mission_donors_mission_id ON ${MissionDonorsTable().tableName}(${MissionDonorsTable().missionId})',
@@ -770,6 +1107,10 @@ final class SqliteService {
     );
     db.execute(
       'CREATE INDEX IF NOT EXISTS idx_mission_tasks_mosque_id ON ${MissionTasksTable().tableName}(${MissionTasksTable().mosqueId})',
+    );
+    db.execute(
+      'CREATE INDEX IF NOT EXISTS idx_mission_tasks_due_date '
+      'ON ${MissionTasksTable().tableName}(${MissionTasksTable().dueDate})',
     );
     db.execute(
       'CREATE INDEX IF NOT EXISTS idx_mission_task_workers_task_id ON ${MissionTaskWorkersTable().tableName}(${MissionTaskWorkersTable().missionTaskId})',
@@ -1083,6 +1424,239 @@ final class SqliteService {
     }
     if (oldVersion < 18) {
       migrateFinancialSettlement(db);
+    }
+    if (oldVersion < 19) {
+      migrateMediaStorage(db);
+    }
+    if (oldVersion < 20) {
+      migrateMissionTaskNotifications(db);
+    }
+    if (oldVersion < 21) {
+      migrateCurrencySupport(db);
+    }
+    if (oldVersion < 22) {
+      migrateCurrencyRules(db);
+    }
+  }
+
+  static void migrateCurrencyRules(Database db) {
+    db.execute('BEGIN IMMEDIATE');
+    try {
+      const tables = [
+        'mission_donors',
+        'donor_reconciliations',
+        'cost_estimates',
+        'purchases',
+        'worker_transactions',
+        'transporter_transactions',
+        'settlement_entries',
+      ];
+      for (final table in tables) {
+        db.execute(
+          'DROP TRIGGER IF EXISTS trg_${table}_currency_mission_insert',
+        );
+        db.execute(
+          'DROP TRIGGER IF EXISTS trg_${table}_currency_mission_update',
+        );
+      }
+      db.execute(
+        'DROP TRIGGER IF EXISTS trg_missions_currency_immutable_with_finance',
+      );
+      _createCurrencyValidationTriggers(db);
+      db.execute('COMMIT');
+    } catch (error, stackTrace) {
+      try {
+        db.execute('ROLLBACK');
+      } catch (rollbackError) {
+        Error.throwWithStackTrace(
+          StateError(
+            'Currency rules migration failed ($error); '
+            'rollback failed ($rollbackError).',
+          ),
+          stackTrace,
+        );
+      }
+      Error.throwWithStackTrace(error, stackTrace);
+    }
+  }
+
+  static void migrateCurrencySupport(Database db) {
+    final foreignKeysEnabled =
+        (db.select('PRAGMA foreign_keys').single.values.single as int) == 1;
+    if (foreignKeysEnabled) db.execute('PRAGMA foreign_keys = OFF');
+    db.execute('BEGIN IMMEDIATE');
+    try {
+      _createCurrenciesTable(db);
+      const tables = [
+        'missions',
+        'mission_donors',
+        'donor_reconciliations',
+        'cost_estimates',
+        'purchases',
+        'worker_transactions',
+        'transporter_transactions',
+        'settlement_entries',
+      ];
+      for (final table in tables) {
+        final exists = db.select(
+          "SELECT 1 FROM sqlite_master WHERE type = 'table' AND name = ?",
+          [table],
+        );
+        if (exists.isEmpty) {
+          throw StateError('Currency migration requires the $table table.');
+        }
+        final columns = db
+            .select('PRAGMA table_info("$table")')
+            .map((row) => row['name'] as String)
+            .toSet();
+        if (!columns.contains('currency_code')) {
+          db.execute('''
+            ALTER TABLE $table ADD COLUMN currency_code TEXT NOT NULL
+              DEFAULT 'YER'
+              CHECK(length(currency_code) = 3 AND
+                currency_code GLOB '[A-Z][A-Z][A-Z]')
+              REFERENCES currencies(code)
+          ''');
+        }
+      }
+      _createCurrencyValidationTriggers(db);
+      final violations = db.select('PRAGMA foreign_key_check');
+      if (violations.isNotEmpty) {
+        throw StateError('Currency migration found foreign-key violations.');
+      }
+      db.execute('COMMIT');
+    } catch (error, stackTrace) {
+      try {
+        db.execute('ROLLBACK');
+      } catch (rollbackError) {
+        Error.throwWithStackTrace(
+          StateError(
+            'Currency migration failed ($error); rollback failed ($rollbackError).',
+          ),
+          stackTrace,
+        );
+      }
+      Error.throwWithStackTrace(error, stackTrace);
+    } finally {
+      if (foreignKeysEnabled) db.execute('PRAGMA foreign_keys = ON');
+    }
+  }
+
+  static void migrateMissionTaskNotifications(Database db) {
+    final task = MissionTasksTable();
+    final foreignKeysEnabled =
+        db.select('PRAGMA foreign_keys').first.values.first == 1;
+    if (foreignKeysEnabled) {
+      db.execute('PRAGMA foreign_keys = OFF');
+    }
+
+    db.execute('BEGIN IMMEDIATE');
+    try {
+      final columns = {
+        for (final row in db.select('PRAGMA table_info("${task.tableName}")'))
+          row['name'] as String,
+      };
+      const requiredColumns = {
+        'id',
+        'mission_id',
+        'mosque_id',
+        'priority',
+        'carpet_area',
+        'insulation_area',
+        'glue_count',
+        'delivered_carpet_area',
+        'delivered_insulation_area',
+        'delivered_glue_count',
+        'task_number',
+        'task_status',
+        'created_at',
+        'updated_at',
+        'is_deleted',
+      };
+      final missingColumns = requiredColumns.difference(columns);
+      if (missingColumns.isNotEmpty) {
+        throw StateError(
+          'Notification migration is missing task columns: '
+          '${missingColumns.join(', ')}',
+        );
+      }
+
+      const replacementTable = 'mission_tasks_v20';
+      db.execute('DROP TABLE IF EXISTS $replacementTable');
+      _createMissionTasksTableNamed(db, replacementTable);
+      final dueDateExpression = columns.contains(task.dueDate)
+          ? task.dueDate
+          : 'NULL';
+      final originalCount =
+          db
+                  .select('SELECT COUNT(*) AS count FROM ${task.tableName}')
+                  .single['count']
+              as int;
+      db.execute('''
+        INSERT INTO $replacementTable (
+          ${task.id}, ${task.missionId}, ${task.mosqueId}, ${task.priority},
+          ${task.carpetArea}, ${task.insulationArea}, ${task.glueCount},
+          ${task.deliveredCarpetArea}, ${task.deliveredInsulationArea},
+          ${task.deliveredGlueCount}, ${task.taskNumber}, ${task.taskStatus},
+          ${task.dueDate}, ${task.createdAt}, ${task.updatedAt}, ${task.isDeleted}
+        )
+        SELECT
+          ${task.id}, ${task.missionId}, ${task.mosqueId}, ${task.priority},
+          ${task.carpetArea}, ${task.insulationArea}, ${task.glueCount},
+          ${task.deliveredCarpetArea}, ${task.deliveredInsulationArea},
+          ${task.deliveredGlueCount}, ${task.taskNumber}, ${task.taskStatus},
+          $dueDateExpression, ${task.createdAt}, ${task.updatedAt},
+          ${task.isDeleted}
+        FROM ${task.tableName}
+      ''');
+      db.execute('DROP TRIGGER IF EXISTS trg_missions_task_due_date_update');
+      db.execute('DROP TABLE ${task.tableName}');
+      db.execute('ALTER TABLE $replacementTable RENAME TO ${task.tableName}');
+      final migratedCount =
+          db
+                  .select('SELECT COUNT(*) AS count FROM ${task.tableName}')
+                  .single['count']
+              as int;
+      if (migratedCount != originalCount) {
+        throw StateError('Notification migration changed the task count');
+      }
+
+      db.execute(
+        'CREATE INDEX IF NOT EXISTS idx_mission_tasks_mission_id '
+        'ON ${task.tableName}(${task.missionId})',
+      );
+      db.execute(
+        'CREATE INDEX IF NOT EXISTS idx_mission_tasks_mosque_id '
+        'ON ${task.tableName}(${task.mosqueId})',
+      );
+      db.execute(
+        'CREATE INDEX IF NOT EXISTS idx_mission_tasks_due_date '
+        'ON ${task.tableName}(${task.dueDate})',
+      );
+      _createMissionTaskRouteOrderObjects(db);
+      _createMissionTaskDueDateTriggers(db);
+      _createNotificationCyclesTable(db);
+      if (db.select('PRAGMA foreign_key_check').isNotEmpty) {
+        throw StateError('Notification migration found foreign-key violations');
+      }
+      db.execute('COMMIT');
+    } catch (error, stackTrace) {
+      try {
+        db.execute('ROLLBACK');
+      } catch (rollbackError) {
+        Error.throwWithStackTrace(
+          StateError(
+            'Notification migration failed ($error); '
+            'rollback failed ($rollbackError).',
+          ),
+          stackTrace,
+        );
+      }
+      Error.throwWithStackTrace(error, stackTrace);
+    } finally {
+      if (foreignKeysEnabled) {
+        db.execute('PRAGMA foreign_keys = ON');
+      }
     }
   }
 

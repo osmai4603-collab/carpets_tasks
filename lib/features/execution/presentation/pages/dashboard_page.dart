@@ -17,6 +17,7 @@ import '../../../human_resources/presentation/pages/mosques_page.dart';
 import '../../../human_resources/presentation/pages/resources_page.dart';
 import '../../../control/presentation/pages/settings_page.dart';
 import '../../../control/presentation/pages/notifications_page.dart';
+import '../../../reports/presentation/reports_page.dart';
 import '../widgets/dashboard_statistics_section.dart';
 import 'mission_tasks_page.dart';
 
@@ -141,6 +142,13 @@ class DashboardOverviewTab extends StatelessWidget {
           elevation: 0.5,
           centerTitle: true,
           actions: [
+            IconButton(
+              tooltip: localization.reportsTitle,
+              icon: const Icon(Icons.assessment_outlined),
+              onPressed: () => Navigator.of(context).push(
+                MaterialPageRoute<void>(builder: (_) => const ReportsPage()),
+              ),
+            ),
             IconButton(
               tooltip: localization.generalSettingsTitle,
               icon: const Icon(AppIcons.settings),

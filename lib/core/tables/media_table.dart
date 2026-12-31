@@ -9,6 +9,9 @@ final class MediaTable {
   final String mosqueId = 'mosque_id';
   final String type = 'type'; // يحدد نوع الوسائط بناءً على [MediaTypeEnum] (image, video)
   final String filePath = 'file_path';
+  final String originalFilePath = 'original_file_path';
+  final String missionTaskId = 'mission_task_id';
+  final String captureToken = 'capture_token';
   final String caption = 'caption'; // نص توضيحي أو وصف مرفق مع الوسائط (الصورة أو الفيديو) لتوضيح محتواها
   final String createdAt = 'created_at';
   final String updatedAt = 'updated_at';
@@ -19,6 +22,9 @@ final class MediaTable {
     mosqueId,
     type,
     filePath,
+    originalFilePath,
+    missionTaskId,
+    captureToken,
     caption,
     createdAt,
     updatedAt,

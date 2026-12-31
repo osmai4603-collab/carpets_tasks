@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 import '../../../../core/constants/app_icons.dart';
+import '../../../../core/widgets/currency_selector.dart';
 import '../../../../init_dependencies.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../domain/entities/donor_entity.dart';
@@ -341,12 +342,12 @@ class _DonorsManagementViewState extends State<_DonorsManagementView>
             _AmountLine(
               label: localization.donorReconciliationReferenceAmount,
               amount: record.missionDonorsAmount,
-              currency: localization.currencyRial,
+              currency: record.currencyCode,
             ),
             _AmountLine(
               label: localization.donorReconciliationComparedAmount,
               amount: record.receivedAmount,
-              currency: localization.currencyRial,
+              currency: record.currencyCode,
               missingAmount: localization.donorReconciliationMissingAmount,
             ),
             const SizedBox(height: 8),
@@ -608,6 +609,7 @@ class _ContributionDialogState extends State<_ContributionDialog> {
   final _formKey = GlobalKey<FormState>();
   late final TextEditingController _amountController;
   int? _missionId;
+  String _currencyCode = 'YER';
   MissionDonorEntity? _existing;
   bool _loading = false;
   bool _saving = false;
@@ -619,6 +621,7 @@ class _ContributionDialogState extends State<_ContributionDialog> {
     _amountController = TextEditingController();
     if (widget.missions.isNotEmpty) {
       _missionId = widget.missions.first.id;
+      _currencyCode = widget.missions.first.currencyCode;
       _loadExisting();
     }
   }
@@ -652,6 +655,11 @@ class _ContributionDialogState extends State<_ContributionDialog> {
         final matching = matches.isEmpty ? null : matches.first;
         setState(() {
           _existing = matching;
+          _currencyCode =
+              matching?.currencyCode ??
+              widget.missions
+                  .firstWhere((mission) => mission.id == missionId)
+                  .currencyCode;
           _amountController.text =
               matching?.contributionAmount?.toString() ?? '';
           _loading = false;
@@ -674,6 +682,7 @@ class _ContributionDialogState extends State<_ContributionDialog> {
         missionId: _missionId!,
         donorId: widget.donor.id,
         contributionAmount: amount,
+        currencyCode: _currencyCode,
         createdAt: _existing?.createdAt ?? now,
         updatedAt: now,
         isDeleted: false,
@@ -718,9 +727,18 @@ class _ContributionDialogState extends State<_ContributionDialog> {
                         ? null
                         : (value) {
                             if (value == null) return;
-                            setState(() => _missionId = value);
+                            setState(() {
+                              _missionId = value;
+                              _currencyCode = widget.missions
+                                  .firstWhere((mission) => mission.id == value)
+                                  .currencyCode;
+                            });
                             _loadExisting();
                           },
+                  ),
+                  CurrencySelector(
+                    value: _currencyCode,
+                    onChanged: (code) => setState(() => _currencyCode = code),
                   ),
                   TextFormField(
                     controller: _amountController,

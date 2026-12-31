@@ -227,6 +227,26 @@
   "totalEarningsCalculatedBody": "Earnings calculated and distributed equally among assigned workers.",
   "mediaTypeImage": "Image",
   "mediaTypeVideo": "Video",
+  "mediaGalleryAll": "All",
+  "mediaGalleryImages": "Images",
+  "mediaGalleryVideos": "Videos",
+  "mediaEmptyTitle": "No media yet.",
+  "mediaEmptyBody": "Add a photo or video to document field work.",
+  "addFieldMediaTitle": "Document field work",
+  "mediaCaptionLabel": "Caption",
+  "mediaCaptionHint": "Enter a short description",
+  "takePhoto": "Take photo",
+  "recordVideo": "Record video",
+  "chooseFromGallery": "Choose from gallery",
+  "deleteMediaTitle": "Delete media",
+  "deleteMediaConfirmation": "This removes the original and its watermarked image from this device. Continue?",
+  "mediaInsufficientStorage": "There is not enough available storage to save this media. Free some space and try again.",
+  "mediaSaveFailed": "Media could not be saved. Check available storage and try again.",
+  "mediaDeleteFailed": "Media deletion could not be completed; a private file may remain unlisted.",
+  "mediaPickerFailed": "The camera or media gallery could not be opened.",
+  "mediaUnavailable": "The file is unavailable or could not be opened.",
+  "mediaAddedSuccess": "Media saved successfully",
+  "mediaDeletedSuccess": "Media deleted successfully",
   "documentationTitle": "Documentation",
   "addPhoto": "Add Photo",
   "addVideo": "Add Video",
@@ -278,9 +298,59 @@
   "passwordMismatch": "Passwords do not match",
   "invalidOldPassword": "Invalid old password",
   "notificationTypeOverdueTask": "Overdue Task",
+  "notificationTypeOverdueCampaign": "Overdue Campaign",
   "notificationTypeUnpaidWorker": "Worker Dues",
   "notificationTypeUnpaidTransporter": "Transporter Dues",
   "notificationTypeStalledMission": "Stalled Mission",
+  "overdueCampaignNotificationBody": "Campaign \"{campaignName}\" is past its end date.",
+  "@overdueCampaignNotificationBody": {
+    "placeholders": {
+      "campaignName": {}
+    }
+  },
+  "stalledCampaignNotificationBody": "Campaign \"{campaignName}\" has not been updated for {days} days.",
+  "@stalledCampaignNotificationBody": {
+    "placeholders": {
+      "campaignName": {},
+      "days": {
+        "type": "int"
+      }
+    }
+  },
+  "overdueTaskNotificationBody": "Task {taskNumber} at \"{mosqueName}\" in campaign \"{campaignName}\" is overdue.",
+  "@overdueTaskNotificationBody": {
+    "placeholders": {
+      "taskNumber": {
+        "type": "int"
+      },
+      "mosqueName": {},
+      "campaignName": {}
+    }
+  },
+  "overdueWorkerSettlementNotificationBody": "Worker \"{partyName}\" has {amount} outstanding in campaign \"{campaignName}\".",
+  "@overdueWorkerSettlementNotificationBody": {
+    "placeholders": {
+      "partyName": {},
+      "campaignName": {},
+      "amount": {}
+    }
+  },
+  "overdueTransporterSettlementNotificationBody": "Transporter \"{partyName}\" has {amount} outstanding in campaign \"{campaignName}\".",
+  "@overdueTransporterSettlementNotificationBody": {
+    "placeholders": {
+      "partyName": {},
+      "campaignName": {},
+      "amount": {}
+    }
+  },
+  "taskDueDateLabel": "Due date",
+  "noTaskDueDate": "No due date",
+  "selectDateLabel": "Select date",
+  "clearDateLabel": "Clear date",
+  "localNotificationsEnabledTitle": "Local reminders",
+  "localNotificationsEnabledDescription": "Schedule a daily reminder for overdue items when Android permission is available.",
+  "localNotificationChannelName": "Task reminders",
+  "localNotificationChannelDescription": "Daily reminders for overdue campaigns, tasks, and dues",
   "notificationsEmpty": "No notifications currently",
   "markAsRead": "Mark as read",
   "deleteNotification": "Delete notification",
@@ -414,7 +484,6 @@
   "successLabel": "Success",
   "errorLabel": "Error",
   "taskFinishedSuccess": "Task completed successfully",
-  "mediaAddedSuccess": "Photo added successfully",
   "missionTasksTitle": "Mosque Field Tasks",
   "executiveDashboardTitle": "Executive Dashboard",
   "executiveDashboardSubtitle": "Real-time monitoring of mosque carpet projects and logistics services.",
@@ -539,7 +608,7 @@
   "settlementUnallocated": "Unallocated",
   "settlementOverdue": "Overdue",
   "settlementParty": "Worker or transporter",
-  "settlementAmount": "Amount (YER)",
+  "settlementAmount": "Amount",
   "settlementDueDate": "Due date",
   "settlementNote": "Note",
   "settlementAddEntry": "Add ledger entry",
@@ -572,5 +641,56 @@
   "settlementDeletedRecord": "Logically deleted",
   "settlementOriginalType": "Original type",
   "settlementReviewNote": "Review decision and note",
-  "settlementAuditHistoricalReviewRecorded": "Historical record reviewed"
+  "settlementAuditHistoricalReviewRecorded": "Historical record reviewed",
+  "currencyCodeLabel": "Currency",
+  "reportCampaign": "Campaign report",
+  "reportCosts": "Costs report",
+  "reportWorkerStatement": "Worker statement",
+  "reportTransporterStatement": "Transporter statement",
+  "reportMosqueStatus": "Mosque status",
+  "reportSelectCampaign": "Select campaign",
+  "reportSelectParty": "Select a person",
+  "reportGenerateButton": "Generate report",
+  "reportPreviewTitle": "Report preview",
+  "reportExportExcelButton": "Export Excel",
+  "reportShareButton": "Share file",
+  "reportGeneratedAt": "Generated at",
+  "reportNoData": "There is no data for this report.",
+  "reportSectionCampaign": "Campaign details",
+  "reportSectionContributions": "Donor contributions",
+  "reportSectionEstimates": "Cost estimate",
+  "reportSectionPurchases": "Actual purchases",
+  "reportSectionPurchaseTotals": "Purchase totals by currency",
+  "reportSectionAccount": "Account",
+  "reportSectionLedger": "Settlement ledger entries",
+  "reportSectionBalances": "Balances by currency",
+  "reportSectionMosques": "Mosque task status",
+  "reportSectionTaskStatuses": "Task status summary",
+  "reportRecordIdLabel": "ID",
+  "reportReceivedAmountLabel": "Received amount",
+  "reportStartDateLabel": "Start date",
+  "reportEndDateLabel": "End date",
+  "reportDonorNameLabel": "Donor",
+  "reportCarpetQuantityLabel": "Carpet quantity",
+  "reportInsulationQuantityLabel": "Insulation quantity",
+  "reportGlueQuantityLabel": "Glue quantity",
+  "reportEstimatedTotalLabel": "Estimated total",
+  "reportMaterialTypeLabel": "Material",
+  "reportUnitPriceLabel": "Unit price",
+  "reportTotalLabel": "Total",
+  "reportSupplierLabel": "Supplier",
+  "reportPurchaseDateLabel": "Purchase date",
+  "reportPartyNameLabel": "Account name",
+  "reportEntryKindLabel": "Entry type",
+  "reportAllocatedAmountLabel": "Allocated amount",
+  "reportSourceLabel": "Source",
+  "reportEffectLabel": "Effect",
+  "reportTaskStatusLabel": "Task status",
+  "reportStatusCountLabel": "Count",
+  "reportDeliveredCarpetLabel": "Carpet delivered",
+  "reportDeliveredInsulationLabel": "Insulation delivered",
+  "reportDeliveredGlueLabel": "Glue delivered",
+  "reportShareError": "The file could not be shared.",
+  "reportSharePdf": "Create and share PDF",
+  "reportShareExcel": "Create and share Excel"
 }

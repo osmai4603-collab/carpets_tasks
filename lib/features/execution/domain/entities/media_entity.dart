@@ -6,6 +6,9 @@ class MediaEntity extends Equatable {
   final int mosqueId;
   final MediaTypeEnum type;
   final String filePath;
+  final String? originalFilePath;
+  final int? missionTaskId;
+  final String? captureToken;
   final String caption;
   final DateTime createdAt;
   final DateTime updatedAt;
@@ -16,6 +19,9 @@ class MediaEntity extends Equatable {
     required this.mosqueId,
     required this.type,
     required this.filePath,
+    this.originalFilePath,
+    this.missionTaskId,
+    this.captureToken,
     required this.caption,
     required this.createdAt,
     required this.updatedAt,
@@ -28,6 +34,9 @@ class MediaEntity extends Equatable {
         mosqueId,
         type,
         filePath,
+        originalFilePath,
+        missionTaskId,
+        captureToken,
         caption,
         createdAt,
         updatedAt,

@@ -9,6 +9,7 @@ class CostEstimateEntity extends Equatable {
   final double installationPricePerMeter;
   final double transportCost;
   final double workerTransportCost;
+  final String currencyCode;
   final String? notes;
   final String createdAt;
   final String updatedAt;
@@ -23,6 +24,7 @@ class CostEstimateEntity extends Equatable {
     required this.installationPricePerMeter,
     required this.transportCost,
     required this.workerTransportCost,
+    this.currencyCode = 'YER',
     this.notes,
     required this.createdAt,
     required this.updatedAt,
@@ -39,6 +41,7 @@ class CostEstimateEntity extends Equatable {
         installationPricePerMeter,
         transportCost,
         workerTransportCost,
+        currencyCode,
         notes,
         createdAt,
         updatedAt,

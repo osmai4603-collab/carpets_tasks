@@ -14,6 +14,7 @@ final class MissionsTable {
   final String installationPricePerMeter = 'installation_price_per_meter';
   final String totalBudget = 'total_budget';
   final String receivedAmount = 'received_amount';
+  final String currencyCode = 'currency_code';
   final String startDate = 'start_date';
   final String endDate = 'end_date';
   final String createdAt = 'created_at';
@@ -28,6 +29,7 @@ final class MissionsTable {
     installationPricePerMeter,
     totalBudget,
     receivedAmount,
+    currencyCode,
     startDate,
     endDate,
     createdAt,

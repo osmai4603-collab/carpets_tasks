@@ -11,6 +11,7 @@ final class TransporterTransactionsTable {
   final String missionId = 'mission_id';
   final String type = 'type';
   final String amount = 'amount';
+  final String currencyCode = 'currency_code';
   final String description = 'description';
   final String createdAt = 'created_at';
   final String updatedAt = 'updated_at';
@@ -22,6 +23,7 @@ final class TransporterTransactionsTable {
     missionId,
     type,
     amount,
+    currencyCode,
     description,
     createdAt,
     updatedAt,

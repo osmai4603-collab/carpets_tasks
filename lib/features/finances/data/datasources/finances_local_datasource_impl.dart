@@ -1,3 +1,5 @@
+import 'package:sqlite3/sqlite3.dart';
+
 import '../../../../core/database/sqlite_service.dart';
 import '../../../../core/tables/missions_table.dart';
 import '../../../../core/tables/purchases_table.dart';
@@ -154,59 +156,81 @@ class FinancesLocalDataSourceImpl implements FinancesLocalDataSource {
     // 1. Get total budget from missions
     final missionsTable = MissionsTable();
     final missionResult = db.select(
-      'SELECT ${missionsTable.totalBudget} FROM ${missionsTable.tableName} WHERE ${missionsTable.id} = ? LIMIT 1',
+      'SELECT ${missionsTable.totalBudget}, ${missionsTable.currencyCode} '
+      'FROM ${missionsTable.tableName} WHERE ${missionsTable.id} = ? LIMIT 1',
       [missionId],
     );
     double totalBudget = 0.0;
+    var budgetCurrencyCode = 'YER';
     if (missionResult.isNotEmpty) {
       totalBudget =
           (missionResult.first[missionsTable.totalBudget] as num?)
               ?.toDouble() ??
           0.0;
+      budgetCurrencyCode =
+          missionResult.first[missionsTable.currencyCode] as String? ?? 'YER';
     }
 
-    // 2. Get total purchases
     final purchasesTable = PurchasesTable();
     final purchasesResult = db.select(
-      'SELECT SUM(${purchasesTable.totalPrice}) as total FROM ${purchasesTable.tableName} WHERE ${purchasesTable.missionId} = ? AND ${purchasesTable.isDeleted} = 0',
+      '''
+      SELECT ${purchasesTable.currencyCode} AS currency_code,
+        SUM(${purchasesTable.totalPrice}) AS total
+      FROM ${purchasesTable.tableName}
+      WHERE ${purchasesTable.missionId} = ? AND ${purchasesTable.isDeleted} = 0
+      GROUP BY ${purchasesTable.currencyCode}
+      ''',
       [missionId],
     );
-    double totalPurchases = 0.0;
-    if (purchasesResult.isNotEmpty && purchasesResult.first['total'] != null) {
-      totalPurchases = (purchasesResult.first['total'] as num).toDouble();
-    }
-
-    // 3. Get total worker payments (assuming all transactions sum to total or we might need specific types if it's not simply an expense)
-    // Wait, worker transactions can be 'advance' (سلفة) or 'payment' (دفعة). Both are expenses for the mission? Yes.
     final workersTable = WorkerTransactionsTable();
     final workersResult = db.select(
-      'SELECT SUM(${workersTable.amount}) as total FROM ${workersTable.tableName} WHERE ${workersTable.missionId} = ? AND ${workersTable.isDeleted} = 0',
+      '''
+      SELECT ${workersTable.currencyCode} AS currency_code,
+        SUM(${workersTable.amount}) AS total
+      FROM ${workersTable.tableName}
+      WHERE ${workersTable.missionId} = ? AND ${workersTable.isDeleted} = 0
+      GROUP BY ${workersTable.currencyCode}
+      ''',
       [missionId],
     );
-    double totalWorkerPayments = 0.0;
-    if (workersResult.isNotEmpty && workersResult.first['total'] != null) {
-      totalWorkerPayments = (workersResult.first['total'] as num).toDouble();
-    }
-
-    // 4. Get total transporter payments
     final transporterTable = TransporterTransactionsTable();
     final transporterResult = db.select(
-      'SELECT SUM(${transporterTable.amount}) as total FROM ${transporterTable.tableName} WHERE ${transporterTable.missionId} = ? AND ${transporterTable.isDeleted} = 0',
+      '''
+      SELECT ${transporterTable.currencyCode} AS currency_code,
+        SUM(${transporterTable.amount}) AS total
+      FROM ${transporterTable.tableName}
+      WHERE ${transporterTable.missionId} = ? AND
+        ${transporterTable.isDeleted} = 0
+      GROUP BY ${transporterTable.currencyCode}
+      ''',
       [missionId],
     );
-    double totalTransporterPayments = 0.0;
-    if (transporterResult.isNotEmpty &&
-        transporterResult.first['total'] != null) {
-      totalTransporterPayments = (transporterResult.first['total'] as num)
-          .toDouble();
+    final purchasesByCurrency = _totalsByCurrency(purchasesResult);
+    final expensesByCurrency = <String, double>{};
+    for (final rows in [purchasesResult, workersResult, transporterResult]) {
+      for (final row in rows) {
+        final currencyCode = row['currency_code'] as String? ?? 'YER';
+        final amount = (row['total'] as num?)?.toDouble() ?? 0;
+        expensesByCurrency.update(
+          currencyCode,
+          (current) => current + amount,
+          ifAbsent: () => amount,
+        );
+      }
     }
 
     return FinancialSummaryEntity(
       missionId: missionId,
       totalBudget: totalBudget,
-      totalPurchases: totalPurchases,
-      totalWorkerPayments: totalWorkerPayments,
-      totalTransporterPayments: totalTransporterPayments,
+      budgetCurrencyCode: budgetCurrencyCode,
+      purchasesByCurrency: purchasesByCurrency,
+      expensesByCurrency: expensesByCurrency,
     );
   }
+
+  Map<String, double> _totalsByCurrency(ResultSet rows) => {
+    for (final row in rows)
+      row['currency_code'] as String:
+          (row['total'] as num?)?.toDouble() ?? 0,
+  };
 }

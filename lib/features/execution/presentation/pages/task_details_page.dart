@@ -518,6 +518,8 @@ class _TaskDetailsViewState extends State<TaskDetailsView> {
                               builder: (_) => MediaGalleryPage(
                                 mosqueId: _currentTask.mosqueId,
                                 mosqueName: widget.mosqueName,
+                                missionTaskId: _currentTask.id,
+                                taskNumber: _currentTask.taskNumber,
                               ),
                             ),
                           );

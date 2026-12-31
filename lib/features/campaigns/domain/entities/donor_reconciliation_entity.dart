@@ -6,6 +6,7 @@ class DonorReconciliationEntity extends Equatable {
   final String missionTitle;
   final double missionDonorsAmount;
   final double? receivedAmount;
+  final String currencyCode;
   final String referenceSource;
   final String comparisonSource;
   final String status;
@@ -18,6 +19,7 @@ class DonorReconciliationEntity extends Equatable {
     required this.missionTitle,
     required this.missionDonorsAmount,
     required this.receivedAmount,
+    this.currencyCode = 'YER',
     required this.referenceSource,
     required this.comparisonSource,
     required this.status,
@@ -36,6 +38,7 @@ class DonorReconciliationEntity extends Equatable {
     missionTitle,
     missionDonorsAmount,
     receivedAmount,
+    currencyCode,
     referenceSource,
     comparisonSource,
     status,

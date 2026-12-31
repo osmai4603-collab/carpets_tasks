@@ -43,7 +43,16 @@ class SettlementLedgerDataSource {
           SELECT SUM(CASE WHEN a.event_type = 'allocation'
             THEN a.amount ELSE -a.amount END)
           FROM settlement_allocation_events a
-          WHERE a.payment_entry_id = e.id OR a.obligation_entry_id = e.id
+          WHERE (a.payment_entry_id = e.id OR a.obligation_entry_id = e.id)
+            AND EXISTS (
+              SELECT 1
+              FROM settlement_entries payment
+              JOIN settlement_entries obligation
+                ON obligation.id = a.obligation_entry_id
+              WHERE payment.id = a.payment_entry_id
+                AND payment.currency_code = e.currency_code
+                AND obligation.currency_code = e.currency_code
+            )
         ), 0) AS allocated_amount
       FROM settlement_entries e
       WHERE e.party_type = ? AND e.party_id = ? AND e.mission_id = ?
@@ -63,13 +72,19 @@ class SettlementLedgerDataSource {
     final rows = db.select(
       '''
       SELECT a.event_type, a.source, a.note, a.created_at,
-        allocation.amount AS amount
+        allocation.amount AS amount,
+        COALESCE(entry.currency_code, payment.currency_code,
+          obligation.currency_code, 'YER') AS currency_code
       FROM settlement_audit_events a
       LEFT JOIN settlement_entries entry ON entry.id = a.entry_id
       LEFT JOIN settlement_history_reviews review
         ON review.id = a.history_review_id
       LEFT JOIN settlement_allocation_events allocation
         ON allocation.id = a.allocation_event_id
+      LEFT JOIN settlement_entries payment
+        ON payment.id = allocation.payment_entry_id
+      LEFT JOIN settlement_entries obligation
+        ON obligation.id = allocation.obligation_entry_id
       WHERE (
         entry.party_type = ? AND entry.party_id = ? AND entry.mission_id = ?
       ) OR a.allocation_event_id IN (
@@ -118,7 +133,7 @@ class SettlementLedgerDataSource {
         SELECT '$partyTable' AS source_table, id AS source_record_id,
           '$partyType' AS party_type, $partyColumn AS party_id, mission_id,
           type AS original_type, amount, description,
-          created_at AS record_created_at, is_deleted
+          currency_code, created_at AS record_created_at, is_deleted
         FROM $partyTable
         WHERE $partyColumn = ? AND mission_id = ?
       ) legacy
@@ -171,7 +186,7 @@ class SettlementLedgerDataSource {
         return;
       }
       final sourceRows = db.select(
-        'SELECT $partyColumn AS party_id, mission_id, type, amount, '
+        'SELECT $partyColumn AS party_id, mission_id, type, amount, currency_code, '
         'description, created_at, is_deleted FROM ${record.sourceTable} '
         'WHERE id = ?',
         [record.sourceRecordId],
@@ -183,6 +198,7 @@ class SettlementLedgerDataSource {
           sourceRows.single['party_id'] != record.partyId ||
           sourceRows.single['mission_id'] != record.missionId ||
           sourceRows.single['type'] != record.originalType ||
+          sourceRows.single['currency_code'] != record.currencyCode ||
           ((sourceRows.single['amount'] as num).toDouble() - record.amount)
                   .abs() >
               _epsilon ||
@@ -232,6 +248,30 @@ class SettlementLedgerDataSource {
     required int partyId,
     required int missionId,
   }) async {
+    final accounts = await getAccountsByCurrency(
+      partyType: partyType,
+      partyId: partyId,
+      missionId: missionId,
+    );
+    if (accounts.length > 1) {
+      throw StateError('Settlement balances must be read per currency.');
+    }
+    return accounts.values.isEmpty
+        ? const SettlementAccount(
+            due: 0,
+            paid: 0,
+            remaining: 0,
+            unallocated: 0,
+            overdue: 0,
+          )
+        : accounts.values.single;
+  }
+
+  Future<Map<String, SettlementAccount>> getAccountsByCurrency({
+    required String partyType,
+    required int partyId,
+    required int missionId,
+  }) async {
     final db = await _sqliteService.database;
     final entries = db.select(
       '''
@@ -245,78 +285,96 @@ class SettlementLedgerDataSource {
     );
     final allocationRows = db.select(
       '''
-      SELECT a.payment_entry_id, a.obligation_entry_id,
+      SELECT payment.currency_code, a.payment_entry_id, a.obligation_entry_id,
         SUM(CASE WHEN a.event_type = 'allocation' THEN a.amount ELSE -a.amount END)
           AS amount
       FROM settlement_allocation_events a
       JOIN settlement_entries p ON p.id = a.payment_entry_id
+      JOIN settlement_entries payment ON payment.id = a.payment_entry_id
+      JOIN settlement_entries obligation ON obligation.id = a.obligation_entry_id
       WHERE p.party_type = ? AND p.party_id = ? AND p.mission_id = ?
-      GROUP BY a.payment_entry_id, a.obligation_entry_id
+        AND payment.currency_code = obligation.currency_code
+      GROUP BY payment.currency_code, a.payment_entry_id, a.obligation_entry_id
       ''',
       [partyType, partyId, missionId],
     );
 
-    final allocatedByPayment = <int, double>{};
-    final allocatedByObligation = <int, double>{};
+    final allocatedByCurrency = <String, Map<int, double>>{};
+    final allocatedToCurrency = <String, Map<int, double>>{};
     for (final row in allocationRows) {
+      final currencyCode = row['currency_code'] as String;
       final amount = (row['amount'] as num).toDouble();
-      allocatedByPayment.update(
-        row['payment_entry_id'] as int,
-        (current) => current + amount,
-        ifAbsent: () => amount,
-      );
-      allocatedByObligation.update(
-        row['obligation_entry_id'] as int,
-        (current) => current + amount,
-        ifAbsent: () => amount,
-      );
+      allocatedByCurrency
+          .putIfAbsent(currencyCode, () => {})
+          .update(
+            row['payment_entry_id'] as int,
+            (current) => current + amount,
+            ifAbsent: () => amount,
+          );
+      allocatedToCurrency
+          .putIfAbsent(currencyCode, () => {})
+          .update(
+            row['obligation_entry_id'] as int,
+            (current) => current + amount,
+            ifAbsent: () => amount,
+          );
     }
 
-    var due = 0.0;
-    var paid = 0.0;
-    var unallocated = 0.0;
-    var overdue = 0.0;
+    final entriesByCurrency = <String, List<Row>>{};
+    for (final entry in entries) {
+      final currencyCode = entry['currency_code'] as String;
+      entriesByCurrency.putIfAbsent(currencyCode, () => []).add(entry);
+    }
     final today = DateTime.now();
-    for (final row in entries) {
-      final kind = row['entry_kind'] as String;
-      final amount = (row['amount'] as num).toDouble();
-      final id = row['id'] as int;
-      if (kind == 'obligation') {
-        due += amount;
-        final outstanding = amount - (allocatedByObligation[id] ?? 0.0);
-        if (outstanding < -_epsilon) {
-          throw StateError('An obligation has been over-allocated.');
-        }
-        if (outstanding > _epsilon) {
-          final date = DateTime.parse(row['due_date'] as String);
-          if (DateTime(
-            date.year,
-            date.month,
-            date.day,
-          ).isBefore(DateTime(today.year, today.month, today.day))) {
-            overdue += outstanding;
+    final result = <String, SettlementAccount>{};
+    for (final entry in entriesByCurrency.entries) {
+      var due = 0.0;
+      var paid = 0.0;
+      var unallocated = 0.0;
+      var overdue = 0.0;
+      for (final row in entry.value) {
+        final kind = row['entry_kind'] as String;
+        final amount = (row['amount'] as num).toDouble();
+        final id = row['id'] as int;
+        if (kind == 'obligation') {
+          due += amount;
+          final outstanding =
+              amount - (allocatedToCurrency[entry.key]?[id] ?? 0.0);
+          if (outstanding < -_epsilon) {
+            throw StateError('An obligation has been over-allocated.');
           }
+          if (outstanding > _epsilon) {
+            final date = DateTime.parse(row['due_date'] as String);
+            if (DateTime(
+              date.year,
+              date.month,
+              date.day,
+            ).isBefore(DateTime(today.year, today.month, today.day))) {
+              overdue += outstanding;
+            }
+          }
+        } else {
+          final allocated = allocatedByCurrency[entry.key]?[id] ?? 0.0;
+          paid += allocated;
+          final available = amount - allocated;
+          if (available < -_epsilon) {
+            throw StateError('A payment has been over-allocated.');
+          }
+          if (available > _epsilon) unallocated += available;
         }
-      } else {
-        final allocated = allocatedByPayment[id] ?? 0.0;
-        paid += allocated;
-        final available = amount - allocated;
-        if (available < -_epsilon) {
-          throw StateError('A payment has been over-allocated.');
-        }
-        if (available > _epsilon) unallocated += available;
       }
+      if (paid > due + _epsilon) {
+        throw StateError('Allocated payments exceed the account obligations.');
+      }
+      result[entry.key] = SettlementAccount(
+        due: due,
+        paid: paid,
+        remaining: (due - paid).clamp(0.0, double.infinity),
+        unallocated: unallocated,
+        overdue: overdue,
+      );
     }
-    if (paid > due + _epsilon) {
-      throw StateError('Allocated payments exceed the account obligations.');
-    }
-    return SettlementAccount(
-      due: due,
-      paid: paid,
-      remaining: (due - paid).clamp(0.0, double.infinity),
-      unallocated: unallocated,
-      overdue: overdue,
-    );
+    return result;
   }
 
   Future<int> addEntry({
@@ -327,6 +385,7 @@ class SettlementLedgerDataSource {
     required double amount,
     required String idempotencyKey,
     required String source,
+    String currencyCode = 'YER',
     DateTime? dueDate,
     String? note,
   }) async {
@@ -336,6 +395,7 @@ class SettlementLedgerDataSource {
       missionId: missionId,
       entryKind: entryKind,
       amount: amount,
+      currencyCode: currencyCode,
       dueDate: dueDate,
       idempotencyKey: idempotencyKey,
       source: source,
@@ -356,6 +416,7 @@ class SettlementLedgerDataSource {
           missionId: missionId,
           entryKind: entryKind,
           amount: amount,
+          currencyCode: currencyCode,
           dueDate: dueDate,
           source: source,
           note: note,
@@ -372,6 +433,7 @@ class SettlementLedgerDataSource {
         missionId: missionId,
         entryKind: entryKind,
         amount: amount,
+        currencyCode: currencyCode,
         effect: 1,
         dueDate: dueDate,
         source: source,
@@ -390,6 +452,7 @@ class SettlementLedgerDataSource {
         partyType: partyType,
         partyId: partyId,
         missionId: missionId,
+        currencyCode: currencyCode,
       );
       db.execute('COMMIT');
       return id;
@@ -453,6 +516,7 @@ class SettlementLedgerDataSource {
         missionId: missionId,
         entryKind: entry['entry_kind'] as String,
         amount: (entry['amount'] as num).toDouble(),
+        currencyCode: entry['currency_code'] as String,
         effect: -1,
         dueDate: entry['due_date'] == null
             ? null
@@ -474,6 +538,7 @@ class SettlementLedgerDataSource {
         partyType: partyType,
         partyId: partyId,
         missionId: missionId,
+        currencyCode: entry['currency_code'] as String,
       );
       db.execute('COMMIT');
     } catch (error, stackTrace) {
@@ -487,6 +552,7 @@ class SettlementLedgerDataSource {
     required int missionId,
     required String entryKind,
     required double amount,
+    required String currencyCode,
     required DateTime? dueDate,
     required String idempotencyKey,
     required String source,
@@ -497,6 +563,7 @@ class SettlementLedgerDataSource {
         missionId <= 0 ||
         !amount.isFinite ||
         amount <= 0 ||
+        !RegExp(r'^[A-Z]{3}$').hasMatch(currencyCode) ||
         idempotencyKey.trim().isEmpty ||
         source.trim().isEmpty ||
         (entryKind == 'obligation' && dueDate == null) ||
@@ -512,6 +579,7 @@ class SettlementLedgerDataSource {
     required int missionId,
     required String entryKind,
     required double amount,
+    required String currencyCode,
     required DateTime? dueDate,
     required String source,
     required String? note,
@@ -521,6 +589,7 @@ class SettlementLedgerDataSource {
         row['mission_id'] != missionId ||
         row['entry_kind'] != entryKind ||
         ((row['amount'] as num).toDouble() - amount).abs() > _epsilon ||
+        row['currency_code'] != currencyCode ||
         row['due_date'] != (dueDate == null ? null : _dateOnly(dueDate)) ||
         row['source'] != source ||
         row['note'] != note) {
@@ -554,6 +623,7 @@ class SettlementLedgerDataSource {
     required int missionId,
     required String entryKind,
     required double amount,
+    required String currencyCode,
     required int effect,
     required DateTime? dueDate,
     required String source,
@@ -565,9 +635,9 @@ class SettlementLedgerDataSource {
     db.execute(
       '''
       INSERT INTO settlement_entries (
-        party_type, party_id, mission_id, entry_kind, amount, effect,
+        party_type, party_id, mission_id, entry_kind, amount, currency_code, effect,
         due_date, source, note, idempotency_key, reverses_entry_id, created_at
-      ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+      ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
       ''',
       [
         partyType,
@@ -575,6 +645,7 @@ class SettlementLedgerDataSource {
         missionId,
         entryKind,
         amount,
+        currencyCode,
         effect,
         dueDate == null ? null : _dateOnly(dueDate),
         source,
@@ -592,6 +663,7 @@ class SettlementLedgerDataSource {
     required String partyType,
     required int partyId,
     required int missionId,
+    required String currencyCode,
   }) {
     final entries = db.select(
       '''
@@ -599,9 +671,9 @@ class SettlementLedgerDataSource {
       FROM settlement_entries e
       LEFT JOIN settlement_entries r ON r.reverses_entry_id = e.id
       WHERE e.party_type = ? AND e.party_id = ? AND e.mission_id = ?
-        AND e.effect = 1 AND r.id IS NULL
+        AND e.currency_code = ? AND e.effect = 1 AND r.id IS NULL
       ''',
-      [partyType, partyId, missionId],
+      [partyType, partyId, missionId, currencyCode],
     );
     final obligations =
         entries.where((row) => row['entry_kind'] == 'obligation').toList()
@@ -654,13 +726,14 @@ class SettlementLedgerDataSource {
         SUM(CASE WHEN event_type = 'allocation' THEN amount ELSE -amount END)
           AS amount
       FROM settlement_allocation_events
-      WHERE payment_entry_id IN (
-        SELECT id FROM settlement_entries
-        WHERE party_type = ? AND party_id = ? AND mission_id = ?
-      )
+      JOIN settlement_entries payment ON payment.id = payment_entry_id
+      JOIN settlement_entries obligation ON obligation.id = obligation_entry_id
+      WHERE payment.party_type = ? AND payment.party_id = ?
+        AND payment.mission_id = ? AND payment.currency_code = ?
+        AND obligation.currency_code = payment.currency_code
       GROUP BY payment_entry_id, obligation_entry_id
       ''',
-      [partyType, partyId, missionId],
+      [partyType, partyId, missionId, currencyCode],
     );
     final current = <(int, int), double>{
       for (final row in existingRows)

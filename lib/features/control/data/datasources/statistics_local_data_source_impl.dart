@@ -34,46 +34,49 @@ class StatisticsLocalDataSourceImpl implements StatisticsLocalDataSource {
         (tasksResult.first['in_progress_tasks'] as num?)?.toInt() ?? 0;
 
     // 3. Total Budget
-    final budgetResult = db.select(
-      'SELECT SUM(total_budget) as total_budget FROM missions WHERE is_deleted = 0',
+    final budgets = db.select(
+      '''
+      SELECT currency_code, COALESCE(SUM(total_budget), 0) AS total
+      FROM missions WHERE is_deleted = 0
+      GROUP BY currency_code
+      ''',
     );
-    final totalBudget =
-        (budgetResult.first['total_budget'] as num?)?.toDouble() ?? 0.0;
-
-    // 4. Total Expenses
-    final purchasesResult = db.select(
-      'SELECT SUM(total_price) as total_purchases FROM purchases WHERE is_deleted = 0',
-    );
-    final totalPurchases =
-        (purchasesResult.first['total_purchases'] as num?)?.toDouble() ?? 0.0;
-
-    final workersResult = db.select(
-      "SELECT SUM(amount) as total_worker_payments FROM worker_transactions WHERE is_deleted = 0",
-    );
-    final totalWorkerPayments =
-        (workersResult.first['total_worker_payments'] as num?)?.toDouble() ??
-        0.0;
-
-    final transportersResult = db.select(
-      "SELECT SUM(amount) as total_transporter_payments FROM transporter_transactions WHERE is_deleted = 0",
-    );
-    final totalTransporterPayments =
-        (transportersResult.first['total_transporter_payments'] as num?)
-            ?.toDouble() ??
-        0.0;
-
-    final totalExpenses =
-        totalPurchases + totalWorkerPayments + totalTransporterPayments;
-    final remainingBudget = totalBudget - totalExpenses;
+    final budgetByCurrency = {
+      for (final row in budgets)
+        row['currency_code'] as String: (row['total'] as num).toDouble(),
+    };
+    final expensesByCurrency = <String, double>{};
+    for (final table in [
+      ('purchases', 'total_price'),
+      ('worker_transactions', 'amount'),
+      ('transporter_transactions', 'amount'),
+    ]) {
+      final totals = db.select(
+        '''
+        SELECT currency_code, COALESCE(SUM(${table.$2}), 0) AS total
+        FROM ${table.$1}
+        WHERE is_deleted = 0
+        GROUP BY currency_code
+        ''',
+      );
+      for (final row in totals) {
+        final code = row['currency_code'] as String? ?? 'YER';
+        final amount = (row['total'] as num).toDouble();
+        expensesByCurrency.update(
+          code,
+          (current) => current + amount,
+          ifAbsent: () => amount,
+        );
+      }
+    }
 
     return StatisticsModel(
       campaignsCount: campaignsCount,
       completedTasksCount: completedTasksCount,
       pendingTasksCount: pendingTasksCount,
       inProgressTasksCount: inProgressTasksCount,
-      totalBudget: totalBudget,
-      totalExpenses: totalExpenses,
-      remainingBudget: remainingBudget,
+      budgetByCurrency: budgetByCurrency,
+      expensesByCurrency: expensesByCurrency,
     );
   }
 }

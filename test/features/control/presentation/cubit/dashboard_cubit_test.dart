@@ -30,9 +30,8 @@ void main() {
     completedTasksCount: 15,
     pendingTasksCount: 10,
     inProgressTasksCount: 2,
-    totalBudget: 150000.0,
-    totalExpenses: 80000.0,
-    remainingBudget: 70000.0,
+    budgetByCurrency: {'YER': 150000.0},
+    expensesByCurrency: {'YER': 80000.0},
   );
 
   test('initial state should be DashboardInitial', () {
@@ -42,15 +41,13 @@ void main() {
   blocTest<DashboardCubit, DashboardState>(
     'emits [DashboardLoading, DashboardLoaded] when loadStatistics is successful',
     build: () {
-      when(() => mockGetExecutiveStatisticsUseCase())
-          .thenAnswer((_) async => const Right(tStatistics));
+      when(
+        () => mockGetExecutiveStatisticsUseCase(),
+      ).thenAnswer((_) async => const Right(tStatistics));
       return dashboardCubit;
     },
     act: (cubit) => cubit.loadStatistics(),
-    expect: () => [
-      DashboardLoading(),
-      const DashboardLoaded(tStatistics),
-    ],
+    expect: () => [DashboardLoading(), const DashboardLoaded(tStatistics)],
     verify: (_) {
       verify(() => mockGetExecutiveStatisticsUseCase()).called(1);
     },
@@ -59,15 +56,13 @@ void main() {
   blocTest<DashboardCubit, DashboardState>(
     'emits [DashboardLoading, DashboardError] when loadStatistics fails',
     build: () {
-      when(() => mockGetExecutiveStatisticsUseCase())
-          .thenAnswer((_) async => const Left(DatabaseFailure('Error message')));
+      when(
+        () => mockGetExecutiveStatisticsUseCase(),
+      ).thenAnswer((_) async => const Left(DatabaseFailure('Error message')));
       return dashboardCubit;
     },
     act: (cubit) => cubit.loadStatistics(),
-    expect: () => [
-      DashboardLoading(),
-      const DashboardError('Error message'),
-    ],
+    expect: () => [DashboardLoading(), const DashboardError('Error message')],
     verify: (_) {
       verify(() => mockGetExecutiveStatisticsUseCase()).called(1);
     },

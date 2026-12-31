@@ -6,9 +6,8 @@ class StatisticsModel extends StatisticsEntity {
     required super.completedTasksCount,
     required super.pendingTasksCount,
     required super.inProgressTasksCount,
-    required super.totalBudget,
-    required super.totalExpenses,
-    required super.remainingBudget,
+    required super.budgetByCurrency,
+    required super.expensesByCurrency,
   });
 
   factory StatisticsModel.fromMap(Map<String, dynamic> map) {
@@ -17,9 +16,8 @@ class StatisticsModel extends StatisticsEntity {
       completedTasksCount: map['completed_tasks_count']?.toInt() ?? 0,
       pendingTasksCount: map['pending_tasks_count']?.toInt() ?? 0,
       inProgressTasksCount: map['in_progress_tasks_count']?.toInt() ?? 0,
-      totalBudget: map['total_budget']?.toDouble() ?? 0.0,
-      totalExpenses: map['total_expenses']?.toDouble() ?? 0.0,
-      remainingBudget: map['remaining_budget']?.toDouble() ?? 0.0,
+      budgetByCurrency: _currencyTotals(map['budget_by_currency']),
+      expensesByCurrency: _currencyTotals(map['expenses_by_currency']),
     );
   }
 
@@ -29,9 +27,17 @@ class StatisticsModel extends StatisticsEntity {
       'completed_tasks_count': completedTasksCount,
       'pending_tasks_count': pendingTasksCount,
       'in_progress_tasks_count': inProgressTasksCount,
-      'total_budget': totalBudget,
-      'total_expenses': totalExpenses,
-      'remaining_budget': remainingBudget,
+      'budget_by_currency': budgetByCurrency,
+      'expenses_by_currency': expensesByCurrency,
+    };
+  }
+
+  static Map<String, double> _currencyTotals(Object? value) {
+    if (value is! Map) return const {};
+    return {
+      for (final entry in value.entries)
+        if (entry.key is String && entry.value is num)
+          entry.key as String: (entry.value as num).toDouble(),
     };
   }
 }

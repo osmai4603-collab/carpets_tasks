@@ -12,6 +12,7 @@ class GetMosqueMediaUseCase {
   Future<Either<Failure, List<MediaEntity>>> call(GetMosqueMediaParams params) {
     return repository.getMosqueMedia(
       params.mosqueId,
+      missionTaskId: params.missionTaskId,
       limit: params.limit,
       offset: params.offset,
     );
@@ -20,17 +21,19 @@ class GetMosqueMediaUseCase {
 
 class GetMosqueMediaParams extends Equatable {
   final int mosqueId;
+  final int? missionTaskId;
   final int limit;
   final int offset;
 
   const GetMosqueMediaParams({
     required this.mosqueId,
+    this.missionTaskId,
     this.limit = 20,
     this.offset = 0,
   });
 
   @override
-  List<Object?> get props => [mosqueId, limit, offset];
+  List<Object?> get props => [mosqueId, missionTaskId, limit, offset];
 }
 
 class AddMediaUseCase {

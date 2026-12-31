@@ -16,11 +16,13 @@ final class MissionTasksTable {
   final String deliveredInsulationArea = 'delivered_insulation_area';
   final String deliveredGlueCount = 'delivered_glue_count';
   final String taskNumber = 'task_number';
+
   /// حالات مهمة المسجد المتاحة (MissionTaskStatus):
   /// - `pending`: قيد الانتظار
   /// - `inProgress`: قيد العمل/التنفيذ
   /// - `completed`: مكتملة
   final String taskStatus = 'task_status';
+  final String dueDate = 'due_date';
   final String createdAt = 'created_at';
   final String updatedAt = 'updated_at';
   final String isDeleted = 'is_deleted';
@@ -38,6 +40,7 @@ final class MissionTasksTable {
     deliveredGlueCount,
     taskNumber,
     taskStatus,
+    dueDate,
     createdAt,
     updatedAt,
     isDeleted,

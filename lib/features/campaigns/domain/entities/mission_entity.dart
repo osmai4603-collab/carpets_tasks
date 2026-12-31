@@ -10,6 +10,7 @@ class MissionEntity extends Equatable {
   final double installationPricePerMeter;
   final double? totalBudget;
   final double? receivedAmount;
+  final String currencyCode;
   final String? startDate;
   final String? endDate;
   final String createdAt;
@@ -24,6 +25,7 @@ class MissionEntity extends Equatable {
     required this.installationPricePerMeter,
     this.totalBudget,
     this.receivedAmount,
+    this.currencyCode = 'YER',
     this.startDate,
     this.endDate,
     required this.createdAt,
@@ -40,6 +42,7 @@ class MissionEntity extends Equatable {
         installationPricePerMeter,
         totalBudget,
         receivedAmount,
+        currencyCode,
         startDate,
         endDate,
         createdAt,

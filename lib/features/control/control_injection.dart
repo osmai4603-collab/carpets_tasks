@@ -9,6 +9,7 @@ import 'data/datasources/settings_local_data_source.dart';
 import 'data/datasources/settings_local_data_source_impl.dart';
 import 'data/datasources/statistics_local_data_source.dart';
 import 'data/datasources/statistics_local_data_source_impl.dart';
+import 'data/services/notification_generation_service.dart';
 import 'data/repositories/backup_repository_impl.dart';
 import 'data/repositories/notifications_repository_impl.dart';
 import 'data/repositories/settings_repository_impl.dart';
@@ -44,6 +45,15 @@ Future<void> initControlDependencies() async {
   );
   sl.registerLazySingleton<NotificationsLocalDataSource>(
     () => NotificationsLocalDataSourceImpl(sqliteService: sl()),
+  );
+  sl.registerLazySingleton<LocalNotificationGateway>(
+    () => FlutterLocalNotificationGateway(),
+  );
+  sl.registerLazySingleton(
+    () => NotificationGenerationService(
+      sqliteService: sl(),
+      gateway: sl(),
+    ),
   );
   sl.registerLazySingleton<SettingsLocalDataSource>(
     () => SettingsLocalDataSourceImpl(sl()),

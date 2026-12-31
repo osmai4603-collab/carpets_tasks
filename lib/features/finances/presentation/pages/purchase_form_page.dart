@@ -7,6 +7,7 @@ import '../../../../core/constants/app_radius.dart';
 import '../../../../core/constants/app_spacing.dart';
 import '../../../../core/enums/purchase_material_type.dart';
 import '../../../../core/theme/app_text_theme.dart';
+import '../../../../core/widgets/currency_selector.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../domain/entities/purchase_entity.dart';
 import '../cubit/purchases_cubit.dart';
@@ -32,6 +33,7 @@ class _PurchaseFormPageState extends State<PurchaseFormPage> {
   DateTime _purchaseDate = DateTime.now();
   PurchaseMaterialType _selectedMaterialType = PurchaseMaterialType.carpet;
   double _totalPrice = 0.0;
+  String _currencyCode = 'YER';
   final _dateFormat = intl.DateFormat('yyyy-MM-dd', 'en');
 
   @override
@@ -41,6 +43,7 @@ class _PurchaseFormPageState extends State<PurchaseFormPage> {
     final purchase = widget.purchase;
     if (purchase != null) {
       _selectedMaterialType = purchase.materialType;
+      _currencyCode = purchase.currencyCode;
       _quantityController = TextEditingController(
         text: purchase.quantity.toString(),
       );
@@ -100,6 +103,7 @@ class _PurchaseFormPageState extends State<PurchaseFormPage> {
         quantity: qty,
         unitPrice: price,
         totalPrice: totalPrice,
+        currencyCode: _currencyCode,
         supplierName: _supplierNameController.text.trim(),
         notes: _notesController.text.trim(),
         purchaseDate: _purchaseDate,
@@ -181,6 +185,11 @@ class _PurchaseFormPageState extends State<PurchaseFormPage> {
                 _buildSectionTitle(localization.itemLabel, colors),
                 const SizedBox(height: Spacing.small),
                 _buildMaterialTypeSelector(localization, colors),
+                const SizedBox(height: Spacing.large),
+                CurrencySelector(
+                  value: _currencyCode,
+                  onChanged: (code) => setState(() => _currencyCode = code),
+                ),
 
                 const SizedBox(height: Spacing.large),
                 Row(

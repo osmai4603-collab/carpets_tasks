@@ -16,12 +16,18 @@ import 'package:carpets_tasks/features/finances/finances_injection.dart';
 // import 'package:carpets_tasks/features/documentation/documentation_injection.dart';
 // import 'package:carpets_tasks/features/reports/reports_injection.dart';
 import 'package:carpets_tasks/features/control/control_injection.dart';
+import 'package:carpets_tasks/features/reports/data/report_export_service.dart';
+import 'package:carpets_tasks/features/reports/data/reports_local_data_source.dart';
 
 final sl = GetIt.instance;
 
 Future<void> initDependencies() async {
   // Core
   sl.registerLazySingleton<SqliteService>(() => SqliteService.instance);
+  sl.registerLazySingleton<ReportsLocalDataSource>(
+    () => ReportsLocalDataSource(() => sl<SqliteService>().database),
+  );
+  sl.registerLazySingleton<ReportExportService>(ReportExportService.new);
 
   // Features
   await initHrDependencies();

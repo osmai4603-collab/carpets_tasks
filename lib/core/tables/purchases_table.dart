@@ -11,6 +11,7 @@ final class PurchasesTable {
   final String quantity = 'quantity';
   final String unitPrice = 'unit_price';
   final String totalPrice = 'total_price';
+  final String currencyCode = 'currency_code';
   final String supplierName = 'supplier_name';
   final String notes = 'notes';
   final String purchaseDate = 'purchase_date';
@@ -25,6 +26,7 @@ final class PurchasesTable {
     quantity,
     unitPrice,
     totalPrice,
+    currencyCode,
     supplierName,
     notes,
     purchaseDate,

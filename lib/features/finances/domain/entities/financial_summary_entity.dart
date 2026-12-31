@@ -3,20 +3,19 @@ import 'package:equatable/equatable.dart';
 class FinancialSummaryEntity extends Equatable {
   final int missionId;
   final double totalBudget;
-  final double totalPurchases;
-  final double totalWorkerPayments;
-  final double totalTransporterPayments;
+  final String budgetCurrencyCode;
+  final Map<String, double> purchasesByCurrency;
+  final Map<String, double> expensesByCurrency;
 
   const FinancialSummaryEntity({
     required this.missionId,
     required this.totalBudget,
-    required this.totalPurchases,
-    required this.totalWorkerPayments,
-    required this.totalTransporterPayments,
+    required this.budgetCurrencyCode,
+    required this.purchasesByCurrency,
+    required this.expensesByCurrency,
   });
 
-  double get totalExpenses =>
-      totalPurchases + totalWorkerPayments + totalTransporterPayments;
+  double get totalExpenses => expensesByCurrency[budgetCurrencyCode] ?? 0;
 
   double get remainingBudget => totalBudget - totalExpenses;
 
@@ -24,8 +23,8 @@ class FinancialSummaryEntity extends Equatable {
   List<Object?> get props => [
         missionId,
         totalBudget,
-        totalPurchases,
-        totalWorkerPayments,
-        totalTransporterPayments,
+        budgetCurrencyCode,
+        purchasesByCurrency,
+        expensesByCurrency,
       ];
 }

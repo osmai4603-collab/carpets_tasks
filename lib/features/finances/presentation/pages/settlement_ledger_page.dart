@@ -4,6 +4,8 @@ import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
 
 import '../../../../init_dependencies.dart';
+import '../../../../core/currency/currency_info.dart';
+import '../../../../core/widgets/currency_selector.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../data/datasources/settlement_ledger_data_source.dart';
 import '../../domain/entities/settlement_ledger_entity.dart';
@@ -30,7 +32,7 @@ class _SettlementLedgerPageState extends State<SettlementLedgerPage> {
   List<SettlementEntry> _entries = const [];
   List<SettlementAuditEvent> _auditEvents = const [];
   List<LegacySettlementRecord> _historicalRecords = const [];
-  SettlementAccount? _account;
+  Map<String, SettlementAccount> _accounts = const {};
   bool _loading = true;
   String? _error;
   int _loadGeneration = 0;
@@ -46,7 +48,7 @@ class _SettlementLedgerPageState extends State<SettlementLedgerPage> {
     setState(() {
       _loading = true;
       _error = null;
-      _account = null;
+      _accounts = const {};
       _entries = const [];
       _auditEvents = const [];
       _historicalRecords = const [];
@@ -61,14 +63,14 @@ class _SettlementLedgerPageState extends State<SettlementLedgerPage> {
       List<SettlementEntry> entries = const [];
       List<SettlementAuditEvent> auditEvents = const [];
       List<LegacySettlementRecord> historicalRecords = const [];
-      SettlementAccount? account;
+      Map<String, SettlementAccount> accounts = const {};
       if (partyId != null) {
         entries = await _dataSource.getEntries(
           partyType: _partyType,
           partyId: partyId,
           missionId: widget.missionId,
         );
-        account = await _dataSource.getAccount(
+        accounts = await _dataSource.getAccountsByCurrency(
           partyType: _partyType,
           partyId: partyId,
           missionId: widget.missionId,
@@ -91,7 +93,7 @@ class _SettlementLedgerPageState extends State<SettlementLedgerPage> {
         _entries = entries;
         _auditEvents = auditEvents;
         _historicalRecords = historicalRecords;
-        _account = account;
+        _accounts = accounts;
         _loading = false;
       });
     } catch (error) {
@@ -130,6 +132,7 @@ class _SettlementLedgerPageState extends State<SettlementLedgerPage> {
         missionId: widget.missionId,
         entryKind: form.kind,
         amount: form.amount,
+        currencyCode: form.currencyCode,
         dueDate: form.dueDate,
         idempotencyKey: requestKey,
         source: form.source,
@@ -269,9 +272,15 @@ class _SettlementLedgerPageState extends State<SettlementLedgerPage> {
                   .toList(),
               onChanged: _selectParty,
             ),
-            if (_account != null) ...[
+            if (_accounts.isNotEmpty) ...[
               const SizedBox(height: 12),
-              _AccountSummary(account: _account!, locale: locale),
+              ..._accounts.entries.map(
+                (entry) => _AccountSummary(
+                  account: entry.value,
+                  currencyCode: entry.key,
+                  locale: locale,
+                ),
+              ),
             ],
             const SizedBox(height: 8),
             FilledButton.icon(
@@ -331,16 +340,11 @@ class _SettlementLedgerPageState extends State<SettlementLedgerPage> {
           : entry.partyType == 'worker'
           ? localization.settlementWorkerAdvance
           : localization.settlementTransporterPayment;
-      final amount = NumberFormat.currency(
-        locale: locale,
-        symbol: 'YER',
-        decimalDigits: 2,
-      ).format(entry.amount);
-      final allocationFormat = NumberFormat.currency(
-        locale: locale,
-        symbol: 'YER',
-        decimalDigits: 2,
-      );
+      final amount = currencyInfoFor(
+        entry.currencyCode,
+      ).format(entry.amount, locale);
+      String formatAmount(double value) =>
+          currencyInfoFor(entry.currencyCode).format(value, locale);
       final unallocated = (entry.amount - entry.allocatedAmount).clamp(
         0.0,
         double.infinity,
@@ -362,9 +366,9 @@ class _SettlementLedgerPageState extends State<SettlementLedgerPage> {
               Text('${localization.settlementReviewSource}: ${entry.source}'),
               Text(
                 '${localization.settlementPaid}: '
-                '${allocationFormat.format(entry.allocatedAmount)} · '
+                '${formatAmount(entry.allocatedAmount)} · '
                 '${entry.entryKind == 'obligation' ? localization.settlementRemaining : localization.settlementUnallocated}: '
-                '${allocationFormat.format(unallocated)}',
+                '${formatAmount(unallocated)}',
               ),
               if (entry.note?.isNotEmpty == true) Text(entry.note!),
               Text(DateFormat.yMd(locale).add_Hm().format(entry.createdAt)),
@@ -386,11 +390,6 @@ class _SettlementLedgerPageState extends State<SettlementLedgerPage> {
   }
 
   Widget _buildAuditHistory(AppLocalizations localization, String locale) {
-    final amountFormat = NumberFormat.currency(
-      locale: locale,
-      symbol: 'YER',
-      decimalDigits: 2,
-    );
     String eventLabel(String eventType) => switch (eventType) {
       'entry_created' => localization.settlementAuditEntryCreated,
       'entry_reversed' => localization.settlementAuditEntryReversed,
@@ -416,7 +415,11 @@ class _SettlementLedgerPageState extends State<SettlementLedgerPage> {
                 ),
                 trailing: event.amount == null
                     ? null
-                    : Text(amountFormat.format(event.amount)),
+                    : Text(
+                        currencyInfoFor(
+                          event.currencyCode,
+                        ).format(event.amount!, locale),
+                      ),
               ),
             )
             .toList(),
@@ -425,11 +428,6 @@ class _SettlementLedgerPageState extends State<SettlementLedgerPage> {
   }
 
   Widget _buildHistoricalReviews(AppLocalizations localization, String locale) {
-    final amountFormat = NumberFormat.currency(
-      locale: locale,
-      symbol: 'YER',
-      decimalDigits: 2,
-    );
     return Card(
       child: ExpansionTile(
         title: Text(localization.settlementHistoricalReview),
@@ -439,7 +437,7 @@ class _SettlementLedgerPageState extends State<SettlementLedgerPage> {
                 title: Text(
                   '${localization.settlementOriginalType}: '
                   '${record.originalType} · '
-                  '${amountFormat.format(record.amount)}',
+                  '${currencyInfoFor(record.currencyCode).format(record.amount, locale)}',
                 ),
                 subtitle: Text(
                   [
@@ -476,18 +474,18 @@ class _SettlementLedgerPageState extends State<SettlementLedgerPage> {
 
 class _AccountSummary extends StatelessWidget {
   final SettlementAccount account;
+  final String currencyCode;
   final String locale;
 
-  const _AccountSummary({required this.account, required this.locale});
+  const _AccountSummary({
+    required this.account,
+    required this.currencyCode,
+    required this.locale,
+  });
 
   @override
   Widget build(BuildContext context) {
     final localization = AppLocalizations.of(context);
-    final amountFormat = NumberFormat.currency(
-      locale: locale,
-      symbol: 'YER',
-      decimalDigits: 2,
-    );
     final values = [
       (localization.settlementDue, account.due),
       (localization.settlementPaid, account.paid),
@@ -510,7 +508,7 @@ class _AccountSummary extends StatelessWidget {
                     children: [
                       Text(value.$1),
                       Text(
-                        amountFormat.format(value.$2),
+                        currencyInfoFor(currencyCode).format(value.$2, locale),
                         style: Theme.of(context).textTheme.titleSmall,
                       ),
                     ],
@@ -527,6 +525,7 @@ class _AccountSummary extends StatelessWidget {
 class _EntryFormResult {
   final String kind;
   final double amount;
+  final String currencyCode;
   final DateTime? dueDate;
   final String source;
   final String? note;
@@ -534,6 +533,7 @@ class _EntryFormResult {
   const _EntryFormResult({
     required this.kind,
     required this.amount,
+    required this.currencyCode,
     required this.dueDate,
     required this.source,
     required this.note,
@@ -557,6 +557,7 @@ class _SettlementEntryFormDialogState
   final _sourceController = TextEditingController();
   final _noteController = TextEditingController();
   String _kind = 'obligation';
+  String _currencyCode = 'YER';
   DateTime _dueDate = DateTime.now();
 
   @override
@@ -621,6 +622,10 @@ class _SettlementEntryFormDialogState
                       : null;
                 },
               ),
+              CurrencySelector(
+                value: _currencyCode,
+                onChanged: (code) => setState(() => _currencyCode = code),
+              ),
               if (_kind == 'obligation')
                 ListTile(
                   contentPadding: EdgeInsets.zero,
@@ -669,6 +674,7 @@ class _SettlementEntryFormDialogState
               _EntryFormResult(
                 kind: _kind,
                 amount: double.parse(_amountController.text.trim()),
+                currencyCode: _currencyCode,
                 dueDate: _kind == 'obligation' ? _dueDate : null,
                 source: _sourceController.text.trim(),
                 note: _noteController.text.trim().isEmpty

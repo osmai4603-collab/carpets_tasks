@@ -1430,6 +1430,126 @@ abstract class AppLocalizations {
   /// **'فيديو'**
   String get mediaTypeVideo;
 
+  /// No description provided for @mediaGalleryAll.
+  ///
+  /// In ar, this message translates to:
+  /// **'الكل'**
+  String get mediaGalleryAll;
+
+  /// No description provided for @mediaGalleryImages.
+  ///
+  /// In ar, this message translates to:
+  /// **'الصور'**
+  String get mediaGalleryImages;
+
+  /// No description provided for @mediaGalleryVideos.
+  ///
+  /// In ar, this message translates to:
+  /// **'الفيديو'**
+  String get mediaGalleryVideos;
+
+  /// No description provided for @mediaEmptyTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'لا توجد وسائط بعد.'**
+  String get mediaEmptyTitle;
+
+  /// No description provided for @mediaEmptyBody.
+  ///
+  /// In ar, this message translates to:
+  /// **'أضف صورة أو فيديو لتوثيق العمل الميداني.'**
+  String get mediaEmptyBody;
+
+  /// No description provided for @addFieldMediaTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'توثيق عمل جديد'**
+  String get addFieldMediaTitle;
+
+  /// No description provided for @mediaCaptionLabel.
+  ///
+  /// In ar, this message translates to:
+  /// **'ملاحظة / وصف التوثيق'**
+  String get mediaCaptionLabel;
+
+  /// No description provided for @mediaCaptionHint.
+  ///
+  /// In ar, this message translates to:
+  /// **'اكتب وصفًا مختصرًا'**
+  String get mediaCaptionHint;
+
+  /// No description provided for @takePhoto.
+  ///
+  /// In ar, this message translates to:
+  /// **'التقاط صورة'**
+  String get takePhoto;
+
+  /// No description provided for @recordVideo.
+  ///
+  /// In ar, this message translates to:
+  /// **'تسجيل فيديو'**
+  String get recordVideo;
+
+  /// No description provided for @chooseFromGallery.
+  ///
+  /// In ar, this message translates to:
+  /// **'اختيار من المعرض'**
+  String get chooseFromGallery;
+
+  /// No description provided for @deleteMediaTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'حذف الوسيط'**
+  String get deleteMediaTitle;
+
+  /// No description provided for @deleteMediaConfirmation.
+  ///
+  /// In ar, this message translates to:
+  /// **'سيتم حذف الأصل والنسخة ذات العلامة المائية من الجهاز. هل تريد المتابعة؟'**
+  String get deleteMediaConfirmation;
+
+  /// No description provided for @mediaInsufficientStorage.
+  ///
+  /// In ar, this message translates to:
+  /// **'المساحة المتاحة غير كافية لحفظ هذا الوسيط. أفرغ مساحة ثم حاول مجددًا.'**
+  String get mediaInsufficientStorage;
+
+  /// No description provided for @mediaSaveFailed.
+  ///
+  /// In ar, this message translates to:
+  /// **'تعذر حفظ الوسيط. تحقق من المساحة وحاول مجددًا.'**
+  String get mediaSaveFailed;
+
+  /// No description provided for @mediaDeleteFailed.
+  ///
+  /// In ar, this message translates to:
+  /// **'تعذر إكمال حذف الوسيط؛ قد يبقى ملف داخلي غير معروض.'**
+  String get mediaDeleteFailed;
+
+  /// No description provided for @mediaPickerFailed.
+  ///
+  /// In ar, this message translates to:
+  /// **'تعذر فتح الكاميرا أو معرض الوسائط.'**
+  String get mediaPickerFailed;
+
+  /// No description provided for @mediaUnavailable.
+  ///
+  /// In ar, this message translates to:
+  /// **'الملف غير متاح أو تعذر فتحه.'**
+  String get mediaUnavailable;
+
+  /// No description provided for @mediaAddedSuccess.
+  ///
+  /// In ar, this message translates to:
+  /// **'تم حفظ الوسيط بنجاح'**
+  String get mediaAddedSuccess;
+
+  /// No description provided for @mediaDeletedSuccess.
+  ///
+  /// In ar, this message translates to:
+  /// **'تم حذف الوسيط بنجاح'**
+  String get mediaDeletedSuccess;
+
   /// No description provided for @documentationTitle.
   ///
   /// In ar, this message translates to:
@@ -1451,7 +1571,7 @@ abstract class AppLocalizations {
   /// No description provided for @watermarkFormat.
   ///
   /// In ar, this message translates to:
-  /// **'{mosqueName} - {date} - مهمة {taskNumber}'**
+  /// **'{mosqueName} - {date} - رقم المهمة {taskNumber}'**
   String watermarkFormat(Object date, Object mosqueName, Object taskNumber);
 
   /// No description provided for @comprehensiveMissionReport.
@@ -1742,6 +1862,12 @@ abstract class AppLocalizations {
   /// **'مهمة متأخرة'**
   String get notificationTypeOverdueTask;
 
+  /// No description provided for @notificationTypeOverdueCampaign.
+  ///
+  /// In ar, this message translates to:
+  /// **'حملة متأخرة'**
+  String get notificationTypeOverdueCampaign;
+
   /// No description provided for @notificationTypeUnpaidWorker.
   ///
   /// In ar, this message translates to:
@@ -1759,6 +1885,96 @@ abstract class AppLocalizations {
   /// In ar, this message translates to:
   /// **'مهمة متعثرة'**
   String get notificationTypeStalledMission;
+
+  /// No description provided for @overdueCampaignNotificationBody.
+  ///
+  /// In ar, this message translates to:
+  /// **'انتهى موعد حملة «{campaignName}».'**
+  String overdueCampaignNotificationBody(Object campaignName);
+
+  /// No description provided for @stalledCampaignNotificationBody.
+  ///
+  /// In ar, this message translates to:
+  /// **'لم تُحدّث حملة «{campaignName}» منذ {days} أيام.'**
+  String stalledCampaignNotificationBody(Object campaignName, int days);
+
+  /// No description provided for @overdueTaskNotificationBody.
+  ///
+  /// In ar, this message translates to:
+  /// **'المهمة {taskNumber} في مسجد «{mosqueName}» ضمن حملة «{campaignName}» متأخرة.'**
+  String overdueTaskNotificationBody(
+    int taskNumber,
+    Object mosqueName,
+    Object campaignName,
+  );
+
+  /// No description provided for @overdueWorkerSettlementNotificationBody.
+  ///
+  /// In ar, this message translates to:
+  /// **'للعامل «{partyName}» مستحق متبقٍ قدره {amount} في حملة «{campaignName}».'**
+  String overdueWorkerSettlementNotificationBody(
+    Object partyName,
+    Object campaignName,
+    Object amount,
+  );
+
+  /// No description provided for @overdueTransporterSettlementNotificationBody.
+  ///
+  /// In ar, this message translates to:
+  /// **'للناقل «{partyName}» مستحق متبقٍ قدره {amount} في حملة «{campaignName}».'**
+  String overdueTransporterSettlementNotificationBody(
+    Object partyName,
+    Object campaignName,
+    Object amount,
+  );
+
+  /// No description provided for @taskDueDateLabel.
+  ///
+  /// In ar, this message translates to:
+  /// **'تاريخ الاستحقاق'**
+  String get taskDueDateLabel;
+
+  /// No description provided for @noTaskDueDate.
+  ///
+  /// In ar, this message translates to:
+  /// **'دون موعد'**
+  String get noTaskDueDate;
+
+  /// No description provided for @selectDateLabel.
+  ///
+  /// In ar, this message translates to:
+  /// **'اختيار تاريخ'**
+  String get selectDateLabel;
+
+  /// No description provided for @clearDateLabel.
+  ///
+  /// In ar, this message translates to:
+  /// **'مسح التاريخ'**
+  String get clearDateLabel;
+
+  /// No description provided for @localNotificationsEnabledTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'التنبيهات المحلية'**
+  String get localNotificationsEnabledTitle;
+
+  /// No description provided for @localNotificationsEnabledDescription.
+  ///
+  /// In ar, this message translates to:
+  /// **'جدولة تذكير يومي للمواعيد المتأخرة عند توفر إذن Android.'**
+  String get localNotificationsEnabledDescription;
+
+  /// No description provided for @localNotificationChannelName.
+  ///
+  /// In ar, this message translates to:
+  /// **'تذكيرات المهام'**
+  String get localNotificationChannelName;
+
+  /// No description provided for @localNotificationChannelDescription.
+  ///
+  /// In ar, this message translates to:
+  /// **'تذكير يومي بالحملات والمهام والمستحقات المتأخرة'**
+  String get localNotificationChannelDescription;
 
   /// No description provided for @notificationsEmpty.
   ///
@@ -2468,12 +2684,6 @@ abstract class AppLocalizations {
   /// **'تم إكمال المهمة بنجاح'**
   String get taskFinishedSuccess;
 
-  /// No description provided for @mediaAddedSuccess.
-  ///
-  /// In ar, this message translates to:
-  /// **'تم إضافة الصورة بنجاح'**
-  String get mediaAddedSuccess;
-
   /// No description provided for @missionTasksTitle.
   ///
   /// In ar, this message translates to:
@@ -3101,7 +3311,7 @@ abstract class AppLocalizations {
   /// No description provided for @settlementAmount.
   ///
   /// In ar, this message translates to:
-  /// **'المبلغ (ريال يمني)'**
+  /// **'المبلغ'**
   String get settlementAmount;
 
   /// No description provided for @settlementDueDate.
@@ -3301,6 +3511,312 @@ abstract class AppLocalizations {
   /// In ar, this message translates to:
   /// **'مراجعة سجل تاريخي'**
   String get settlementAuditHistoricalReviewRecorded;
+
+  /// No description provided for @currencyCodeLabel.
+  ///
+  /// In ar, this message translates to:
+  /// **'رمز العملة'**
+  String get currencyCodeLabel;
+
+  /// No description provided for @reportCampaign.
+  ///
+  /// In ar, this message translates to:
+  /// **'تقرير الحملة'**
+  String get reportCampaign;
+
+  /// No description provided for @reportCosts.
+  ///
+  /// In ar, this message translates to:
+  /// **'تقرير التكاليف'**
+  String get reportCosts;
+
+  /// No description provided for @reportWorkerStatement.
+  ///
+  /// In ar, this message translates to:
+  /// **'كشف العامل'**
+  String get reportWorkerStatement;
+
+  /// No description provided for @reportTransporterStatement.
+  ///
+  /// In ar, this message translates to:
+  /// **'كشف الناقل'**
+  String get reportTransporterStatement;
+
+  /// No description provided for @reportMosqueStatus.
+  ///
+  /// In ar, this message translates to:
+  /// **'حالة المساجد'**
+  String get reportMosqueStatus;
+
+  /// No description provided for @reportSelectCampaign.
+  ///
+  /// In ar, this message translates to:
+  /// **'اختر الحملة'**
+  String get reportSelectCampaign;
+
+  /// No description provided for @reportSelectParty.
+  ///
+  /// In ar, this message translates to:
+  /// **'اختر الاسم'**
+  String get reportSelectParty;
+
+  /// No description provided for @reportGenerateButton.
+  ///
+  /// In ar, this message translates to:
+  /// **'إنشاء التقرير'**
+  String get reportGenerateButton;
+
+  /// No description provided for @reportPreviewTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'معاينة التقرير'**
+  String get reportPreviewTitle;
+
+  /// No description provided for @reportExportExcelButton.
+  ///
+  /// In ar, this message translates to:
+  /// **'تصدير Excel'**
+  String get reportExportExcelButton;
+
+  /// No description provided for @reportShareButton.
+  ///
+  /// In ar, this message translates to:
+  /// **'مشاركة الملف'**
+  String get reportShareButton;
+
+  /// No description provided for @reportGeneratedAt.
+  ///
+  /// In ar, this message translates to:
+  /// **'تاريخ الإنشاء'**
+  String get reportGeneratedAt;
+
+  /// No description provided for @reportNoData.
+  ///
+  /// In ar, this message translates to:
+  /// **'لا توجد بيانات لهذا التقرير.'**
+  String get reportNoData;
+
+  /// No description provided for @reportSectionCampaign.
+  ///
+  /// In ar, this message translates to:
+  /// **'بيانات الحملة'**
+  String get reportSectionCampaign;
+
+  /// No description provided for @reportSectionContributions.
+  ///
+  /// In ar, this message translates to:
+  /// **'مساهمات فاعلي الخير'**
+  String get reportSectionContributions;
+
+  /// No description provided for @reportSectionEstimates.
+  ///
+  /// In ar, this message translates to:
+  /// **'التقدير المعتمد'**
+  String get reportSectionEstimates;
+
+  /// No description provided for @reportSectionPurchases.
+  ///
+  /// In ar, this message translates to:
+  /// **'المشتريات الفعلية'**
+  String get reportSectionPurchases;
+
+  /// No description provided for @reportSectionPurchaseTotals.
+  ///
+  /// In ar, this message translates to:
+  /// **'إجمالي المشتريات حسب العملة'**
+  String get reportSectionPurchaseTotals;
+
+  /// No description provided for @reportSectionAccount.
+  ///
+  /// In ar, this message translates to:
+  /// **'الحساب'**
+  String get reportSectionAccount;
+
+  /// No description provided for @reportSectionLedger.
+  ///
+  /// In ar, this message translates to:
+  /// **'قيود دفتر التسوية'**
+  String get reportSectionLedger;
+
+  /// No description provided for @reportSectionBalances.
+  ///
+  /// In ar, this message translates to:
+  /// **'الأرصدة حسب العملة'**
+  String get reportSectionBalances;
+
+  /// No description provided for @reportSectionMosques.
+  ///
+  /// In ar, this message translates to:
+  /// **'حالة زيارات المساجد'**
+  String get reportSectionMosques;
+
+  /// No description provided for @reportSectionTaskStatuses.
+  ///
+  /// In ar, this message translates to:
+  /// **'ملخص حالات الزيارات'**
+  String get reportSectionTaskStatuses;
+
+  /// No description provided for @reportRecordIdLabel.
+  ///
+  /// In ar, this message translates to:
+  /// **'المعرف'**
+  String get reportRecordIdLabel;
+
+  /// No description provided for @reportReceivedAmountLabel.
+  ///
+  /// In ar, this message translates to:
+  /// **'المبلغ المستلم'**
+  String get reportReceivedAmountLabel;
+
+  /// No description provided for @reportStartDateLabel.
+  ///
+  /// In ar, this message translates to:
+  /// **'تاريخ البدء'**
+  String get reportStartDateLabel;
+
+  /// No description provided for @reportEndDateLabel.
+  ///
+  /// In ar, this message translates to:
+  /// **'تاريخ الانتهاء'**
+  String get reportEndDateLabel;
+
+  /// No description provided for @reportDonorNameLabel.
+  ///
+  /// In ar, this message translates to:
+  /// **'فاعل الخير'**
+  String get reportDonorNameLabel;
+
+  /// No description provided for @reportCarpetQuantityLabel.
+  ///
+  /// In ar, this message translates to:
+  /// **'كمية السجاد'**
+  String get reportCarpetQuantityLabel;
+
+  /// No description provided for @reportInsulationQuantityLabel.
+  ///
+  /// In ar, this message translates to:
+  /// **'كمية العازل'**
+  String get reportInsulationQuantityLabel;
+
+  /// No description provided for @reportGlueQuantityLabel.
+  ///
+  /// In ar, this message translates to:
+  /// **'كمية الغراء'**
+  String get reportGlueQuantityLabel;
+
+  /// No description provided for @reportEstimatedTotalLabel.
+  ///
+  /// In ar, this message translates to:
+  /// **'إجمالي التقدير'**
+  String get reportEstimatedTotalLabel;
+
+  /// No description provided for @reportMaterialTypeLabel.
+  ///
+  /// In ar, this message translates to:
+  /// **'نوع المادة'**
+  String get reportMaterialTypeLabel;
+
+  /// No description provided for @reportUnitPriceLabel.
+  ///
+  /// In ar, this message translates to:
+  /// **'سعر الوحدة'**
+  String get reportUnitPriceLabel;
+
+  /// No description provided for @reportTotalLabel.
+  ///
+  /// In ar, this message translates to:
+  /// **'الإجمالي'**
+  String get reportTotalLabel;
+
+  /// No description provided for @reportSupplierLabel.
+  ///
+  /// In ar, this message translates to:
+  /// **'المورد'**
+  String get reportSupplierLabel;
+
+  /// No description provided for @reportPurchaseDateLabel.
+  ///
+  /// In ar, this message translates to:
+  /// **'تاريخ الشراء'**
+  String get reportPurchaseDateLabel;
+
+  /// No description provided for @reportPartyNameLabel.
+  ///
+  /// In ar, this message translates to:
+  /// **'اسم الحساب'**
+  String get reportPartyNameLabel;
+
+  /// No description provided for @reportEntryKindLabel.
+  ///
+  /// In ar, this message translates to:
+  /// **'نوع القيد'**
+  String get reportEntryKindLabel;
+
+  /// No description provided for @reportAllocatedAmountLabel.
+  ///
+  /// In ar, this message translates to:
+  /// **'المبلغ المخصص'**
+  String get reportAllocatedAmountLabel;
+
+  /// No description provided for @reportSourceLabel.
+  ///
+  /// In ar, this message translates to:
+  /// **'المصدر'**
+  String get reportSourceLabel;
+
+  /// No description provided for @reportEffectLabel.
+  ///
+  /// In ar, this message translates to:
+  /// **'الأثر'**
+  String get reportEffectLabel;
+
+  /// No description provided for @reportTaskStatusLabel.
+  ///
+  /// In ar, this message translates to:
+  /// **'حالة الزيارة'**
+  String get reportTaskStatusLabel;
+
+  /// No description provided for @reportStatusCountLabel.
+  ///
+  /// In ar, this message translates to:
+  /// **'العدد'**
+  String get reportStatusCountLabel;
+
+  /// No description provided for @reportDeliveredCarpetLabel.
+  ///
+  /// In ar, this message translates to:
+  /// **'السجاد المستلم'**
+  String get reportDeliveredCarpetLabel;
+
+  /// No description provided for @reportDeliveredInsulationLabel.
+  ///
+  /// In ar, this message translates to:
+  /// **'العازل المستلم'**
+  String get reportDeliveredInsulationLabel;
+
+  /// No description provided for @reportDeliveredGlueLabel.
+  ///
+  /// In ar, this message translates to:
+  /// **'الغراء المستلم'**
+  String get reportDeliveredGlueLabel;
+
+  /// No description provided for @reportShareError.
+  ///
+  /// In ar, this message translates to:
+  /// **'تعذرت مشاركة الملف.'**
+  String get reportShareError;
+
+  /// No description provided for @reportSharePdf.
+  ///
+  /// In ar, this message translates to:
+  /// **'إنشاء ومشاركة PDF'**
+  String get reportSharePdf;
+
+  /// No description provided for @reportShareExcel.
+  ///
+  /// In ar, this message translates to:
+  /// **'إنشاء ومشاركة Excel'**
+  String get reportShareExcel;
 }
 
 class _AppLocalizationsDelegate

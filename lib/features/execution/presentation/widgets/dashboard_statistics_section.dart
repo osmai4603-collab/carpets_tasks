@@ -1,6 +1,7 @@
 import 'package:carpets_tasks/core/constants/app_icons.dart';
 import 'package:carpets_tasks/core/constants/app_radius.dart';
 import 'package:carpets_tasks/core/constants/app_spacing.dart';
+import 'package:carpets_tasks/core/currency/currency_info.dart';
 import 'package:carpets_tasks/features/control/presentation/cubit/dashboard_cubit.dart';
 import 'package:carpets_tasks/l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
@@ -82,7 +83,7 @@ class DashboardStatisticsSection extends StatelessWidget {
               ],
             ),
             Spacing.verticalSpaceMedium,
-            _buildBudgetCard(state, localization, colors),
+            _buildBudgetCard(context, state, localization, colors),
           ],
         );
       },
@@ -90,14 +91,17 @@ class DashboardStatisticsSection extends StatelessWidget {
   }
 
   Widget _buildBudgetCard(
+    BuildContext context,
     DashboardLoaded state,
     AppLocalizations localization,
     ColorScheme colors,
   ) {
     final statistics = state.statistics;
-    final progress = statistics.totalBudget > 0
-        ? statistics.totalExpenses / statistics.totalBudget
-        : 0.0;
+    final currencyCodes = {
+      ...statistics.budgetByCurrency.keys,
+      ...statistics.expensesByCurrency.keys,
+    }.toList()..sort();
+    final locale = Localizations.localeOf(context).toLanguageTag();
 
     return Container(
       width: double.infinity,
@@ -122,7 +126,7 @@ class DashboardStatisticsSection extends StatelessWidget {
                 ),
               ),
               Text(
-                localization.currencyYER,
+                currencyCodes.join(' · '),
                 style: TextStyle(
                   color: colors.primary,
                   fontSize: 10,
@@ -131,66 +135,98 @@ class DashboardStatisticsSection extends StatelessWidget {
               ),
             ],
           ),
-          Spacing.verticalSpaceMedium,
-          Row(
-            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-            children: [
-              _buildBudgetItem(
-                localization.totalBudgetLabel,
-                statistics.totalBudget,
-                colors.primary,
+          if (currencyCodes.isEmpty)
+            Padding(
+              padding: const EdgeInsets.symmetric(vertical: Spacing.medium),
+              child: Text(localization.noDataBody),
+            )
+          else
+            for (final code in currencyCodes) ...[
+              Spacing.verticalSpaceMedium,
+              _buildCurrencyBudget(
+                code,
+                statistics.budgetByCurrency[code] ?? 0,
+                statistics.expensesByCurrency[code] ?? 0,
+                localization,
                 colors,
-              ),
-              _buildBudgetItem(
-                localization.actualSpendingLabel,
-                statistics.totalExpenses,
-                colors.error,
-                colors,
-              ),
-              _buildBudgetItem(
-                localization.remainingLabel,
-                statistics.remainingBudget,
-                colors.tertiary,
-                colors,
+                locale,
               ),
             ],
-          ),
-          Spacing.verticalSpaceMedium,
-          ClipRRect(
-            borderRadius: AppRadius.borderRadiusMedium,
-            child: LinearProgressIndicator(
-              value: progress.clamp(0.0, 1.0),
-              minHeight: 8,
-              backgroundColor: colors.surfaceContainerHighest,
-              valueColor: AlwaysStoppedAnimation<Color>(
-                progress > 0.8 ? colors.error : colors.primary,
-              ),
-            ),
-          ),
-          Spacing.verticalSpaceTiny,
-          Text(
-            '${(progress * 100).toStringAsFixed(1)}%',
-            style: TextStyle(
-              fontSize: 11,
-              color: colors.onSurface.withAlpha(127),
-              fontWeight: FontWeight.w500,
-            ),
-          ),
         ],
       ),
     );
   }
 
+  Widget _buildCurrencyBudget(
+    String currencyCode,
+    double budget,
+    double expenses,
+    AppLocalizations localization,
+    ColorScheme colors,
+    String locale,
+  ) {
+    final progress = budget > 0 ? expenses / budget : 0.0;
+    final currency = currencyInfoFor(currencyCode);
+    return Column(
+      children: [
+        Row(
+          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+          children: [
+            _buildBudgetItem(
+              localization.totalBudgetLabel,
+              currency.format(budget, locale),
+              colors.primary,
+              colors,
+            ),
+            _buildBudgetItem(
+              localization.actualSpendingLabel,
+              currency.format(expenses, locale),
+              colors.error,
+              colors,
+            ),
+            _buildBudgetItem(
+              localization.remainingLabel,
+              currency.format(budget - expenses, locale),
+              colors.tertiary,
+              colors,
+            ),
+          ],
+        ),
+        Spacing.verticalSpaceMedium,
+        ClipRRect(
+          borderRadius: AppRadius.borderRadiusMedium,
+          child: LinearProgressIndicator(
+            value: progress.clamp(0.0, 1.0),
+            minHeight: 8,
+            backgroundColor: colors.surfaceContainerHighest,
+            valueColor: AlwaysStoppedAnimation<Color>(
+              progress > 0.8 ? colors.error : colors.primary,
+            ),
+          ),
+        ),
+        Spacing.verticalSpaceTiny,
+        Text(
+          '${(progress * 100).toStringAsFixed(1)}%',
+          style: TextStyle(
+            fontSize: 11,
+            color: colors.onSurface.withAlpha(127),
+            fontWeight: FontWeight.w500,
+          ),
+        ),
+      ],
+    );
+  }
+
   Widget _buildBudgetItem(
     String label,
-    double value,
+    String value,
     Color color,
     ColorScheme colors,
   ) {
     return Column(
       children: [
         Text(
-          value.toStringAsFixed(0),
+          value,
           style: TextStyle(
             fontSize: 16,
             fontWeight: FontWeight.bold,

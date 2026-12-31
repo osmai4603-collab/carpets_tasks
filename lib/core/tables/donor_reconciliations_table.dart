@@ -10,6 +10,7 @@ final class DonorReconciliationsTable {
   final String missionTitle = 'mission_title';
   final String missionDonorsAmount = 'mission_donors_amount';
   final String receivedAmount = 'received_amount';
+  final String currencyCode = 'currency_code';
   final String referenceSource = 'reference_source';
   final String comparisonSource = 'comparison_source';
   final String status = 'status';

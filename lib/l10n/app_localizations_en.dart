@@ -691,6 +691,72 @@ class AppLocalizationsEn extends AppLocalizations {
   String get mediaTypeVideo => 'Video';
 
   @override
+  String get mediaGalleryAll => 'All';
+
+  @override
+  String get mediaGalleryImages => 'Images';
+
+  @override
+  String get mediaGalleryVideos => 'Videos';
+
+  @override
+  String get mediaEmptyTitle => 'No media yet.';
+
+  @override
+  String get mediaEmptyBody => 'Add a photo or video to document field work.';
+
+  @override
+  String get addFieldMediaTitle => 'Document field work';
+
+  @override
+  String get mediaCaptionLabel => 'Caption';
+
+  @override
+  String get mediaCaptionHint => 'Enter a short description';
+
+  @override
+  String get takePhoto => 'Take photo';
+
+  @override
+  String get recordVideo => 'Record video';
+
+  @override
+  String get chooseFromGallery => 'Choose from gallery';
+
+  @override
+  String get deleteMediaTitle => 'Delete media';
+
+  @override
+  String get deleteMediaConfirmation =>
+      'This removes the original and its watermarked image from this device. Continue?';
+
+  @override
+  String get mediaInsufficientStorage =>
+      'There is not enough available storage to save this media. Free some space and try again.';
+
+  @override
+  String get mediaSaveFailed =>
+      'Media could not be saved. Check available storage and try again.';
+
+  @override
+  String get mediaDeleteFailed =>
+      'Media deletion could not be completed; a private file may remain unlisted.';
+
+  @override
+  String get mediaPickerFailed =>
+      'The camera or media gallery could not be opened.';
+
+  @override
+  String get mediaUnavailable =>
+      'The file is unavailable or could not be opened.';
+
+  @override
+  String get mediaAddedSuccess => 'Media saved successfully';
+
+  @override
+  String get mediaDeletedSuccess => 'Media deleted successfully';
+
+  @override
   String get documentationTitle => 'Documentation';
 
   @override
@@ -856,6 +922,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get notificationTypeOverdueTask => 'Overdue Task';
 
   @override
+  String get notificationTypeOverdueCampaign => 'Overdue Campaign';
+
+  @override
   String get notificationTypeUnpaidWorker => 'Worker Dues';
 
   @override
@@ -863,6 +932,69 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get notificationTypeStalledMission => 'Stalled Mission';
+
+  @override
+  String overdueCampaignNotificationBody(Object campaignName) {
+    return 'Campaign \"$campaignName\" is past its end date.';
+  }
+
+  @override
+  String stalledCampaignNotificationBody(Object campaignName, int days) {
+    return 'Campaign \"$campaignName\" has not been updated for $days days.';
+  }
+
+  @override
+  String overdueTaskNotificationBody(
+    int taskNumber,
+    Object mosqueName,
+    Object campaignName,
+  ) {
+    return 'Task $taskNumber at \"$mosqueName\" in campaign \"$campaignName\" is overdue.';
+  }
+
+  @override
+  String overdueWorkerSettlementNotificationBody(
+    Object partyName,
+    Object campaignName,
+    Object amount,
+  ) {
+    return 'Worker \"$partyName\" has $amount outstanding in campaign \"$campaignName\".';
+  }
+
+  @override
+  String overdueTransporterSettlementNotificationBody(
+    Object partyName,
+    Object campaignName,
+    Object amount,
+  ) {
+    return 'Transporter \"$partyName\" has $amount outstanding in campaign \"$campaignName\".';
+  }
+
+  @override
+  String get taskDueDateLabel => 'Due date';
+
+  @override
+  String get noTaskDueDate => 'No due date';
+
+  @override
+  String get selectDateLabel => 'Select date';
+
+  @override
+  String get clearDateLabel => 'Clear date';
+
+  @override
+  String get localNotificationsEnabledTitle => 'Local reminders';
+
+  @override
+  String get localNotificationsEnabledDescription =>
+      'Schedule a daily reminder for overdue items when Android permission is available.';
+
+  @override
+  String get localNotificationChannelName => 'Task reminders';
+
+  @override
+  String get localNotificationChannelDescription =>
+      'Daily reminders for overdue campaigns, tasks, and dues';
 
   @override
   String get notificationsEmpty => 'No notifications currently';
@@ -1231,9 +1363,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get taskFinishedSuccess => 'Task completed successfully';
 
   @override
-  String get mediaAddedSuccess => 'Photo added successfully';
-
-  @override
   String get missionTasksTitle => 'Mosque Field Tasks';
 
   @override
@@ -1554,7 +1683,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get settlementParty => 'Worker or transporter';
 
   @override
-  String get settlementAmount => 'Amount (YER)';
+  String get settlementAmount => 'Amount';
 
   @override
   String get settlementDueDate => 'Due date';
@@ -1658,4 +1787,157 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get settlementAuditHistoricalReviewRecorded =>
       'Historical record reviewed';
+
+  @override
+  String get currencyCodeLabel => 'Currency';
+
+  @override
+  String get reportCampaign => 'Campaign report';
+
+  @override
+  String get reportCosts => 'Costs report';
+
+  @override
+  String get reportWorkerStatement => 'Worker statement';
+
+  @override
+  String get reportTransporterStatement => 'Transporter statement';
+
+  @override
+  String get reportMosqueStatus => 'Mosque status';
+
+  @override
+  String get reportSelectCampaign => 'Select campaign';
+
+  @override
+  String get reportSelectParty => 'Select a person';
+
+  @override
+  String get reportGenerateButton => 'Generate report';
+
+  @override
+  String get reportPreviewTitle => 'Report preview';
+
+  @override
+  String get reportExportExcelButton => 'Export Excel';
+
+  @override
+  String get reportShareButton => 'Share file';
+
+  @override
+  String get reportGeneratedAt => 'Generated at';
+
+  @override
+  String get reportNoData => 'There is no data for this report.';
+
+  @override
+  String get reportSectionCampaign => 'Campaign details';
+
+  @override
+  String get reportSectionContributions => 'Donor contributions';
+
+  @override
+  String get reportSectionEstimates => 'Cost estimate';
+
+  @override
+  String get reportSectionPurchases => 'Actual purchases';
+
+  @override
+  String get reportSectionPurchaseTotals => 'Purchase totals by currency';
+
+  @override
+  String get reportSectionAccount => 'Account';
+
+  @override
+  String get reportSectionLedger => 'Settlement ledger entries';
+
+  @override
+  String get reportSectionBalances => 'Balances by currency';
+
+  @override
+  String get reportSectionMosques => 'Mosque task status';
+
+  @override
+  String get reportSectionTaskStatuses => 'Task status summary';
+
+  @override
+  String get reportRecordIdLabel => 'ID';
+
+  @override
+  String get reportReceivedAmountLabel => 'Received amount';
+
+  @override
+  String get reportStartDateLabel => 'Start date';
+
+  @override
+  String get reportEndDateLabel => 'End date';
+
+  @override
+  String get reportDonorNameLabel => 'Donor';
+
+  @override
+  String get reportCarpetQuantityLabel => 'Carpet quantity';
+
+  @override
+  String get reportInsulationQuantityLabel => 'Insulation quantity';
+
+  @override
+  String get reportGlueQuantityLabel => 'Glue quantity';
+
+  @override
+  String get reportEstimatedTotalLabel => 'Estimated total';
+
+  @override
+  String get reportMaterialTypeLabel => 'Material';
+
+  @override
+  String get reportUnitPriceLabel => 'Unit price';
+
+  @override
+  String get reportTotalLabel => 'Total';
+
+  @override
+  String get reportSupplierLabel => 'Supplier';
+
+  @override
+  String get reportPurchaseDateLabel => 'Purchase date';
+
+  @override
+  String get reportPartyNameLabel => 'Account name';
+
+  @override
+  String get reportEntryKindLabel => 'Entry type';
+
+  @override
+  String get reportAllocatedAmountLabel => 'Allocated amount';
+
+  @override
+  String get reportSourceLabel => 'Source';
+
+  @override
+  String get reportEffectLabel => 'Effect';
+
+  @override
+  String get reportTaskStatusLabel => 'Task status';
+
+  @override
+  String get reportStatusCountLabel => 'Count';
+
+  @override
+  String get reportDeliveredCarpetLabel => 'Carpet delivered';
+
+  @override
+  String get reportDeliveredInsulationLabel => 'Insulation delivered';
+
+  @override
+  String get reportDeliveredGlueLabel => 'Glue delivered';
+
+  @override
+  String get reportShareError => 'The file could not be shared.';
+
+  @override
+  String get reportSharePdf => 'Create and share PDF';
+
+  @override
+  String get reportShareExcel => 'Create and share Excel';
 }

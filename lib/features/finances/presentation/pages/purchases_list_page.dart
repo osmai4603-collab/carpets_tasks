@@ -5,6 +5,7 @@ import 'package:intl/intl.dart';
 import '../../../../core/constants/app_icons.dart';
 import '../../../../core/constants/app_radius.dart';
 import '../../../../core/constants/app_spacing.dart';
+import '../../../../core/currency/currency_info.dart';
 import '../../../../core/theme/app_text_theme.dart';
 import '../../../../init_dependencies.dart';
 import '../../../../l10n/app_localizations.dart';
@@ -149,6 +150,7 @@ class _PurchasesListViewState extends State<PurchasesListView> {
           );
         } else if (state is FinancialSummaryLoaded) {
           final summary = state.summary;
+          final locale = Localizations.localeOf(context).toLanguageTag();
           final spentPercent = summary.totalBudget > 0
               ? (summary.totalExpenses / summary.totalBudget).clamp(0.0, 1.0)
               : 0.0;
@@ -194,19 +196,60 @@ class _PurchasesListViewState extends State<PurchasesListView> {
                     _buildSummaryStat(
                       localization.estimatedTotal,
                       summary.totalBudget,
-                      localization.currencyRial,
+                      summary.budgetCurrencyCode,
+                      locale,
                       colors.onPrimary.withValues(alpha: 0.8),
                       colors.onPrimary,
                     ),
-                    _buildSummaryStat(
-                      localization.purchasesTitle,
-                      summary.totalPurchases,
-                      localization.currencyRial,
-                      colors.onPrimary.withValues(alpha: 0.8),
-                      colors.onPrimary,
+                    Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text(
+                          localization.purchasesTitle,
+                          style: AppTextTheme.bodySmall.copyWith(
+                            color: colors.onPrimary.withValues(alpha: 0.8),
+                          ),
+                        ),
+                        for (final total
+                            in summary.purchasesByCurrency.entries)
+                          Text(
+                            currencyInfoFor(total.key).format(
+                              total.value,
+                              locale,
+                            ),
+                            style: AppTextTheme.titleMedium.copyWith(
+                              color: colors.onPrimary,
+                              fontWeight: FontWeight.bold,
+                            ),
+                          ),
+                        if (summary.purchasesByCurrency.isEmpty)
+                          Text(
+                            currencyInfoFor(
+                              summary.budgetCurrencyCode,
+                            ).format(0, locale),
+                            style: AppTextTheme.titleMedium.copyWith(
+                              color: colors.onPrimary,
+                              fontWeight: FontWeight.bold,
+                            ),
+                          ),
+                      ],
                     ),
                   ],
                 ),
+                const SizedBox(height: Spacing.medium),
+                Text(
+                  localization.totalExpensesLabel,
+                  style: AppTextTheme.bodySmall.copyWith(
+                    color: colors.onPrimary.withValues(alpha: 0.8),
+                  ),
+                ),
+                for (final expense in summary.expensesByCurrency.entries)
+                  Text(
+                    currencyInfoFor(expense.key).format(expense.value, locale),
+                    style: AppTextTheme.bodyMedium.copyWith(
+                      color: colors.onPrimary,
+                    ),
+                  ),
                 const SizedBox(height: Spacing.medium),
                 ClipRRect(
                   borderRadius: BorderRadius.circular(4),
@@ -246,6 +289,7 @@ class _PurchasesListViewState extends State<PurchasesListView> {
     String label,
     double amount,
     String currency,
+    String locale,
     Color labelColor,
     Color amountColor,
   ) {
@@ -255,7 +299,7 @@ class _PurchasesListViewState extends State<PurchasesListView> {
         Text(label, style: AppTextTheme.bodySmall.copyWith(color: labelColor)),
         const SizedBox(height: Spacing.xsmall),
         Text(
-          '${amount.toStringAsFixed(2)} $currency',
+          currencyInfoFor(currency).format(amount, locale),
           style: AppTextTheme.titleLarge.copyWith(
             color: amountColor,
             fontWeight: FontWeight.bold,

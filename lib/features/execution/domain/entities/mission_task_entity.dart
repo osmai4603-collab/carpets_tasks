@@ -14,6 +14,7 @@ class MissionTaskEntity extends Equatable {
   final int deliveredGlueCount;
   final int taskNumber;
   final MissionTaskStatus taskStatus;
+  final DateTime? dueDate;
   final DateTime createdAt;
   final DateTime updatedAt;
   final bool isDeleted;
@@ -31,6 +32,7 @@ class MissionTaskEntity extends Equatable {
     required this.deliveredGlueCount,
     required this.taskNumber,
     required this.taskStatus,
+    this.dueDate,
     required this.createdAt,
     required this.updatedAt,
     required this.isDeleted,
@@ -49,6 +51,8 @@ class MissionTaskEntity extends Equatable {
     int? deliveredGlueCount,
     int? taskNumber,
     MissionTaskStatus? taskStatus,
+    DateTime? dueDate,
+    bool clearDueDate = false,
     DateTime? createdAt,
     DateTime? updatedAt,
     bool? isDeleted,
@@ -67,6 +71,7 @@ class MissionTaskEntity extends Equatable {
       deliveredGlueCount: deliveredGlueCount ?? this.deliveredGlueCount,
       taskNumber: taskNumber ?? this.taskNumber,
       taskStatus: taskStatus ?? this.taskStatus,
+      dueDate: clearDueDate ? null : dueDate ?? this.dueDate,
       createdAt: createdAt ?? this.createdAt,
       updatedAt: updatedAt ?? this.updatedAt,
       isDeleted: isDeleted ?? this.isDeleted,
@@ -87,6 +92,7 @@ class MissionTaskEntity extends Equatable {
     deliveredGlueCount,
     taskNumber,
     taskStatus,
+    dueDate,
     createdAt,
     updatedAt,
     isDeleted,

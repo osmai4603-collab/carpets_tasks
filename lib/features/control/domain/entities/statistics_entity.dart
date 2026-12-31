@@ -5,18 +5,16 @@ class StatisticsEntity extends Equatable {
   final int completedTasksCount;
   final int pendingTasksCount;
   final int inProgressTasksCount;
-  final double totalBudget;
-  final double totalExpenses;
-  final double remainingBudget;
+  final Map<String, double> budgetByCurrency;
+  final Map<String, double> expensesByCurrency;
 
   const StatisticsEntity({
     required this.campaignsCount,
     required this.completedTasksCount,
     required this.pendingTasksCount,
     required this.inProgressTasksCount,
-    required this.totalBudget,
-    required this.totalExpenses,
-    required this.remainingBudget,
+    required this.budgetByCurrency,
+    required this.expensesByCurrency,
   });
 
   @override
@@ -25,8 +23,7 @@ class StatisticsEntity extends Equatable {
         completedTasksCount,
         pendingTasksCount,
         inProgressTasksCount,
-        totalBudget,
-        totalExpenses,
-        remainingBudget,
+        budgetByCurrency,
+        expensesByCurrency,
       ];
 }

@@ -5,6 +5,7 @@ class MissionDonorEntity extends Equatable {
   final int missionId;
   final int donorId;
   final double? contributionAmount;
+  final String currencyCode;
   final String createdAt;
   final String updatedAt;
   final bool isDeleted;
@@ -14,6 +15,7 @@ class MissionDonorEntity extends Equatable {
     required this.missionId,
     required this.donorId,
     this.contributionAmount,
+    this.currencyCode = 'YER',
     required this.createdAt,
     required this.updatedAt,
     required this.isDeleted,
@@ -25,6 +27,7 @@ class MissionDonorEntity extends Equatable {
         missionId,
         donorId,
         contributionAmount,
+        currencyCode,
         createdAt,
         updatedAt,
         isDeleted,

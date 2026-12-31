@@ -9,6 +9,7 @@ final class MissionDonorsTable {
   final String missionId = 'mission_id';
   final String donorId = 'donor_id';
   final String contributionAmount = 'contribution_amount';
+  final String currencyCode = 'currency_code';
   final String createdAt = 'created_at';
   final String updatedAt = 'updated_at';
   final String isDeleted = 'is_deleted';
@@ -18,6 +19,7 @@ final class MissionDonorsTable {
     missionId,
     donorId,
     contributionAmount,
+    currencyCode,
     createdAt,
     updatedAt,
     isDeleted,

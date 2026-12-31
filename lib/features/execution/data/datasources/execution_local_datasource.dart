@@ -38,6 +38,7 @@ abstract class ExecutionLocalDataSource {
   // Media
   Future<List<MediaModel>> getMosqueMedia(
     int mosqueId, {
+    int? missionTaskId,
     int limit = 20,
     int offset = 0,
   });

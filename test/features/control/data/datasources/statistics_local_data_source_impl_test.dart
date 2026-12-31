@@ -71,9 +71,8 @@ void main() {
     expect(statistics.completedTasksCount, 1);
     expect(statistics.pendingTasksCount, 1);
     expect(statistics.inProgressTasksCount, 1);
-    expect(statistics.totalBudget, 1000);
-    expect(statistics.totalExpenses, 120);
-    expect(statistics.remainingBudget, 880);
+    expect(statistics.budgetByCurrency, {'YER': 1000});
+    expect(statistics.expensesByCurrency, {'YER': 120});
   });
 
   test('returns zero task counts when the database has no tasks', () async {

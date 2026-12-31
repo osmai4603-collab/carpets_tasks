@@ -51,6 +51,7 @@ abstract class ExecutionRepository {
   // Media
   Future<Either<Failure, List<MediaEntity>>> getMosqueMedia(
     int mosqueId, {
+    int? missionTaskId,
     int limit = 20,
     int offset = 0,
   });

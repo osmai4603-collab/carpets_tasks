@@ -8,6 +8,7 @@ class PurchaseEntity extends Equatable {
   final double quantity;
   final double unitPrice;
   final double totalPrice;
+  final String currencyCode;
   final String? supplierName;
   final String? notes;
   final DateTime purchaseDate;
@@ -22,6 +23,7 @@ class PurchaseEntity extends Equatable {
     required this.quantity,
     required this.unitPrice,
     required this.totalPrice,
+    this.currencyCode = 'YER',
     this.supplierName,
     this.notes,
     required this.purchaseDate,
@@ -68,6 +70,7 @@ class PurchaseEntity extends Equatable {
         quantity,
         unitPrice,
         totalPrice,
+        currencyCode,
         supplierName,
         notes,
         purchaseDate,

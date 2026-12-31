@@ -1,13 +1,18 @@
 import 'dart:convert';
+import 'dart:async';
 
 import 'package:flutter/material.dart';
 import 'package:carpets_tasks/core/theme/app_theme.dart';
+import 'package:carpets_tasks/core/currency/currency_info.dart';
 import 'package:carpets_tasks/core/localization/app_locale.dart';
 import 'package:carpets_tasks/core/constants/app_prefs.dart';
 import 'package:carpets_tasks/core/utils/prefs_service.dart';
 import 'package:carpets_tasks/features/auth/presentation/pages/auth_gate.dart';
 import 'package:carpets_tasks/features/control/domain/entities/app_settings_entity.dart';
 import 'package:carpets_tasks/features/execution/presentation/pages/dashboard_page.dart';
+import 'package:carpets_tasks/features/control/data/services/notification_generation_service.dart';
+import 'package:carpets_tasks/init_dependencies.dart';
+import 'package:carpets_tasks/l10n/app_localizations.dart';
 
 class AppSettingsController extends ChangeNotifier {
   AppSettingsController() {
@@ -29,9 +34,10 @@ class AppSettingsController extends ChangeNotifier {
         if (json is! Map<String, dynamic>) {
           throw const FormatException('App settings must be a JSON object');
         }
-        currency = (json['currency'] as String?) == 'SAR'
-            ? 'YER'
-            : (json['currency'] as String? ?? 'YER');
+        final savedCurrency = json['currency'] as String? ?? 'YER';
+        currency = supportedCurrencies.any((item) => item.code == savedCurrency)
+            ? savedCurrency
+            : 'YER';
         themeMode = _themeModeFromString(json['theme'] as String?);
         locale = (json['locale'] as String?) == 'en'
             ? AppLocale.en
@@ -79,7 +85,9 @@ class AppSettingsController extends ChangeNotifier {
   }
 
   void apply(AppSettingsEntity settings) {
-    currency = settings.currency == 'SAR' ? 'YER' : settings.currency;
+    currency = supportedCurrencies.any((item) => item.code == settings.currency)
+        ? settings.currency
+        : 'YER';
     themeMode = _themeModeFromString(settings.theme);
     locale = settings.locale == 'en' ? AppLocale.en : AppLocale.ar;
     notificationsEnabled = settings.notificationsEnabled;
@@ -113,19 +121,85 @@ class CarpetsApp extends StatefulWidget {
   State<CarpetsApp> createState() => _CarpetsAppState();
 }
 
-class _CarpetsAppState extends State<CarpetsApp> {
+class _CarpetsAppState extends State<CarpetsApp> with WidgetsBindingObserver {
   late final AppSettingsController _settings;
+  Timer? _dailyRefreshTimer;
+  bool? _lastNotificationsEnabled;
 
   @override
   void initState() {
     super.initState();
     _settings = AppSettingsController();
+    _lastNotificationsEnabled = _settings.notificationsEnabled;
+    _settings.addListener(_onSettingsChanged);
+    WidgetsBinding.instance.addObserver(this);
+    _scheduleDailyRefresh();
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (mounted) {
+        unawaited(_refreshNotifications(requestPermission: true));
+      }
+    });
   }
 
   @override
   void dispose() {
+    _dailyRefreshTimer?.cancel();
+    WidgetsBinding.instance.removeObserver(this);
+    _settings.removeListener(_onSettingsChanged);
     _settings.dispose();
     super.dispose();
+  }
+
+  @override
+  void didChangeAppLifecycleState(AppLifecycleState state) {
+    if (state == AppLifecycleState.resumed) {
+      unawaited(_refreshNotifications());
+      _scheduleDailyRefresh();
+    }
+  }
+
+  void _onSettingsChanged() {
+    final shouldRequestPermission =
+        _settings.notificationsEnabled && _lastNotificationsEnabled == false;
+    unawaited(
+      _refreshNotifications(requestPermission: shouldRequestPermission),
+    );
+  }
+
+  Future<void> _refreshNotifications({bool requestPermission = false}) async {
+    _lastNotificationsEnabled = _settings.notificationsEnabled;
+    try {
+      final localization = await AppLocalizations.delegate.load(
+        _settings.locale,
+      );
+      await sl<NotificationGenerationService>().refresh(
+        localization: localization,
+        notificationsEnabled: _settings.notificationsEnabled,
+        requestPermission: requestPermission && _settings.notificationsEnabled,
+      );
+    } catch (error, stackTrace) {
+      FlutterError.reportError(
+        FlutterErrorDetails(
+          exception: error,
+          stack: stackTrace,
+          library: 'local notification generation',
+          context: ErrorDescription('while refreshing local reminders'),
+        ),
+      );
+    }
+  }
+
+  void _scheduleDailyRefresh() {
+    _dailyRefreshTimer?.cancel();
+    final now = DateTime.now();
+    var nextRefresh = DateTime(now.year, now.month, now.day, 9);
+    if (!nextRefresh.isAfter(now)) {
+      nextRefresh = nextRefresh.add(const Duration(days: 1));
+    }
+    _dailyRefreshTimer = Timer(nextRefresh.difference(now), () {
+      unawaited(_refreshNotifications());
+      _scheduleDailyRefresh();
+    });
   }
 
   @override

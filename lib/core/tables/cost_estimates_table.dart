@@ -13,6 +13,7 @@ final class CostEstimatesTable {
   final String installationPricePerMeter = 'installation_price_per_meter';
   final String transportCost = 'transport_cost';
   final String workerTransportCost = 'worker_transport_cost';
+  final String currencyCode = 'currency_code';
   final String notes = 'notes';
   final String createdAt = 'created_at';
   final String updatedAt = 'updated_at';
@@ -27,6 +28,7 @@ final class CostEstimatesTable {
     installationPricePerMeter,
     transportCost,
     workerTransportCost,
+    currencyCode,
     notes,
     createdAt,
     updatedAt,

@@ -112,10 +112,7 @@ class MissionTasksCubit extends Cubit<MissionTasksState> {
     final canTransition = details.fold(
       (_) => false,
       (task) =>
-          task.taskStatus == MissionTaskStatus.pending &&
-              status == MissionTaskStatus.inProgress.name ||
-          task.taskStatus == MissionTaskStatus.inProgress &&
-              status == MissionTaskStatus.completed.name,
+          task.taskStatus.canTransitionTo(MissionTaskStatus.fromName(status)),
     );
     if (!canTransition) {
       emit(

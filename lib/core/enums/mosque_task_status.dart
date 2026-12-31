@@ -7,11 +7,13 @@ sealed class MissionTaskStatus extends AppEnum {
   static const pending = PendingStatus();
   static const inProgress = InProgressStatus();
   static const completed = CompletedStatus();
+  static const cancelled = CancelledStatus();
 
   static List<MissionTaskStatus> get values => const [
     pending,
     inProgress,
     completed,
+    cancelled,
   ];
 
   static MissionTaskStatus fromName(String name) {
@@ -23,8 +25,12 @@ sealed class MissionTaskStatus extends AppEnum {
 
   /// يتحقق مما إذا كان يمكن الانتقال إلى الحالة التالية
   bool canTransitionTo(MissionTaskStatus next) {
-    if (this is PendingStatus) return next is InProgressStatus;
-    if (this is InProgressStatus) return next is CompletedStatus;
+    if (this is PendingStatus) {
+      return next is InProgressStatus || next is CancelledStatus;
+    }
+    if (this is InProgressStatus) {
+      return next is CompletedStatus || next is CancelledStatus;
+    }
     return false;
   }
 }
@@ -60,4 +66,15 @@ class CompletedStatus extends MissionTaskStatus {
   @override
   String displayName(AppLocalizations localization) =>
       localization.statusCompleted;
+}
+
+class CancelledStatus extends MissionTaskStatus {
+  const CancelledStatus();
+  @override
+  String get name => 'cancelled';
+  @override
+  int get index => 3;
+  @override
+  String displayName(AppLocalizations localization) =>
+      localization.statusCanceled;
 }

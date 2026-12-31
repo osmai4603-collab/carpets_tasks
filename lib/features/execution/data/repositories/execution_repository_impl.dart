@@ -194,12 +194,14 @@ class ExecutionRepositoryImpl implements ExecutionRepository {
   @override
   Future<Either<Failure, List<MediaEntity>>> getMosqueMedia(
     int mosqueId, {
+    int? missionTaskId,
     int limit = 20,
     int offset = 0,
   }) async {
     try {
       final media = await localDataSource.getMosqueMedia(
         mosqueId,
+        missionTaskId: missionTaskId,
         limit: limit,
         offset: offset,
       );
@@ -217,6 +219,9 @@ class ExecutionRepositoryImpl implements ExecutionRepository {
         mosqueId: media.mosqueId,
         type: media.type,
         filePath: media.filePath,
+        originalFilePath: media.originalFilePath,
+        missionTaskId: media.missionTaskId,
+        captureToken: media.captureToken,
         caption: media.caption,
         createdAt: media.createdAt,
         updatedAt: media.updatedAt,
@@ -253,6 +258,7 @@ class ExecutionRepositoryImpl implements ExecutionRepository {
       deliveredGlueCount: task.deliveredGlueCount,
       taskNumber: task.taskNumber,
       taskStatus: task.taskStatus,
+      dueDate: task.dueDate,
       createdAt: task.createdAt,
       updatedAt: task.updatedAt,
       isDeleted: task.isDeleted,

@@ -3,6 +3,7 @@ import 'dart:io';
 import 'package:carpets_tasks/core/enums/mosque_task_status.dart';
 import 'package:carpets_tasks/core/database/sqlite_service.dart';
 import 'package:carpets_tasks/features/execution/data/datasources/execution_local_datasource_impl.dart';
+import 'package:carpets_tasks/features/execution/data/models/mission_task_model.dart';
 import 'package:carpets_tasks/features/execution/data/models/mission_task_worker_model.dart';
 import 'package:carpets_tasks/features/execution/data/repositories/execution_repository_impl.dart';
 import 'package:carpets_tasks/features/execution/domain/entities/mission_task_entity.dart';
@@ -133,6 +134,72 @@ void main() {
     },
   );
 
+  test(
+    'task due dates are optional and inclusive campaign bounds apply',
+    () async {
+      final db = await sqliteService.database;
+      db.execute(
+        "UPDATE missions SET start_date = '2026-12-01', "
+        "end_date = '2026-12-31' WHERE id = 7",
+      );
+      final now = DateTime(2026, 12, 1);
+      final draft = MissionTaskModel(
+        id: 0,
+        missionId: 7,
+        mosqueId: 6,
+        priority: 'normal',
+        carpetArea: 0,
+        insulationArea: 0,
+        glueCount: 0,
+        deliveredCarpetArea: 0,
+        deliveredInsulationArea: 0,
+        deliveredGlueCount: 0,
+        taskNumber: 0,
+        taskStatus: MissionTaskStatus.pending,
+        createdAt: now,
+        updatedAt: now,
+        isDeleted: false,
+      );
+
+      final created = await dataSource.createMissionTask(
+        draft.copyWith(dueDate: DateTime(2026, 12, 1)),
+      );
+      expect(created.dueDate, DateTime(2026, 12, 1));
+      await expectLater(
+        dataSource.createMissionTask(
+          draft.copyWith(dueDate: DateTime(2026, 11, 30)),
+        ),
+        throwsArgumentError,
+      );
+      await expectLater(
+        dataSource.updateMissionTask(
+          created.copyWith(dueDate: DateTime(2027, 1, 1)),
+        ),
+        throwsArgumentError,
+      );
+
+      await dataSource.updateMissionTask(
+        created.copyWith(dueDate: DateTime(2026, 12, 31)),
+      );
+      expect(
+        (await dataSource.getMissionTaskDetails(created.id)).dueDate,
+        DateTime(2026, 12, 31),
+      );
+      await dataSource.updateMissionTask(created.copyWith(clearDueDate: true));
+      expect(
+        (await dataSource.getMissionTaskDetails(created.id)).dueDate,
+        isNull,
+      );
+
+      await dataSource.updateMissionTaskStatus(created.id, 'inProgress');
+      await dataSource.updateMissionTaskStatus(created.id, 'cancelled');
+      await expectLater(
+        dataSource.updateMissionTaskStatus(created.id, 'pending'),
+        throwsArgumentError,
+      );
+    },
+  );
+
   tearDown(() async {
     await sqliteService.close();
     const channel = MethodChannel('plugins.flutter.io/path_provider');
@@ -161,7 +228,7 @@ void main() {
     expect(otherCampaign.map((task) => task.taskNumber).toList(), [1, 2]);
   });
 
-  test('upgrades v15 route sequence to v18 without losing visits', () async {
+  test('upgrades v15 route sequence to v22 without losing visits', () async {
     await sqliteService.close();
     final databasePath = await sqliteService.getDatabasePath();
     final legacyDb = sqlite3.open(databasePath);
@@ -183,7 +250,7 @@ void main() {
 
     final migratedDb = await sqliteService.database;
     final tasks = await dataSource.getMissionTasks(7, limit: null);
-    expect(migratedDb.userVersion, 18);
+    expect(migratedDb.userVersion, 22);
     expect(tasks.map((task) => task.id).toList(), [101, 102, 103]);
     expect(tasks.map((task) => task.taskNumber).toList(), [1, 2, 3]);
   });
