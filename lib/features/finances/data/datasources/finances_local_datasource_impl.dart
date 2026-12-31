@@ -13,7 +13,7 @@ class FinancesLocalDataSourceImpl implements FinancesLocalDataSource {
   final SqliteService _sqliteService;
 
   FinancesLocalDataSourceImpl({required SqliteService sqliteService})
-      : _sqliteService = sqliteService;
+    : _sqliteService = sqliteService;
 
   @override
   Future<List<PurchaseModel>> getPurchases(
@@ -35,10 +35,7 @@ class FinancesLocalDataSourceImpl implements FinancesLocalDataSource {
     final table = PurchasesTable();
     final map = purchase.toJson();
     map.remove('id'); // DB auto-generates
-    return await _sqliteService.insert(
-      table: table.tableName,
-      data: map,
-    );
+    return await _sqliteService.insert(table: table.tableName, data: map);
   }
 
   @override
@@ -47,7 +44,7 @@ class FinancesLocalDataSourceImpl implements FinancesLocalDataSource {
     final map = purchase.toJson();
     final id = map.remove('id');
     map[table.updatedAt] = DateTime.now().toLocal().toIso8601String();
-    
+
     await _sqliteService.update(
       table: table.tableName,
       data: map,
@@ -85,39 +82,24 @@ class FinancesLocalDataSourceImpl implements FinancesLocalDataSource {
 
   @override
   Future<int> addWorkerTransaction(WorkerTransactionModel transaction) async {
-    final table = WorkerTransactionsTable();
-    final map = transaction.toJson();
-    map.remove('id');
-    return await _sqliteService.insert(
-      table: table.tableName,
-      data: map,
+    throw StateError(
+      'Worker transactions must be recorded through the settlement ledger.',
     );
   }
 
   @override
-  Future<void> updateWorkerTransaction(WorkerTransactionModel transaction) async {
-    final table = WorkerTransactionsTable();
-    final map = transaction.toJson();
-    final id = map.remove('id');
-    map[table.updatedAt] = DateTime.now().toLocal().toIso8601String();
-
-    await _sqliteService.update(
-      table: table.tableName,
-      data: map,
-      where: {table.id: id},
+  Future<void> updateWorkerTransaction(
+    WorkerTransactionModel transaction,
+  ) async {
+    throw StateError(
+      'Worker transaction history is append-only; reverse and replace the entry.',
     );
   }
 
   @override
   Future<void> deleteWorkerTransaction(int id) async {
-    final table = WorkerTransactionsTable();
-    await _sqliteService.update(
-      table: table.tableName,
-      data: {
-        table.isDeleted: 1,
-        table.updatedAt: DateTime.now().toLocal().toIso8601String(),
-      },
-      where: {table.id: id},
+    throw StateError(
+      'Worker transaction history cannot be deleted; reverse the entry instead.',
     );
   }
 
@@ -133,51 +115,42 @@ class FinancesLocalDataSourceImpl implements FinancesLocalDataSource {
       'SELECT * FROM ${table.tableName} WHERE ${table.missionId} = ? AND ${table.isDeleted} = 0 ORDER BY ${table.createdAt} DESC LIMIT ? OFFSET ?',
       [missionId, limit, offset],
     );
-    return result.map((json) => TransporterTransactionModel.fromJson(json)).toList();
+    return result
+        .map((json) => TransporterTransactionModel.fromJson(json))
+        .toList();
   }
 
   @override
-  Future<int> addTransporterTransaction(TransporterTransactionModel transaction) async {
-    final table = TransporterTransactionsTable();
-    final map = transaction.toJson();
-    map.remove('id');
-    return await _sqliteService.insert(
-      table: table.tableName,
-      data: map,
+  Future<int> addTransporterTransaction(
+    TransporterTransactionModel transaction,
+  ) async {
+    throw StateError(
+      'Transporter transactions must be recorded through the settlement ledger.',
     );
   }
 
   @override
-  Future<void> updateTransporterTransaction(TransporterTransactionModel transaction) async {
-    final table = TransporterTransactionsTable();
-    final map = transaction.toJson();
-    final id = map.remove('id');
-    map[table.updatedAt] = DateTime.now().toLocal().toIso8601String();
-
-    await _sqliteService.update(
-      table: table.tableName,
-      data: map,
-      where: {table.id: id},
+  Future<void> updateTransporterTransaction(
+    TransporterTransactionModel transaction,
+  ) async {
+    throw StateError(
+      'Transporter transaction history is append-only; reverse and replace the entry.',
     );
   }
 
   @override
   Future<void> deleteTransporterTransaction(int id) async {
-    final table = TransporterTransactionsTable();
-    await _sqliteService.update(
-      table: table.tableName,
-      data: {
-        table.isDeleted: 1,
-        table.updatedAt: DateTime.now().toLocal().toIso8601String(),
-      },
-      where: {table.id: id},
+    throw StateError(
+      'Transporter transaction history cannot be deleted; reverse the entry instead.',
     );
   }
 
   @override
-  Future<FinancialSummaryEntity> getMissionFinancialSummary(int missionId) async {
+  Future<FinancialSummaryEntity> getMissionFinancialSummary(
+    int missionId,
+  ) async {
     final db = await _sqliteService.database;
-    
+
     // 1. Get total budget from missions
     final missionsTable = MissionsTable();
     final missionResult = db.select(
@@ -186,7 +159,10 @@ class FinancesLocalDataSourceImpl implements FinancesLocalDataSource {
     );
     double totalBudget = 0.0;
     if (missionResult.isNotEmpty) {
-      totalBudget = (missionResult.first[missionsTable.totalBudget] as num?)?.toDouble() ?? 0.0;
+      totalBudget =
+          (missionResult.first[missionsTable.totalBudget] as num?)
+              ?.toDouble() ??
+          0.0;
     }
 
     // 2. Get total purchases
@@ -219,8 +195,10 @@ class FinancesLocalDataSourceImpl implements FinancesLocalDataSource {
       [missionId],
     );
     double totalTransporterPayments = 0.0;
-    if (transporterResult.isNotEmpty && transporterResult.first['total'] != null) {
-      totalTransporterPayments = (transporterResult.first['total'] as num).toDouble();
+    if (transporterResult.isNotEmpty &&
+        transporterResult.first['total'] != null) {
+      totalTransporterPayments = (transporterResult.first['total'] as num)
+          .toDouble();
     }
 
     return FinancialSummaryEntity(

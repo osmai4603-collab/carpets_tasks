@@ -1512,4 +1512,142 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get invalidNumberMessage => 'خطأ في الرقم';
+
+  @override
+  String get settlementLedgerTitle => 'دفتر التسويات';
+
+  @override
+  String get settlementWorker => 'عامل';
+
+  @override
+  String get settlementTransporter => 'ناقل';
+
+  @override
+  String get settlementObligation => 'التزام';
+
+  @override
+  String get settlementPayment => 'دفعة';
+
+  @override
+  String get settlementDue => 'المستحق';
+
+  @override
+  String get settlementPaid => 'المخصص';
+
+  @override
+  String get settlementRemaining => 'المتبقي';
+
+  @override
+  String get settlementUnallocated => 'غير المخصص';
+
+  @override
+  String get settlementOverdue => 'المتأخر';
+
+  @override
+  String get settlementParty => 'العامل أو الناقل';
+
+  @override
+  String get settlementAmount => 'المبلغ (ريال يمني)';
+
+  @override
+  String get settlementDueDate => 'تاريخ الاستحقاق';
+
+  @override
+  String get settlementNote => 'ملاحظة';
+
+  @override
+  String get settlementAddEntry => 'إضافة قيد للدفتر';
+
+  @override
+  String get settlementSave => 'حفظ';
+
+  @override
+  String get settlementNoEntries => 'لا توجد قيود تسوية لهذا الحساب.';
+
+  @override
+  String get settlementLegacyNotice =>
+      'المعاملات التاريخية محفوظة كما هي ولا تدخل في هذا الدفتر. لم يُفترض لها تاريخ استحقاق أو تخصيص.';
+
+  @override
+  String get settlementReverse => 'عكس القيد';
+
+  @override
+  String get settlementReverseReason => 'سبب العكس';
+
+  @override
+  String get settlementReverseConfirm =>
+      'هل تريد عكس هذا القيد؟ سيبقى القيد الأصلي محفوظاً في سجل التدقيق.';
+
+  @override
+  String get settlementPartyRequired => 'اختر عاملاً أو ناقلاً.';
+
+  @override
+  String get settlementAmountInvalid => 'أدخل مبلغاً أكبر من صفر.';
+
+  @override
+  String get settlementDueDateRequired =>
+      'تاريخ الاستحقاق مطلوب للالتزام الجديد.';
+
+  @override
+  String get settlementSaved => 'تم حفظ قيد التسوية.';
+
+  @override
+  String get settlementReviewSource => 'المصدر أو مرجع المراجعة';
+
+  @override
+  String get settlementWorkerEarning => 'استحقاق';
+
+  @override
+  String get settlementWorkerAdvance => 'سلفة';
+
+  @override
+  String get settlementTransporterCharge => 'تكلفة مستحقة';
+
+  @override
+  String get settlementTransporterPayment => 'دفعة';
+
+  @override
+  String get settlementAuditHistory => 'سجل التدقيق';
+
+  @override
+  String get settlementAuditEntryCreated => 'تسجيل قيد في الدفتر';
+
+  @override
+  String get settlementAuditEntryReversed => 'عكس قيد';
+
+  @override
+  String get settlementAuditAllocationCreated => 'تخصيص مبلغ';
+
+  @override
+  String get settlementAuditAllocationReversed => 'عكس تخصيص';
+
+  @override
+  String get settlementEntryType => 'نوع القيد';
+
+  @override
+  String get settlementReversalEntry => 'قيد عكسي';
+
+  @override
+  String get settlementHistoricalReview => 'مراجعة المعاملات التاريخية';
+
+  @override
+  String get settlementReviewAction => 'تسجيل المراجعة';
+
+  @override
+  String get settlementReviewed => 'تمت المراجعة';
+
+  @override
+  String get settlementNotReviewed => 'لم تتم المراجعة';
+
+  @override
+  String get settlementDeletedRecord => 'محذوف منطقيًا';
+
+  @override
+  String get settlementOriginalType => 'النوع الأصلي';
+
+  @override
+  String get settlementReviewNote => 'قرار وملاحظة المراجعة';
+
+  @override
+  String get settlementAuditHistoricalReviewRecorded => 'مراجعة سجل تاريخي';
 }

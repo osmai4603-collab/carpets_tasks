@@ -11,6 +11,7 @@ import 'package:carpets_tasks/features/campaigns/presentation/cubit/missions_cub
 import 'package:carpets_tasks/features/campaigns/presentation/cubit/missions_state.dart';
 import 'package:carpets_tasks/features/campaigns/presentation/pages/donors_management_page.dart';
 import 'package:carpets_tasks/features/campaigns/presentation/pages/cost_estimate_page.dart';
+import 'package:carpets_tasks/features/finances/presentation/pages/settlement_ledger_page.dart';
 import 'package:carpets_tasks/features/campaigns/presentation/cubit/cost_estimate_cubit.dart';
 import 'package:carpets_tasks/features/campaigns/campaigns_injection.dart';
 import 'package:carpets_tasks/features/execution/presentation/pages/mission_tasks_page.dart';
@@ -614,6 +615,28 @@ class _MissionsPageState extends State<MissionsPage> {
                   },
                   icon: const Icon(Icons.calculate_outlined),
                   label: Text(localization.costEstimationTitle),
+                  style: OutlinedButton.styleFrom(
+                    minimumSize: const Size(
+                      double.infinity,
+                      AppSizes.smallButtonHeight,
+                    ),
+                  ),
+                ),
+                Spacing.verticalSpaceSmall,
+                OutlinedButton.icon(
+                  key: ValueKey('settlement-ledger-${mission.id}'),
+                  onPressed: () {
+                    Navigator.of(context).push(
+                      MaterialPageRoute(
+                        builder: (_) => SettlementLedgerPage(
+                          missionId: mission.id,
+                          campaignName: mission.title,
+                        ),
+                      ),
+                    );
+                  },
+                  icon: const Icon(Icons.account_balance_wallet_outlined),
+                  label: Text(localization.settlementLedgerTitle),
                   style: OutlinedButton.styleFrom(
                     minimumSize: const Size(
                       double.infinity,

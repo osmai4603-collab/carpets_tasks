@@ -1519,4 +1519,143 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get invalidNumberMessage => 'Invalid Number Message';
+
+  @override
+  String get settlementLedgerTitle => 'Settlement ledger';
+
+  @override
+  String get settlementWorker => 'Worker';
+
+  @override
+  String get settlementTransporter => 'Transporter';
+
+  @override
+  String get settlementObligation => 'Obligation';
+
+  @override
+  String get settlementPayment => 'Payment';
+
+  @override
+  String get settlementDue => 'Due';
+
+  @override
+  String get settlementPaid => 'Allocated';
+
+  @override
+  String get settlementRemaining => 'Remaining';
+
+  @override
+  String get settlementUnallocated => 'Unallocated';
+
+  @override
+  String get settlementOverdue => 'Overdue';
+
+  @override
+  String get settlementParty => 'Worker or transporter';
+
+  @override
+  String get settlementAmount => 'Amount (YER)';
+
+  @override
+  String get settlementDueDate => 'Due date';
+
+  @override
+  String get settlementNote => 'Note';
+
+  @override
+  String get settlementAddEntry => 'Add ledger entry';
+
+  @override
+  String get settlementSave => 'Save';
+
+  @override
+  String get settlementNoEntries => 'No settlement entries for this account.';
+
+  @override
+  String get settlementLegacyNotice =>
+      'Historical transactions are unchanged and are not included in this ledger. No due dates or allocations were inferred.';
+
+  @override
+  String get settlementReverse => 'Reverse entry';
+
+  @override
+  String get settlementReverseReason => 'Reason for reversal';
+
+  @override
+  String get settlementReverseConfirm =>
+      'Reverse this entry? The original record will remain in the audit history.';
+
+  @override
+  String get settlementPartyRequired => 'Select a worker or transporter.';
+
+  @override
+  String get settlementAmountInvalid => 'Enter an amount greater than zero.';
+
+  @override
+  String get settlementDueDateRequired =>
+      'A due date is required for a new obligation.';
+
+  @override
+  String get settlementSaved => 'Settlement entry saved.';
+
+  @override
+  String get settlementReviewSource => 'Source or review reference';
+
+  @override
+  String get settlementWorkerEarning => 'Earning';
+
+  @override
+  String get settlementWorkerAdvance => 'Advance';
+
+  @override
+  String get settlementTransporterCharge => 'Charge';
+
+  @override
+  String get settlementTransporterPayment => 'Payment';
+
+  @override
+  String get settlementAuditHistory => 'Audit history';
+
+  @override
+  String get settlementAuditEntryCreated => 'Ledger entry recorded';
+
+  @override
+  String get settlementAuditEntryReversed => 'Ledger entry reversed';
+
+  @override
+  String get settlementAuditAllocationCreated => 'Amount allocated';
+
+  @override
+  String get settlementAuditAllocationReversed => 'Allocation reversed';
+
+  @override
+  String get settlementEntryType => 'Entry type';
+
+  @override
+  String get settlementReversalEntry => 'Reversal';
+
+  @override
+  String get settlementHistoricalReview => 'Historical transaction review';
+
+  @override
+  String get settlementReviewAction => 'Record review';
+
+  @override
+  String get settlementReviewed => 'Reviewed';
+
+  @override
+  String get settlementNotReviewed => 'Not reviewed';
+
+  @override
+  String get settlementDeletedRecord => 'Logically deleted';
+
+  @override
+  String get settlementOriginalType => 'Original type';
+
+  @override
+  String get settlementReviewNote => 'Review decision and note';
+
+  @override
+  String get settlementAuditHistoricalReviewRecorded =>
+      'Historical record reviewed';
 }

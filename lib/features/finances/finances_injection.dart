@@ -1,5 +1,6 @@
 import 'package:carpets_tasks/features/finances/data/datasources/finances_local_datasource.dart';
 import 'package:carpets_tasks/features/finances/data/datasources/finances_local_datasource_impl.dart';
+import 'package:carpets_tasks/features/finances/data/datasources/settlement_ledger_data_source.dart';
 import 'package:carpets_tasks/features/finances/data/repositories/finances_repository_impl.dart';
 import 'package:carpets_tasks/features/finances/domain/repositories/finances_repository.dart';
 import 'package:carpets_tasks/features/finances/domain/usecases/financial_summary_usecases.dart';
@@ -19,6 +20,7 @@ void initFinances() {
   sl.registerLazySingleton<FinancesLocalDataSource>(
     () => FinancesLocalDataSourceImpl(sqliteService: sl()),
   );
+  sl.registerLazySingleton(() => SettlementLedgerDataSource(sl()));
 
   // Repositories
   sl.registerLazySingleton<FinancesRepository>(

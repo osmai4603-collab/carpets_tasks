@@ -27,8 +27,8 @@ final class SqliteService {
   factory SqliteService() => instance;
 
   static Database? _database;
-  static const int _version = 17;
-  static const int _previousVersion = 16;
+  static const int _version = 18;
+  static const int _minimumSupportedVersion = 16;
   static const String _dbName = 'carpets_tasks.db';
 
   Future<Database> get database async {
@@ -65,17 +65,17 @@ final class SqliteService {
         throw FormatException('SQLite integrity check failed');
       }
       final candidateVersion = candidate.userVersion;
-      if (candidateVersion != _version &&
-          candidateVersion != _previousVersion) {
+      if (candidateVersion < _minimumSupportedVersion ||
+          candidateVersion > _version) {
         throw FormatException(
-          'Unsupported database version $candidateVersion; '
-          'expected $_previousVersion or $_version',
+          'Unsupported database version $candidateVersion; expected '
+          '$_minimumSupportedVersion through $_version',
         );
       }
 
       expectedSchema = sqlite3.openInMemory();
       _onCreate(expectedSchema);
-      if (candidateVersion == _previousVersion) {
+      if (candidateVersion < 17) {
         expectedSchema.execute(
           'DROP TABLE IF EXISTS '
           '${DonorReconciliationsTable().eventsTableName}',
@@ -83,6 +83,16 @@ final class SqliteService {
         expectedSchema.execute(
           'DROP TABLE IF EXISTS ${DonorReconciliationsTable().tableName}',
         );
+      }
+      if (candidateVersion < _version) {
+        expectedSchema.execute('DROP TABLE IF EXISTS settlement_audit_events');
+        expectedSchema.execute(
+          'DROP TABLE IF EXISTS settlement_history_reviews',
+        );
+        expectedSchema.execute(
+          'DROP TABLE IF EXISTS settlement_allocation_events',
+        );
+        expectedSchema.execute('DROP TABLE IF EXISTS settlement_entries');
       }
       final expectedTables = expectedSchema
           .select(
@@ -266,6 +276,7 @@ final class SqliteService {
     _createNotificationsTable(db);
     _createMissionDonorsTable(db);
     _createDonorReconciliationTables(db);
+    _createFinancialSettlementTables(db);
     _createIndexes(db);
     _createMissionTaskRouteOrderObjects(db);
   }
@@ -435,6 +446,175 @@ final class SqliteService {
       'CREATE INDEX IF NOT EXISTS idx_donor_reconciliation_events_record_id '
       'ON ${table.eventsTableName}(${table.reconciliationId}, ${table.eventId})',
     );
+  }
+
+  static void _createFinancialSettlementTables(Database db) {
+    db.execute('''
+      CREATE TABLE IF NOT EXISTS settlement_entries (
+        id INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL,
+        party_type TEXT NOT NULL CHECK(party_type IN ('worker', 'transporter')),
+        party_id INTEGER NOT NULL CHECK(party_id > 0),
+        mission_id INTEGER NOT NULL,
+        entry_kind TEXT NOT NULL CHECK(entry_kind IN ('obligation', 'payment')),
+        amount REAL NOT NULL CHECK(amount > 0),
+        effect INTEGER NOT NULL DEFAULT 1 CHECK(effect IN (-1, 1)),
+        due_date TEXT,
+        source TEXT NOT NULL,
+        note TEXT,
+        idempotency_key TEXT NOT NULL UNIQUE,
+        reverses_entry_id INTEGER UNIQUE,
+        created_at TEXT NOT NULL,
+        FOREIGN KEY (mission_id) REFERENCES missions(id) ON DELETE RESTRICT,
+        FOREIGN KEY (reverses_entry_id) REFERENCES settlement_entries(id)
+          ON DELETE RESTRICT,
+        CHECK(entry_kind != 'obligation' OR due_date IS NOT NULL)
+      )
+    ''');
+    db.execute('''
+      CREATE INDEX IF NOT EXISTS idx_settlement_entries_account
+      ON settlement_entries(party_type, party_id, mission_id, entry_kind)
+    ''');
+    db.execute('''
+      CREATE TABLE IF NOT EXISTS settlement_allocation_events (
+        id INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL,
+        payment_entry_id INTEGER NOT NULL,
+        obligation_entry_id INTEGER NOT NULL,
+        amount REAL NOT NULL CHECK(amount > 0),
+        event_type TEXT NOT NULL CHECK(event_type IN ('allocation', 'reversal')),
+        reverses_event_id INTEGER,
+        created_at TEXT NOT NULL,
+        FOREIGN KEY (payment_entry_id) REFERENCES settlement_entries(id)
+          ON DELETE RESTRICT,
+        FOREIGN KEY (obligation_entry_id) REFERENCES settlement_entries(id)
+          ON DELETE RESTRICT,
+        FOREIGN KEY (reverses_event_id)
+          REFERENCES settlement_allocation_events(id) ON DELETE RESTRICT,
+        CHECK(
+          (event_type = 'allocation' AND reverses_event_id IS NULL) OR
+          (event_type = 'reversal' AND reverses_event_id IS NOT NULL)
+        )
+      )
+    ''');
+    db.execute('''
+      CREATE TABLE IF NOT EXISTS settlement_history_reviews (
+        id INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL,
+        source_table TEXT NOT NULL CHECK(
+          source_table IN ('worker_transactions', 'transporter_transactions')
+        ),
+        source_record_id INTEGER NOT NULL CHECK(source_record_id > 0),
+        party_type TEXT NOT NULL CHECK(party_type IN ('worker', 'transporter')),
+        party_id INTEGER NOT NULL CHECK(party_id > 0),
+        mission_id INTEGER NOT NULL,
+        source_reference TEXT NOT NULL,
+        review_note TEXT NOT NULL,
+        reviewed_at TEXT NOT NULL,
+        UNIQUE(source_table, source_record_id)
+      )
+    ''');
+    db.execute('''
+      CREATE INDEX IF NOT EXISTS idx_settlement_allocations_account
+      ON settlement_allocation_events(payment_entry_id, obligation_entry_id)
+    ''');
+    db.execute('''
+      CREATE TABLE IF NOT EXISTS settlement_audit_events (
+        id INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL,
+        event_type TEXT NOT NULL,
+        entry_id INTEGER,
+        allocation_event_id INTEGER,
+        history_review_id INTEGER,
+        source TEXT NOT NULL,
+        note TEXT,
+        created_at TEXT NOT NULL,
+        FOREIGN KEY (entry_id) REFERENCES settlement_entries(id)
+          ON DELETE RESTRICT,
+        FOREIGN KEY (allocation_event_id)
+          REFERENCES settlement_allocation_events(id) ON DELETE RESTRICT,
+        FOREIGN KEY (history_review_id)
+          REFERENCES settlement_history_reviews(id) ON DELETE RESTRICT
+      )
+    ''');
+    db.execute('''
+      CREATE TRIGGER IF NOT EXISTS trg_settlement_entries_no_update
+      BEFORE UPDATE ON settlement_entries
+      BEGIN
+        SELECT RAISE(ABORT, 'Settlement entries are append-only');
+      END
+    ''');
+    db.execute('''
+      CREATE TRIGGER IF NOT EXISTS trg_settlement_entries_no_delete
+      BEFORE DELETE ON settlement_entries
+      BEGIN
+        SELECT RAISE(ABORT, 'Settlement entries are append-only');
+      END
+    ''');
+    db.execute('''
+      CREATE TRIGGER IF NOT EXISTS trg_settlement_allocations_no_update
+      BEFORE UPDATE ON settlement_allocation_events
+      BEGIN
+        SELECT RAISE(ABORT, 'Settlement allocation events are append-only');
+      END
+    ''');
+    db.execute('''
+      CREATE TRIGGER IF NOT EXISTS trg_settlement_allocations_no_delete
+      BEFORE DELETE ON settlement_allocation_events
+      BEGIN
+        SELECT RAISE(ABORT, 'Settlement allocation events are append-only');
+      END
+    ''');
+    db.execute('''
+      CREATE TRIGGER IF NOT EXISTS trg_settlement_audit_no_update
+      BEFORE UPDATE ON settlement_audit_events
+      BEGIN
+        SELECT RAISE(ABORT, 'Settlement audit events are append-only');
+      END
+    ''');
+    db.execute('''
+      CREATE TRIGGER IF NOT EXISTS trg_settlement_audit_no_delete
+      BEFORE DELETE ON settlement_audit_events
+      BEGIN
+        SELECT RAISE(ABORT, 'Settlement audit events are append-only');
+      END
+    ''');
+    db.execute('''
+      CREATE TRIGGER IF NOT EXISTS trg_settlement_history_reviews_no_update
+      BEFORE UPDATE ON settlement_history_reviews
+      BEGIN
+        SELECT RAISE(ABORT, 'Historical settlement reviews are append-only');
+      END
+    ''');
+    db.execute('''
+      CREATE TRIGGER IF NOT EXISTS trg_settlement_history_reviews_no_delete
+      BEFORE DELETE ON settlement_history_reviews
+      BEGIN
+        SELECT RAISE(ABORT, 'Historical settlement reviews are append-only');
+      END
+    ''');
+  }
+
+  static void migrateFinancialSettlement(Database db) {
+    db.execute('BEGIN IMMEDIATE');
+    try {
+      _createFinancialSettlementTables(db);
+      if (db.select('PRAGMA foreign_key_check').isNotEmpty) {
+        throw StateError(
+          'Financial settlement migration found foreign-key violations',
+        );
+      }
+      db.execute('COMMIT');
+    } catch (error, stackTrace) {
+      try {
+        db.execute('ROLLBACK');
+      } catch (rollbackError) {
+        Error.throwWithStackTrace(
+          StateError(
+            'Financial settlement migration failed ($error); '
+            'rollback failed ($rollbackError).',
+          ),
+          stackTrace,
+        );
+      }
+      Error.throwWithStackTrace(error, stackTrace);
+    }
   }
 
   void _createMosquesTable(Database db) {
@@ -900,6 +1080,9 @@ final class SqliteService {
     }
     if (oldVersion < 17) {
       migrateDonorReconciliations(db);
+    }
+    if (oldVersion < 18) {
+      migrateFinancialSettlement(db);
     }
   }
 

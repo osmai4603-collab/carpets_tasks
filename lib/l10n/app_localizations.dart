@@ -3031,6 +3031,276 @@ abstract class AppLocalizations {
   /// In ar, this message translates to:
   /// **'خطأ في الرقم'**
   String get invalidNumberMessage;
+
+  /// No description provided for @settlementLedgerTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'دفتر التسويات'**
+  String get settlementLedgerTitle;
+
+  /// No description provided for @settlementWorker.
+  ///
+  /// In ar, this message translates to:
+  /// **'عامل'**
+  String get settlementWorker;
+
+  /// No description provided for @settlementTransporter.
+  ///
+  /// In ar, this message translates to:
+  /// **'ناقل'**
+  String get settlementTransporter;
+
+  /// No description provided for @settlementObligation.
+  ///
+  /// In ar, this message translates to:
+  /// **'التزام'**
+  String get settlementObligation;
+
+  /// No description provided for @settlementPayment.
+  ///
+  /// In ar, this message translates to:
+  /// **'دفعة'**
+  String get settlementPayment;
+
+  /// No description provided for @settlementDue.
+  ///
+  /// In ar, this message translates to:
+  /// **'المستحق'**
+  String get settlementDue;
+
+  /// No description provided for @settlementPaid.
+  ///
+  /// In ar, this message translates to:
+  /// **'المخصص'**
+  String get settlementPaid;
+
+  /// No description provided for @settlementRemaining.
+  ///
+  /// In ar, this message translates to:
+  /// **'المتبقي'**
+  String get settlementRemaining;
+
+  /// No description provided for @settlementUnallocated.
+  ///
+  /// In ar, this message translates to:
+  /// **'غير المخصص'**
+  String get settlementUnallocated;
+
+  /// No description provided for @settlementOverdue.
+  ///
+  /// In ar, this message translates to:
+  /// **'المتأخر'**
+  String get settlementOverdue;
+
+  /// No description provided for @settlementParty.
+  ///
+  /// In ar, this message translates to:
+  /// **'العامل أو الناقل'**
+  String get settlementParty;
+
+  /// No description provided for @settlementAmount.
+  ///
+  /// In ar, this message translates to:
+  /// **'المبلغ (ريال يمني)'**
+  String get settlementAmount;
+
+  /// No description provided for @settlementDueDate.
+  ///
+  /// In ar, this message translates to:
+  /// **'تاريخ الاستحقاق'**
+  String get settlementDueDate;
+
+  /// No description provided for @settlementNote.
+  ///
+  /// In ar, this message translates to:
+  /// **'ملاحظة'**
+  String get settlementNote;
+
+  /// No description provided for @settlementAddEntry.
+  ///
+  /// In ar, this message translates to:
+  /// **'إضافة قيد للدفتر'**
+  String get settlementAddEntry;
+
+  /// No description provided for @settlementSave.
+  ///
+  /// In ar, this message translates to:
+  /// **'حفظ'**
+  String get settlementSave;
+
+  /// No description provided for @settlementNoEntries.
+  ///
+  /// In ar, this message translates to:
+  /// **'لا توجد قيود تسوية لهذا الحساب.'**
+  String get settlementNoEntries;
+
+  /// No description provided for @settlementLegacyNotice.
+  ///
+  /// In ar, this message translates to:
+  /// **'المعاملات التاريخية محفوظة كما هي ولا تدخل في هذا الدفتر. لم يُفترض لها تاريخ استحقاق أو تخصيص.'**
+  String get settlementLegacyNotice;
+
+  /// No description provided for @settlementReverse.
+  ///
+  /// In ar, this message translates to:
+  /// **'عكس القيد'**
+  String get settlementReverse;
+
+  /// No description provided for @settlementReverseReason.
+  ///
+  /// In ar, this message translates to:
+  /// **'سبب العكس'**
+  String get settlementReverseReason;
+
+  /// No description provided for @settlementReverseConfirm.
+  ///
+  /// In ar, this message translates to:
+  /// **'هل تريد عكس هذا القيد؟ سيبقى القيد الأصلي محفوظاً في سجل التدقيق.'**
+  String get settlementReverseConfirm;
+
+  /// No description provided for @settlementPartyRequired.
+  ///
+  /// In ar, this message translates to:
+  /// **'اختر عاملاً أو ناقلاً.'**
+  String get settlementPartyRequired;
+
+  /// No description provided for @settlementAmountInvalid.
+  ///
+  /// In ar, this message translates to:
+  /// **'أدخل مبلغاً أكبر من صفر.'**
+  String get settlementAmountInvalid;
+
+  /// No description provided for @settlementDueDateRequired.
+  ///
+  /// In ar, this message translates to:
+  /// **'تاريخ الاستحقاق مطلوب للالتزام الجديد.'**
+  String get settlementDueDateRequired;
+
+  /// No description provided for @settlementSaved.
+  ///
+  /// In ar, this message translates to:
+  /// **'تم حفظ قيد التسوية.'**
+  String get settlementSaved;
+
+  /// No description provided for @settlementReviewSource.
+  ///
+  /// In ar, this message translates to:
+  /// **'المصدر أو مرجع المراجعة'**
+  String get settlementReviewSource;
+
+  /// No description provided for @settlementWorkerEarning.
+  ///
+  /// In ar, this message translates to:
+  /// **'استحقاق'**
+  String get settlementWorkerEarning;
+
+  /// No description provided for @settlementWorkerAdvance.
+  ///
+  /// In ar, this message translates to:
+  /// **'سلفة'**
+  String get settlementWorkerAdvance;
+
+  /// No description provided for @settlementTransporterCharge.
+  ///
+  /// In ar, this message translates to:
+  /// **'تكلفة مستحقة'**
+  String get settlementTransporterCharge;
+
+  /// No description provided for @settlementTransporterPayment.
+  ///
+  /// In ar, this message translates to:
+  /// **'دفعة'**
+  String get settlementTransporterPayment;
+
+  /// No description provided for @settlementAuditHistory.
+  ///
+  /// In ar, this message translates to:
+  /// **'سجل التدقيق'**
+  String get settlementAuditHistory;
+
+  /// No description provided for @settlementAuditEntryCreated.
+  ///
+  /// In ar, this message translates to:
+  /// **'تسجيل قيد في الدفتر'**
+  String get settlementAuditEntryCreated;
+
+  /// No description provided for @settlementAuditEntryReversed.
+  ///
+  /// In ar, this message translates to:
+  /// **'عكس قيد'**
+  String get settlementAuditEntryReversed;
+
+  /// No description provided for @settlementAuditAllocationCreated.
+  ///
+  /// In ar, this message translates to:
+  /// **'تخصيص مبلغ'**
+  String get settlementAuditAllocationCreated;
+
+  /// No description provided for @settlementAuditAllocationReversed.
+  ///
+  /// In ar, this message translates to:
+  /// **'عكس تخصيص'**
+  String get settlementAuditAllocationReversed;
+
+  /// No description provided for @settlementEntryType.
+  ///
+  /// In ar, this message translates to:
+  /// **'نوع القيد'**
+  String get settlementEntryType;
+
+  /// No description provided for @settlementReversalEntry.
+  ///
+  /// In ar, this message translates to:
+  /// **'قيد عكسي'**
+  String get settlementReversalEntry;
+
+  /// No description provided for @settlementHistoricalReview.
+  ///
+  /// In ar, this message translates to:
+  /// **'مراجعة المعاملات التاريخية'**
+  String get settlementHistoricalReview;
+
+  /// No description provided for @settlementReviewAction.
+  ///
+  /// In ar, this message translates to:
+  /// **'تسجيل المراجعة'**
+  String get settlementReviewAction;
+
+  /// No description provided for @settlementReviewed.
+  ///
+  /// In ar, this message translates to:
+  /// **'تمت المراجعة'**
+  String get settlementReviewed;
+
+  /// No description provided for @settlementNotReviewed.
+  ///
+  /// In ar, this message translates to:
+  /// **'لم تتم المراجعة'**
+  String get settlementNotReviewed;
+
+  /// No description provided for @settlementDeletedRecord.
+  ///
+  /// In ar, this message translates to:
+  /// **'محذوف منطقيًا'**
+  String get settlementDeletedRecord;
+
+  /// No description provided for @settlementOriginalType.
+  ///
+  /// In ar, this message translates to:
+  /// **'النوع الأصلي'**
+  String get settlementOriginalType;
+
+  /// No description provided for @settlementReviewNote.
+  ///
+  /// In ar, this message translates to:
+  /// **'قرار وملاحظة المراجعة'**
+  String get settlementReviewNote;
+
+  /// No description provided for @settlementAuditHistoricalReviewRecorded.
+  ///
+  /// In ar, this message translates to:
+  /// **'مراجعة سجل تاريخي'**
+  String get settlementAuditHistoricalReviewRecorded;
 }
 
 class _AppLocalizationsDelegate
