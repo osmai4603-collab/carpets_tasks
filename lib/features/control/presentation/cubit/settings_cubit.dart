@@ -20,11 +20,11 @@ class SettingsCubit extends Cubit<SettingsState> {
     required UpdateSettingsUseCase updateSettingsUseCase,
     required BackupDatabaseUseCase backupDatabaseUseCase,
     required RestoreDatabaseUseCase restoreDatabaseUseCase,
-  })  : _getSettingsUseCase = getSettingsUseCase,
-        _updateSettingsUseCase = updateSettingsUseCase,
-        _backupDatabaseUseCase = backupDatabaseUseCase,
-        _restoreDatabaseUseCase = restoreDatabaseUseCase,
-        super(SettingsInitial());
+  }) : _getSettingsUseCase = getSettingsUseCase,
+       _updateSettingsUseCase = updateSettingsUseCase,
+       _backupDatabaseUseCase = backupDatabaseUseCase,
+       _restoreDatabaseUseCase = restoreDatabaseUseCase,
+       super(SettingsInitial());
 
   Future<void> loadSettings() async {
     emit(SettingsLoading());
@@ -44,18 +44,18 @@ class SettingsCubit extends Cubit<SettingsState> {
     );
   }
 
-  Future<void> backupDatabase() async {
+  Future<void> backupDatabase({required String password}) async {
     emit(BackupInProgress());
-    final result = await _backupDatabaseUseCase();
+    final result = await _backupDatabaseUseCase(password: password);
     result.fold(
       (failure) => emit(SettingsError(failure.message)),
       (filePath) => emit(BackupSuccess(filePath)),
     );
   }
 
-  Future<void> restoreDatabase(String filePath) async {
+  Future<void> restoreDatabase(String filePath, {String? password}) async {
     emit(RestoreInProgress());
-    final result = await _restoreDatabaseUseCase(filePath);
+    final result = await _restoreDatabaseUseCase(filePath, password: password);
     result.fold(
       (failure) => emit(SettingsError(failure.message)),
       (_) => emit(RestoreSuccess()),

@@ -1802,6 +1802,54 @@ abstract class AppLocalizations {
   /// **'تم إنشاء النسخة الاحتياطية بنجاح'**
   String get backupSuccess;
 
+  /// No description provided for @backupPasswordDialogTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'حماية النسخة الاحتياطية'**
+  String get backupPasswordDialogTitle;
+
+  /// No description provided for @backupPasswordDialogMessage.
+  ///
+  /// In ar, this message translates to:
+  /// **'اختر كلمة مرور من 12 حرفاً على الأقل. ستحتاج إليها عند استعادة هذه النسخة.'**
+  String get backupPasswordDialogMessage;
+
+  /// No description provided for @backupPasswordHint.
+  ///
+  /// In ar, this message translates to:
+  /// **'كلمة مرور النسخة الاحتياطية'**
+  String get backupPasswordHint;
+
+  /// No description provided for @backupPasswordLengthError.
+  ///
+  /// In ar, this message translates to:
+  /// **'استخدم 12 حرفاً على الأقل لكلمة مرور النسخة الاحتياطية'**
+  String get backupPasswordLengthError;
+
+  /// No description provided for @backupButtonLabel.
+  ///
+  /// In ar, this message translates to:
+  /// **'إنشاء النسخة الاحتياطية'**
+  String get backupButtonLabel;
+
+  /// No description provided for @restorePasswordDialogTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'فتح النسخة الاحتياطية'**
+  String get restorePasswordDialogTitle;
+
+  /// No description provided for @restorePasswordDialogMessage.
+  ///
+  /// In ar, this message translates to:
+  /// **'أدخل كلمة المرور التي استُخدمت عند إنشاء هذه النسخة.'**
+  String get restorePasswordDialogMessage;
+
+  /// No description provided for @restoreLegacyWarning.
+  ///
+  /// In ar, this message translates to:
+  /// **'ملف قاعدة البيانات القديم هذا لا يحتوي على الوسائط. ستبقى الوسائط الموجودة على هذا الجهاز كما هي.'**
+  String get restoreLegacyWarning;
+
   /// No description provided for @backupError.
   ///
   /// In ar, this message translates to:

@@ -69,10 +69,20 @@ void main() {
         final decodedCells = values
             .map((value) => value?.toString() ?? '')
             .join();
-        expect(decodedCells, contains('YER'));
+        if (type == ReportType.mosqueStatus) {
+          expect(decodedCells, isNot(contains('YER')));
+        } else {
+          expect(decodedCells, contains('YER'));
+        }
         expect(decodedCells, contains(localization.reportGeneratedAt));
+        final numericValues = [
+          ...values.whereType<IntCellValue>().map(
+            (cell) => cell.value.toDouble(),
+          ),
+          ...values.whereType<DoubleCellValue>().map((cell) => cell.value),
+        ];
         expect(
-          values.whereType<DoubleCellValue>().map((cell) => cell.value),
+          numericValues,
           contains(type == ReportType.mosqueStatus ? 2.0 : 125.0),
         );
       }

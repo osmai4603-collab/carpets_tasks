@@ -3,6 +3,7 @@ import 'package:carpets_tasks/features/campaigns/domain/entities/cost_estimate_q
 import 'package:carpets_tasks/features/campaigns/presentation/cubit/cost_estimate_cubit.dart';
 import 'package:carpets_tasks/features/campaigns/presentation/cubit/cost_estimate_state.dart';
 import 'package:carpets_tasks/features/campaigns/presentation/pages/cost_estimate_page.dart';
+import 'package:carpets_tasks/core/currency/currency_info.dart';
 import 'package:carpets_tasks/l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -86,8 +87,11 @@ void main() {
     );
     await tester.pumpAndSettle();
 
-    expect(find.text('110.50 YER'), findsOneWidget);
-    expect(find.text('21.00 YER'), findsOneWidget);
+    expect(
+      find.text(currencyInfoFor('YER').format(110.5, 'ar')),
+      findsOneWidget,
+    );
+    expect(find.text(currencyInfoFor('YER').format(21, 'ar')), findsOneWidget);
 
     final carpetPrice = find.byKey(
       const ValueKey('cost-estimate-price-carpet'),
@@ -95,7 +99,7 @@ void main() {
     await tester.ensureVisible(carpetPrice);
     await tester.enterText(carpetPrice, '3');
     await tester.pump();
-    expect(find.text('121.00 YER'), findsOneWidget);
+    expect(find.text(currencyInfoFor('YER').format(121, 'ar')), findsOneWidget);
 
     final saveButton = find.byKey(const ValueKey('save-cost-estimate-button'));
     await tester.ensureVisible(saveButton);

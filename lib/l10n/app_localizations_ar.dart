@@ -883,6 +883,34 @@ class AppLocalizationsAr extends AppLocalizations {
   String get backupSuccess => 'تم إنشاء النسخة الاحتياطية بنجاح';
 
   @override
+  String get backupPasswordDialogTitle => 'حماية النسخة الاحتياطية';
+
+  @override
+  String get backupPasswordDialogMessage =>
+      'اختر كلمة مرور من 12 حرفاً على الأقل. ستحتاج إليها عند استعادة هذه النسخة.';
+
+  @override
+  String get backupPasswordHint => 'كلمة مرور النسخة الاحتياطية';
+
+  @override
+  String get backupPasswordLengthError =>
+      'استخدم 12 حرفاً على الأقل لكلمة مرور النسخة الاحتياطية';
+
+  @override
+  String get backupButtonLabel => 'إنشاء النسخة الاحتياطية';
+
+  @override
+  String get restorePasswordDialogTitle => 'فتح النسخة الاحتياطية';
+
+  @override
+  String get restorePasswordDialogMessage =>
+      'أدخل كلمة المرور التي استُخدمت عند إنشاء هذه النسخة.';
+
+  @override
+  String get restoreLegacyWarning =>
+      'ملف قاعدة البيانات القديم هذا لا يحتوي على الوسائط. ستبقى الوسائط الموجودة على هذا الجهاز كما هي.';
+
+  @override
   String get backupError => 'فشل إنشاء النسخة الاحتياطية';
 
   @override

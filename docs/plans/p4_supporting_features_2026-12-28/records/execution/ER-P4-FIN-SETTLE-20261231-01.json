@@ -1,0 +1,50 @@
+{
+  "record_type": "EXECUTION_RECORD",
+  "schema_version": "1.0.0",
+  "execution_record_id": "ER-P4-FIN-SETTLE-20261231-01",
+  "work_package_ref": {
+    "contract_type": "WORK_PACKAGE",
+    "id": "WP-P4-FIN-SETTLE-001",
+    "contract_revision": 1,
+    "schema_version": "1.1.0"
+  },
+  "execution_contract_ref": {
+    "contract_type": "EXECUTION",
+    "id": "EC-P4-FIN-SETTLE-001",
+    "contract_revision": 1,
+    "schema_version": "1.0.0"
+  },
+  "attempt_number": 1,
+  "executor_ref": "Codex; implementation requested by user",
+  "execution_status": "SUCCEEDED",
+  "started_at": null,
+  "ended_at": null,
+  "environment_snapshot_ref": "evidence/P4-local-execution-2026-12-31.md",
+  "actions_performed": [
+    "Qualified FIFO allocation SQL columns to remove ambiguity.",
+    "Added injectable SQLite database provider for independent-connection testing.",
+    "Added a same-key concurrent retry test using two Dart isolates and separate SQLite connections.",
+    "Ran full Flutter test suite, analyzer, formatter, and diff check."
+  ],
+  "change_set": [
+    {
+      "resource": "lib/features/finances/data/datasources/settlement_ledger_data_source.dart",
+      "operation": "MODIFY"
+    },
+    {
+      "resource": "test/features/finances/data/settlement_ledger_data_source_test.dart",
+      "operation": "MODIFY"
+    }
+  ],
+  "outputs_produced": [
+    {
+      "output_id": "P4-SETTLEMENT-LOCAL-EXECUTION",
+      "artifact_ref": "evidence/P4-local-execution-2026-12-31.md",
+      "revision": "local worktree over 2e3648f16aac76cc998029c03977922de784a002"
+    }
+  ],
+  "deviations": [],
+  "checkpoint_refs": [
+    "evidence/P4-local-execution-2026-12-31.md"
+  ]
+}

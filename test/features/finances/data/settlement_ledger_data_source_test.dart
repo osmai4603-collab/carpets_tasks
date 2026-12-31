@@ -1,4 +1,6 @@
+import 'dart:async';
 import 'dart:io';
+import 'dart:isolate';
 
 import 'package:carpets_tasks/core/database/sqlite_service.dart';
 import 'package:carpets_tasks/core/enums/worker_transaction_type_enum.dart';
@@ -197,6 +199,78 @@ void main() {
       hasLength(1),
     );
   });
+
+  test(
+    'concurrent requests from independent isolates share one idempotent entry',
+    () async {
+      final databasePath = await sqliteService.getDatabasePath();
+      final replies = ReceivePort();
+      final ready = Completer<void>();
+      final finished = Completer<void>();
+      final controlPorts = <SendPort>[];
+      final entryIds = <int>[];
+      final errors = <String>[];
+      final subscription = replies.listen((message) {
+        if (message is! Map) return;
+        if (message['type'] == 'ready') {
+          controlPorts.add(message['control'] as SendPort);
+          if (controlPorts.length == 2 && !ready.isCompleted) ready.complete();
+        } else if (message['type'] == 'result') {
+          entryIds.add(message['id'] as int);
+          if (entryIds.length == 2 && !finished.isCompleted) {
+            finished.complete();
+          }
+        } else if (message['type'] == 'error') {
+          errors.add(message['message'] as String);
+          if (!finished.isCompleted) {
+            finished.completeError(StateError(errors.join('; ')));
+          }
+        }
+      });
+
+      final isolates = <Isolate>[];
+      try {
+        for (var index = 0; index < 2; index++) {
+          isolates.add(
+            await Isolate.spawn(_concurrentLedgerWriter, {
+              'databasePath': databasePath,
+              'replyPort': replies.sendPort,
+              'requestNumber': index,
+            }),
+          );
+        }
+        await ready.future.timeout(const Duration(seconds: 10));
+        for (final control in controlPorts) {
+          control.send('start');
+        }
+        await finished.future.timeout(const Duration(seconds: 10));
+
+        expect(errors, isEmpty);
+        expect(entryIds.toSet(), hasLength(1));
+        final db = await sqliteService.database;
+        expect(
+          db.select(
+            "SELECT id FROM settlement_entries "
+            "WHERE idempotency_key = 'cross-isolate-payment'",
+          ),
+          hasLength(1),
+        );
+        expect(
+          db.select(
+            "SELECT id FROM settlement_audit_events "
+            "WHERE event_type = 'entry_created'",
+          ),
+          hasLength(1),
+        );
+      } finally {
+        for (final isolate in isolates) {
+          isolate.kill(priority: Isolate.immediate);
+        }
+        await subscription.cancel();
+        replies.close();
+      }
+    },
+  );
 
   test('rejects a competing SQLite writer cleanly and allows retry', () async {
     final db = await sqliteService.database;
@@ -1056,7 +1130,7 @@ void main() {
       legacy.close();
 
       final upgraded = await sqliteService.database;
-      expect(upgraded.userVersion, 20);
+      expect(upgraded.userVersion, 22);
       expect(
         upgraded
             .select('SELECT type, amount, description FROM worker_transactions')
@@ -1158,4 +1232,38 @@ void main() {
       );
     },
   );
+}
+
+void _concurrentLedgerWriter(Map<String, Object?> request) async {
+  final database = sqlite3.open(request['databasePath'] as String);
+  database.execute('PRAGMA busy_timeout = 5000');
+  final dataSource = SettlementLedgerDataSource(
+    SqliteService(),
+    databaseProvider: () async => database,
+  );
+  final control = ReceivePort();
+  final reply = request['replyPort'] as SendPort;
+  reply.send({'type': 'ready', 'control': control.sendPort});
+
+  await for (final message in control) {
+    if (message != 'start') continue;
+    try {
+      final id = await dataSource.addEntry(
+        partyType: 'worker',
+        partyId: 3,
+        missionId: 7,
+        entryKind: 'payment',
+        amount: 45,
+        idempotencyKey: 'cross-isolate-payment',
+        source: 'receipt-cross-isolate',
+      );
+      reply.send({'type': 'result', 'id': id});
+    } catch (error) {
+      reply.send({'type': 'error', 'message': error.toString()});
+    } finally {
+      control.close();
+      database.close();
+    }
+    break;
+  }
 }

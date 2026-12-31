@@ -700,7 +700,26 @@
       }
     }
   ],
-  "execution_records": [],
+  "execution_records": [
+    {
+      "record_id": "ER-P4-FIN-SETTLE-20261231-01",
+      "record_type": "EXECUTION_RECORD",
+      "path": "records/execution/ER-P4-FIN-SETTLE-20261231-01.json",
+      "schema_version": "1.0.0"
+    },
+    {
+      "record_id": "ER-P4-BACKUP-20261231-01",
+      "record_type": "EXECUTION_RECORD",
+      "path": "records/execution/ER-P4-BACKUP-20261231-01.json",
+      "schema_version": "1.0.0"
+    },
+    {
+      "record_id": "ER-P4-REPORT-20261231-01",
+      "record_type": "EXECUTION_RECORD",
+      "path": "records/execution/ER-P4-REPORT-20261231-01.json",
+      "schema_version": "1.0.0"
+    }
+  ],
   "verification_records": [],
   "completion_decisions": [],
   "schedule_waves": [
@@ -917,6 +936,12 @@
       "date": "2026-12-28",
       "description": "تثبيت متطلبات P4 المستقلة بقرار Product Owner، وتقسيم العمل إلى سبع حزم مع بقاء الخطة الأصلية وDEC-005 دون تعديل.",
       "approval": "Product Owner approved DEC-P4-001; baseline and execution remain unapproved"
+    },
+    {
+      "change_id": "CR-P4-002",
+      "date": "2026-12-31",
+      "description": "تسجيل تنفيذ محلي للحزم FIN-SETTLE وBACKUP وREPORT وأدلة الاختبارات والتحليل والبناء؛ لم تتغير المتطلبات أو معايير القبول أو حالة قبول P4.",
+      "approval": "المستخدم طلب إكمال التنفيذ حسب الخطة في المحادثة الحالية. يجيز ذلك تغييرات التنفيذ المحلية ولا يمنح قبولاً نهائياً أو بديلاً عن المراجعة المستقلة وتجارب Android."
     }
   ],
   "planning_readiness_gates": [
@@ -1128,6 +1153,44 @@
         "PG8"
       ],
       "limitations": []
+    },
+    {
+      "evidence_id": "EV-P4-LOCAL-EXECUTION-20261231",
+      "evidence_type": "test_execution",
+      "locator": "evidence/P4-local-execution-2026-12-31.md",
+      "created_at": "2026-12-31",
+      "produced_by": "Codex per user request",
+      "status": "CURRENT",
+      "result": "PASS",
+      "requirement_ids": [
+        "REQ-012",
+        "REQ-013",
+        "REQ-020",
+        "REQ-P4-012-LEDGER-01",
+        "REQ-P4-012-LEDGER-02",
+        "REQ-P4-012-HISTORY-01",
+        "REQ-P4-013-BACKUP-01",
+        "REQ-P4-020-CATALOG-01",
+        "REQ-P4-020-QUALITY-01"
+      ],
+      "acceptance_criterion_ids": [
+        "AC-P4-SETTLE-03",
+        "AC-P4-BACKUP-01",
+        "AC-P4-BACKUP-02",
+        "AC-P4-BACKUP-03",
+        "AC-P4-REPORT-01",
+        "AC-P4-REPORT-02"
+      ],
+      "work_package_ids": [
+        "WP-P4-FIN-SETTLE-001",
+        "WP-P4-BACKUP-001",
+        "WP-P4-REPORT-001"
+      ],
+      "planning_gate_ids": [],
+      "limitations": [
+        "نتيجة الاختبارات محلية ولا تمثل اعتماداً مستقلاً أو تجربة Android.",
+        "تظل حالات القبول التي تتطلب جهازاً أو مراجعة مستقلة غير محسومة."
+      ]
     }
   ],
   "risk_register_assessment": {

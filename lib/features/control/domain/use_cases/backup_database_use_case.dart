@@ -7,7 +7,7 @@ class BackupDatabaseUseCase {
 
   const BackupDatabaseUseCase(this._repository);
 
-  Future<Either<Failure, String>> call() async {
-    return await _repository.backupDatabase();
+  Future<Either<Failure, String>> call({required String password}) async {
+    return await _repository.backupDatabase(password: password);
   }
 }

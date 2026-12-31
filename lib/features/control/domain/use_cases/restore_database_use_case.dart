@@ -7,7 +7,10 @@ class RestoreDatabaseUseCase {
 
   const RestoreDatabaseUseCase(this._repository);
 
-  Future<Either<Failure, void>> call(String filePath) async {
-    return await _repository.restoreDatabase(filePath);
+  Future<Either<Failure, void>> call(
+    String filePath, {
+    String? password,
+  }) async {
+    return await _repository.restoreDatabase(filePath, password: password);
   }
 }

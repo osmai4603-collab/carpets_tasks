@@ -11,6 +11,8 @@ void main() {
     setUp(() {
       db = sqlite3.openInMemory();
       db.execute('PRAGMA foreign_keys = ON');
+      db.execute('CREATE TABLE currencies (code TEXT PRIMARY KEY)');
+      db.execute("INSERT INTO currencies (code) VALUES ('YER')");
       db.execute('''
         CREATE TABLE missions (
           id INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL,

@@ -1,0 +1,45 @@
+{
+  "record_type": "EXECUTION_RECORD",
+  "schema_version": "1.0.0",
+  "execution_record_id": "ER-P4-REPORT-20261231-01",
+  "work_package_ref": {
+    "contract_type": "WORK_PACKAGE",
+    "id": "WP-P4-REPORT-001",
+    "contract_revision": 2,
+    "schema_version": "1.1.0"
+  },
+  "execution_contract_ref": {
+    "contract_type": "EXECUTION",
+    "id": "EC-P4-REPORT-001",
+    "contract_revision": 2,
+    "schema_version": "1.0.0"
+  },
+  "attempt_number": 1,
+  "executor_ref": "Codex; implementation requested by user",
+  "execution_status": "SUCCEEDED",
+  "started_at": null,
+  "ended_at": null,
+  "environment_snapshot_ref": "evidence/P4-local-execution-2026-12-31.md",
+  "actions_performed": [
+    "Corrected the XLSX export test to accept decoded integer and double cell values.",
+    "Kept mosque report currency assertions aligned with the report contract.",
+    "Ran data-source, five-report export, and complete Flutter test coverage."
+  ],
+  "change_set": [
+    {
+      "resource": "test/features/reports/data/report_export_service_test.dart",
+      "operation": "MODIFY"
+    }
+  ],
+  "outputs_produced": [
+    {
+      "output_id": "P4-REPORT-LOCAL-EXECUTION",
+      "artifact_ref": "evidence/P4-local-execution-2026-12-31.md",
+      "revision": "local worktree over 2e3648f16aac76cc998029c03977922de784a002"
+    }
+  ],
+  "deviations": [],
+  "checkpoint_refs": [
+    "evidence/P4-local-execution-2026-12-31.md"
+  ]
+}

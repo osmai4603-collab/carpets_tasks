@@ -9,19 +9,24 @@ class BackupRepositoryImpl implements BackupRepository {
   BackupRepositoryImpl(this._localDataSource);
 
   @override
-  Future<Either<Failure, String>> backupDatabase() async {
+  Future<Either<Failure, String>> backupDatabase({
+    required String password,
+  }) async {
     try {
-      final path = await _localDataSource.backupDatabase();
+      final path = await _localDataSource.backupDatabase(password: password);
       return Right(path);
     } catch (e) {
-      return Left(DatabaseFailure('حدث خطأ أثناء أخذ النسخة الاحتياطية: \$e'));
+      return Left(DatabaseFailure('حدث خطأ أثناء أخذ النسخة الاحتياطية: $e'));
     }
   }
 
   @override
-  Future<Either<Failure, void>> restoreDatabase(String filePath) async {
+  Future<Either<Failure, void>> restoreDatabase(
+    String filePath, {
+    String? password,
+  }) async {
     try {
-      await _localDataSource.restoreDatabase(filePath);
+      await _localDataSource.restoreDatabase(filePath, password: password);
       return const Right(null);
     } catch (e) {
       return Left(

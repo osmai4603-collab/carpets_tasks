@@ -20,7 +20,7 @@ class _RestorePickerWidgetState extends State<RestorePickerWidget> {
     try {
       final file = await FilePicker.pickFile(
         type: FileType.custom,
-        allowedExtensions: const ['db', 'sqlite', 'sqlite3'],
+        allowedExtensions: const ['zip', 'db', 'sqlite', 'sqlite3'],
       );
       if (file == null || !mounted) {
         return;
@@ -32,27 +32,79 @@ class _RestorePickerWidgetState extends State<RestorePickerWidget> {
         return;
       }
 
+      final localization = AppLocalizations.of(context);
+      final isArchive = path.toLowerCase().endsWith('.zip');
+      String? password;
+      if (isArchive) {
+        final controller = TextEditingController();
+        try {
+          password = await showDialog<String>(
+            context: context,
+            builder: (dialogContext) => AlertDialog(
+              title: Text(localization.restorePasswordDialogTitle),
+              content: Column(
+                mainAxisSize: MainAxisSize.min,
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(localization.restorePasswordDialogMessage),
+                  const SizedBox(height: 12),
+                  TextField(
+                    controller: controller,
+                    autofocus: true,
+                    obscureText: true,
+                    decoration: InputDecoration(
+                      labelText: localization.backupPasswordHint,
+                    ),
+                  ),
+                ],
+              ),
+              actions: [
+                TextButton(
+                  onPressed: () => Navigator.of(dialogContext).pop(),
+                  child: Text(localization.cancelButton),
+                ),
+                FilledButton(
+                  onPressed: () =>
+                      Navigator.of(dialogContext).pop(controller.text),
+                  child: Text(localization.restoreButton),
+                ),
+              ],
+            ),
+          );
+        } finally {
+          controller.dispose();
+        }
+        if (password == null || !mounted) return;
+        if (password.length < 12) {
+          _showError(localization.backupPasswordLengthError);
+          return;
+        }
+      }
+
       final confirmed = await showDialog<bool>(
         context: context,
         builder: (dialogContext) => AlertDialog(
-          title: Text(AppLocalizations.of(context).restoreConfirmationTitle),
+          title: Text(localization.restoreConfirmationTitle),
           content: Text(
-            AppLocalizations.of(context).restoreConfirmationMessage,
+            isArchive
+                ? localization.restoreConfirmationMessage
+                : '${localization.restoreConfirmationMessage}\n\n'
+                      '${localization.restoreLegacyWarning}',
           ),
           actions: [
             TextButton(
               onPressed: () => Navigator.of(dialogContext).pop(false),
-              child: Text(AppLocalizations.of(context).cancelButton),
+              child: Text(localization.cancelButton),
             ),
             FilledButton(
               onPressed: () => Navigator.of(dialogContext).pop(true),
-              child: Text(AppLocalizations.of(context).restoreButton),
+              child: Text(localization.restoreButton),
             ),
           ],
         ),
       );
       if (confirmed == true && mounted) {
-        context.read<SettingsCubit>().restoreDatabase(path);
+        context.read<SettingsCubit>().restoreDatabase(path, password: password);
       }
     } catch (_) {
       if (mounted) {

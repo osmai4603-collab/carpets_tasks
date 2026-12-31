@@ -6,12 +6,15 @@ import '../../domain/entities/settlement_ledger_entity.dart';
 class SettlementLedgerDataSource {
   static const _epsilon = 0.000001;
 
-  final SqliteService _sqliteService;
+  final Future<Database> Function() _databaseProvider;
 
-  SettlementLedgerDataSource(this._sqliteService);
+  SettlementLedgerDataSource(
+    SqliteService sqliteService, {
+    Future<Database> Function()? databaseProvider,
+  }) : _databaseProvider = databaseProvider ?? (() => sqliteService.database);
 
   Future<List<SettlementParty>> getParties(String partyType) async {
-    final db = await _sqliteService.database;
+    final db = await _databaseProvider();
     final table = switch (partyType) {
       'worker' => 'workers',
       'transporter' => 'transporters',
@@ -35,7 +38,7 @@ class SettlementLedgerDataSource {
     required int partyId,
     required int missionId,
   }) async {
-    final db = await _sqliteService.database;
+    final db = await _databaseProvider();
     final rows = db.select(
       '''
       SELECT e.*,
@@ -68,7 +71,7 @@ class SettlementLedgerDataSource {
     required int partyId,
     required int missionId,
   }) async {
-    final db = await _sqliteService.database;
+    final db = await _databaseProvider();
     final rows = db.select(
       '''
       SELECT a.event_type, a.source, a.note, a.created_at,
@@ -124,7 +127,7 @@ class SettlementLedgerDataSource {
       _ => throw ArgumentError.value(partyType, 'partyType'),
     };
     final partyColumn = partyType == 'worker' ? 'worker_id' : 'transporter_id';
-    final db = await _sqliteService.database;
+    final db = await _databaseProvider();
     final rows = db.select(
       '''
       SELECT legacy.*, review.reviewed_at, review.source_reference,
@@ -161,7 +164,7 @@ class SettlementLedgerDataSource {
         'transporter_id',
       _ => throw ArgumentError('Unsupported historical financial record.'),
     };
-    final db = await _sqliteService.database;
+    final db = await _databaseProvider();
     db.execute('BEGIN IMMEDIATE');
     try {
       final existing = db.select(
@@ -272,7 +275,7 @@ class SettlementLedgerDataSource {
     required int partyId,
     required int missionId,
   }) async {
-    final db = await _sqliteService.database;
+    final db = await _databaseProvider();
     final entries = db.select(
       '''
       SELECT e.*
@@ -400,7 +403,7 @@ class SettlementLedgerDataSource {
       idempotencyKey: idempotencyKey,
       source: source,
     );
-    final db = await _sqliteService.database;
+    final db = await _databaseProvider();
     db.execute('BEGIN IMMEDIATE');
     try {
       final existing = db.select(
@@ -475,7 +478,7 @@ class SettlementLedgerDataSource {
         'A valid entry, idempotency key, source, and reversal reason are required.',
       );
     }
-    final db = await _sqliteService.database;
+    final db = await _databaseProvider();
     db.execute('BEGIN IMMEDIATE');
     try {
       final repeated = db.select(
@@ -722,16 +725,17 @@ class SettlementLedgerDataSource {
 
     final existingRows = db.select(
       '''
-      SELECT payment_entry_id, obligation_entry_id,
-        SUM(CASE WHEN event_type = 'allocation' THEN amount ELSE -amount END)
+      SELECT allocation.payment_entry_id, allocation.obligation_entry_id,
+        SUM(CASE WHEN allocation.event_type = 'allocation'
+          THEN allocation.amount ELSE -allocation.amount END)
           AS amount
-      FROM settlement_allocation_events
-      JOIN settlement_entries payment ON payment.id = payment_entry_id
-      JOIN settlement_entries obligation ON obligation.id = obligation_entry_id
+      FROM settlement_allocation_events allocation
+      JOIN settlement_entries payment ON payment.id = allocation.payment_entry_id
+      JOIN settlement_entries obligation ON obligation.id = allocation.obligation_entry_id
       WHERE payment.party_type = ? AND payment.party_id = ?
         AND payment.mission_id = ? AND payment.currency_code = ?
         AND obligation.currency_code = payment.currency_code
-      GROUP BY payment_entry_id, obligation_entry_id
+      GROUP BY allocation.payment_entry_id, allocation.obligation_entry_id
       ''',
       [partyType, partyId, missionId, currencyCode],
     );

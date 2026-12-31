@@ -1,0 +1,58 @@
+{
+  "record_type": "EXECUTION_RECORD",
+  "schema_version": "1.0.0",
+  "execution_record_id": "ER-P4-BACKUP-20261231-01",
+  "work_package_ref": {
+    "contract_type": "WORK_PACKAGE",
+    "id": "WP-P4-BACKUP-001",
+    "contract_revision": 1,
+    "schema_version": "1.1.0"
+  },
+  "execution_contract_ref": {
+    "contract_type": "EXECUTION",
+    "id": "EC-P4-BACKUP-001",
+    "contract_revision": 1,
+    "schema_version": "1.0.0"
+  },
+  "attempt_number": 1,
+  "executor_ref": "Codex; implementation requested by user",
+  "execution_status": "SUCCEEDED",
+  "started_at": null,
+  "ended_at": null,
+  "environment_snapshot_ref": "evidence/P4-local-execution-2026-12-31.md",
+  "actions_performed": [
+    "Implemented an AES-256 encrypted ZIP archive containing a SQLite snapshot, media assets, and a SHA-256 manifest.",
+    "Implemented staged restore, database and media reference verification, and rollback protection.",
+    "Added password collection, legacy database restore messaging, and system share-sheet export flow.",
+    "Added tests for encrypted round-trip, media restoration, wrong-password and short-password rejection, corrupted ZIP rejection, and database/media rollback when media-reference verification fails.",
+    "Ran full Flutter test suite, analyzer, formatter, diff check, and debug APK build."
+  ],
+  "change_set": [
+    {"resource": "lib/features/control/**", "operation": "MODIFY"},
+    {"resource": "lib/l10n/**", "operation": "MODIFY"},
+    {"resource": "pubspec.yaml", "operation": "MODIFY"},
+    {"resource": "pubspec.lock", "operation": "MODIFY"},
+    {"resource": "test/features/control/data/datasources/backup_local_data_source_impl_test.dart", "operation": "MODIFY"}
+  ],
+  "outputs_produced": [
+    {
+      "output_id": "P4-ENCRYPTED-BACKUP-IMPLEMENTATION",
+      "artifact_ref": "lib/features/control/data/datasources/backup_local_data_source_impl.dart",
+      "revision": "local worktree over 2e3648f16aac76cc998029c03977922de784a002"
+    },
+    {
+      "output_id": "P4-BACKUP-LOCAL-EVIDENCE",
+      "artifact_ref": "evidence/P4-local-execution-2026-12-31.md"
+    }
+  ],
+  "deviations": [
+    {
+      "description": "Added the archive package in pubspec.yaml/pubspec.lock; these dependency files are outside the execution contract allow-list. The user explicitly requested implementation of the planned encrypted archive, including necessary project dependencies.",
+      "authorized": true,
+      "approval_ref": "User request in the current conversation, 2026-12-31: complete implementation according to the P4 plan. This authorizes implementation work; it does not waive independent verification or acceptance criteria."
+    }
+  ],
+  "checkpoint_refs": [
+    "evidence/P4-local-execution-2026-12-31.md"
+  ]
+}

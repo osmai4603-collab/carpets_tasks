@@ -30,6 +30,57 @@ class SettingsPage extends StatelessWidget {
 class SettingsView extends StatelessWidget {
   const SettingsView({super.key});
 
+  Future<void> _requestBackup(
+    BuildContext context,
+    AppLocalizations localization,
+  ) async {
+    final controller = TextEditingController();
+    try {
+      final password = await showDialog<String>(
+        context: context,
+        builder: (dialogContext) => AlertDialog(
+          title: Text(localization.backupPasswordDialogTitle),
+          content: Column(
+            mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text(localization.backupPasswordDialogMessage),
+              const SizedBox(height: 12),
+              TextField(
+                controller: controller,
+                autofocus: true,
+                obscureText: true,
+                decoration: InputDecoration(
+                  labelText: localization.backupPasswordHint,
+                ),
+              ),
+            ],
+          ),
+          actions: [
+            TextButton(
+              onPressed: () => Navigator.of(dialogContext).pop(),
+              child: Text(localization.cancelButton),
+            ),
+            FilledButton(
+              onPressed: () => Navigator.of(dialogContext).pop(controller.text),
+              child: Text(localization.backupButtonLabel),
+            ),
+          ],
+        ),
+      );
+      if (password == null || !context.mounted) return;
+      if (password.length < 12) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(content: Text(localization.backupPasswordLengthError)),
+        );
+        return;
+      }
+      await context.read<SettingsCubit>().backupDatabase(password: password);
+    } finally {
+      controller.dispose();
+    }
+  }
+
   Future<void> _shareBackup(BuildContext context, String filePath) async {
     try {
       await SharePlus.instance.share(
@@ -300,9 +351,10 @@ class SettingsView extends StatelessWidget {
               title: Text(localization.defaultCurrencyLabel),
               subtitle: Text(localization.defaultCurrencyLabel),
               trailing: DropdownButton<String>(
-                value: supportedCurrencies.any(
-                  (currency) => currency.code == settings.currency,
-                )
+                value:
+                    supportedCurrencies.any(
+                      (currency) => currency.code == settings.currency,
+                    )
                     ? settings.currency
                     : 'YER',
                 underline: const SizedBox(),
@@ -325,8 +377,7 @@ class SettingsView extends StatelessWidget {
                       locale: settings.locale,
                       notificationsEnabled: settings.notificationsEnabled,
                       isAutoLockEnabled: settings.isAutoLockEnabled,
-                      autoLockDurationMinutes:
-                          settings.autoLockDurationMinutes,
+                      autoLockDurationMinutes: settings.autoLockDurationMinutes,
                     ),
                   );
                 },
@@ -449,7 +500,7 @@ class SettingsView extends StatelessWidget {
                 size: 16,
                 color: colors.onSurfaceVariant,
               ),
-              onTap: () => context.read<SettingsCubit>().backupDatabase(),
+              onTap: () => _requestBackup(context, localization),
             ),
             const Divider(height: 1),
             const RestorePickerWidget(),

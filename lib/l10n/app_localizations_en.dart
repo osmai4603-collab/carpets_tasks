@@ -891,6 +891,34 @@ class AppLocalizationsEn extends AppLocalizations {
   String get backupSuccess => 'Backup created successfully';
 
   @override
+  String get backupPasswordDialogTitle => 'Protect the backup';
+
+  @override
+  String get backupPasswordDialogMessage =>
+      'Choose a password with at least 12 characters. You will need it to restore this backup.';
+
+  @override
+  String get backupPasswordHint => 'Backup password';
+
+  @override
+  String get backupPasswordLengthError =>
+      'Use at least 12 characters for the backup password';
+
+  @override
+  String get backupButtonLabel => 'Create backup';
+
+  @override
+  String get restorePasswordDialogTitle => 'Unlock backup';
+
+  @override
+  String get restorePasswordDialogMessage =>
+      'Enter the password used when this backup was created.';
+
+  @override
+  String get restoreLegacyWarning =>
+      'This older database file does not include media. Existing media on this device will be kept.';
+
+  @override
   String get backupError => 'Failed to create backup';
 
   @override

@@ -2,7 +2,7 @@
 
 - **Plan ID:** `PLAN-CARPETS-P4-SUPPORTING-FEATURES`
 - **الإصدار:** `1.1.0`
-- **الحالة:** `BASELINED` — متطلبات المنتج وExecution Baseline معتمدان؛ جاهز لبدء التنفيذ.
+- **الحالة:** `BASELINED` لخطة النطاق؛ حالة التسليم `OPEN` ولم تُقبل حزم P4 كلها.
 - **الجهة صاحبة اعتماد النطاق:** Product Owner
 - **البيان المعياري:** [execution-plan.json](execution-plan.json)
 - **الخطة السردية:** [execution-plan.md](execution-plan.md)
@@ -26,11 +26,16 @@
 قُسم العمل إلى سبع حزم مستقلة؛ تفاصيلها وعقود WorkPackage وExecution وVerification
 موجودة في `contracts/`.
 
-## الجاهزية
+## حالة التنفيذ الحالية
 
-اعتماد متطلبات المنتج موثق في DEC-P4-001. لا يعني ذلك اكتمال التنفيذ أو التحقق أو
-اعتماد baseline. تبقى بوابات PG0–PG8 ومراجعة المخاطر والتوافق وحزم Excel واختبارات
-Android والأجهزة المستهدفة وأدلة الترحيل والاستعادة مطلوبة قبل baseline.
+طلب المستخدم الحالي يجيز تنفيذ الخطة. سُجلت محاولات تنفيذ FIN-SETTLE وBACKUP و
+REPORT في `records/execution/`، وأضيفت أدلة الاختبار في
+[`evidence/P4-local-execution-2026-12-31.md`](evidence/P4-local-execution-2026-12-31.md).
+اجتازت مجموعة Flutter الكاملة 151 اختباراً، ونجح `flutter analyze` وبناء APK debug.
+
+يبقى قبول P4 `OPEN`: FIN-SETTLE وBACKUP وREPORT تحتاج مراجعة مستقلة؛ الوسائط
+والإشعارات تحتاج أدلة Android المطلوبة؛ والنسخ والتقارير تحتاج تجربة النقل أو
+المشاركة على جهاز. حالة `BASELINED` تخص الخطة ولا تعني قبول المخرجات.
 
 ## تصنيف الأدلة
 
