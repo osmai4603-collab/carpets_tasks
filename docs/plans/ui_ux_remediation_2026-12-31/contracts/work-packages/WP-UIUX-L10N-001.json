@@ -1,10 +1,10 @@
 {
   "contract_type": "WORK_PACKAGE",
   "schema_version": "1.1.0",
-  "contract_revision": 1,
+  "contract_revision": 2,
   "contract_status": "APPROVED",
   "created_at": "2026-12-31T03:00:00+03:00",
-  "updated_at": "2026-12-31",
+  "updated_at": "2027-01-01",
   "work_package_id": "WP-UIUX-L10N-001",
   "title": "التوطين الكامل، الاتجاهية العامة، الحقول الرقمية، وشريط التنقل",
   "description": "نقل النصوص الثابتة لملفات arb، ضبط RTL/LTR في CarpetsApp، فرض LTR على الحقول الرقمية، وتحسين تسميات وارتفاع NavigationBar.",
@@ -18,7 +18,9 @@
       "جرد ونقل جميع النصوص الثابتة في الصفحات والـ Cubits إلى app_ar.arb وapp_en.arb",
       "إزالة Directionality(textDirection: TextDirection.rtl) المكررة وضبطها في CarpetsApp",
       "فرض LTR على حقول الهواتف والمعرفات والأرقام المرجعية",
-      "تقصير تسميات NavigationBar وإزالة قيد height: 60 مع الحفاظ على Semantics"
+      "تقصير تسميات NavigationBar وإزالة قيد height: 60 مع الحفاظ على Semantics",
+      "إزالة النص الثابت 'إدارة سجاد المساجد' من lib/app.dart واستخدام onGenerateTitle/localization",
+      "توطين مكونات النماذج الموحدة المشتركة في lib/core/widgets/**"
     ],
     "out_of_scope": [
       "تغيير منطق الأعمال المالي أو العملات"
@@ -75,7 +77,7 @@
   "dependency_refs": [
     {
       "id": "WP-UIUX-NAV-001",
-      "revision": 1,
+      "revision": 2,
       "dependency_type": "FINISH_TO_START",
       "reason": "صفحات النماذج الجديدة والموحدة تحتاج لتغطيتها بالترجمة والاتجاهية"
     }
@@ -139,7 +141,9 @@
       ]
     }
   ],
-  "risk_refs": [],
+  "risk_refs": [
+    "RISK-UIUX-002"
+  ],
   "tags": [
     "typography-readability-auditor",
     "responsive-layout-auditor"

@@ -3,10 +3,10 @@
 ## هوية الخطة
 
 - **Plan ID:** `PLAN-CARPETS-UIUX-REMEDIATION`
-- **الإصدار:** `1.0.0`
-- **الحالة:** `BASELINED`
+- **الإصدار:** `1.2.0`
+- **الحالة:** `BASELINED` (بعد إصلاحات التدقيق CR-UIUX-003)
 - **Manifest:** `2.1.0`
-- **العقود:** WorkPackage `1.1.0`؛ Execution وVerification `1.0.0`
+- **العقود:** WorkPackage `1.1.0`؛ Execution وVerification `1.0.0` (مراجعات العقود: `2`)
 - **المواصفة:** `TCA-SPEC-001@1.0.0`
 - **المسار:** `docs/plans/ui_ux_remediation_2026-12-31/`
 
@@ -28,8 +28,8 @@
 - `lib/core/theme/app_theme.dart` يضبط `appBarTheme.iconTheme` على `colorScheme.onPrimary` فوق خلفية `colorScheme.surface`، ما يسبب ضعف التباين في أزرار الرجوع والإعدادات؛ كما أن `cardTheme` في الوضع الداكن يستخدم `surfaceContainerLow` وحدوداً بشفافية `0.3` مما يضعف التمييز، و`inputDecorationTheme` يستخدم `AppRadius.borderRadiusMedium` (`12px`) وحشوة `16x16`.
 - `missions_page.dart` يحتوي على ألوان ثابتة (`Colors.deepOrange`, `Colors.orange`, `Colors.amber`, `Colors.indigo`, `Colors.teal`, `Colors.grey`) مخالفة لقاعدة `ui_standards.md`.
 - نماذج الإدخال في `donors_management_page.dart` و`missions_page.dart` و`mosques_page.dart` و`purchases_list_page.dart` و`assign_workers_page.dart` و`mission_tasks_page.dart` تستخدم `showDialog` بدلاً من صفحات مستقلة.
-- `MosquesTable` (`lib/core/tables/mosques_table.dart`) يخزن `imam_name` و`imam_phone` كأعمدة مفردة على جدول `mosques` دون جدول أشخاص مستقل أو دعم تعدد الأئمة والوكلاء.
-- 5 صفحات تفرض `Directionality(textDirection: TextDirection.rtl)` يدوياً.
+- `MosquesTable` (`lib/core/tables/mosques_table.dart`) يخزن `imam_name` و`imam_phone` كأعمدة مفردة على جدول `mosques` دون جدول أشخاص مستقل أو دعم تعدد الأئمة والوكلاء (يتطلب ترحيل `v23+` مع توافق استعادة `v16..v22`).
+- 5 صفحات تفرض `Directionality(textDirection: TextDirection.rtl)` يدوياً (`missions_page.dart`, `purchase_form_page.dart`, `add_transporter_page.dart`, `resources_page.dart`, `add_worker_page.dart`) بالإضافة إلى نص عنوان ثابت `'إدارة سجاد المساجد'` في `lib/app.dart`.
 - شريط التنقل في `dashboard_page.dart` محصور بارتفاع `60` بكسل مع تسمية إنجليزية طويلة (`Resources Management`).
-- `SettingsCubit.updateSettings` يبث `SettingsLoading()` ثم يستدعي `AppSettingsScope.of(context).apply(...)` الذي يعيد بناء `MaterialApp` بالكامل في `lib/app.dart`.
-- `lib/app.dart` يحوّل `SAR` قسراً إلى `YER`، والصفحات المالية تثبت `localization.currencyRial` دون عمود عملة في الجداول.
+- `SettingsCubit.updateSettings` يبث `SettingsLoading()` ثم يستدعي `AppSettingsScope.of(context).apply(...)` الذي يعيد بناء `MaterialApp` بالكامل في `lib/app.dart` (مع الحفاظ على `navigatorKey` الحالي).
+- **خط أساس العملات (مصحح):** `SqliteService` عند `_version = 22` ويحتوي بالفعل `currencies` (`v21`) و`migrateCurrencyRules` (`v22`)، و`AppSettingsController` يدعم `supportedCurrencies` ولا يفرض تحويل `SAR -> YER`. الفجوة المتبقية هي استخدام `localization.currencyRial` الثابت في واجهات (`resources_page.dart`, `purchase_form_page.dart`, `purchases_list_page.dart`) واستكمال تفصيل العملة/المجاميع حسب `currency_code` في تقارير PDF/Excel (`DEC-UIUX-001/005`).

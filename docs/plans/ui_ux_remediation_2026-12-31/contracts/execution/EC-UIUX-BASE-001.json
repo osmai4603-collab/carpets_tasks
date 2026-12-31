@@ -1,15 +1,15 @@
 {
   "contract_type": "EXECUTION",
   "schema_version": "1.0.0",
-  "contract_revision": 1,
+  "contract_revision": 2,
   "contract_status": "APPROVED",
   "created_at": "2026-12-31T03:00:00+03:00",
-  "updated_at": "2026-12-31",
+  "updated_at": "2027-01-01",
   "execution_contract_id": "EC-UIUX-BASE-001",
   "work_package_ref": {
     "contract_type": "WORK_PACKAGE",
     "id": "WP-UIUX-BASE-001",
-    "contract_revision": 1,
+    "contract_revision": 2,
     "schema_version": "1.1.0"
   },
   "execution_role": "SENIOR_FLUTTER_ARCHITECT_AUDITOR",
@@ -40,24 +40,24 @@
   "execution_steps": [
     {
       "step_id": "STEP-01",
-      "description": "فحص الملفات المستهدفة وتحديد نقاط التعديل وفق المهارات المساندة.",
-      "sequence": 1
+      "sequence": 1,
+      "description": "فحص الشاشات والمسارات والجداول/Cubits المرتبطة بالمتطلبات وتسجيل الأدلة (مسار ملف/سطر/سلوك)."
     },
     {
       "step_id": "STEP-02",
-      "description": "تنفيذ التعديلات ضمن write_scope المسموح فقط.",
       "sequence": 2,
       "depends_on": [
         "STEP-01"
-      ]
+      ],
+      "description": "تصنيف الأسباب الجذرية وربطها بالمتطلبات DEC/REQ وتأثيرها على Light/Dark وRTL/LTR."
     },
     {
       "step_id": "STEP-03",
-      "description": "تشغيل التحليل والاختبارات وتوثيق المخرجات.",
       "sequence": 3,
       "depends_on": [
         "STEP-02"
-      ]
+      ],
+      "description": "إنتاج UI_UX_BASELINE_ASSESSMENT.md وتحديث evidence/index وحالة WP."
     }
   ],
   "allowed_actions": [

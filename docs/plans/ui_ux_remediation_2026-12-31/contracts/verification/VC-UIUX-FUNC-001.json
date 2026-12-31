@@ -1,47 +1,50 @@
 {
   "contract_type": "VERIFICATION",
   "schema_version": "1.0.0",
-  "contract_revision": 1,
+  "contract_revision": 2,
   "contract_status": "APPROVED",
   "created_at": "2026-12-31T03:00:00+03:00",
-  "updated_at": "2026-12-31",
+  "updated_at": "2027-01-01",
   "verification_contract_id": "VC-UIUX-FUNC-001",
   "work_package_ref": {
     "contract_type": "WORK_PACKAGE",
     "id": "WP-UIUX-FUNC-001",
-    "contract_revision": 1,
+    "contract_revision": 2,
     "schema_version": "1.1.0"
   },
   "criterion_coverage": [
     {
       "criterion_id": "AC-UIUX-FUNC-01",
       "verification_method_refs": [
-        "VM-WP-UIUX-FUNC-001-01"
+        "VM-FUNC-STATIC",
+        "VM-FUNC-REGRESSION"
       ],
       "required_evidence_refs": [
         "EV-WP-UIUX-FUNC-001-REPORT"
       ],
-      "result_rule": "تحقق AC-UIUX-FUNC-01 بأدلة قابلة للمراجعة."
+      "result_rule": "PASS عندما تتحقق AC-UIUX-FUNC-01 بجميع الوسائل المرتبطة مع أدلة قابلة للمراجعة."
     },
     {
       "criterion_id": "AC-UIUX-FUNC-02",
       "verification_method_refs": [
-        "VM-WP-UIUX-FUNC-001-01"
+        "VM-FUNC-WIDGET",
+        "VM-FUNC-REGRESSION"
       ],
       "required_evidence_refs": [
         "EV-WP-UIUX-FUNC-001-REPORT"
       ],
-      "result_rule": "تحقق AC-UIUX-FUNC-02 بأدلة قابلة للمراجعة."
+      "result_rule": "PASS عندما تتحقق AC-UIUX-FUNC-02 بجميع الوسائل المرتبطة مع أدلة قابلة للمراجعة."
     },
     {
       "criterion_id": "AC-UIUX-FUNC-03",
       "verification_method_refs": [
-        "VM-WP-UIUX-FUNC-001-01"
+        "VM-FUNC-WIDGET",
+        "VM-FUNC-REGRESSION"
       ],
       "required_evidence_refs": [
         "EV-WP-UIUX-FUNC-001-REPORT"
       ],
-      "result_rule": "تحقق AC-UIUX-FUNC-03 بأدلة قابلة للمراجعة."
+      "result_rule": "PASS عندما تتحقق AC-UIUX-FUNC-03 بجميع الوسائل المرتبطة مع أدلة قابلة للمراجعة."
     }
   ],
   "verification_scope": {
@@ -58,17 +61,41 @@
   },
   "verification_methods": [
     {
-      "method_id": "VM-WP-UIUX-FUNC-001-01",
+      "method_id": "VM-FUNC-STATIC",
+      "method_type": "ANALYSIS",
+      "description": "فحص تغييرات SettingsCubit/CarpetsApp وعدم بث SettingsLoading أثناء updateSettings."
+    },
+    {
+      "method_id": "VM-FUNC-WIDGET",
       "method_type": "TEST",
-      "description": "تنفيذ الاختبارات والتحليل الثابت والفحص البصري/المعماري المطلوب."
+      "description": "اختبارات widget لحالات RouteOrderSection وMissionsPage (loading/empty/error/retry/success)."
+    },
+    {
+      "method_id": "VM-FUNC-REGRESSION",
+      "method_type": "TEST",
+      "description": "flutter test للتحقق من عدم تراجع سلوك الإعدادات/التنقل/القوائم."
     }
   ],
   "verification_procedures": [
     {
-      "procedure_id": "VP-WP-UIUX-FUNC-001-01",
-      "description": "التحقق من كل معيار قبول وتسجيل النتيجة والأدلة.",
+      "procedure_id": "VP-VM-FUNC-STATIC",
+      "description": "فحص تغييرات SettingsCubit/CarpetsApp وعدم بث SettingsLoading أثناء updateSettings.",
       "method_refs": [
-        "VM-WP-UIUX-FUNC-001-01"
+        "VM-FUNC-STATIC"
+      ]
+    },
+    {
+      "procedure_id": "VP-VM-FUNC-WIDGET",
+      "description": "اختبارات widget لحالات RouteOrderSection وMissionsPage (loading/empty/error/retry/success).",
+      "method_refs": [
+        "VM-FUNC-WIDGET"
+      ]
+    },
+    {
+      "procedure_id": "VP-VM-FUNC-REGRESSION",
+      "description": "flutter test للتحقق من عدم تراجع سلوك الإعدادات/التنقل/القوائم.",
+      "method_refs": [
+        "VM-FUNC-REGRESSION"
       ]
     }
   ],
@@ -81,7 +108,7 @@
     {
       "evidence_id": "EV-WP-UIUX-FUNC-001-REPORT",
       "evidence_type": "TEST_REPORT",
-      "description": "سجل نتائج الاختبارات والفحص البصري/المعماري.",
+      "description": "سجل نتائج الاختبارات والفحص البصري/المعماري. يشمل مخرجات التحليل/الاختبار/الفحص البصري أو الترحيل حسب الحزمة.",
       "criterion_ids": [
         "AC-UIUX-FUNC-01",
         "AC-UIUX-FUNC-02",

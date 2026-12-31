@@ -1,13 +1,13 @@
 {
   "contract_type": "WORK_PACKAGE",
   "schema_version": "1.1.0",
-  "contract_revision": 1,
+  "contract_revision": 2,
   "contract_status": "APPROVED",
   "created_at": "2026-12-31T03:00:00+03:00",
-  "updated_at": "2026-12-31",
+  "updated_at": "2027-01-01",
   "work_package_id": "WP-UIUX-NAV-001",
   "title": "بنية التنقل، النماذج الموحدة، إصلاح المتبرعين، ونموذج المسجد المتعدد",
-  "description": "تفعيل AppRouter، نقل نماذج الإدخال من Dialogs إلى صفحات مستقلة، إصلاح زر إضافة المتبرع، بناء قالب النموذج الموحد، ودعم تعدد الأئمة والوكلاء في نموذج المسجد وSQLite.",
+  "description": "تفعيل AppRouter، نقل نماذج إدخال/تعديل السجلات الرئيسية من Dialogs إلى صفحات مستقلة، إصلاح زر إضافة المتبرع، بناء قالب النموذج الموحد، ودعم تعدد الأئمة والوكلاء في نموذج المسجد وSQLite (v23+).",
   "work_type": "NAVIGATION_AND_FORMS_REMEDIATION",
   "priority": "CRITICAL",
   "criticality": "CRITICAL",
@@ -16,10 +16,10 @@
   "scope": {
     "in_scope": [
       "تفعيل AppRouter وربطه بـ MaterialApp وAppRouteKeys",
-      "نقل نماذج المتبرعين والحملات والمساجد والمشتريات وتعيين العمال والمهام من showDialog إلى صفحات مستقلة",
+      "نقل نماذج المتبرعين والحملات والمساجد والمشتريات وتعيين العمال والمهام والمصروفات/الدفعات المرتبطة بها من showDialog إلى صفحات مستقلة (مع إبقاء حوارات التأكيد/الحذف/كلمة المرور/الملاحظات القصيرة/المعاينة كـ Dialog)",
       "إصلاح زر إضافة المتبرع ودورة الحفظ والتحديث المحلي",
       "إنشاء قالب النموذج الموحد (12 عنصراً قياسياً)",
-      "تقسيم نموذج المسجد إلى قسمين وإضافة جدول mosque_personnel لدعم تعدد الأئمة والوكلاء"
+      "تقسيم نموذج المسجد إلى قسمين وإضافة جدول mosque_personnel لدعم تعدد الأئمة والوكلاء مع ترحيل SqliteService v23+ وترحيل imam_name/imam_phone الحاليين"
     ],
     "out_of_scope": [
       "منع النوافذ المنبثقة للتأكيدات البسيطة مثل تأكيد الحذف"
@@ -80,7 +80,7 @@
   "dependency_refs": [
     {
       "id": "WP-UIUX-DS-001",
-      "revision": 1,
+      "revision": 2,
       "dependency_type": "FINISH_TO_START",
       "reason": "تستخدم صفحات النماذج الموحدة مكونات وحقول نظام التصميم"
     }
@@ -109,7 +109,7 @@
   "acceptance_criteria": [
     {
       "criterion_id": "AC-UIUX-NAV-01",
-      "statement": "عدم وجود أي Dialog أو BottomSheet لنموذج إدخال/تعديل سجل رئيسي، مع الحفاظ على حالة الصفحة السابقة عند الرجوع.",
+      "statement": "عدم وجود أي Dialog أو BottomSheet لنموذج إدخال/تعديل سجل رئيسي (المحدد في P3/WP scope)، مع الحفاظ على حالة الصفحة السابقة عند الرجوع؛ وحوارات التأكيد/الحذف/المعاينة تبقى Dialog.",
       "requirement_level": "MANDATORY",
       "applicability": "دائماً",
       "requirement_refs": [
@@ -153,7 +153,10 @@
       ]
     }
   ],
-  "risk_refs": [],
+  "risk_refs": [
+    "RISK-UIUX-001",
+    "RISK-UIUX-003"
+  ],
   "tags": [
     "forms-ux-auditor",
     "usability-heuristics-auditor",

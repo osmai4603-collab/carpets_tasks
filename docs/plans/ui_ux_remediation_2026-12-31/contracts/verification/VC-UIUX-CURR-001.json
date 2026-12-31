@@ -1,47 +1,50 @@
 {
   "contract_type": "VERIFICATION",
   "schema_version": "1.0.0",
-  "contract_revision": 1,
+  "contract_revision": 2,
   "contract_status": "APPROVED",
   "created_at": "2026-12-31T03:00:00+03:00",
-  "updated_at": "2026-12-31",
+  "updated_at": "2027-01-01",
   "verification_contract_id": "VC-UIUX-CURR-001",
   "work_package_ref": {
     "contract_type": "WORK_PACKAGE",
     "id": "WP-UIUX-CURR-001",
-    "contract_revision": 1,
+    "contract_revision": 2,
     "schema_version": "1.1.0"
   },
   "criterion_coverage": [
     {
       "criterion_id": "AC-UIUX-CURR-01",
       "verification_method_refs": [
-        "VM-WP-UIUX-CURR-001-01"
+        "VM-CURR-MIGRATION",
+        "VM-CURR-STATIC"
       ],
       "required_evidence_refs": [
         "EV-WP-UIUX-CURR-001-REPORT"
       ],
-      "result_rule": "تحقق AC-UIUX-CURR-01 بأدلة قابلة للمراجعة."
+      "result_rule": "PASS عندما تتحقق AC-UIUX-CURR-01 بجميع الوسائل المرتبطة مع أدلة قابلة للمراجعة."
     },
     {
       "criterion_id": "AC-UIUX-CURR-02",
       "verification_method_refs": [
-        "VM-WP-UIUX-CURR-001-01"
+        "VM-CURR-STATIC",
+        "VM-CURR-REPORT"
       ],
       "required_evidence_refs": [
         "EV-WP-UIUX-CURR-001-REPORT"
       ],
-      "result_rule": "تحقق AC-UIUX-CURR-02 بأدلة قابلة للمراجعة."
+      "result_rule": "PASS عندما تتحقق AC-UIUX-CURR-02 بجميع الوسائل المرتبطة مع أدلة قابلة للمراجعة."
     },
     {
       "criterion_id": "AC-UIUX-CURR-03",
       "verification_method_refs": [
-        "VM-WP-UIUX-CURR-001-01"
+        "VM-CURR-REPORT",
+        "VM-CURR-MIGRATION"
       ],
       "required_evidence_refs": [
         "EV-WP-UIUX-CURR-001-REPORT"
       ],
-      "result_rule": "تحقق AC-UIUX-CURR-03 بأدلة قابلة للمراجعة."
+      "result_rule": "PASS عندما تتحقق AC-UIUX-CURR-03 بجميع الوسائل المرتبطة مع أدلة قابلة للمراجعة."
     }
   ],
   "verification_scope": {
@@ -58,17 +61,41 @@
   },
   "verification_methods": [
     {
-      "method_id": "VM-WP-UIUX-CURR-001-01",
+      "method_id": "VM-CURR-STATIC",
+      "method_type": "ANALYSIS",
+      "description": "فحص عدم وجود currencyRial ثابت في مسارات الماليات/التقارير المستهدفة واستخدام currency_code."
+    },
+    {
+      "method_id": "VM-CURR-MIGRATION",
       "method_type": "TEST",
-      "description": "تنفيذ الاختبارات والتحليل الثابت والفحص البصري/المعماري المطلوب."
+      "description": "اختبار توافق قواعد currencies/migrateCurrencyRules واستعادة DB قديمة حتى v23+."
+    },
+    {
+      "method_id": "VM-CURR-REPORT",
+      "method_type": "TEST",
+      "description": "اختبار وحدات/تكامل لحساب المجاميع متعددة العملات ومنع الدمج، وفحص مخرجات PDF/Excel التفصيلية."
     }
   ],
   "verification_procedures": [
     {
-      "procedure_id": "VP-WP-UIUX-CURR-001-01",
-      "description": "التحقق من كل معيار قبول وتسجيل النتيجة والأدلة.",
+      "procedure_id": "VP-VM-CURR-STATIC",
+      "description": "فحص عدم وجود currencyRial ثابت في مسارات الماليات/التقارير المستهدفة واستخدام currency_code.",
       "method_refs": [
-        "VM-WP-UIUX-CURR-001-01"
+        "VM-CURR-STATIC"
+      ]
+    },
+    {
+      "procedure_id": "VP-VM-CURR-MIGRATION",
+      "description": "اختبار توافق قواعد currencies/migrateCurrencyRules واستعادة DB قديمة حتى v23+.",
+      "method_refs": [
+        "VM-CURR-MIGRATION"
+      ]
+    },
+    {
+      "procedure_id": "VP-VM-CURR-REPORT",
+      "description": "اختبار وحدات/تكامل لحساب المجاميع متعددة العملات ومنع الدمج، وفحص مخرجات PDF/Excel التفصيلية.",
+      "method_refs": [
+        "VM-CURR-REPORT"
       ]
     }
   ],
@@ -81,7 +108,7 @@
     {
       "evidence_id": "EV-WP-UIUX-CURR-001-REPORT",
       "evidence_type": "TEST_REPORT",
-      "description": "سجل نتائج الاختبارات والفحص البصري/المعماري.",
+      "description": "سجل نتائج الاختبارات والفحص البصري/المعماري. يشمل مخرجات التحليل/الاختبار/الفحص البصري أو الترحيل حسب الحزمة.",
       "criterion_ids": [
         "AC-UIUX-CURR-01",
         "AC-UIUX-CURR-02",

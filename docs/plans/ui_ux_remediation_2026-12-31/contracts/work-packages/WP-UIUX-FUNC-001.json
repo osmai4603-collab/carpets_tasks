@@ -1,10 +1,10 @@
 {
   "contract_type": "WORK_PACKAGE",
   "schema_version": "1.1.0",
-  "contract_revision": 1,
+  "contract_revision": 2,
   "contract_status": "APPROVED",
   "created_at": "2026-12-31T03:00:00+03:00",
-  "updated_at": "2026-12-31",
+  "updated_at": "2027-01-01",
   "work_package_id": "WP-UIUX-FUNC-001",
   "title": "إصلاح العيوب الوظيفية: خارطة الطريق، قائمة الحملات، وإعادة تحميل الإعدادات",
   "description": "إصلاح إعادة التحميل الكامل عند تغيير الإعدادات في SettingsCubit وCarpetsApp، وإصلاح الشاشة البيضاء في خارطة الطريق وقائمة الحملات ودعم حالات الخطأ وإعادة المحاولة.",
@@ -15,7 +15,7 @@
   "expected_outcome": "شاشات مستقرة تدعم حالات Loading/Success/Empty/Error/ParsingError/PartialData/Retry مع الحفاظ على حالة الصفحة.",
   "scope": {
     "in_scope": [
-      "منع SettingsCubit.updateSettings من بث SettingsLoading ومنع إعادة بناء MaterialApp المدمّر للحالة",
+      "إعادة تحميل الإعدادات: إيقاف بث SettingsLoading() عند تحديث الإعدادات في SettingsCubit.updateSettings، وعزل تحديث ThemeMode/Locale في CarpetsApp بحيث لا يعيد بناء أو تصفير حالة الصفحات وموضع التمرير؛ الحفاظ على navigatorKey ثابت وتحديث SettingsCubit محلياً",
       "فحص وإصلاح الشاشة البيضاء في خارطة الطريق (RouteOrderSection / mission_tasks_page.dart)",
       "فحص وإصلاح الشاشة البيضاء في قائمة الحملات (missions_page.dart / MissionsCubit)",
       "مراجعة بقية الـ Cubits والصفحات لمنع إعادة التحميل الكامل"
@@ -71,13 +71,13 @@
   "dependency_refs": [
     {
       "id": "WP-UIUX-NAV-001",
-      "revision": 1,
+      "revision": 2,
       "dependency_type": "FINISH_TO_START",
       "reason": "استقرار مسارات التنقل وحالة الصفحات"
     },
     {
       "id": "WP-UIUX-L10N-001",
-      "revision": 1,
+      "revision": 2,
       "dependency_type": "FINISH_TO_START",
       "reason": "رسائل الخطأ وحالات العرض تعتمد على مفاتيح الترجمة"
     }
@@ -132,7 +132,9 @@
       ]
     }
   ],
-  "risk_refs": [],
+  "risk_refs": [
+    "RISK-UIUX-002"
+  ],
   "tags": [
     "usability-heuristics-auditor",
     "performance_auditor",

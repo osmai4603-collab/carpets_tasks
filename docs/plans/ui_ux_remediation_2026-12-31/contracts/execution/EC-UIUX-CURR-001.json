@@ -1,15 +1,15 @@
 {
   "contract_type": "EXECUTION",
   "schema_version": "1.0.0",
-  "contract_revision": 1,
+  "contract_revision": 2,
   "contract_status": "APPROVED",
   "created_at": "2026-12-31T03:00:00+03:00",
-  "updated_at": "2026-12-31",
+  "updated_at": "2027-01-01",
   "execution_contract_id": "EC-UIUX-CURR-001",
   "work_package_ref": {
     "contract_type": "WORK_PACKAGE",
     "id": "WP-UIUX-CURR-001",
-    "contract_revision": 1,
+    "contract_revision": 2,
     "schema_version": "1.1.0"
   },
   "execution_role": "FINANCIAL_DATA_AND_MIGRATION_ENGINEER",
@@ -39,24 +39,41 @@
   "execution_steps": [
     {
       "step_id": "STEP-01",
-      "description": "فحص الملفات المستهدفة وتحديد نقاط التعديل وفق المهارات المساندة.",
-      "sequence": 1
+      "sequence": 1,
+      "description": "تدقيق خط الأساس القائم للعملات: currencies table (v21) وmigrateCurrencyRules (v22) وCurrencyInfo/AppSettingsController واستخدام currencyRial في الواجهات ومخرجات PDF/Excel."
     },
     {
       "step_id": "STEP-02",
-      "description": "تنفيذ التعديلات ضمن write_scope المسموح فقط.",
       "sequence": 2,
       "depends_on": [
         "STEP-01"
-      ]
+      ],
+      "description": "استكمال نموذج/مستودع العملات وضمان قيود ISO 4217 والدقة العشرية والتوافق مع الجداول المالية الحالية (بدون إعادة إنشاء الجدول)."
     },
     {
       "step_id": "STEP-03",
-      "description": "تشغيل التحليل والاختبارات وتوثيق المخرجات.",
       "sequence": 3,
       "depends_on": [
         "STEP-02"
-      ]
+      ],
+      "description": "إزالة currencyRial الثابت من الواجهات (resources/purchases/reports ذات الصلة) وربط العرض بـ currency_code الفعلي للسجل أو العملة المختارة مع دعم RTL/LTR مناسب للرمز."
+    },
+    {
+      "step_id": "STEP-04",
+      "sequence": 4,
+      "depends_on": [
+        "STEP-02"
+      ],
+      "description": "تحديث حسابات المجاميع والتقارير (PDF/Excel) لمنع دمج عملات مختلفة في إجمالي واحد وعرض تفصيل حسب currency_code؛ تحديث مولدات PDF/Excel وفق DEC-UIUX-005."
+    },
+    {
+      "step_id": "STEP-05",
+      "sequence": 5,
+      "depends_on": [
+        "STEP-03",
+        "STEP-04"
+      ],
+      "description": "التحقق من توافق الاستعادة/الترحيل (v16..v22 -> v23+) وأمان البيانات المالية التاريخية، ثم تشغيل flutter analyze/test وتوثيق MULTI_CURRENCY_IMPLEMENTATION_REPORT.md."
     }
   ],
   "allowed_actions": [
@@ -80,7 +97,11 @@
       "lib/features/campaigns/**",
       "lib/features/control/**",
       "docs/MULTI_CURRENCY_IMPLEMENTATION_REPORT.md",
-      "test/**"
+      "test/**",
+      "lib/core/currency/**",
+      "lib/features/reports/**",
+      "lib/features/human_resources/**",
+      "lib/l10n/**"
     ],
     "deny": [
       "docs/plans/functional_remediation_2026-12-27/**",

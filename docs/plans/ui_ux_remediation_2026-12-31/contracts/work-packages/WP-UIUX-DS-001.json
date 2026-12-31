@@ -1,10 +1,10 @@
 {
   "contract_type": "WORK_PACKAGE",
   "schema_version": "1.1.0",
-  "contract_revision": 1,
+  "contract_revision": 2,
   "contract_status": "APPROVED",
   "created_at": "2026-12-31T03:00:00+03:00",
-  "updated_at": "2026-12-31",
+  "updated_at": "2027-01-01",
   "work_package_id": "WP-UIUX-DS-001",
   "title": "نظام التصميم الموحد والمكونات المشتركة والوضعين الفاتح والداكن",
   "description": "توحيد Design Tokens، وإصلاح تباين الأزرار وأيقونات AppBar، وتمييز البطاقات في الوضع الداكن، وضبط حقول الإدخال، وإزالة الألوان الثابتة.",
@@ -17,9 +17,9 @@
     "in_scope": [
       "إصلاح AppTheme.appBarTheme.iconTheme والأزرار الملونة وتباين WCAG 2.2 AA",
       "تحسين CardThemeData في الوضع الداكن والفاتح",
-      "تقليل BorderRadius وPadding في InputDecorationTheme وتوحيد ارتفاع الحقول",
+      "ضبط InputDecorationTheme: تقليل BorderRadius إلى 8px (AppRadius.borderRadiusSmall) وتصحيح التعليق المضلل، وتقليل contentPadding، وتوحيد ارتفاع الحقول",
       "إزالة الألوان الثابتة (مثل Colors.orange/deepOrange) واستبدالها بـ ColorScheme",
-      "مصفوفة مراجعة Light/Dark Mode لـ 14 فئة مكونات"
+      "مصفوفة مراجعة Light/Dark Mode لـ 14 فئة مكونات مسماة صراحةً (AppBar، Buttons، Cards، TextFields، Dropdowns، Chips/Badges، Tables/DataRows، Tabs، NavigationBar، Dialogs، Empty/Error states، Typography، Icons، Surfaces/Dividers)"
     ],
     "out_of_scope": [
       "تغيير تدفقات التنقل أو مخطط قاعدة البيانات"
@@ -76,7 +76,7 @@
   "dependency_refs": [
     {
       "id": "WP-UIUX-BASE-001",
-      "revision": 1,
+      "revision": 2,
       "dependency_type": "FINISH_TO_START",
       "reason": "يعتمد تعديل نظام التصميم على حصر الأسباب الجذرية"
     }
@@ -140,7 +140,9 @@
       ]
     }
   ],
-  "risk_refs": [],
+  "risk_refs": [
+    "RISK-UIUX-002"
+  ],
   "tags": [
     "design-system-tokens-auditor",
     "color-contrast-auditor",

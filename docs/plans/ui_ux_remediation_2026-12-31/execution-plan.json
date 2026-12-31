@@ -1,11 +1,11 @@
 {
   "schema_version": "2.1.0",
   "plan_id": "PLAN-CARPETS-UIUX-REMEDIATION",
-  "plan_version": "1.1.0",
+  "plan_version": "1.2.0",
   "title": "خطة التحسين الشامل لواجهة وتجربة المستخدم ومعالجة العيوب الوظيفية",
   "status": "BASELINED",
   "created_at": "2026-12-31T03:00:00+03:00",
-  "updated_at": "2026-12-31",
+  "updated_at": "2027-01-01",
   "sources": [
     {
       "source_id": "SRC-001",
@@ -37,10 +37,14 @@
         "dashboard_page.dart",
         "missions_page.dart",
         "route_order_section.dart",
-        "mosques_table.dart"
+        "mosques_table.dart",
+        "sqlite_service.dart",
+        "resources_page.dart",
+        "purchase_form_page.dart",
+        "purchases_list_page.dart"
       ],
       "limitations": [
-        "بقية الصفحات تُفحص تفصيلاً في WP-UIUX-BASE-001"
+        "بقية الصفحات تُفحص تفصيلاً في WP-UIUX-BASE-001 مع تسجيل الأدلة في evidence/"
       ]
     }
   ],
@@ -147,7 +151,7 @@
     {
       "requirement_id": "REQ-UIUX-010",
       "revision": 1,
-      "statement": "إعادة تنظيم نموذج المسجد لقسمين (المسجد + الأئمة والوكلاء) مع دعم تعدد الأشخاص في SQLite",
+      "statement": "إعادة تنظيم نموذج المسجد لقسمين (المسجد + الأئمة والوكلاء) مع دعم تعدد الأشخاص في SQLite عبر جدول mosque_personnel وترحيل v23+",
       "status": "IN_SCOPE",
       "source_refs": [
         "SRC-001"
@@ -235,7 +239,7 @@
     {
       "requirement_id": "REQ-UIUX-018",
       "revision": 1,
-      "statement": "دعم تعدد العملات (ISO 4217) في نموذج البيانات وSQLite والواجهات والتقارير والترحيل الآمن",
+      "statement": "تدقيق واستكمال دعم تعدد العملات (ISO 4217) القائم في SQLite/الواجهات/التقارير، إزالة بقايا العملة الثابتة، ومنع جمع عملات مختلفة مع ترحيل آمن",
       "status": "IN_SCOPE",
       "source_refs": [
         "SRC-001"
@@ -341,8 +345,8 @@
     },
     {
       "phase_id": "P6",
-      "title": "دعم تعدد العملات وسلامة البيانات المالية والترحيل",
-      "objective": "دعم تعدد العملات بدقة مالية تامة على مستوى قاعدة البيانات والمنطق والواجهات والتقارير دون المساس بمعنى السجلات التاريخية.",
+      "title": "تدقيق واستكمال تعدد العملات وسلامة البيانات المالية والترحيل",
+      "objective": "استكمال نظام تعدد العملات القائم (v21/v22) بدقة مالية تامة على مستوى الواجهات والتقارير ومنطق الجمع، مع ترحيل v23+ الخاص بـ mosque_personnel دون المساس بمعنى السجلات التاريخية.",
       "work_package_ids": [
         "WP-UIUX-CURR-001"
       ],
@@ -381,7 +385,7 @@
       "schedule_wave_id": "WAVE-001",
       "contract_ref": {
         "id": "WP-UIUX-BASE-001",
-        "revision": 1,
+        "revision": 2,
         "path": "contracts/work-packages/WP-UIUX-BASE-001.json",
         "schema_version": "1.1.0"
       }
@@ -392,7 +396,7 @@
       "schedule_wave_id": "WAVE-002",
       "contract_ref": {
         "id": "WP-UIUX-DS-001",
-        "revision": 1,
+        "revision": 2,
         "path": "contracts/work-packages/WP-UIUX-DS-001.json",
         "schema_version": "1.1.0"
       }
@@ -403,7 +407,7 @@
       "schedule_wave_id": "WAVE-003",
       "contract_ref": {
         "id": "WP-UIUX-NAV-001",
-        "revision": 1,
+        "revision": 2,
         "path": "contracts/work-packages/WP-UIUX-NAV-001.json",
         "schema_version": "1.1.0"
       }
@@ -414,7 +418,7 @@
       "schedule_wave_id": "WAVE-004",
       "contract_ref": {
         "id": "WP-UIUX-L10N-001",
-        "revision": 1,
+        "revision": 2,
         "path": "contracts/work-packages/WP-UIUX-L10N-001.json",
         "schema_version": "1.1.0"
       }
@@ -425,7 +429,7 @@
       "schedule_wave_id": "WAVE-005",
       "contract_ref": {
         "id": "WP-UIUX-FUNC-001",
-        "revision": 1,
+        "revision": 2,
         "path": "contracts/work-packages/WP-UIUX-FUNC-001.json",
         "schema_version": "1.1.0"
       }
@@ -436,7 +440,7 @@
       "schedule_wave_id": "WAVE-006",
       "contract_ref": {
         "id": "WP-UIUX-CURR-001",
-        "revision": 1,
+        "revision": 2,
         "path": "contracts/work-packages/WP-UIUX-CURR-001.json",
         "schema_version": "1.1.0"
       }
@@ -447,7 +451,7 @@
       "schedule_wave_id": "WAVE-007",
       "contract_ref": {
         "id": "WP-UIUX-AUDIT-001",
-        "revision": 1,
+        "revision": 2,
         "path": "contracts/work-packages/WP-UIUX-AUDIT-001.json",
         "schema_version": "1.1.0"
       }
@@ -459,7 +463,7 @@
       "work_package_id": "WP-UIUX-BASE-001",
       "contract_ref": {
         "id": "EC-UIUX-BASE-001",
-        "revision": 1,
+        "revision": 2,
         "path": "contracts/execution/EC-UIUX-BASE-001.json",
         "schema_version": "1.0.0"
       }
@@ -469,7 +473,7 @@
       "work_package_id": "WP-UIUX-DS-001",
       "contract_ref": {
         "id": "EC-UIUX-DS-001",
-        "revision": 1,
+        "revision": 2,
         "path": "contracts/execution/EC-UIUX-DS-001.json",
         "schema_version": "1.0.0"
       }
@@ -479,7 +483,7 @@
       "work_package_id": "WP-UIUX-NAV-001",
       "contract_ref": {
         "id": "EC-UIUX-NAV-001",
-        "revision": 1,
+        "revision": 2,
         "path": "contracts/execution/EC-UIUX-NAV-001.json",
         "schema_version": "1.0.0"
       }
@@ -489,7 +493,7 @@
       "work_package_id": "WP-UIUX-L10N-001",
       "contract_ref": {
         "id": "EC-UIUX-L10N-001",
-        "revision": 1,
+        "revision": 2,
         "path": "contracts/execution/EC-UIUX-L10N-001.json",
         "schema_version": "1.0.0"
       }
@@ -499,7 +503,7 @@
       "work_package_id": "WP-UIUX-FUNC-001",
       "contract_ref": {
         "id": "EC-UIUX-FUNC-001",
-        "revision": 1,
+        "revision": 2,
         "path": "contracts/execution/EC-UIUX-FUNC-001.json",
         "schema_version": "1.0.0"
       }
@@ -509,7 +513,7 @@
       "work_package_id": "WP-UIUX-CURR-001",
       "contract_ref": {
         "id": "EC-UIUX-CURR-001",
-        "revision": 1,
+        "revision": 2,
         "path": "contracts/execution/EC-UIUX-CURR-001.json",
         "schema_version": "1.0.0"
       }
@@ -519,7 +523,7 @@
       "work_package_id": "WP-UIUX-AUDIT-001",
       "contract_ref": {
         "id": "EC-UIUX-AUDIT-001",
-        "revision": 1,
+        "revision": 2,
         "path": "contracts/execution/EC-UIUX-AUDIT-001.json",
         "schema_version": "1.0.0"
       }
@@ -531,7 +535,7 @@
       "work_package_id": "WP-UIUX-BASE-001",
       "contract_ref": {
         "id": "VC-UIUX-BASE-001",
-        "revision": 1,
+        "revision": 2,
         "path": "contracts/verification/VC-UIUX-BASE-001.json",
         "schema_version": "1.0.0"
       }
@@ -541,7 +545,7 @@
       "work_package_id": "WP-UIUX-DS-001",
       "contract_ref": {
         "id": "VC-UIUX-DS-001",
-        "revision": 1,
+        "revision": 2,
         "path": "contracts/verification/VC-UIUX-DS-001.json",
         "schema_version": "1.0.0"
       }
@@ -551,7 +555,7 @@
       "work_package_id": "WP-UIUX-NAV-001",
       "contract_ref": {
         "id": "VC-UIUX-NAV-001",
-        "revision": 1,
+        "revision": 2,
         "path": "contracts/verification/VC-UIUX-NAV-001.json",
         "schema_version": "1.0.0"
       }
@@ -561,7 +565,7 @@
       "work_package_id": "WP-UIUX-L10N-001",
       "contract_ref": {
         "id": "VC-UIUX-L10N-001",
-        "revision": 1,
+        "revision": 2,
         "path": "contracts/verification/VC-UIUX-L10N-001.json",
         "schema_version": "1.0.0"
       }
@@ -571,7 +575,7 @@
       "work_package_id": "WP-UIUX-FUNC-001",
       "contract_ref": {
         "id": "VC-UIUX-FUNC-001",
-        "revision": 1,
+        "revision": 2,
         "path": "contracts/verification/VC-UIUX-FUNC-001.json",
         "schema_version": "1.0.0"
       }
@@ -581,7 +585,7 @@
       "work_package_id": "WP-UIUX-CURR-001",
       "contract_ref": {
         "id": "VC-UIUX-CURR-001",
-        "revision": 1,
+        "revision": 2,
         "path": "contracts/verification/VC-UIUX-CURR-001.json",
         "schema_version": "1.0.0"
       }
@@ -591,7 +595,7 @@
       "work_package_id": "WP-UIUX-AUDIT-001",
       "contract_ref": {
         "id": "VC-UIUX-AUDIT-001",
-        "revision": 1,
+        "revision": 2,
         "path": "contracts/verification/VC-UIUX-AUDIT-001.json",
         "schema_version": "1.0.0"
       }
@@ -814,6 +818,39 @@
       },
       "recovery_owner": "Tech Lead",
       "response_plan": "الرجوع إلى تغليف MaterialApp الموضعي وإصلاح المستمعين الانتقائيين.",
+      "independent_review_required": true,
+      "recovery_evidence_refs": [
+        "EV-DECISIONS"
+      ]
+    },
+    {
+      "risk_id": "RISK-UIUX-003",
+      "description": "تعارض توافق استعادة النسخ الاحتياطية القديمة (v16..v22) مع ترحيلات العملات الحالية (v21/v22) وترحيل mosque_personnel الجديد (v23+).",
+      "category": "DATA_MIGRATION_COMPATIBILITY",
+      "assessment_status": "ASSESSED",
+      "score": 2.8,
+      "level": "HIGH",
+      "hard_escalation_triggers": [],
+      "mitigations": [
+        "اختبار مسار ترقية من v16/v17/v21/v22 إلى v23 على نسخ اختبارية، وأخذ نسخة احتياطية تلقائية قبل الترحيل، وتوثيق rollback."
+      ],
+      "limitations": [],
+      "owner": "Tech Lead",
+      "reviewer": "Product Owner",
+      "reviewed_at": "2027-01-01T00:00:00+03:00",
+      "evidence_refs": [
+        "EV-DECISIONS"
+      ],
+      "factors": {
+        "impact": 4,
+        "reversibility": 3,
+        "data_sensitivity": 3,
+        "scope": 3,
+        "uncertainty": 2,
+        "concurrency_external_effects": 1
+      },
+      "recovery_owner": "Tech Lead",
+      "response_plan": "استعادة النسخة الاحتياطية وإعادة تشغيل الترحيل بإصلاح migration مع اختبار رجعي.",
       "independent_review_required": true,
       "recovery_evidence_refs": [
         "EV-DECISIONS"

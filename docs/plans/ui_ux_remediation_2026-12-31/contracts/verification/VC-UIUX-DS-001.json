@@ -1,57 +1,61 @@
 {
   "contract_type": "VERIFICATION",
   "schema_version": "1.0.0",
-  "contract_revision": 1,
+  "contract_revision": 2,
   "contract_status": "APPROVED",
   "created_at": "2026-12-31T03:00:00+03:00",
-  "updated_at": "2026-12-31",
+  "updated_at": "2027-01-01",
   "verification_contract_id": "VC-UIUX-DS-001",
   "work_package_ref": {
     "contract_type": "WORK_PACKAGE",
     "id": "WP-UIUX-DS-001",
-    "contract_revision": 1,
+    "contract_revision": 2,
     "schema_version": "1.1.0"
   },
   "criterion_coverage": [
     {
       "criterion_id": "AC-UIUX-DS-01",
       "verification_method_refs": [
-        "VM-WP-UIUX-DS-001-01"
+        "VM-DS-CONTRAST",
+        "VM-DS-WIDGET"
       ],
       "required_evidence_refs": [
         "EV-WP-UIUX-DS-001-REPORT"
       ],
-      "result_rule": "تحقق AC-UIUX-DS-01 بأدلة قابلة للمراجعة."
+      "result_rule": "PASS عندما تتحقق AC-UIUX-DS-01 بجميع الوسائل المرتبطة مع أدلة قابلة للمراجعة."
     },
     {
       "criterion_id": "AC-UIUX-DS-02",
       "verification_method_refs": [
-        "VM-WP-UIUX-DS-001-01"
+        "VM-DS-CONTRAST",
+        "VM-DS-WIDGET"
       ],
       "required_evidence_refs": [
         "EV-WP-UIUX-DS-001-REPORT"
       ],
-      "result_rule": "تحقق AC-UIUX-DS-02 بأدلة قابلة للمراجعة."
+      "result_rule": "PASS عندما تتحقق AC-UIUX-DS-02 بجميع الوسائل المرتبطة مع أدلة قابلة للمراجعة."
     },
     {
       "criterion_id": "AC-UIUX-DS-03",
       "verification_method_refs": [
-        "VM-WP-UIUX-DS-001-01"
+        "VM-DS-STATIC",
+        "VM-DS-WIDGET"
       ],
       "required_evidence_refs": [
         "EV-WP-UIUX-DS-001-REPORT"
       ],
-      "result_rule": "تحقق AC-UIUX-DS-03 بأدلة قابلة للمراجعة."
+      "result_rule": "PASS عندما تتحقق AC-UIUX-DS-03 بجميع الوسائل المرتبطة مع أدلة قابلة للمراجعة."
     },
     {
       "criterion_id": "AC-UIUX-DS-04",
       "verification_method_refs": [
-        "VM-WP-UIUX-DS-001-01"
+        "VM-DS-STATIC",
+        "VM-DS-CONTRAST"
       ],
       "required_evidence_refs": [
         "EV-WP-UIUX-DS-001-REPORT"
       ],
-      "result_rule": "تحقق AC-UIUX-DS-04 بأدلة قابلة للمراجعة."
+      "result_rule": "PASS عندما تتحقق AC-UIUX-DS-04 بجميع الوسائل المرتبطة مع أدلة قابلة للمراجعة."
     }
   ],
   "verification_scope": {
@@ -68,17 +72,41 @@
   },
   "verification_methods": [
     {
-      "method_id": "VM-WP-UIUX-DS-001-01",
+      "method_id": "VM-DS-STATIC",
+      "method_type": "ANALYSIS",
+      "description": "flutter analyze + فحص static للتوكنات/الألوان الثابتة/Theme usage."
+    },
+    {
+      "method_id": "VM-DS-CONTRAST",
+      "method_type": "INSPECTION",
+      "description": "فحص تباين WCAG 2.2 AA ومصفوفة Light/Dark لـ14 فئة مكونات بالأدلة."
+    },
+    {
+      "method_id": "VM-DS-WIDGET",
       "method_type": "TEST",
-      "description": "تنفيذ الاختبارات والتحليل الثابت والفحص البصري/المعماري المطلوب."
+      "description": "اختبارات widget/ذهبية أو فحص بصري موثق لمكونات AppBar/Card/Input/Navigation في الوضعين."
     }
   ],
   "verification_procedures": [
     {
-      "procedure_id": "VP-WP-UIUX-DS-001-01",
-      "description": "التحقق من كل معيار قبول وتسجيل النتيجة والأدلة.",
+      "procedure_id": "VP-VM-DS-STATIC",
+      "description": "flutter analyze + فحص static للتوكنات/الألوان الثابتة/Theme usage.",
       "method_refs": [
-        "VM-WP-UIUX-DS-001-01"
+        "VM-DS-STATIC"
+      ]
+    },
+    {
+      "procedure_id": "VP-VM-DS-CONTRAST",
+      "description": "فحص تباين WCAG 2.2 AA ومصفوفة Light/Dark لـ14 فئة مكونات بالأدلة.",
+      "method_refs": [
+        "VM-DS-CONTRAST"
+      ]
+    },
+    {
+      "procedure_id": "VP-VM-DS-WIDGET",
+      "description": "اختبارات widget/ذهبية أو فحص بصري موثق لمكونات AppBar/Card/Input/Navigation في الوضعين.",
+      "method_refs": [
+        "VM-DS-WIDGET"
       ]
     }
   ],
@@ -91,7 +119,7 @@
     {
       "evidence_id": "EV-WP-UIUX-DS-001-REPORT",
       "evidence_type": "TEST_REPORT",
-      "description": "سجل نتائج الاختبارات والفحص البصري/المعماري.",
+      "description": "سجل نتائج الاختبارات والفحص البصري/المعماري. يشمل مخرجات التحليل/الاختبار/الفحص البصري أو الترحيل حسب الحزمة.",
       "criterion_ids": [
         "AC-UIUX-DS-01",
         "AC-UIUX-DS-02",
