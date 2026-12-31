@@ -15,6 +15,8 @@ class FinancialSummaryEntity extends Equatable {
     required this.expensesByCurrency,
   });
 
+  double get totalPurchases => purchasesByCurrency[budgetCurrencyCode] ?? 0;
+
   double get totalExpenses => expensesByCurrency[budgetCurrencyCode] ?? 0;
 
   double get remainingBudget => totalBudget - totalExpenses;

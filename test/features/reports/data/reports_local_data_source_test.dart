@@ -14,7 +14,7 @@ void main() {
     dataSource = ReportsLocalDataSource(() async => database);
   });
 
-  tearDown(() => database.dispose());
+  tearDown(() => database.close());
 
   test(
     'campaign and cost reports preserve source currency and calculations',
