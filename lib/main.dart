@@ -11,6 +11,7 @@ void main() async {
 
   // 2. تهيئة التفضيلات المحلية
   await PrefsService.init();
+  // hello world
 
   // 3. تهيئة حقن التبعيات
   await initDependencies();
