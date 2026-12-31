@@ -122,3 +122,55 @@ baseline عام لخطة P4 أو تغيير DEC-005.
 | `test/features/campaigns/data/donor_workflow_integration_test.dart` | `7bce79d96e1f100c4967a76fcf182090106d8b2eaa8877cd723a98fe8b2ccbd9` |
 | `test/features/campaigns/presentation/pages/donors_management_page_test.dart` | `19c49564c640a2e072b10613cc17503913a93a408d1d1623f099484f36d76f2e` |
 | `test/features/execution/data/mission_task_route_order_integration_test.dart` | `581765f32cb67509f17ae037fc36898a621126fe24dcaaddf48811bc2091e97c` |
+
+## إعادة التحقق والقبول — النسخة `8fe8ceebe94c3e69408fbc3b910f737f040da989`
+
+**الحالة: ACCEPTED — PASS لمعايير `AC-P4-DONOR-01` إلى `AC-P4-DONOR-04`.**
+
+أعيد تنفيذ التحقق وفق `VC-P4-FIN-DONOR-001` revision 2 على النسخة المحددة
+أعلاه. لم تكن هناك تغييرات غير مسجلة على ملفات التنفيذ وقت الاختبار، ولم تُجر
+تغييرات على الشيفرة خلال هذه الجولة. يقتصر تعديل مساحة العمل على سجل التحقق
+هذا. تطابق بصمات ملفات التنفيذ والاختبار الأساسية أدناه بصمات manifest المسجلة
+للحزمة، وأُعيدت الاختبارات على كامل النسخة الحالية.
+
+| الحقل | القيمة |
+| --- | --- |
+| وقت التحقق | `2026-12-31T03:21:39+03:00` |
+| مصدر الأدلة | اختبارات Flutter محلية وقواعد SQLite مؤقتة وبيانات اصطناعية |
+| المعايير | `AC-P4-DONOR-01` إلى `AC-P4-DONOR-04` — PASS |
+| المراجعة المستقلة | مراجعة الشيفرة المستقلة المسجلة أعلاه؛ أعيد تشغيل الأدلة على النسخة المحددة |
+| نطاق القبول | `P4-DONOR-WORKFLOW` فقط |
+
+### نتائج إعادة التحقق
+
+| المعيار | النتيجة | أساس التحقق |
+| --- | --- | --- |
+| `AC-P4-DONOR-01` | **PASS** | اختبارات واجهة الإنشاء والتعديل والحذف المنطقي، واختبار التكامل لإعادة فتح SQLite وإعادة قراءة السجلات. |
+| `AC-P4-DONOR-02` | **PASS** | اختبار تجميعي اصطناعي يثبت مساهمة واحدة لكل مانح/حملة، ومجموع `80 + 30 = 110` مقابل `received_amount = 100`، وعدم تكرار لقطة المطابقة عند إعادة الفحص. |
+| `AC-P4-DONOR-03` | **PASS** | الاختبار يثبت حفظ القيمتين ومصدريهما وسجل المراجعة، وثبات بيانات المانح والحملة والمساهمات وعدم التسوية التلقائية. |
+| `AC-P4-DONOR-04` | **PASS** | اختبار ترحيل واستعادة قاعدة v16 إلى v17 يثبت بقاء `received_amount = 125` ومساهمة `mission_donors = 120` دون تغيير. |
+
+### أوامر التحقق
+
+| الأمر | النتيجة |
+| --- | --- |
+| اختبارات المانحين والواجهة والترحيل والاستعادة المحددة في عقد التحقق | PASS — 6 اختبارات |
+| `flutter test` | PASS — 99 اختبارًا |
+| `flutter analyze` | PASS — لا توجد ملاحظات |
+| `git diff --check` | PASS |
+
+### بصمات أدلة النسخة الحالية
+
+| الملف | SHA-256 |
+| --- | --- |
+| `lib/core/database/sqlite_service.dart` | `8db16928418883cf40e1f45fc15de3f7970ad544e976296aac27631223c18cf8` |
+| `lib/features/campaigns/data/datasources/campaigns_local_datasource_impl.dart` | `772cf10f37f6c87a0f323916c2ad31ac48affd9101d34cc9391f41e34b8cc759` |
+| `lib/features/campaigns/presentation/pages/donors_management_page.dart` | `3d60645d88fa5ccfff40a6a119b8b4b2f28c24efcf28ea3bb84b6eccf2a10fe5` |
+| `test/features/campaigns/data/donor_workflow_integration_test.dart` | `7bce79d96e1f100c4967a76fcf182090106d8b2eaa8877cd723a98fe8b2ccbd9` |
+| `test/features/campaigns/presentation/pages/donors_management_page_test.dart` | `19c49564c640a2e072b10613cc17503913a93a408d1d1623f099484f36d76f2e` |
+| `test/core/database/sqlite_service_donor_reconciliation_migration_test.dart` | `bd7fa9eb01e97d76eb2ed703ec1705370556917bfb4bc96a9129d61e9a818249` |
+| `test/core/database/sqlite_service_donor_backup_restore_test.dart` | `db3f943be00d582687f4f4582f6b1db14fa4c5a4b8e95912595a4a864b19f339` |
+
+هذا القبول خاص بمخرج الحزمة ومعاييرها وبيانات الاختبار الاصطناعية؛ لا يمثل
+اعتمادًا لبيانات إنتاج أو معاملات مالية حقيقية، ولا اعتماد baseline عام لخطة
+P4 أو تعديلًا لـ `DEC-005`.
