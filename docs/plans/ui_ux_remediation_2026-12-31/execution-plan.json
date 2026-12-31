@@ -1,7 +1,7 @@
 {
   "schema_version": "2.1.0",
   "plan_id": "PLAN-CARPETS-UIUX-REMEDIATION",
-  "plan_version": "1.0.0",
+  "plan_version": "1.1.0",
   "title": "خطة التحسين الشامل لواجهة وتجربة المستخدم ومعالجة العيوب الوظيفية",
   "status": "BASELINED",
   "created_at": "2026-12-31T03:00:00+03:00",
@@ -16,20 +16,6 @@
       "review_status": "REVIEWED",
       "reviewed_locations": [
         "Sections 1-17"
-      ],
-      "limitations": []
-    },
-    {
-      "source_id": "SRC-002",
-      "source_type": "PLAN_MANIFEST",
-      "reference": "docs/plans/p4_supporting_features_2026-12-28/execution-plan.json",
-      "version_or_date": "1.1.0",
-      "authority": "خطة P4 المفترض تنفيذها",
-      "review_status": "REVIEWED",
-      "reviewed_locations": [
-        "README.md",
-        "decisions.md",
-        "execution-plan.md"
       ],
       "limitations": []
     },
@@ -278,7 +264,7 @@
         "WP-UIUX-BASE-001"
       ],
       "entry_criteria": [
-        "الالتزام بقرارات DEC-UIUX-001..006"
+        "الالتزام بقرارات DEC-UIUX-001..007"
       ],
       "exit_criteria": [
         "قبول WP-UIUX-BASE-001 بأدلة التحقق المستقلة"
@@ -293,7 +279,7 @@
         "WP-UIUX-DS-001"
       ],
       "entry_criteria": [
-        "الالتزام بقرارات DEC-UIUX-001..006"
+        "الالتزام بقرارات DEC-UIUX-001..007"
       ],
       "exit_criteria": [
         "قبول WP-UIUX-DS-001 بأدلة التحقق المستقلة"
@@ -310,7 +296,7 @@
         "WP-UIUX-NAV-001"
       ],
       "entry_criteria": [
-        "الالتزام بقرارات DEC-UIUX-001..006"
+        "الالتزام بقرارات DEC-UIUX-001..007"
       ],
       "exit_criteria": [
         "قبول WP-UIUX-NAV-001 بأدلة التحقق المستقلة"
@@ -327,7 +313,7 @@
         "WP-UIUX-L10N-001"
       ],
       "entry_criteria": [
-        "الالتزام بقرارات DEC-UIUX-001..006"
+        "الالتزام بقرارات DEC-UIUX-001..007"
       ],
       "exit_criteria": [
         "قبول WP-UIUX-L10N-001 بأدلة التحقق المستقلة"
@@ -344,7 +330,7 @@
         "WP-UIUX-FUNC-001"
       ],
       "entry_criteria": [
-        "الالتزام بقرارات DEC-UIUX-001..006"
+        "الالتزام بقرارات DEC-UIUX-001..007"
       ],
       "exit_criteria": [
         "قبول WP-UIUX-FUNC-001 بأدلة التحقق المستقلة"
@@ -356,12 +342,12 @@
     {
       "phase_id": "P6",
       "title": "دعم تعدد العملات وسلامة البيانات المالية والترحيل",
-      "objective": "دعم تعدد العملات بدقة مالية تامة على مستوى قاعدة البيانات والمنطق والواجهات وتقارير P4 دون المساس بمعنى السجلات التاريخية.",
+      "objective": "دعم تعدد العملات بدقة مالية تامة على مستوى قاعدة البيانات والمنطق والواجهات والتقارير دون المساس بمعنى السجلات التاريخية.",
       "work_package_ids": [
         "WP-UIUX-CURR-001"
       ],
       "entry_criteria": [
-        "الالتزام بقرارات DEC-UIUX-001..006"
+        "الالتزام بقرارات DEC-UIUX-001..007"
       ],
       "exit_criteria": [
         "قبول WP-UIUX-CURR-001 بأدلة التحقق المستقلة"
@@ -378,7 +364,7 @@
         "WP-UIUX-AUDIT-001"
       ],
       "entry_criteria": [
-        "الالتزام بقرارات DEC-UIUX-001..006"
+        "الالتزام بقرارات DEC-UIUX-001..007"
       ],
       "exit_criteria": [
         "قبول WP-UIUX-AUDIT-001 بأدلة التحقق المستقلة"
@@ -684,67 +670,77 @@
       "decision_id": "DEC-UIUX-001",
       "revision": 1,
       "status": "APPROVED",
-      "decision_maker": "Tech Lead",
+      "decision_maker": "Product Owner & Tech Lead",
       "approved_at": "2026-12-31T03:00:00+03:00",
-      "summary": "إلغاء فرض YER ودعم ISO 4217 في جداول وتقارير P4",
-      "source_ref": "SRC-002",
-      "boundary": "يحكم فض التعارض مع P4 دون المساس بنطاق MVP."
+      "summary": "إلغاء فرض YER ودعم ISO 4217 في الجداول والتقارير مع منع الجمع المختلط وترحيل البيانات التاريخية إلى YER",
+      "source_ref": "SRC-001",
+      "boundary": "قرار معماري ومنتجي معتمد ضمن نطاق الخطة."
     },
     {
       "decision_id": "DEC-UIUX-002",
       "revision": 1,
       "status": "APPROVED",
-      "decision_maker": "Tech Lead",
+      "decision_maker": "Product Owner & Tech Lead",
       "approved_at": "2026-12-31T03:00:00+03:00",
       "summary": "تفسير Backend/API على طبقة SQLite وDataSource المحلية",
-      "source_ref": "SRC-002",
-      "boundary": "يحكم فض التعارض مع P4 دون المساس بنطاق MVP."
+      "source_ref": "SRC-001",
+      "boundary": "قرار معماري ومنتجي معتمد ضمن نطاق الخطة."
     },
     {
       "decision_id": "DEC-UIUX-003",
       "revision": 1,
       "status": "APPROVED",
-      "decision_maker": "Tech Lead",
+      "decision_maker": "Product Owner & Tech Lead",
       "approved_at": "2026-12-31T03:00:00+03:00",
-      "summary": "استبدال نوافذ Dialog للنماذج الرئيسية بصفحات مستقلة",
-      "source_ref": "SRC-002",
-      "boundary": "يحكم فض التعارض مع P4 دون المساس بنطاق MVP."
+      "summary": "نقل جميع نماذج السجلات الرئيسية إلى صفحات مستقلة وإبقاء Dialog للتأكيدات فقط",
+      "source_ref": "SRC-001",
+      "boundary": "قرار معماري ومنتجي معتمد ضمن نطاق الخطة."
     },
     {
       "decision_id": "DEC-UIUX-004",
       "revision": 1,
       "status": "APPROVED",
-      "decision_maker": "Tech Lead",
+      "decision_maker": "Product Owner & Tech Lead",
       "approved_at": "2026-12-31T03:00:00+03:00",
-      "summary": "توافق استعادة نسخ P4 v17 مع ترحيل v18+",
-      "source_ref": "SRC-002",
-      "boundary": "يحكم فض التعارض مع P4 دون المساس بنطاق MVP."
+      "summary": "توافق استعادة نسخ SQLite v17 مع ترحيل v18+",
+      "source_ref": "SRC-001",
+      "boundary": "قرار معماري ومنتجي معتمد ضمن نطاق الخطة."
     },
     {
       "decision_id": "DEC-UIUX-005",
       "revision": 1,
       "status": "APPROVED",
-      "decision_maker": "Tech Lead",
+      "decision_maker": "Product Owner & Tech Lead",
       "approved_at": "2026-12-31T03:00:00+03:00",
-      "summary": "تفصيل تقارير PDF/Excel في P4 حسب currency_code",
-      "source_ref": "SRC-002",
-      "boundary": "يحكم فض التعارض مع P4 دون المساس بنطاق MVP."
+      "summary": "تفصيل تقارير PDF/Excel حسب currency_code",
+      "source_ref": "SRC-001",
+      "boundary": "قرار معماري ومنتجي معتمد ضمن نطاق الخطة."
     },
     {
       "decision_id": "DEC-UIUX-006",
       "revision": 1,
       "status": "APPROVED",
-      "decision_maker": "Tech Lead",
+      "decision_maker": "Product Owner & Tech Lead",
       "approved_at": "2026-12-31T03:00:00+03:00",
       "summary": "الالتزام بقواعد ui_standards وstate_management وlocalization_rules",
-      "source_ref": "SRC-002",
-      "boundary": "يحكم فض التعارض مع P4 دون المساس بنطاق MVP."
+      "source_ref": "SRC-001",
+      "boundary": "قرار معماري ومنتجي معتمد ضمن نطاق الخطة."
+    },
+    {
+      "decision_id": "DEC-UIUX-007",
+      "revision": 1,
+      "status": "APPROVED",
+      "decision_maker": "Product Owner & Tech Lead",
+      "approved_at": "2026-12-31T03:00:00+03:00",
+      "summary": "ترحيل imam_name وimam_phone الحاليين تلقائياً إلى mosque_personnel بدور إمام",
+      "source_ref": "SRC-001",
+      "boundary": "قرار معماري ومنتجي معتمد ضمن نطاق الخطة."
     }
   ],
   "assumptions": [
     {
       "assumption_id": "ASM-UIUX-001",
-      "statement": "خطة p4_supporting_features_2026-12-28 منفذة ومعتمدة كخط أساس سابق.",
+      "statement": "البنية الحالية للتطبيق بما فيها جداول الماليات والمانحين والتقارير والنسخ الاحتياطي تمثل خط الأساس القائم.",
       "status": "CONFIRMED",
       "validation_required_before_baseline": false
     },
@@ -792,7 +788,7 @@
     },
     {
       "risk_id": "RISK-UIUX-002",
-      "description": "تعارض تحديثات الحالة والاتجاهية مع تدفقات P4 القائمة عند تعديل CarpetsApp وSettingsCubit.",
+      "description": "تعارض تحديثات الحالة والاتجاهية مع التدفقات القائمة عند تعديل CarpetsApp وSettingsCubit.",
       "category": "STATE_MANAGEMENT_REGRESSION",
       "assessment_status": "ASSESSED",
       "score": 2.67,
@@ -828,8 +824,14 @@
     {
       "change_id": "CR-UIUX-001",
       "date": "2026-12-31",
-      "description": "إنشاء حزمة الخطة التنفيذية وتوثيق تعارضات P4 وربط مهارات الواجهة.",
+      "description": "إنشاء حزمة الخطة التنفيذية وربط مهارات الواجهة.",
       "approval": "Tech Lead"
+    },
+    {
+      "change_id": "CR-UIUX-002",
+      "date": "2026-12-31",
+      "description": "تثبيت قرارات Product Owner المعتمدة (DEC-UIUX-001..007) واعتماد الخطة للتنفيذ.",
+      "approval": "Product Owner"
     }
   ],
   "planning_readiness_gates": [

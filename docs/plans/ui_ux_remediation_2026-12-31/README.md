@@ -1,17 +1,17 @@
 # خطة التحسين الشامل لواجهة وتجربة المستخدم ومعالجة العيوب الوظيفية (UI/UX & Functional Remediation)
 
 - **Plan ID:** `PLAN-CARPETS-UIUX-REMEDIATION`
-- **الإصدار:** `1.0.0`
-- **الحالة:** `BASELINED` — حزمة التخطيط وعقود العمل والتنفيذ والتحقق مكتملة ومتحققة آلياً.
+- **الإصدار:** `1.1.0`
+- **الحالة:** `BASELINED` — حزمة التخطيط وعقود العمل والتنفيذ والتحقق مكتملة ومتحققة آلياً ومعتمدة.
 - **المسار:** `docs/plans/ui_ux_remediation_2026-12-31/`
 - **البيان المعياري:** [execution-plan.json](execution-plan.json)
 - **الخطة السردية:** [execution-plan.md](execution-plan.md)
-- **القرارات والتعارضات مع P4:** [decisions.md](decisions.md)
+- **القرارات المعتمدة:** [decisions.md](decisions.md)
 - **سجل التغييرات:** [change-log.md](change-log.md)
 
 ## النطاق والهدف
 
-تغطي هذه الخطة التنفيذية معالجة المشكلات التصميمية والوظيفية على مستوى تطبيق `carpets_tasks` بالكامل (Application-Wide UI/UX & Functional Remediation) مع افتراض أن خطة `p4_supporting_features_2026-12-28` منفذة ومعتمدة:
+تغطي هذه الخطة التنفيذية معالجة المشكلات التصميمية والوظيفية على مستوى تطبيق `carpets_tasks` بالكامل (Application-Wide UI/UX & Functional Remediation) انطلاقاً من خط الأساس الحالي للتطبيق:
 
 1. **الفحص المرجعي وتحليل الأسباب الجذرية** (`WP-UIUX-BASE-001`).
 2. **نظام التصميم الموحد والمكونات المشتركة والوضعين الفاتح والداكن** (`WP-UIUX-DS-001`).

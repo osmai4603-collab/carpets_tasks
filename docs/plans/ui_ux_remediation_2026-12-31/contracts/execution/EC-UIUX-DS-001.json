@@ -92,7 +92,7 @@
     "approval_required_for_scope_expansion": true
   },
   "protected_resources": [
-    "خطط P4 وMVP السابقة",
+    "خط الأساس المعتمد للنظام",
     "بيانات المستخدم الإنتاجية"
   ],
   "change_constraints": [
@@ -135,7 +135,7 @@
   "approval_gates": [
     {
       "gate_id": "UIUX-SCOPE-BOUNDARY",
-      "action": "الالتزام بقرارات DEC-UIUX-001..006 وعدم المساس بخطط P4/MVP.",
+      "action": "الالتزام بقرارات DEC-UIUX-001..007 ونطاق الخطة.",
       "approval_ref": "DEC-UIUX-001"
     }
   ],

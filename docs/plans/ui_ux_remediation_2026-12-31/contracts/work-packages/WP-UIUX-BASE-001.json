@@ -53,13 +53,17 @@
     {
       "id": "DEC-UIUX-006",
       "revision": 1
+    },
+    {
+      "id": "DEC-UIUX-007",
+      "revision": 1
     }
   ],
   "dependency_refs": [],
   "required_inputs": [
     {
       "input_id": "IN-WP-UIUX-BASE-001",
-      "description": "خط الأساس وقرارات فض التعارض مع P4 وقواعد المشروع.",
+      "description": "خط الأساس والقرارات المعتمدة وقواعد المشروع.",
       "required": true,
       "validation_requirements": [
         "التحقق من وجود الملفات المصدرية والقرارات المعتمدة"
@@ -89,7 +93,7 @@
     },
     {
       "criterion_id": "AC-UIUX-BASE-02",
-      "statement": "ترتيب سجل المشكلات حسب الأولوية والتبعيات مع توثيق قرارات فض التعارض مع P4.",
+      "statement": "ترتيب سجل المشكلات حسب الأولوية والتبعيات مع توثيق القرارات المعمارية المعتمدة.",
       "requirement_level": "MANDATORY",
       "applicability": "دائماً",
       "requirement_refs": [

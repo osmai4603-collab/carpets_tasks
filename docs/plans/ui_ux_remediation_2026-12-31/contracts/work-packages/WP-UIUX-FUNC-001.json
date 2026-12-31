@@ -62,6 +62,10 @@
     {
       "id": "DEC-UIUX-006",
       "revision": 1
+    },
+    {
+      "id": "DEC-UIUX-007",
+      "revision": 1
     }
   ],
   "dependency_refs": [
@@ -81,7 +85,7 @@
   "required_inputs": [
     {
       "input_id": "IN-WP-UIUX-FUNC-001",
-      "description": "خط الأساس وقرارات فض التعارض مع P4 وقواعد المشروع.",
+      "description": "خط الأساس والقرارات المعتمدة وقواعد المشروع.",
       "required": true,
       "validation_requirements": [
         "التحقق من وجود الملفات المصدرية والقرارات المعتمدة"
