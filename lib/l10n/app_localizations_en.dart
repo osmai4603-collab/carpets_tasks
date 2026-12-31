@@ -546,6 +546,22 @@ class AppLocalizationsEn extends AppLocalizations {
   String get costSummaryTitle => 'Cost Summary';
 
   @override
+  String get costEstimateQuantitySource =>
+      'Quantities are summed from planned amounts in non-deleted campaign tasks.';
+
+  @override
+  String get costEstimateSquareMeterUnit => 'm²';
+
+  @override
+  String get costEstimateGlueUnit => 'box';
+
+  @override
+  String get costEstimateFixedUnit => 'fixed amount';
+
+  @override
+  String get costEstimateSaved => 'Cost estimate saved.';
+
+  @override
   String get shareReport => 'Share Report';
 
   @override

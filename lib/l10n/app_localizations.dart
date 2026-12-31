@@ -1148,6 +1148,36 @@ abstract class AppLocalizations {
   /// **'ملخص التكاليف'**
   String get costSummaryTitle;
 
+  /// No description provided for @costEstimateQuantitySource.
+  ///
+  /// In ar, this message translates to:
+  /// **'الكميات مأخوذة من مجموع الكميات المخططة في مهام الحملة غير المحذوفة.'**
+  String get costEstimateQuantitySource;
+
+  /// No description provided for @costEstimateSquareMeterUnit.
+  ///
+  /// In ar, this message translates to:
+  /// **'م²'**
+  String get costEstimateSquareMeterUnit;
+
+  /// No description provided for @costEstimateGlueUnit.
+  ///
+  /// In ar, this message translates to:
+  /// **'علبة'**
+  String get costEstimateGlueUnit;
+
+  /// No description provided for @costEstimateFixedUnit.
+  ///
+  /// In ar, this message translates to:
+  /// **'مبلغ ثابت'**
+  String get costEstimateFixedUnit;
+
+  /// No description provided for @costEstimateSaved.
+  ///
+  /// In ar, this message translates to:
+  /// **'تم حفظ تقدير التكلفة.'**
+  String get costEstimateSaved;
+
   /// No description provided for @shareReport.
   ///
   /// In ar, this message translates to:

@@ -1,6 +1,7 @@
 import 'package:equatable/equatable.dart';
 
 import '../../domain/entities/cost_estimate_entity.dart';
+import '../../domain/entities/cost_estimate_quantities.dart';
 
 abstract class CostEstimateState extends Equatable {
   const CostEstimateState();
@@ -15,11 +16,12 @@ class CostEstimateLoading extends CostEstimateState {}
 
 class CostEstimateLoaded extends CostEstimateState {
   final CostEstimateEntity? costEstimate;
+  final CostEstimateQuantities quantities;
 
-  const CostEstimateLoaded({this.costEstimate});
+  const CostEstimateLoaded({this.costEstimate, required this.quantities});
 
   @override
-  List<Object?> get props => [costEstimate];
+  List<Object?> get props => [costEstimate, quantities];
 }
 
 class CostEstimateError extends CostEstimateState {

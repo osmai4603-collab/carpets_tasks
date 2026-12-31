@@ -3,6 +3,7 @@ import '../../data/models/donor_model.dart';
 import '../../data/models/donor_reconciliation_model.dart';
 import '../../data/models/mission_donor_model.dart';
 import '../../data/models/mission_model.dart';
+import '../../domain/entities/cost_estimate_quantities.dart';
 
 abstract class CampaignsLocalDataSource {
   // Missions
@@ -14,6 +15,7 @@ abstract class CampaignsLocalDataSource {
 
   // Cost Estimates
   Future<CostEstimateModel?> getCostEstimateByMissionId(int missionId);
+  Future<CostEstimateQuantities> getCostEstimateQuantities(int missionId);
   Future<int> addCostEstimate(CostEstimateModel costEstimate);
   Future<void> updateCostEstimate(CostEstimateModel costEstimate);
 

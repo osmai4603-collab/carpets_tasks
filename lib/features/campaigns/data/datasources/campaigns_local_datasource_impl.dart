@@ -12,6 +12,7 @@ import '../models/donor_reconciliation_model.dart';
 import '../models/mission_donor_model.dart';
 import '../models/mission_model.dart';
 import 'campaigns_local_datasource.dart';
+import '../../domain/entities/cost_estimate_quantities.dart';
 
 class CampaignsLocalDataSourceImpl implements CampaignsLocalDataSource {
   final SqliteService sqliteService;
@@ -110,6 +111,35 @@ class CampaignsLocalDataSourceImpl implements CampaignsLocalDataSource {
       return null;
     } catch (e) {
       throw DatabaseException('Failed to get cost estimate: $e');
+    }
+  }
+
+  @override
+  Future<CostEstimateQuantities> getCostEstimateQuantities(
+    int missionId,
+  ) async {
+    try {
+      final db = await sqliteService.database;
+      final tasks = db
+          .select(
+            '''
+        SELECT
+          COALESCE(SUM(carpet_area), 0) AS carpet_area,
+          COALESCE(SUM(insulation_area), 0) AS insulation_area,
+          COALESCE(SUM(glue_count), 0) AS glue_count
+        FROM mission_tasks
+        WHERE mission_id = ? AND is_deleted = 0
+        ''',
+            [missionId],
+          )
+          .first;
+      return CostEstimateQuantities(
+        carpetArea: (tasks['carpet_area'] as num).toDouble(),
+        insulationArea: (tasks['insulation_area'] as num).toDouble(),
+        glueCount: (tasks['glue_count'] as num).toInt(),
+      );
+    } catch (e) {
+      throw DatabaseException('Failed to get cost estimate quantities: $e');
     }
   }
 

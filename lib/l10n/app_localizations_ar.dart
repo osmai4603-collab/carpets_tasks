@@ -542,6 +542,22 @@ class AppLocalizationsAr extends AppLocalizations {
   String get costSummaryTitle => 'ملخص التكاليف';
 
   @override
+  String get costEstimateQuantitySource =>
+      'الكميات مأخوذة من مجموع الكميات المخططة في مهام الحملة غير المحذوفة.';
+
+  @override
+  String get costEstimateSquareMeterUnit => 'م²';
+
+  @override
+  String get costEstimateGlueUnit => 'علبة';
+
+  @override
+  String get costEstimateFixedUnit => 'مبلغ ثابت';
+
+  @override
+  String get costEstimateSaved => 'تم حفظ تقدير التكلفة.';
+
+  @override
   String get shareReport => 'مشاركة التقرير';
 
   @override

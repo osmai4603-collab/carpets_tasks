@@ -38,6 +38,7 @@ Future<void> initCampaignsDependencies() async {
 
   // Use Cases - Cost Estimates
   sl.registerLazySingleton(() => GetCostEstimateUseCase(sl()));
+  sl.registerLazySingleton(() => GetCostEstimateQuantitiesUseCase(sl()));
   sl.registerLazySingleton(() => AddCostEstimateUseCase(sl()));
   sl.registerLazySingleton(() => UpdateCostEstimateUseCase(sl()));
 
@@ -69,6 +70,7 @@ Future<void> initCampaignsDependencies() async {
   sl.registerFactory(
     () => CostEstimateCubit(
       getCostEstimateUseCase: sl(),
+      getCostEstimateQuantitiesUseCase: sl(),
       addCostEstimateUseCase: sl(),
       updateCostEstimateUseCase: sl(),
     ),

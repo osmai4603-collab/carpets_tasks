@@ -10,6 +10,9 @@ import 'package:carpets_tasks/features/campaigns/domain/entities/mission_entity.
 import 'package:carpets_tasks/features/campaigns/presentation/cubit/missions_cubit.dart';
 import 'package:carpets_tasks/features/campaigns/presentation/cubit/missions_state.dart';
 import 'package:carpets_tasks/features/campaigns/presentation/pages/donors_management_page.dart';
+import 'package:carpets_tasks/features/campaigns/presentation/pages/cost_estimate_page.dart';
+import 'package:carpets_tasks/features/campaigns/presentation/cubit/cost_estimate_cubit.dart';
+import 'package:carpets_tasks/features/campaigns/campaigns_injection.dart';
 import 'package:carpets_tasks/features/execution/presentation/pages/mission_tasks_page.dart';
 import 'package:carpets_tasks/core/enums/mission_status_enum.dart';
 
@@ -592,6 +595,33 @@ class _MissionsPageState extends State<MissionsPage> {
                   ],
                 ),
                 // Actions
+                OutlinedButton.icon(
+                  key: ValueKey('cost-estimate-${mission.id}'),
+                  onPressed: () {
+                    Navigator.of(context).push(
+                      MaterialPageRoute(
+                        builder: (_) => BlocProvider(
+                          create: (_) =>
+                              sl<CostEstimateCubit>()
+                                ..fetchCostEstimate(mission.id),
+                          child: CostEstimatePage(
+                            missionId: mission.id,
+                            missionTitle: mission.title,
+                          ),
+                        ),
+                      ),
+                    );
+                  },
+                  icon: const Icon(Icons.calculate_outlined),
+                  label: Text(localization.costEstimationTitle),
+                  style: OutlinedButton.styleFrom(
+                    minimumSize: const Size(
+                      double.infinity,
+                      AppSizes.smallButtonHeight,
+                    ),
+                  ),
+                ),
+                Spacing.verticalSpaceSmall,
                 ElevatedButton.icon(
                   onPressed: () {
                     Navigator.of(context).push(

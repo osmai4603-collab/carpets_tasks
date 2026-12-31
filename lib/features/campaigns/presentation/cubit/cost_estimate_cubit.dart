@@ -6,11 +6,13 @@ import 'cost_estimate_state.dart';
 
 class CostEstimateCubit extends Cubit<CostEstimateState> {
   final GetCostEstimateUseCase getCostEstimateUseCase;
+  final GetCostEstimateQuantitiesUseCase getCostEstimateQuantitiesUseCase;
   final AddCostEstimateUseCase addCostEstimateUseCase;
   final UpdateCostEstimateUseCase updateCostEstimateUseCase;
 
   CostEstimateCubit({
     required this.getCostEstimateUseCase,
+    required this.getCostEstimateQuantitiesUseCase,
     required this.addCostEstimateUseCase,
     required this.updateCostEstimateUseCase,
   }) : super(CostEstimateInitial());
@@ -18,20 +20,37 @@ class CostEstimateCubit extends Cubit<CostEstimateState> {
   Future<void> fetchCostEstimate(int missionId) async {
     emit(CostEstimateLoading());
     final failureOrCostEstimate = await getCostEstimateUseCase(missionId);
-    failureOrCostEstimate.fold(
-      (failure) => emit(CostEstimateError(message: failure.message)),
-      (costEstimate) => emit(CostEstimateLoaded(costEstimate: costEstimate)),
+    await failureOrCostEstimate.fold(
+      (failure) async => emit(CostEstimateError(message: failure.message)),
+      (costEstimate) async {
+        final failureOrQuantities = await getCostEstimateQuantitiesUseCase(
+          missionId,
+        );
+        failureOrQuantities.fold(
+          (failure) => emit(CostEstimateError(message: failure.message)),
+          (quantities) => emit(
+            CostEstimateLoaded(
+              costEstimate: costEstimate,
+              quantities: quantities,
+            ),
+          ),
+        );
+      },
     );
   }
 
   Future<void> addCostEstimate(CostEstimateEntity costEstimate) async {
     emit(CostEstimateLoading());
     final failureOrId = await addCostEstimateUseCase(costEstimate);
-    failureOrId.fold(
-      (failure) => emit(CostEstimateError(message: failure.message)),
-      (_) {
-        emit(const CostEstimateActionSuccess(message: 'Cost estimate added successfully'));
-        fetchCostEstimate(costEstimate.missionId);
+    await failureOrId.fold(
+      (failure) async => emit(CostEstimateError(message: failure.message)),
+      (_) async {
+        emit(
+          const CostEstimateActionSuccess(
+            message: 'Cost estimate added successfully',
+          ),
+        );
+        await fetchCostEstimate(costEstimate.missionId);
       },
     );
   }
@@ -39,11 +58,15 @@ class CostEstimateCubit extends Cubit<CostEstimateState> {
   Future<void> updateCostEstimate(CostEstimateEntity costEstimate) async {
     emit(CostEstimateLoading());
     final failureOrUnit = await updateCostEstimateUseCase(costEstimate);
-    failureOrUnit.fold(
-      (failure) => emit(CostEstimateError(message: failure.message)),
-      (_) {
-        emit(const CostEstimateActionSuccess(message: 'Cost estimate updated successfully'));
-        fetchCostEstimate(costEstimate.missionId);
+    await failureOrUnit.fold(
+      (failure) async => emit(CostEstimateError(message: failure.message)),
+      (_) async {
+        emit(
+          const CostEstimateActionSuccess(
+            message: 'Cost estimate updated successfully',
+          ),
+        );
+        await fetchCostEstimate(costEstimate.missionId);
       },
     );
   }

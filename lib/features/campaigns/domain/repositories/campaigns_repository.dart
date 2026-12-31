@@ -1,6 +1,7 @@
 import 'package:carpets_tasks/core/errors/failure.dart';
 import 'package:fpdart/fpdart.dart';
 import '../entities/cost_estimate_entity.dart';
+import '../entities/cost_estimate_quantities.dart';
 import '../entities/donor_entity.dart';
 import '../entities/donor_reconciliation_entity.dart';
 import '../entities/mission_donor_entity.dart';
@@ -16,6 +17,9 @@ abstract class CampaignsRepository {
 
   // Cost Estimates
   Future<Either<Failure, CostEstimateEntity?>> getCostEstimateByMissionId(
+    int missionId,
+  );
+  Future<Either<Failure, CostEstimateQuantities>> getCostEstimateQuantities(
     int missionId,
   );
   Future<Either<Failure, int>> addCostEstimate(CostEstimateEntity costEstimate);

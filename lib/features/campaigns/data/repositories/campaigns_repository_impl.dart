@@ -2,6 +2,7 @@ import 'package:carpets_tasks/core/errors/exception.dart';
 import 'package:carpets_tasks/core/errors/failure.dart';
 import 'package:fpdart/fpdart.dart';
 import '../../domain/entities/cost_estimate_entity.dart';
+import '../../domain/entities/cost_estimate_quantities.dart';
 import '../../domain/entities/donor_entity.dart';
 import '../../domain/entities/donor_reconciliation_entity.dart';
 import '../../domain/entities/mission_donor_entity.dart';
@@ -79,6 +80,20 @@ class CampaignsRepositoryImpl implements CampaignsRepository {
         missionId,
       );
       return Right(costEstimate);
+    } on DatabaseException catch (e) {
+      return Left(LocalDatabaseFailure(e.message));
+    }
+  }
+
+  @override
+  Future<Either<Failure, CostEstimateQuantities>> getCostEstimateQuantities(
+    int missionId,
+  ) async {
+    try {
+      final quantities = await localDataSource.getCostEstimateQuantities(
+        missionId,
+      );
+      return Right(quantities);
     } on DatabaseException catch (e) {
       return Left(LocalDatabaseFailure(e.message));
     }
