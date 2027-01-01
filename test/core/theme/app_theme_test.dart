@@ -34,6 +34,8 @@ void main() {
           input.enabledBorder,
           input.focusedBorder,
           input.errorBorder,
+          input.disabledBorder,
+          input.focusedErrorBorder,
         ]) {
           expect(border, isA<OutlineInputBorder>());
           expect(
@@ -50,15 +52,57 @@ void main() {
           theme.elevatedButtonTheme.style?.foregroundColor?.resolve({}),
           colors.onPrimary,
         );
-        expect(theme.navigationBarTheme.backgroundColor, colors.surface);
         expect(
-          theme.navigationBarTheme.iconTheme?.resolve({WidgetState.selected})?.color,
+          theme.textButtonTheme.style?.foregroundColor?.resolve({}),
+          colors.primary,
+        );
+        expect(
+          theme.textButtonTheme.style?.foregroundColor?.resolve({
+            WidgetState.disabled,
+          }),
+          colors.onSurfaceVariant,
+        );
+        expect(
+          theme.iconButtonTheme.style?.foregroundColor?.resolve({}),
+          colors.onSurfaceVariant,
+        );
+        expect(
+          theme.iconButtonTheme.style?.foregroundColor?.resolve({
+            WidgetState.disabled,
+          }),
+          colors.onSurfaceVariant,
+        );
+        expect(
+          theme.iconButtonTheme.style?.foregroundColor?.resolve({
+            WidgetState.selected,
+          }),
           colors.onPrimaryContainer,
         );
         expect(
-          theme.navigationBarTheme.labelTextStyle
-              ?.resolve({WidgetState.selected})
-              ?.color,
+          theme.iconButtonTheme.style?.backgroundColor?.resolve({
+            WidgetState.selected,
+          }),
+          colors.primaryContainer,
+        );
+        expect(
+          theme.textButtonTheme.style?.minimumSize?.resolve({}),
+          const Size(Spacing.touchTargetMin, Spacing.touchTargetMin),
+        );
+        expect(
+          theme.iconButtonTheme.style?.minimumSize?.resolve({}),
+          const Size(Spacing.touchTargetMin, Spacing.touchTargetMin),
+        );
+        expect(theme.navigationBarTheme.backgroundColor, colors.surface);
+        expect(
+          theme.navigationBarTheme.iconTheme?.resolve({
+            WidgetState.selected,
+          })?.color,
+          colors.onPrimaryContainer,
+        );
+        expect(
+          theme.navigationBarTheme.labelTextStyle?.resolve({
+            WidgetState.selected,
+          })?.color,
           colors.onPrimaryContainer,
         );
         expect(
@@ -110,14 +154,26 @@ void main() {
           _contrastRatio(colors.onSurfaceVariant, colors.surfaceContainerHigh),
           greaterThanOrEqualTo(4.5),
         );
-        expect(_contrastRatio(semanticColors.success, colors.surface),
-            greaterThanOrEqualTo(4.5));
+        expect(
+          _contrastRatio(colors.primary, colors.surface),
+          greaterThanOrEqualTo(4.5),
+        );
+        expect(
+          _contrastRatio(colors.onSurfaceVariant, colors.surface),
+          greaterThanOrEqualTo(4.5),
+        );
+        expect(
+          _contrastRatio(semanticColors.success, colors.surface),
+          greaterThanOrEqualTo(4.5),
+        );
         expect(
           _contrastRatio(semanticColors.warning, colors.surface),
           greaterThanOrEqualTo(4.5),
         );
-        expect(_contrastRatio(semanticColors.info, colors.surface),
-            greaterThanOrEqualTo(4.5));
+        expect(
+          _contrastRatio(semanticColors.info, colors.surface),
+          greaterThanOrEqualTo(4.5),
+        );
       });
 
       testWidgets('renders text fields at the shared minimum height', (
@@ -169,13 +225,20 @@ void main() {
                     const TextField(
                       decoration: InputDecoration(labelText: 'Field'),
                     ),
-                    FilledButton(
-                      onPressed: () {},
-                      child: const Text('Filled'),
-                    ),
+                    FilledButton(onPressed: () {}, child: const Text('Filled')),
                     OutlinedButton(
                       onPressed: () {},
                       child: const Text('Outlined'),
+                    ),
+                    TextButton(onPressed: () {}, child: const Text('Text')),
+                    IconButton(onPressed: () {}, icon: const Icon(Icons.home)),
+                    const TextButton(
+                      onPressed: null,
+                      child: Text('Disabled text'),
+                    ),
+                    const IconButton(
+                      onPressed: null,
+                      icon: Icon(Icons.settings),
                     ),
                   ],
                 ),
@@ -203,6 +266,8 @@ void main() {
         expect(find.byType(TextField), findsOneWidget);
         expect(find.byType(FilledButton), findsOneWidget);
         expect(find.byType(OutlinedButton), findsOneWidget);
+        expect(find.byType(TextButton), findsNWidgets(2));
+        expect(find.byType(IconButton), findsNWidgets(3));
         expect(find.byType(NavigationBar), findsOneWidget);
         expect(tester.takeException(), isNull);
       });

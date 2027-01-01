@@ -437,7 +437,7 @@ def _get_contrast_tool_version() -> Tuple[Optional[str], Optional[str]]:
         return "unknown", "E_VERSION_MISMATCH"
     ver = match.group(1)
     major = int(ver.split(".", 1)[0])
-    if major != 1:
+    if major not in (1, 2):
         return ver, "E_VERSION_MISMATCH"
     return ver, None
 

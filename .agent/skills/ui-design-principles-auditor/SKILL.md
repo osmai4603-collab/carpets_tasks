@@ -22,7 +22,7 @@ Consistency Auditor).**
   تغيير متسق ممكن.
 - **عقد التكامل مع `color-contrast-auditor`:** عقد موثق ومُتحقَّق منه بمخطط JSON رسمي
   ([contrast-contract.schema.json](references/contrast-contract.schema.json)) مع تنفيذ `color-contrast-auditor`
-  (`^1.0.0`) واختبار التكامل الفعلي عبر `scripts/check_contrast_bridge.py`. تتولى هذه المهارة فحص **التباين البصري
+  (`1.x` أو `2.x`) واختبار التكامل الفعلي عبر `scripts/check_contrast_bridge.py`. تتولى هذه المهارة فحص **التباين البصري
   (Visual Contrast)** بأبعاده التنظيمية، بينما يُحال القياس الرياضي للتباين اللوني (**Color Contrast Compliance**) وفق
   العقد الموثق (`SC 1.4.3` و`SC 1.4.11` منفصلين، وحدة قياس النص وبيئة العرض، وقواعد `Alpha / Gradients / Images`) في
   [standards-and-references.md](references/standards-and-references.md). عند تعذر التكامل، يُسجّل الزوج اللوني في

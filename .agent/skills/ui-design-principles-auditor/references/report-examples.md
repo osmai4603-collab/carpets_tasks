@@ -33,7 +33,7 @@
 ### 5. Methodology & Evidence Types
 
 - `E1` (Static Code Inspection): مراجعة الشجرة والتخطيط والرموز.
-- `E4` (Color Contrast Tooling): فحص `3` أزواج لونية عبر `check_contrast_bridge.py` (`v1.0.0`).
+- `E4` (Color Contrast Tooling): فحص `3` أزواج لونية عبر `check_contrast_bridge.py` (`v2.0.0` للمدقق اللوني).
 
 ### 6. Overall Findings
 

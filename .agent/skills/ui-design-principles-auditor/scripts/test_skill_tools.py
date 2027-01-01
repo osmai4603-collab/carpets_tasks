@@ -374,7 +374,10 @@ class IntegrationTests(unittest.TestCase):
             res, errs = bridge.evaluate_payload(payload)
             self.assertEqual(errs, [], f"Errors for {payload['request']['target_id']}: {errs}")
             self.assertEqual(res["response"]["evidence_type"], "E4")
-            self.assertTrue(res["response"]["tool_version"].startswith("color-contrast-auditor/1."))
+            self.assertTrue(
+                res["response"]["tool_version"].startswith("color-contrast-auditor/1.")
+                or res["response"]["tool_version"].startswith("color-contrast-auditor/2.")
+            )
 
     def test_malformed_external_output_returns_e_unavailable(self) -> None:
         payload = {
@@ -406,7 +409,7 @@ class IntegrationTests(unittest.TestCase):
                 "typography": {"display_context": "flutter"},
             }
         }
-        with mock.patch.object(bridge, "_get_contrast_tool_version", return_value=("2.0.0", "E_VERSION_MISMATCH")):
+        with mock.patch.object(bridge, "_get_contrast_tool_version", return_value=("3.0.0", "E_VERSION_MISMATCH")):
             res, errs = bridge.evaluate_payload(payload)
         self.assertEqual(res["response"]["status"], "error")
         self.assertEqual(res["response"]["error_code"], "E_VERSION_MISMATCH")

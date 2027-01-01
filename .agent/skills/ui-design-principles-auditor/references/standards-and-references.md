@@ -50,11 +50,11 @@
 
 ---
 
-## 3. عقد التكامل الموثق مع `color-contrast-auditor` *(Verified Contract Specification — `^1.0.0`)*
+## 3. عقد التكامل الموثق مع `color-contrast-auditor` *(Verified Contract Specification — `1.x | 2.x`)*
 
 - **حالة العقد:** هذا العقد **موثق بمخطط JSON رسمي** ([contrast-contract.schema.json](contrast-contract.schema.json))
   ومُختبر عمليًا عبر الجسر البرمجي `scripts/check_contrast_bridge.py` المتكامل مع
-  `color-contrast-auditor/scripts/check_contrast.py` (`v1.0.0`).
+  `color-contrast-auditor/scripts/check_contrast.py` (`v2.0.0` متوافق حاليًا؛ يقبل الجسر أيضًا `1.x`).
 - **توزيع المسؤوليات:** تتولى `ui-design-principles-auditor` **التباين البصري (Visual Contrast)**، وتُحال قياسات
   **التباين اللوني (Color Contrast Compliance)** إلى `color-contrast-auditor`.
 
@@ -130,7 +130,7 @@
 
 ### 3.3 حالات فشل التكامل (`error_code` & Fallback)
 
-- **`E_UNAVAILABLE` / `E_VERSION_MISMATCH`:** عدم توفر المهارة أو اختلاف الإصدار الرئيسي (`>=2.0.0`) -> يُمنع التخمين
+- **`E_UNAVAILABLE` / `E_VERSION_MISMATCH`:** عدم توفر المهارة أو اختلاف الإصدار الرئيسي (`خارج 1.x و2.x`) -> يُمنع التخمين
   الذهني، ويُسجّل الزوج في `Verification Requirements` كـ `Needs Verification`.
 - **`E_DYNAMIC_BG` / `E_GRADIENT_UNBOUNDED`:** تعذر تحديد الخلفية الفعلية من الكود الساكن -> يُطلب تحقق تشغيلي `E3` +
   `E4` في `Verification Requirements`.

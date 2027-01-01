@@ -76,9 +76,18 @@ sealed class AppTheme {
             width: 2,
           ), // Sand Gold Focus
         ),
+
         errorBorder: OutlineInputBorder(
           borderRadius: AppRadius.borderRadiusSmall, // 8px
           borderSide: BorderSide(color: colorScheme.error),
+        ),
+        disabledBorder: OutlineInputBorder(
+          borderRadius: AppRadius.borderRadiusSmall,
+          borderSide: BorderSide(color: colorScheme.outlineVariant),
+        ),
+        focusedErrorBorder: OutlineInputBorder(
+          borderRadius: AppRadius.borderRadiusSmall,
+          borderSide: BorderSide(color: colorScheme.error, width: 2),
         ),
         contentPadding: Spacing.inputFieldContentPadding,
         constraints: const BoxConstraints(
@@ -122,6 +131,59 @@ sealed class AppTheme {
           side: BorderSide(color: colorScheme.primary, width: 1.5),
           textStyle: textTheme.titleMedium?.copyWith(
             fontWeight: FontWeight.bold,
+          ),
+        ),
+      ),
+
+      textButtonTheme: TextButtonThemeData(
+        style: ButtonStyle(
+          foregroundColor: WidgetStateProperty.resolveWith((states) {
+            if (states.contains(WidgetState.disabled)) {
+              return colorScheme.onSurfaceVariant;
+            }
+            return colorScheme.primary;
+          }),
+          iconColor: WidgetStateProperty.resolveWith((states) {
+            if (states.contains(WidgetState.disabled)) {
+              return colorScheme.onSurfaceVariant;
+            }
+            return colorScheme.primary;
+          }),
+          minimumSize: WidgetStatePropertyAll(
+            Size(Spacing.touchTargetMin, Spacing.touchTargetMin),
+          ),
+          shape: WidgetStatePropertyAll(
+            RoundedRectangleBorder(borderRadius: AppRadius.borderRadiusSmall),
+          ),
+        ),
+      ),
+
+      iconButtonTheme: IconButtonThemeData(
+        style: ButtonStyle(
+          foregroundColor: WidgetStateProperty.resolveWith((states) {
+            if (states.contains(WidgetState.disabled)) {
+              return colorScheme.onSurfaceVariant;
+            }
+            if (states.contains(WidgetState.selected)) {
+              return colorScheme.onPrimaryContainer;
+            }
+            return colorScheme.onSurfaceVariant;
+          }),
+          backgroundColor: WidgetStateProperty.resolveWith((states) {
+            if (states.contains(WidgetState.selected)) {
+              return colorScheme.primaryContainer;
+            }
+            return Colors.transparent;
+          }),
+          iconSize: const WidgetStatePropertyAll(24),
+          minimumSize: WidgetStatePropertyAll(
+            Size(Spacing.touchTargetMin, Spacing.touchTargetMin),
+          ),
+          maximumSize: WidgetStatePropertyAll(
+            Size(Spacing.touchTargetMin, Spacing.touchTargetMin),
+          ),
+          shape: WidgetStatePropertyAll(
+            RoundedRectangleBorder(borderRadius: AppRadius.borderRadiusSmall),
           ),
         ),
       ),
@@ -203,7 +265,6 @@ sealed class AppTheme {
         ),
         subtitleTextStyle: textTheme.bodySmall?.copyWith(
           color: colorScheme.onSurfaceVariant,
-
         ),
       ),
     );
