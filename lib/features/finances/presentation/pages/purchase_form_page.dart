@@ -349,7 +349,9 @@ class _PurchaseFormPageState extends State<PurchaseFormPage> {
           shape: RoundedRectangleBorder(
             borderRadius: AppRadius.mediumBorderRadius,
             side: BorderSide(
-              color: isSelected ? colors.primary : Colors.transparent,
+                color: isSelected
+                  ? colors.primary
+                  : colors.surface.withValues(alpha: 0),
               width: 1.5,
             ),
           ),

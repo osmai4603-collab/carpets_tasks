@@ -89,7 +89,7 @@ class _AssignWorkersViewState extends State<AssignWorkersView> {
         elevation: 0,
         centerTitle: true,
         leading: IconButton(
-          icon: const Icon(AppIcons.back, color: Colors.black),
+          icon: Icon(AppIcons.back, color: colors.onSurface),
           onPressed: () => Navigator.of(context).pop(),
         ),
       ),
@@ -142,8 +142,8 @@ class _AssignWorkersViewState extends State<AssignWorkersView> {
                       Expanded(
                         child: Text(
                           widget.mosqueName,
-                          style: const TextStyle(
-                            color: Colors.white,
+                          style: TextStyle(
+                            color: colors.onPrimary,
                             fontSize: 18,
                             fontWeight: FontWeight.bold,
                           ),
@@ -157,13 +157,13 @@ class _AssignWorkersViewState extends State<AssignWorkersView> {
                           vertical: Spacing.xsmall,
                         ),
                         decoration: BoxDecoration(
-                          color: Colors.white24,
+                          color: colors.onPrimary.withValues(alpha: 0.24),
                           borderRadius: AppRadius.borderRadiusFull,
                         ),
                         child: Text(
                           widget.task.priority,
-                          style: const TextStyle(
-                            color: Colors.white,
+                          style: TextStyle(
+                            color: colors.onPrimary,
                             fontSize: 12,
                             fontWeight: FontWeight.w500,
                           ),
@@ -174,17 +174,17 @@ class _AssignWorkersViewState extends State<AssignWorkersView> {
                   Spacing.verticalSpaceSmall,
                   Row(
                     children: [
-                      const Icon(
+                      Icon(
                         AppIcons.location,
-                        color: Colors.white70,
+                        color: colors.onPrimary,
                         size: AppSizes.iconSmall,
                       ),
                       Spacing.horizontalSpaceSmall,
                       Expanded(
                         child: Text(
                           '${localization.mosqueAreaLabel}: ${widget.mosqueDistrict}',
-                          style: const TextStyle(
-                            color: Colors.white70,
+                          style: TextStyle(
+                            color: colors.onPrimary,
                             fontSize: 14,
                           ),
                           maxLines: 1,
@@ -202,16 +202,16 @@ class _AssignWorkersViewState extends State<AssignWorkersView> {
                         children: [
                           Text(
                             localization.assignedAreaRequiredLabel,
-                            style: const TextStyle(
-                              color: Colors.white70,
+                            style: TextStyle(
+                              color: colors.onPrimary,
                               fontSize: 12,
                             ),
                           ),
                           Spacing.verticalSpaceTiny,
                           Text(
                             '${widget.task.carpetArea} م²',
-                            style: const TextStyle(
-                              color: Colors.white,
+                            style: TextStyle(
+                              color: colors.onPrimary,
                               fontSize: 16,
                               fontWeight: FontWeight.bold,
                             ),
@@ -223,8 +223,8 @@ class _AssignWorkersViewState extends State<AssignWorkersView> {
                         children: [
                           Text(
                             localization.expectedDeliveryDateLabel,
-                            style: const TextStyle(
-                              color: Colors.white70,
+                            style: TextStyle(
+                              color: colors.onPrimary,
                               fontSize: 12,
                             ),
                           ),
@@ -233,8 +233,8 @@ class _AssignWorkersViewState extends State<AssignWorkersView> {
                             widget.task.createdAt.toLocal().toString().split(
                               ' ',
                             )[0],
-                            style: const TextStyle(
-                              color: Colors.white,
+                            style: TextStyle(
+                              color: colors.onPrimary,
                               fontSize: 16,
                               fontWeight: FontWeight.bold,
                             ),
@@ -316,11 +316,11 @@ class _AssignWorkersViewState extends State<AssignWorkersView> {
                   }).toList();
 
                   if (filteredWorkers.isEmpty) {
-                    return const Center(
+                    return Center(
                       child: Icon(
                         AppIcons.workers,
                         size: 64,
-                        color: Colors.grey,
+                        color: colors.onSurfaceVariant,
                       ),
                     );
                   }
@@ -352,7 +352,7 @@ class _AssignWorkersViewState extends State<AssignWorkersView> {
                               borderRadius: AppRadius.mediumBorderRadius,
                               boxShadow: [
                                 BoxShadow(
-                                  color: Colors.black.withValues(alpha: 0.02),
+                                  color: colors.shadow.withValues(alpha: 0.02),
                                   blurRadius: 6,
                                   offset: const Offset(0, 2),
                                 ),
@@ -390,16 +390,16 @@ class _AssignWorkersViewState extends State<AssignWorkersView> {
                                       Spacing.verticalSpaceTiny,
                                       Row(
                                         children: [
-                                          const Icon(
+                                          Icon(
                                             AppIcons.call,
-                                            color: Colors.grey,
+                                            color: colors.onSurfaceVariant,
                                             size: 14,
                                           ),
                                           Spacing.horizontalSpaceSmall,
                                           Text(
                                             worker.phone,
-                                            style: const TextStyle(
-                                              color: Colors.grey,
+                                            style: TextStyle(
+                                              color: colors.onSurfaceVariant,
                                               fontSize: 12,
                                             ),
                                           ),
@@ -425,8 +425,8 @@ class _AssignWorkersViewState extends State<AssignWorkersView> {
                                     ),
                                     child: Text(
                                       localization.allocateButton,
-                                      style: const TextStyle(
-                                        color: Colors.white,
+                                      style: TextStyle(
+                                        color: colors.onPrimary,
                                         fontWeight: FontWeight.bold,
                                       ),
                                     ),
@@ -491,7 +491,7 @@ class _AssignWorkersViewState extends State<AssignWorkersView> {
                     ),
                     boxShadow: [
                       BoxShadow(
-                        color: Colors.black.withValues(alpha: 0.05),
+                        color: colors.shadow.withValues(alpha: 0.05),
                         blurRadius: 10,
                         offset: const Offset(0, -4),
                       ),
@@ -506,8 +506,8 @@ class _AssignWorkersViewState extends State<AssignWorkersView> {
                           children: [
                             Text(
                               localization.selectedWorkersCountLabel,
-                              style: const TextStyle(
-                                color: Colors.grey,
+                              style: TextStyle(
+                                color: colors.onSurfaceVariant,
                                 fontWeight: FontWeight.w500,
                               ),
                             ),
@@ -526,8 +526,8 @@ class _AssignWorkersViewState extends State<AssignWorkersView> {
                           children: [
                             Text(
                               localization.totalAllocatedCapacityLabel,
-                              style: const TextStyle(
-                                color: Colors.grey,
+                              style: TextStyle(
+                                color: colors.onSurfaceVariant,
                                 fontWeight: FontWeight.w500,
                               ),
                             ),
@@ -555,8 +555,8 @@ class _AssignWorkersViewState extends State<AssignWorkersView> {
                             ),
                             child: Text(
                               localization.confirmAllocationButton,
-                              style: const TextStyle(
-                                color: Colors.white,
+                              style: TextStyle(
+                                color: colors.onPrimary,
                                 fontSize: 16,
                                 fontWeight: FontWeight.bold,
                               ),
@@ -746,7 +746,7 @@ class _AssignWorkersViewState extends State<AssignWorkersView> {
               onPressed: () => Navigator.of(dialContext).pop(),
               child: Text(
                 localization.cancel,
-                style: const TextStyle(color: Colors.grey),
+                style: TextStyle(color: colors.onSurfaceVariant),
               ),
             ),
             ElevatedButton(
@@ -782,7 +782,7 @@ class _AssignWorkersViewState extends State<AssignWorkersView> {
               style: ElevatedButton.styleFrom(backgroundColor: colors.primary),
               child: Text(
                 localization.confirm,
-                style: const TextStyle(color: Colors.white),
+                style: TextStyle(color: colors.onPrimary),
               ),
             ),
           ],

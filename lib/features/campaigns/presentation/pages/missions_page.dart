@@ -50,21 +50,21 @@ class _MissionsPageState extends State<MissionsPage> {
     if (status is SurveyingMissionStatus) {
       return colors.tertiary;
     } else if (status is EstimatingMissionStatus) {
-      return Colors.deepOrange;
+      return colors.error.withValues(alpha: 0.85);
     } else if (status is PendingApprovalMissionStatus) {
-      return Colors.orange;
+      return colors.secondary.withValues(alpha: 0.85);
     } else if (status is ApprovedMissionStatus) {
       return colors.secondary;
     } else if (status is PurchasingMissionStatus) {
-      return Colors.amber;
+      return colors.tertiary.withValues(alpha: 0.85);
     } else if (status is ExecutingMissionStatus) {
       return colors.primary;
     } else if (status is SettlingMissionStatus) {
-      return Colors.indigo;
+      return colors.primaryContainer;
     } else if (status is CompletedMissionStatus) {
-      return Colors.teal;
+      return colors.primary;
     } else {
-      return Colors.grey;
+      return colors.onSurfaceVariant;
     }
   }
 
@@ -276,7 +276,9 @@ class _MissionsPageState extends State<MissionsPage> {
           children: [
             Text(
               label,
-              style: AppTextTheme.bodySmall.copyWith(color: Colors.grey),
+              style: AppTextTheme.bodySmall.copyWith(
+                color: Theme.of(context).colorScheme.onSurfaceVariant,
+              ),
             ),
             Text(
               value,
@@ -324,7 +326,7 @@ class _MissionsPageState extends State<MissionsPage> {
                     decoration: InputDecoration(
                       hintText: localization.searchMissionHint,
                       hintStyle: AppTextTheme.bodyMedium.copyWith(
-                        color: Colors.grey,
+                        color: colors.onSurfaceVariant,
                       ),
                       prefixIcon: Icon(
                         AppIcons.search,
@@ -422,15 +424,15 @@ class _MissionsPageState extends State<MissionsPage> {
           color: isSelected ? colors.primary : colors.surface,
           borderRadius: AppRadius.borderRadiusLarge,
           border: Border.all(
-            color: isSelected ? colors.primary : colors.surfaceContainerHighest,
+            color: isSelected ? colors.primary : colors.outline,
           ),
         ),
         child: Text(
           text,
           style: AppTextTheme.labelMedium.copyWith(
             color: isSelected
-                ? Colors.white
-                : colors.onSurface.withValues(alpha: 0.7),
+                ? colors.onPrimary
+                  : colors.onSurfaceVariant,
             fontWeight: FontWeight.bold,
           ),
         ),
@@ -499,7 +501,7 @@ class _MissionsPageState extends State<MissionsPage> {
                       child: Text(
                         statusText,
                         style: AppTextTheme.labelSmall.copyWith(
-                          color: statusColor,
+                          color: colors.onSurface,
                           fontWeight: FontWeight.bold,
                         ),
                       ),
@@ -513,7 +515,7 @@ class _MissionsPageState extends State<MissionsPage> {
                   Text(
                     mission.description!,
                     style: AppTextTheme.bodyMedium.copyWith(
-                      color: colors.onSurfaceVariant.withValues(alpha: 0.7),
+                      color: colors.onSurfaceVariant,
                     ),
                     maxLines: 2,
                     overflow: TextOverflow.ellipsis,
@@ -528,7 +530,7 @@ class _MissionsPageState extends State<MissionsPage> {
                     Text(
                       localization.budgetProgress,
                       style: AppTextTheme.bodySmall.copyWith(
-                        color: Colors.grey,
+                        color: colors.onSurfaceVariant,
                       ),
                     ),
                     Text(
@@ -537,9 +539,7 @@ class _MissionsPageState extends State<MissionsPage> {
                           : '$progressPercent%',
                       style: AppTextTheme.bodySmall.copyWith(
                         fontWeight: FontWeight.bold,
-                        color: budgetProgress >= 1.0
-                            ? Colors.teal
-                            : colors.primary,
+                        color: colors.primary,
                       ),
                     ),
                   ],
@@ -550,9 +550,9 @@ class _MissionsPageState extends State<MissionsPage> {
                   child: LinearProgressIndicator(
                     value: budgetProgress,
                     minHeight: 6,
-                    backgroundColor: colors.surfaceContainerHighest,
+                    backgroundColor: colors.surfaceContainerLow,
                     valueColor: AlwaysStoppedAnimation<Color>(
-                      budgetProgress >= 1.0 ? Colors.teal : colors.primary,
+                      colors.primary,
                     ),
                   ),
                 ),
@@ -562,7 +562,7 @@ class _MissionsPageState extends State<MissionsPage> {
                     children: [
                       Icon(
                         AppIcons.calendar,
-                        color: colors.onSurfaceVariant.withValues(alpha: 0.6),
+                        color: colors.onSurfaceVariant,
                         size: 14,
                       ),
                       Spacing.horizontalSpaceSmall,
@@ -572,7 +572,7 @@ class _MissionsPageState extends State<MissionsPage> {
                           mission.endDate ?? '?',
                         ),
                         style: AppTextTheme.bodySmall.copyWith(
-                          color: colors.onSurfaceVariant.withValues(alpha: 0.6),
+                          color: colors.onSurfaceVariant,
                         ),
                       ),
                     ],

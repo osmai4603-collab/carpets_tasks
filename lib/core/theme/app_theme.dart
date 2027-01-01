@@ -1,6 +1,8 @@
 import 'package:carpets_tasks/core/constants/app_radius.dart';
+import 'package:carpets_tasks/core/constants/app_spacing.dart';
 import 'package:flutter/material.dart';
 import 'app_color_scheme.dart';
+import 'app_semantic_colors.dart';
 import 'app_text_theme.dart';
 
 sealed class AppTheme {
@@ -9,11 +11,13 @@ sealed class AppTheme {
   static ThemeData get lightTheme => _buildTheme(
     colorScheme: AppColorScheme.light,
     textTheme: AppTextTheme.textTheme,
+    extensions: [AppSemanticColors.light],
   );
 
   static ThemeData get darkTheme => _buildTheme(
     colorScheme: AppColorScheme.dark,
     textTheme: AppTextTheme.textTheme,
+    extensions: [AppSemanticColors.dark],
   );
 
   static ThemeData _buildTheme({
@@ -39,7 +43,7 @@ sealed class AppTheme {
           fontWeight: FontWeight.w600,
           color: colorScheme.primary,
         ),
-        iconTheme: IconThemeData(color: colorScheme.onPrimary),
+        iconTheme: IconThemeData(color: colorScheme.onSurface),
       ),
 
       // Tonal Layers - Surface 1 (Cards)
@@ -48,10 +52,7 @@ sealed class AppTheme {
         elevation: 0,
         shape: RoundedRectangleBorder(
           borderRadius: AppRadius.borderRadiusLarge, // 16px
-          side: BorderSide(
-            color: colorScheme.outlineVariant.withValues(alpha: 0.3),
-            width: 1,
-          ),
+          side: BorderSide(color: colorScheme.outline, width: 1),
         ),
         margin: EdgeInsets.zero,
       ),
@@ -61,27 +62,27 @@ sealed class AppTheme {
         filled: true,
         fillColor: colorScheme.surfaceContainerLow,
         border: OutlineInputBorder(
-          borderRadius: AppRadius.borderRadiusMedium, // 8px
-          borderSide: BorderSide(color: colorScheme.outlineVariant),
+          borderRadius: AppRadius.borderRadiusSmall, // 8px
+          borderSide: BorderSide(color: colorScheme.outline),
         ),
         enabledBorder: OutlineInputBorder(
-          borderRadius: AppRadius.borderRadiusMedium,
-          borderSide: BorderSide(color: colorScheme.outlineVariant),
+          borderRadius: AppRadius.borderRadiusSmall, // 8px
+          borderSide: BorderSide(color: colorScheme.outline),
         ),
         focusedBorder: OutlineInputBorder(
-          borderRadius: AppRadius.borderRadiusMedium,
+          borderRadius: AppRadius.borderRadiusSmall, // 8px
           borderSide: BorderSide(
             color: colorScheme.secondary,
             width: 2,
           ), // Sand Gold Focus
         ),
         errorBorder: OutlineInputBorder(
-          borderRadius: AppRadius.borderRadiusMedium,
+          borderRadius: AppRadius.borderRadiusSmall, // 8px
           borderSide: BorderSide(color: colorScheme.error),
         ),
-        contentPadding: const EdgeInsets.symmetric(
-          horizontal: 16,
-          vertical: 16,
+        contentPadding: Spacing.inputFieldContentPadding,
+        constraints: const BoxConstraints(
+          minHeight: Spacing.inputFieldMinHeight,
         ),
         labelStyle: textTheme.labelLarge?.copyWith(
           color: colorScheme.onSurfaceVariant,
@@ -101,7 +102,7 @@ sealed class AppTheme {
           foregroundColor: colorScheme.onPrimary,
           minimumSize: const Size(double.infinity, 56),
           shape: RoundedRectangleBorder(
-            borderRadius: AppRadius.borderRadiusMedium, // 8px
+            borderRadius: AppRadius.borderRadiusMedium, // 12px
           ),
           elevation: 0,
           textStyle: textTheme.titleMedium?.copyWith(
@@ -123,6 +124,28 @@ sealed class AppTheme {
             fontWeight: FontWeight.bold,
           ),
         ),
+      ),
+
+      navigationBarTheme: NavigationBarThemeData(
+        backgroundColor: colorScheme.surface,
+        indicatorColor: colorScheme.primaryContainer,
+        iconTheme: WidgetStateProperty.resolveWith((states) {
+          final isSelected = states.contains(WidgetState.selected);
+          return IconThemeData(
+            color: isSelected
+                ? colorScheme.onPrimaryContainer
+                : colorScheme.onSurfaceVariant,
+          );
+        }),
+        labelTextStyle: WidgetStateProperty.resolveWith((states) {
+          final isSelected = states.contains(WidgetState.selected);
+          return textTheme.labelSmall?.copyWith(
+            color: isSelected
+                ? colorScheme.onPrimaryContainer
+                : colorScheme.onSurfaceVariant,
+            fontWeight: isSelected ? FontWeight.bold : FontWeight.normal,
+          );
+        }),
       ),
 
       // Bottom Navigation Bar with Mandatory Labels

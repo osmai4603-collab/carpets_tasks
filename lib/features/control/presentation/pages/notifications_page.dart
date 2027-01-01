@@ -143,7 +143,7 @@ class _NotificationsViewState extends State<NotificationsView> {
               label: Text(
                 cat['label']!,
                 style: TextStyle(
-                  color: isSelected ? Colors.white : colors.onSurface,
+                  color: isSelected ? colors.onPrimary : colors.onSurface,
                 ),
               ),
               selected: isSelected,
@@ -219,7 +219,7 @@ class _NotificationsViewState extends State<NotificationsView> {
           color: colors.error,
           borderRadius: AppRadius.mediumBorderRadius,
         ),
-        child: const Icon(AppIcons.delete, color: Colors.white),
+        child: Icon(AppIcons.delete, color: colors.onError),
       ),
       onDismissed: (_) {
         context.read<NotificationsCubit>().deleteNotification(notification.id);
@@ -274,8 +274,8 @@ class _NotificationsViewState extends State<NotificationsView> {
                   ),
                   child: Text(
                     localization.newLabel,
-                    style: const TextStyle(
-                      color: Colors.white,
+                    style: TextStyle(
+                      color: colors.onPrimary,
                       fontSize: 8,
                       fontWeight: FontWeight.bold,
                     ),

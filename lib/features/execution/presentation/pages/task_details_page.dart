@@ -102,7 +102,7 @@ class _TaskDetailsViewState extends State<TaskDetailsView> {
         elevation: 0,
         centerTitle: true,
         leading: IconButton(
-          icon: const Icon(AppIcons.back, color: Colors.black),
+          icon: Icon(AppIcons.back, color: colors.onSurface),
           onPressed: () => Navigator.of(context).pop(),
         ),
         actions: [
@@ -178,7 +178,7 @@ class _TaskDetailsViewState extends State<TaskDetailsView> {
                   borderRadius: AppRadius.largeBorderRadius,
                   boxShadow: [
                     BoxShadow(
-                      color: Colors.black.withValues(alpha: 0.02),
+                      color: colors.shadow.withValues(alpha: 0.02),
                       blurRadius: 10,
                       offset: const Offset(0, 4),
                     ),
@@ -280,7 +280,7 @@ class _TaskDetailsViewState extends State<TaskDetailsView> {
                   borderRadius: AppRadius.largeBorderRadius,
                   boxShadow: [
                     BoxShadow(
-                      color: Colors.black.withValues(alpha: 0.02),
+                      color: colors.shadow.withValues(alpha: 0.02),
                       blurRadius: 10,
                       offset: const Offset(0, 4),
                     ),
@@ -334,7 +334,7 @@ class _TaskDetailsViewState extends State<TaskDetailsView> {
                   borderRadius: AppRadius.largeBorderRadius,
                   boxShadow: [
                     BoxShadow(
-                      color: Colors.black.withValues(alpha: 0.02),
+                      color: colors.shadow.withValues(alpha: 0.02),
                       blurRadius: 10,
                       offset: const Offset(0, 4),
                     ),
@@ -391,14 +391,16 @@ class _TaskDetailsViewState extends State<TaskDetailsView> {
                         } else if (state is TaskWorkersLoaded) {
                           final assignments = state.workers;
                           if (assignments.isEmpty) {
-                            return const Padding(
+                            return Padding(
                               padding: EdgeInsets.symmetric(
                                 vertical: Spacing.medium,
                               ),
                               child: Center(
                                 child: Text(
                                   'لم يتم تعيين عمال بعد لهذه المهمة.',
-                                  style: TextStyle(color: Colors.grey),
+                                  style: TextStyle(
+                                    color: colors.onSurfaceVariant,
+                                  ),
                                 ),
                               ),
                             );
@@ -431,9 +433,9 @@ class _TaskDetailsViewState extends State<TaskDetailsView> {
                                         CircleAvatar(
                                           backgroundColor:
                                               colors.surfaceContainerHighest,
-                                          child: const Icon(
+                                          child: Icon(
                                             AppIcons.person,
-                                            color: Colors.grey,
+                                            color: colors.onSurfaceVariant,
                                           ),
                                         ),
                                         Spacing.horizontalSpaceMedium,
@@ -451,8 +453,9 @@ class _TaskDetailsViewState extends State<TaskDetailsView> {
                                               ),
                                               Text(
                                                 'الحصة: ${assignment.assignedArea.toInt()} م²',
-                                                style: const TextStyle(
-                                                  color: Colors.grey,
+                                                style: TextStyle(
+                                                    color:
+                                                      colors.onSurfaceVariant,
                                                   fontSize: 12,
                                                 ),
                                               ),
@@ -460,9 +463,9 @@ class _TaskDetailsViewState extends State<TaskDetailsView> {
                                           ),
                                         ),
                                         IconButton(
-                                          icon: const Icon(
+                                          icon: Icon(
                                             AppIcons.call,
-                                            color: Colors.green,
+                                            color: colors.primary,
                                           ),
                                           onPressed: () {
                                             ScaffoldMessenger.of(
@@ -477,9 +480,9 @@ class _TaskDetailsViewState extends State<TaskDetailsView> {
                                           },
                                         ),
                                         IconButton(
-                                          icon: const Icon(
+                                          icon: Icon(
                                             AppIcons.delete,
-                                            color: Colors.red,
+                                            color: colors.error,
                                           ),
                                           onPressed: () {
                                             context
@@ -584,8 +587,8 @@ class _TaskDetailsViewState extends State<TaskDetailsView> {
                         ),
                         child: Text(
                           localization.completeTaskButton,
-                          style: const TextStyle(
-                            color: Colors.white,
+                          style: TextStyle(
+                            color: colors.onPrimary,
                             fontWeight: FontWeight.bold,
                           ),
                         ),
@@ -605,7 +608,10 @@ class _TaskDetailsViewState extends State<TaskDetailsView> {
   Widget _buildIndicatorStats(ColorScheme colors, String label, String value) {
     return Column(
       children: [
-        Text(label, style: const TextStyle(color: Colors.grey, fontSize: 11)),
+        Text(
+          label,
+          style: TextStyle(color: colors.onSurfaceVariant, fontSize: 11),
+        ),
         Spacing.verticalSpaceTiny,
         Text(
           value,
@@ -655,7 +661,10 @@ class _TaskDetailsViewState extends State<TaskDetailsView> {
                 children: [
                   Text(
                     requiredText,
-                    style: const TextStyle(color: Colors.grey, fontSize: 12),
+                    style: TextStyle(
+                      color: colors.onSurfaceVariant,
+                      fontSize: 12,
+                    ),
                   ),
                   Text(
                     deliveredText,

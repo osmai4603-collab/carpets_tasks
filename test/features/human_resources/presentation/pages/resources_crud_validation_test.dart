@@ -1,4 +1,5 @@
 import 'package:carpets_tasks/core/enums/transporter_type_enum.dart';
+import 'package:carpets_tasks/core/theme/app_theme.dart';
 import 'package:carpets_tasks/features/human_resources/domain/entities/transporter_entity.dart';
 import 'package:carpets_tasks/features/human_resources/domain/entities/worker_entity.dart';
 import 'package:carpets_tasks/features/human_resources/presentation/cubit/transporters_cubit.dart';
@@ -150,6 +151,8 @@ void main() {
         localizationsDelegates: AppLocalizations.localizationsDelegates,
         supportedLocales: AppLocalizations.supportedLocales,
         locale: const Locale('ar'),
+        theme: AppTheme.lightTheme,
+        darkTheme: AppTheme.darkTheme,
         home: MultiBlocProvider(
           providers: [
             BlocProvider<WorkersCubit>.value(value: workersCubit),

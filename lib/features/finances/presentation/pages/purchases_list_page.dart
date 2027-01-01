@@ -257,7 +257,7 @@ class _PurchasesListViewState extends State<PurchasesListView> {
                     value: spentPercent,
                     backgroundColor: colors.onPrimary.withValues(alpha: 0.2),
                     valueColor: AlwaysStoppedAnimation<Color>(
-                      spentPercent > 0.9 ? Colors.redAccent : colors.onPrimary,
+                      spentPercent > 0.9 ? colors.error : colors.onPrimary,
                     ),
                     minHeight: 8,
                   ),

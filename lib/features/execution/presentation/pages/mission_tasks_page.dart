@@ -6,6 +6,7 @@ import '../../../../core/constants/app_icons.dart';
 import '../../../../core/constants/app_radius.dart';
 import '../../../../core/constants/app_spacing.dart';
 import '../../../../core/enums/mosque_task_status.dart';
+import '../../../../core/theme/app_semantic_colors.dart';
 import '../../../../init_dependencies.dart';
 import '../../../human_resources/presentation/cubit/mosques_cubit.dart';
 import '../../../human_resources/presentation/cubit/mosques_state.dart';
@@ -77,7 +78,7 @@ class _MissionTasksViewState extends State<MissionTasksView> {
         elevation: 0,
         centerTitle: true,
         leading: IconButton(
-          icon: const Icon(AppIcons.back, color: Colors.black),
+          icon: Icon(AppIcons.back, color: colors.onSurface),
           onPressed: () => Navigator.of(context).pop(),
         ),
       ),
@@ -148,7 +149,7 @@ class _MissionTasksViewState extends State<MissionTasksView> {
                   Text(
                     'الحملة الحالية',
                     style: TextStyle(
-                      color: Colors.white.withValues(alpha: 0.8),
+                        color: colors.onPrimary,
                       fontSize: 12,
                       fontWeight: FontWeight.w500,
                     ),
@@ -156,8 +157,8 @@ class _MissionTasksViewState extends State<MissionTasksView> {
                   Spacing.verticalSpaceTiny,
                   Text(
                     widget.campaignName,
-                    style: const TextStyle(
-                      color: Colors.white,
+                    style: TextStyle(
+                      color: colors.onPrimary,
                       fontSize: 18,
                       fontWeight: FontWeight.bold,
                     ),
@@ -181,22 +182,22 @@ class _MissionTasksViewState extends State<MissionTasksView> {
                         children: [
                           Icon(
                             AppIcons.mosque,
-                            color: Colors.white.withValues(alpha: 0.9),
+                            color: colors.onPrimary,
                             size: 16,
                           ),
                           Spacing.horizontalSpaceSmall,
                           Text(
                             'المساجد المستهدفة: $total مساجد',
                             style: TextStyle(
-                              color: Colors.white.withValues(alpha: 0.9),
+                              color: colors.onPrimary,
                               fontSize: 12,
                             ),
                           ),
                           const Spacer(),
                           Text(
                             'نسبة الإنجاز: $completed/$total',
-                            style: const TextStyle(
-                              color: Colors.white,
+                              style: TextStyle(
+                                color: colors.onPrimary,
                               fontSize: 12,
                               fontWeight: FontWeight.bold,
                             ),
@@ -318,10 +319,10 @@ class _MissionTasksViewState extends State<MissionTasksView> {
                                   color: colors.primary.withValues(alpha: 0.2),
                                 ),
                                 Spacing.verticalSpaceMedium,
-                                const Text(
+                                Text(
                                   'لا توجد مهام مطابقة للمرشح المحدد.',
                                   style: TextStyle(
-                                    color: Colors.grey,
+                                    color: colors.onSurfaceVariant,
                                     fontWeight: FontWeight.bold,
                                   ),
                                 ),
@@ -423,7 +424,7 @@ class _MissionTasksViewState extends State<MissionTasksView> {
               title,
               style: TextStyle(
                 color: isActive
-                    ? Colors.white
+                    ? colors.onPrimary
                     : colors.onSurface.withValues(alpha: 0.7),
                 fontSize: 12,
                 fontWeight: FontWeight.bold,
@@ -433,7 +434,9 @@ class _MissionTasksViewState extends State<MissionTasksView> {
             Container(
               padding: const EdgeInsets.all(4),
               decoration: BoxDecoration(
-                color: isActive ? Colors.white : colors.surfaceContainerHighest,
+                color: isActive
+                  ? colors.onPrimary
+                  : colors.surfaceContainerHighest,
                 shape: BoxShape.circle,
               ),
               child: Text(
@@ -462,13 +465,15 @@ class _MissionTasksViewState extends State<MissionTasksView> {
     AppLocalizations localization,
   ) {
     // Determine status design
-    Color statusColor = colors.secondary;
+    final semanticColors = Theme.of(context)
+        .extension<AppSemanticColors>()!;
+    Color statusColor = semanticColors.warning;
     String statusText = 'قيد التنفيذ';
     if (task.taskStatus == MissionTaskStatus.completed) {
-      statusColor = colors.primary;
+      statusColor = semanticColors.success;
       statusText = 'مكتمل';
     } else if (task.taskStatus == MissionTaskStatus.pending) {
-      statusColor = Colors.blue;
+      statusColor = semanticColors.info;
       statusText = 'معلق';
     }
 
@@ -495,14 +500,14 @@ class _MissionTasksViewState extends State<MissionTasksView> {
         borderRadius: AppRadius.mediumBorderRadius,
         boxShadow: [
           BoxShadow(
-            color: Colors.black.withValues(alpha: 0.02),
+            color: colors.shadow.withValues(alpha: 0.02),
             blurRadius: 6,
             offset: const Offset(0, 2),
           ),
         ],
       ),
       child: Material(
-        color: Colors.transparent,
+        color: colors.surface.withValues(alpha: 0),
         borderRadius: AppRadius.mediumBorderRadius,
         child: InkWell(
           onTap: () async {
@@ -574,7 +579,10 @@ class _MissionTasksViewState extends State<MissionTasksView> {
                     Spacing.horizontalSpaceTiny,
                     Text(
                       mosque.district,
-                      style: const TextStyle(color: Colors.grey, fontSize: 12),
+                      style: TextStyle(
+                        color: colors.onSurfaceVariant,
+                        fontSize: 12,
+                      ),
                     ),
                     const Spacer(),
                     Container(
@@ -632,9 +640,12 @@ class _MissionTasksViewState extends State<MissionTasksView> {
                 Row(
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
-                    const Text(
+                    Text(
                       'تحديث الحالة السريع:',
-                      style: TextStyle(color: Colors.grey, fontSize: 11),
+                      style: TextStyle(
+                        color: colors.onSurfaceVariant,
+                        fontSize: 11,
+                      ),
                     ),
                     DropdownButton<String>(
                       value: task.taskStatus.name,

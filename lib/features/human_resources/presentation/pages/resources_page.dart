@@ -3,6 +3,7 @@ import 'package:carpets_tasks/core/constants/app_radius.dart';
 import 'package:carpets_tasks/core/constants/app_sizes.dart';
 import 'package:carpets_tasks/core/constants/app_spacing.dart';
 import 'package:carpets_tasks/core/theme/app_text_theme.dart';
+import 'package:carpets_tasks/core/theme/app_semantic_colors.dart';
 import 'package:carpets_tasks/features/control/presentation/pages/settings_page.dart';
 import 'package:carpets_tasks/l10n/app_localizations.dart';
 import 'package:carpets_tasks/features/human_resources/presentation/cubit/workers_cubit.dart';
@@ -284,6 +285,8 @@ class _ResourcesPageState extends State<ResourcesPage> {
     ColorScheme colors,
   ) {
     final initials = _getInitials(worker.name);
+    final semanticColors = Theme.of(context)
+        .extension<AppSemanticColors>()!;
 
     return Container(
       margin: const EdgeInsets.only(bottom: Spacing.medium),
@@ -377,7 +380,7 @@ class _ResourcesPageState extends State<ResourcesPage> {
               Icon(
                 AppIcons.star,
                 size: AppSizes.iconSmall,
-                color: Colors.amber,
+                color: semanticColors.warning,
               ),
               Spacing.horizontalSpaceSmall,
               Text(

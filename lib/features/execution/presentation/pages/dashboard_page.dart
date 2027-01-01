@@ -187,16 +187,16 @@ class DashboardOverviewTab extends StatelessWidget {
                   children: [
                     Text(
                       localization.dashboardWelcomeBackLabel,
-                      style: const TextStyle(
-                        color: Colors.white70,
+                      style: TextStyle(
+                        color: colors.onPrimary,
                         fontSize: 13,
                       ),
                     ),
                     Spacing.verticalSpaceTiny,
                     Text(
                       localization.fieldOperationsSupervisorTitle,
-                      style: const TextStyle(
-                        color: Colors.white,
+                      style: TextStyle(
+                        color: colors.onPrimary,
                         fontSize: 20,
                         fontWeight: FontWeight.bold,
                       ),
@@ -205,7 +205,7 @@ class DashboardOverviewTab extends StatelessWidget {
                     Text(
                       localization.executiveDashboardSubtitle,
                       style: TextStyle(
-                        color: Colors.white.withValues(alpha: 0.9),
+                        color: colors.onPrimary,
                         fontSize: 12,
                         height: 1.5,
                       ),
@@ -246,10 +246,10 @@ class DashboardOverviewTab extends StatelessWidget {
                         color: colors.onSurface,
                       ),
                     ),
-                    const Icon(
+                    Icon(
                       AppIcons.arrowForward,
                       size: 16,
-                      color: Colors.grey,
+                      color: colors.onSurfaceVariant,
                     ),
                   ],
                 ),
@@ -284,7 +284,7 @@ class DashboardOverviewTab extends StatelessWidget {
                         child: Center(
                           child: Text(
                             localization.noCampaignsMessage,
-                            style: const TextStyle(color: Colors.grey),
+                            style: TextStyle(color: colors.onSurfaceVariant),
                           ),
                         ),
                       );
@@ -324,14 +324,14 @@ class DashboardOverviewTab extends StatelessWidget {
         borderRadius: AppRadius.mediumBorderRadius,
         boxShadow: [
           BoxShadow(
-            color: Colors.black.withValues(alpha: 0.01),
+            color: colors.shadow.withValues(alpha: 0.01),
             blurRadius: 10,
             offset: const Offset(0, 4),
           ),
         ],
       ),
       child: Material(
-        color: Colors.transparent,
+        color: colors.surface.withValues(alpha: 0),
         borderRadius: AppRadius.mediumBorderRadius,
         child: InkWell(
           onTap: () {
@@ -392,7 +392,10 @@ class DashboardOverviewTab extends StatelessWidget {
                     mission.description!.isNotEmpty) ...[
                   Text(
                     mission.description!,
-                    style: const TextStyle(color: Colors.grey, fontSize: 12),
+                    style: TextStyle(
+                      color: colors.onSurfaceVariant,
+                      fontSize: 12,
+                    ),
                     maxLines: 2,
                     overflow: TextOverflow.ellipsis,
                   ),
@@ -406,7 +409,10 @@ class DashboardOverviewTab extends StatelessWidget {
                       '${localization.installationPricePerMeter}: '
                       '${mission.installationPricePerMeter.toInt()} '
                       '${localization.currencyYER}/m²',
-                      style: const TextStyle(color: Colors.grey, fontSize: 12),
+                      style: TextStyle(
+                        color: colors.onSurfaceVariant,
+                        fontSize: 12,
+                      ),
                     ),
                     const Spacer(),
                     Text(

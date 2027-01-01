@@ -9,7 +9,7 @@ sealed class AppColorScheme {
     primary: const Color(0xFF004532),
     onPrimary: const Color(0xFFFFFFFF),
     primaryContainer: const Color(0xFF065F46),
-    onPrimaryContainer: const Color(0xFF8BD6B7),
+    onPrimaryContainer: AppColors.light.neutral.color50,
     inversePrimary: const Color(0xFF8BD6B6),
 
     // Info (Secondary)
@@ -19,10 +19,10 @@ sealed class AppColorScheme {
     onSecondaryContainer: const Color(0xFF785A1C),
 
     // Success (Tertiary)
-    tertiary: const Color(0xFF323D50),
-    onTertiary: const Color(0xFFFFFFFF),
-    tertiaryContainer: const Color(0xFF495468),
-    onTertiaryContainer: const Color(0xFFBDC8E0),
+    tertiary: AppColors.light.success.color700,
+    onTertiary: AppColors.light.neutral.color50,
+    tertiaryContainer: AppColors.light.success.color100,
+    onTertiaryContainer: AppColors.light.success.color900,
 
     // Error
     error: const Color(0xFFBA1A1A),
@@ -74,25 +74,25 @@ sealed class AppColorScheme {
 
     // Brand (Primary)
     primary: AppColors.dark.brand.color500,
-    onPrimary: AppColors.dark.brand.color50,
+    onPrimary: AppColors.dark.neutral.color50,
     primaryContainer: AppColors.dark.brand.color700,
-    onPrimaryContainer: AppColors.dark.brand.color100,
+    onPrimaryContainer: AppColors.dark.neutral.color50,
 
     // Info (Secondary)
     secondary: AppColors.dark.info.color500,
-    onSecondary: AppColors.dark.info.color50,
+    onSecondary: AppColors.dark.neutral.color50,
     secondaryContainer: AppColors.dark.info.color700,
     onSecondaryContainer: AppColors.dark.info.color100,
 
     // Success (Tertiary)
     tertiary: AppColors.dark.success.color500,
     onTertiary: AppColors.dark.success.color50,
-    tertiaryContainer: AppColors.dark.success.color700,
-    onTertiaryContainer: AppColors.dark.success.color100,
+    tertiaryContainer: AppColors.dark.success.color50,
+    onTertiaryContainer: AppColors.dark.success.color900,
 
     // Error
     error: AppColors.dark.error.color500,
-    onError: AppColors.dark.error.color50,
+    onError: AppColors.dark.neutral.color50,
     errorContainer: AppColors.dark.error.color700,
     onErrorContainer: AppColors.dark.error.color100,
 

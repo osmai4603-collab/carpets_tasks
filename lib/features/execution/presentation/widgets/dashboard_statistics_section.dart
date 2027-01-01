@@ -258,7 +258,7 @@ class DashboardStatisticsSection extends StatelessWidget {
         borderRadius: AppRadius.mediumBorderRadius,
         boxShadow: [
           BoxShadow(
-            color: Colors.black.withValues(alpha: 0.01),
+            color: colors.shadow.withValues(alpha: 0.01),
             blurRadius: 10,
             offset: const Offset(0, 4),
           ),
@@ -276,7 +276,10 @@ class DashboardStatisticsSection extends StatelessWidget {
             child: Icon(icon, color: colors.primary, size: 20),
           ),
           Spacing.verticalSpaceMedium,
-          Text(title, style: const TextStyle(color: Colors.grey, fontSize: 11)),
+          Text(
+            title,
+            style: TextStyle(color: colors.onSurfaceVariant, fontSize: 11),
+          ),
           Spacing.verticalSpaceTiny,
           Text(
             value,

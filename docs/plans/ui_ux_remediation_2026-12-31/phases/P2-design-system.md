@@ -4,9 +4,11 @@
 - **المهارات المطلوبة:** `design-system-tokens-auditor`, `color-contrast-auditor`, `ui-design-principles-auditor`
 
 ## الهدف
+
 بناء وتوحيد Design Tokens ومكونات الواجهة المشتركة (`Buttons`, `Cards`, `InputFields`) في الوضعين الفاتح والداكن مع تحقيق متطلبات تباين WCAG 2.2 AA والالتزام بـ `ui_standards.md`.
 
 ## النطاق الأساسي
+
 - إصلاح `AppTheme.appBarTheme.iconTheme` (`colorScheme.onSurface` / `primary` بدلاً من `onPrimary` على خلفية `surface`).
 - تحسين تمييز `CardThemeData` في الوضعين وخاصة الوضع الداكن (Surface contrast & border).
 - ضبط `inputDecorationTheme`: استخدام `AppRadius.borderRadiusSmall` (**8.0px**) بدلاً من `borderRadiusMedium` (12.0px)، وتصحيح التعليق المضلل الحالي في `lib/core/theme/app_theme.dart`، وتقليل `contentPadding` وتوحيد الارتفاع/العرض.
@@ -14,7 +16,9 @@
 - توثيق المواصفة في `docs/UI_DESIGN_SYSTEM_SPECIFICATION.md`.
 
 ## مصفوفة Light/Dark Mode الإلزامية (14 فئة مسماة)
+
 يجب توثيق وفحص كل فئة في الوضعين الفاتح والداكن:
+
 1. AppBar
 2. Buttons (Filled/Outlined/Text/Icon)
 3. Cards
@@ -31,4 +35,5 @@
 14. Surfaces/Dividers/Section backgrounds
 
 ## معايير القبول المرتبطة
+
 - AC-UIUX-DS-01..04 (انظر عقد WP/VC).

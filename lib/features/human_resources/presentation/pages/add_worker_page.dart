@@ -152,8 +152,8 @@ class _AddWorkerPageState extends State<AddWorkerPage> {
                   ),
                 ),
                 if (state.isLoading)
-                  const ColoredBox(
-                    color: Colors.black26,
+                  ColoredBox(
+                    color: colors.scrim.withValues(alpha: 0.26),
                     child: Center(child: CircularProgressIndicator()),
                   ),
               ],

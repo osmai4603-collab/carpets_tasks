@@ -112,7 +112,7 @@ class _MediaGalleryViewState extends State<MediaGalleryView> {
         elevation: 0,
         centerTitle: true,
         leading: IconButton(
-          icon: const Icon(AppIcons.back, color: Colors.black),
+          icon: Icon(AppIcons.back, color: colors.onSurface),
           onPressed: () => Navigator.of(context).pop(),
         ),
         actions: [
@@ -263,7 +263,7 @@ class _MediaGalleryViewState extends State<MediaGalleryView> {
                             Text(
                               localization.mediaEmptyTitle,
                               style: TextStyle(
-                                color: Colors.grey,
+                                color: colors.onSurfaceVariant,
                                 fontWeight: FontWeight.bold,
                               ),
                             ),
@@ -271,7 +271,7 @@ class _MediaGalleryViewState extends State<MediaGalleryView> {
                             Text(
                               localization.mediaEmptyBody,
                               style: TextStyle(
-                                color: Colors.grey,
+                                color: colors.onSurfaceVariant,
                                 fontSize: 12,
                               ),
                             ),
@@ -300,7 +300,7 @@ class _MediaGalleryViewState extends State<MediaGalleryView> {
                             borderRadius: AppRadius.mediumBorderRadius,
                             boxShadow: [
                               BoxShadow(
-                                color: Colors.black.withValues(alpha: 0.02),
+                                color: colors.shadow.withValues(alpha: 0.02),
                                 blurRadius: 6,
                                 offset: const Offset(0, 2),
                               ),
@@ -320,7 +320,9 @@ class _MediaGalleryViewState extends State<MediaGalleryView> {
                                     fit: StackFit.expand,
                                     children: [
                                       Material(
-                                        color: Colors.transparent,
+                                        color: colors.surface.withValues(
+                                          alpha: 0,
+                                        ),
                                         child: InkWell(
                                           onTap: () => _openMedia(item),
                                           child: _buildMediaThumbnail(
@@ -336,8 +338,10 @@ class _MediaGalleryViewState extends State<MediaGalleryView> {
                                           onPressed: () =>
                                               _confirmDeleteMedia(item),
                                           style: IconButton.styleFrom(
-                                            backgroundColor: Colors.black54,
-                                            foregroundColor: Colors.white,
+                                            backgroundColor: colors.inverseSurface
+                                              .withValues(alpha: 0.54),
+                                            foregroundColor:
+                                              colors.onInverseSurface,
                                             minimumSize: const Size(32, 32),
                                             padding: const EdgeInsets.all(6),
                                           ),
@@ -375,8 +379,8 @@ class _MediaGalleryViewState extends State<MediaGalleryView> {
                                       children: [
                                         Text(
                                           '${item.createdAt.day}/${item.createdAt.month}/${item.createdAt.year}',
-                                          style: const TextStyle(
-                                            color: Colors.grey,
+                                          style: TextStyle(
+                                            color: colors.onSurfaceVariant,
                                             fontSize: 10,
                                           ),
                                         ),
@@ -385,7 +389,7 @@ class _MediaGalleryViewState extends State<MediaGalleryView> {
                                               ? AppIcons.camera
                                               : AppIcons.video,
                                           size: 14,
-                                          color: Colors.grey,
+                                          color: colors.onSurfaceVariant,
                                         ),
                                       ],
                                     ),
@@ -414,8 +418,21 @@ class _MediaGalleryViewState extends State<MediaGalleryView> {
         fit: StackFit.expand,
         children: [
           _buildPlaceholderThumbnail(item, colors),
-          const Center(
-            child: Icon(Icons.play_circle_fill, color: Colors.white, size: 52),
+          Center(
+            child: DecoratedBox(
+              decoration: BoxDecoration(
+                color: colors.inverseSurface.withValues(alpha: 0.72),
+                shape: BoxShape.circle,
+              ),
+              child: Padding(
+                padding: const EdgeInsets.all(6),
+                child: Icon(
+                  Icons.play_circle_fill,
+                  color: colors.onInverseSurface,
+                  size: 52,
+                ),
+              ),
+            ),
           ),
         ],
       );
@@ -456,7 +473,7 @@ class _MediaGalleryViewState extends State<MediaGalleryView> {
           children: [
             Icon(
               isImage ? AppIcons.image : AppIcons.video,
-              color: Colors.white.withValues(alpha: 0.8),
+              color: colors.onPrimary,
               size: 40,
             ),
             Spacing.verticalSpaceTiny,
@@ -465,7 +482,7 @@ class _MediaGalleryViewState extends State<MediaGalleryView> {
                   ? localization.mediaTypeImage
                   : localization.mediaTypeVideo,
               style: TextStyle(
-                color: Colors.white.withValues(alpha: 0.9),
+                color: colors.onPrimary,
                 fontSize: 10,
                 fontWeight: FontWeight.bold,
               ),
@@ -489,7 +506,7 @@ class _MediaGalleryViewState extends State<MediaGalleryView> {
         decoration: BoxDecoration(
           color: isActive
               ? colors.primary.withValues(alpha: 0.1)
-              : Colors.transparent,
+              : colors.surface.withValues(alpha: 0),
           borderRadius: AppRadius.borderRadiusLarge,
         ),
         child: Row(
@@ -497,7 +514,7 @@ class _MediaGalleryViewState extends State<MediaGalleryView> {
             Text(
               title,
               style: TextStyle(
-                color: isActive ? colors.primary : Colors.grey,
+                color: isActive ? colors.primary : colors.onSurfaceVariant,
                 fontWeight: FontWeight.bold,
                 fontSize: 12,
               ),
@@ -514,7 +531,7 @@ class _MediaGalleryViewState extends State<MediaGalleryView> {
               child: Text(
                 count.toString(),
                 style: TextStyle(
-                  color: isActive ? Colors.white : Colors.grey,
+                  color: isActive ? colors.onPrimary : colors.onSurfaceVariant,
                   fontSize: 9,
                   fontWeight: FontWeight.bold,
                 ),

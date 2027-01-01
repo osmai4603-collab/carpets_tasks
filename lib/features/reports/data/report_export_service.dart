@@ -57,11 +57,23 @@ class ReportExportService {
             textDirection: direction,
           ),
           pw.SizedBox(height: 6),
-          pw.Text(snapshot.campaignName, textDirection: direction),
           pw.Text(
-            '${localization.reportGeneratedAt}: '
-            '${DateFormat.yMd(locale).add_Hm().format(snapshot.generatedAt)}',
-            textDirection: direction,
+            snapshot.campaignName,
+            textDirection: _pdfTextDirection(snapshot.campaignName, direction),
+          ),
+          pw.Row(
+            mainAxisAlignment: pw.MainAxisAlignment.start,
+            children: [
+              pw.Text(
+                '${localization.reportGeneratedAt}:',
+                textDirection: direction,
+              ),
+              pw.SizedBox(width: 4),
+              pw.Text(
+                DateFormat.yMd(locale).add_Hm().format(snapshot.generatedAt),
+                textDirection: pw.TextDirection.ltr,
+              ),
+            ],
           ),
           pw.SizedBox(height: 18),
           for (final section in sections) ...[
@@ -75,7 +87,21 @@ class ReportExportService {
               pw.Text(localization.reportNoData, textDirection: direction)
             else
               pw.TableHelper.fromTextArray(
-                headers: section.columns.map((column) => column.label).toList(),
+                headers: section.columns
+                    .map(
+                      (column) => pw.Text(
+                        column.label,
+                        style: pw.TextStyle(
+                          fontSize: 8,
+                          fontWeight: pw.FontWeight.bold,
+                        ),
+                        textDirection: _pdfTextDirection(
+                          column.label,
+                          direction,
+                        ),
+                      ),
+                    )
+                    .toList(),
                 data: section.rows
                     .map(
                       (row) => section.columns
@@ -91,6 +117,14 @@ class ReportExportService {
                           .toList(),
                     )
                     .toList(),
+                cellBuilder: (index, value, rowNumber) {
+                  final cellText = value.toString();
+                  return pw.Text(
+                    cellText,
+                    style: const pw.TextStyle(fontSize: 7),
+                    textDirection: _pdfTextDirection(cellText, direction),
+                  );
+                },
                 tableDirection: direction,
                 headerDirection: direction,
                 cellAlignment: direction == pw.TextDirection.rtl
@@ -206,4 +240,21 @@ class ReportExportService {
     await file.writeAsBytes(bytes, flush: true);
     return file;
   }
+}
+
+pw.TextDirection _pdfTextDirection(
+  String text,
+  pw.TextDirection fallbackDirection,
+) {
+  final hasArabic = RegExp(
+    r'[\u0600-\u06FF\u0750-\u077F\u08A0-\u08FF]',
+  ).hasMatch(text);
+  if (hasArabic) return pw.TextDirection.rtl;
+
+  final hasLatinOrNumber = RegExp(
+    r'[A-Za-z0-9\u0660-\u0669\u06F0-\u06F9]',
+  ).hasMatch(text);
+  if (hasLatinOrNumber) return pw.TextDirection.ltr;
+
+  return fallbackDirection;
 }

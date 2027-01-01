@@ -13,6 +13,11 @@ sealed class Spacing {
   static const double containerMargin = 20.0; // margin-mobile
   static const double gutter = 12.0; // gutter-mobile
   static const double touchTargetMin = 48.0;
+  static const double inputFieldMinHeight = touchTargetMin;
+  static const EdgeInsets inputFieldContentPadding = EdgeInsets.symmetric(
+    horizontal: 14,
+    vertical: 12,
+  );
 
   static const double stackSm = 8.0;
   static const double stackMd = 16.0;

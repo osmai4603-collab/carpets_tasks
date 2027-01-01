@@ -4,6 +4,7 @@
 - **المهارات المطلوبة:** `forms-ux-auditor`, `usability-heuristics-auditor`, `sqlite3_management`
 
 ## الهدف
+
 1. تفعيل نظام التنقل المركزي (`AppRouter` و`AppRouteKeys`) وربطه بـ `MaterialApp` في `lib/app.dart` مع الحفاظ على `navigatorKey`.
 2. إلغاء `showDialog`/`BottomSheet` الخاصة بإدخال وتعديل السجلات الرئيسية ونقلها إلى صفحات نموذج مستقلة (Dedicated Form Pages).
 3. إصلاح زر إضافة المتبرعين (`donors_management_page.dart`) وربطه بصفحة نموذج مستقلة مع تحديث القائمة محلياً بعد الحفظ.
@@ -13,6 +14,7 @@
 ## فرز `showDialog` المرصود (قرار DEC-UIUX-003)
 
 ### تُنقل إلى صفحات مستقلة (نماذج إدخال/تعديل سجلات رئيسية)
+
 - `lib/features/human_resources/presentation/pages/donors_management_page.dart:73` — إضافة/تعديل متبرع (إصلاح زر الإضافة + دورة الحفظ).
 - `lib/features/campaigns/presentation/pages/missions_page.dart:684` — نموذج حملة/مهمة رئيسية.
 - `lib/features/human_resources/presentation/pages/mosques_page.dart:74` — نموذج مسجد.
@@ -22,6 +24,7 @@
 - `lib/features/finances/presentation/pages/settlement_ledger_page.dart:153` — نموذج إدخال/تعديل سجل تسوية.
 
 ### تبقى `Dialog` (تأكيد/حذف/كلمة مرور/ملاحظة قصيرة/معاينة)
+
 - `donors_management_page.dart:88,380` (تأكيد/حذف/إجراء بسيط)
 - `missions_page.dart:700` (تأكيد/حذف)
 - `human_resources/presentation/pages/resources_page.dart:176,217` (تأكيد/حذف)
@@ -33,6 +36,7 @@
 > أي `showDialog` إضافي يُكتشف أثناء التنفيذ يُصنّف بنفس القاعدة ويُوثّق في evidence.
 
 ## خطة `mosque_personnel` (DEC-UIUX-004/007)
+
 - **الجدول الجديد:** `mosque_personnel` (id, mosque_id FK, role [`imam`/`agent`], name, phone, notes, created_at, updated_at, is_deleted/deleted_at حسب نمط المشروع).
 - **الترحيل:** رفع `_version` في `lib/core/database/sqlite_service.dart` من `22` إلى `23` وإضافة `migrateMosquePersonnel` (أو ما يعادله ضمن نمط migrations الحالي).
 - **ترحيل البيانات الحالية:** نسخ `imam_name`/`imam_phone` من `mosques` إلى صف `mosque_personnel` بدور `imam` عند وجود قيمة غير فارغة.
