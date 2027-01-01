@@ -5,16 +5,19 @@ import 'package:carpets_tasks/core/constants/app_radius.dart';
 import 'package:carpets_tasks/core/constants/app_sizes.dart';
 import 'package:carpets_tasks/core/constants/app_spacing.dart';
 import 'package:carpets_tasks/core/theme/app_text_theme.dart';
+import 'package:carpets_tasks/core/routing/app_route_keys.dart';
+import 'package:carpets_tasks/core/widgets/app_form_page.dart'
+    show AppFormPage, AppFormSection, AppNumericFormField;
 import 'package:carpets_tasks/l10n/app_localizations.dart';
 import 'package:carpets_tasks/features/campaigns/domain/entities/mission_entity.dart';
 import 'package:carpets_tasks/features/campaigns/presentation/cubit/missions_cubit.dart';
 import 'package:carpets_tasks/features/campaigns/presentation/cubit/missions_state.dart';
-import 'package:carpets_tasks/features/campaigns/presentation/pages/donors_management_page.dart';
-import 'package:carpets_tasks/features/campaigns/presentation/pages/cost_estimate_page.dart';
-import 'package:carpets_tasks/features/finances/presentation/pages/settlement_ledger_page.dart';
-import 'package:carpets_tasks/features/campaigns/presentation/cubit/cost_estimate_cubit.dart';
-import 'package:carpets_tasks/features/campaigns/campaigns_injection.dart';
-import 'package:carpets_tasks/features/execution/presentation/pages/mission_tasks_page.dart';
+import 'package:carpets_tasks/features/campaigns/presentation/pages/cost_estimate_page.dart'
+    show CostEstimateRouteArgs;
+import 'package:carpets_tasks/features/finances/presentation/pages/settlement_ledger_page.dart'
+    show SettlementLedgerRouteArgs;
+import 'package:carpets_tasks/features/execution/presentation/pages/mission_tasks_page.dart'
+    show MissionTasksRouteArgs;
 import 'package:carpets_tasks/core/enums/mission_status_enum.dart';
 import 'package:carpets_tasks/core/widgets/currency_selector.dart';
 
@@ -91,9 +94,7 @@ class _MissionsPageState extends State<MissionsPage> {
             tooltip: localization.donorOpenManagementTooltip,
             icon: const Icon(AppIcons.donors),
             onPressed: () {
-              Navigator.of(context).push(
-                MaterialPageRoute(builder: (_) => const DonorsManagementPage()),
-              );
+              Navigator.of(context).pushNamed(AppRouteKeys.donors);
             },
           ),
         ],
@@ -430,9 +431,7 @@ class _MissionsPageState extends State<MissionsPage> {
         child: Text(
           text,
           style: AppTextTheme.labelMedium.copyWith(
-            color: isSelected
-                ? colors.onPrimary
-                  : colors.onSurfaceVariant,
+            color: isSelected ? colors.onPrimary : colors.onSurfaceVariant,
             fontWeight: FontWeight.bold,
           ),
         ),
@@ -551,9 +550,7 @@ class _MissionsPageState extends State<MissionsPage> {
                     value: budgetProgress,
                     minHeight: 6,
                     backgroundColor: colors.surfaceContainerLow,
-                    valueColor: AlwaysStoppedAnimation<Color>(
-                      colors.primary,
-                    ),
+                    valueColor: AlwaysStoppedAnimation<Color>(colors.primary),
                   ),
                 ),
                 if (mission.startDate != null || mission.endDate != null) ...[
@@ -600,17 +597,11 @@ class _MissionsPageState extends State<MissionsPage> {
                 OutlinedButton.icon(
                   key: ValueKey('cost-estimate-${mission.id}'),
                   onPressed: () {
-                    Navigator.of(context).push(
-                      MaterialPageRoute(
-                        builder: (_) => BlocProvider(
-                          create: (_) =>
-                              sl<CostEstimateCubit>()
-                                ..fetchCostEstimate(mission.id),
-                          child: CostEstimatePage(
-                            missionId: mission.id,
-                            missionTitle: mission.title,
-                          ),
-                        ),
+                    Navigator.of(context).pushNamed(
+                      AppRouteKeys.costEstimate,
+                      arguments: CostEstimateRouteArgs(
+                        missionId: mission.id,
+                        missionTitle: mission.title,
                       ),
                     );
                   },
@@ -627,12 +618,11 @@ class _MissionsPageState extends State<MissionsPage> {
                 OutlinedButton.icon(
                   key: ValueKey('settlement-ledger-${mission.id}'),
                   onPressed: () {
-                    Navigator.of(context).push(
-                      MaterialPageRoute(
-                        builder: (_) => SettlementLedgerPage(
-                          missionId: mission.id,
-                          campaignName: mission.title,
-                        ),
+                    Navigator.of(context).pushNamed(
+                      AppRouteKeys.settlementLedger,
+                      arguments: SettlementLedgerRouteArgs(
+                        missionId: mission.id,
+                        campaignName: mission.title,
                       ),
                     );
                   },
@@ -648,12 +638,11 @@ class _MissionsPageState extends State<MissionsPage> {
                 Spacing.verticalSpaceSmall,
                 ElevatedButton.icon(
                   onPressed: () {
-                    Navigator.of(context).push(
-                      MaterialPageRoute(
-                        builder: (_) => MissionTasksPage(
-                          missionId: mission.id,
-                          campaignName: mission.title,
-                        ),
+                    Navigator.of(context).pushNamed(
+                      AppRouteKeys.missionTasks,
+                      arguments: MissionTasksRouteArgs(
+                        missionId: mission.id,
+                        campaignName: mission.title,
                       ),
                     );
                   },
@@ -681,10 +670,9 @@ class _MissionsPageState extends State<MissionsPage> {
   }
 
   Future<void> _showMissionForm({MissionEntity? mission}) async {
-    final result = await showDialog<MissionEntity>(
-      context: context,
-      builder: (_) => MissionFormDialog(mission: mission),
-    );
+    final result = await Navigator.of(
+      context,
+    ).pushNamed<MissionEntity>(AppRouteKeys.missionForm, arguments: mission);
     if (!mounted || result == null) return;
 
     final cubit = context.read<MissionsCubit>();
@@ -774,16 +762,16 @@ class _MissionsPageState extends State<MissionsPage> {
   }
 }
 
-class MissionFormDialog extends StatefulWidget {
+class MissionFormPage extends StatefulWidget {
   final MissionEntity? mission;
 
-  const MissionFormDialog({super.key, this.mission});
+  const MissionFormPage({super.key, this.mission});
 
   @override
-  State<MissionFormDialog> createState() => _MissionFormDialogState();
+  State<MissionFormPage> createState() => _MissionFormPageState();
 }
 
-class _MissionFormDialogState extends State<MissionFormDialog> {
+class _MissionFormPageState extends State<MissionFormPage> {
   final _formKey = GlobalKey<FormState>();
   late final TextEditingController _titleController;
   late final TextEditingController _descriptionController;
@@ -846,17 +834,18 @@ class _MissionFormDialogState extends State<MissionFormDialog> {
     final localization = AppLocalizations.of(context);
     final mission = widget.mission;
 
-    return AlertDialog(
-      title: Text(
-        mission == null
-            ? localization.addMissionTitle
-            : localization.editMissionTitle,
-      ),
-      content: Form(
-        key: _formKey,
-        child: SingleChildScrollView(
+    return AppFormPage(
+      title: mission == null
+          ? localization.addMissionTitle
+          : localization.editMissionTitle,
+      formKey: _formKey,
+      saveLabel: localization.saveButton,
+      cancelLabel: localization.cancelButton,
+      onSave: _save,
+      children: [
+        AppFormSection(
+          title: localization.missionDetailsTitle,
           child: Column(
-            mainAxisSize: MainAxisSize.min,
             children: [
               TextFormField(
                 key: const ValueKey('campaign-title-field'),
@@ -879,16 +868,10 @@ class _MissionFormDialogState extends State<MissionFormDialog> {
                 minLines: 1,
                 maxLines: 3,
               ),
-              TextFormField(
+              AppNumericFormField(
                 key: const ValueKey('campaign-budget-field'),
                 controller: _budgetController,
-                decoration: InputDecoration(
-                  labelText: localization.campaignBudgetLabel,
-                ),
-                keyboardType: const TextInputType.numberWithOptions(
-                  decimal: true,
-                  signed: false,
-                ),
+                label: localization.campaignBudgetLabel,
                 validator: (value) {
                   final text = value?.trim() ?? '';
                   if (text.isEmpty) return null;
@@ -899,13 +882,14 @@ class _MissionFormDialogState extends State<MissionFormDialog> {
                   return null;
                 },
               ),
-              const SizedBox(height: 12),
+              const SizedBox(height: 16),
               CurrencySelector(
                 value: _currencyCode,
                 onChanged: (currencyCode) {
                   setState(() => _currencyCode = currencyCode);
                 },
               ),
+              const SizedBox(height: 16),
               DropdownButtonFormField<MissionStatusEnum>(
                 key: const ValueKey('campaign-status-field'),
                 initialValue: _status,
@@ -926,17 +910,6 @@ class _MissionFormDialogState extends State<MissionFormDialog> {
               ),
             ],
           ),
-        ),
-      ),
-      actions: [
-        TextButton(
-          onPressed: () => Navigator.of(context).pop(),
-          child: Text(localization.cancelButton),
-        ),
-        FilledButton(
-          key: const ValueKey('save-campaign-button'),
-          onPressed: _save,
-          child: Text(localization.saveButton),
         ),
       ],
     );

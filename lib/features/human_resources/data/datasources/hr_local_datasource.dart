@@ -3,10 +3,12 @@ import 'package:carpets_tasks/core/errors/exception.dart';
 import 'package:carpets_tasks/core/tables/workers_table.dart';
 import 'package:carpets_tasks/core/tables/transporters_table.dart';
 import 'package:carpets_tasks/core/tables/mosques_table.dart';
+import 'package:carpets_tasks/core/tables/mosque_personnel_table.dart';
 import 'package:carpets_tasks/core/tables/mission_tasks_table.dart';
 import 'package:carpets_tasks/features/human_resources/data/models/worker_model.dart';
 import 'package:carpets_tasks/features/human_resources/data/models/transporter_model.dart';
 import 'package:carpets_tasks/features/human_resources/data/models/mosque_model.dart';
+import 'package:carpets_tasks/features/human_resources/data/models/mosque_personnel_model.dart';
 
 abstract class HrLocalDataSource {
   // Workers
@@ -26,6 +28,11 @@ abstract class HrLocalDataSource {
   Future<int> addMosque(MosqueModel mosque);
   Future<void> updateMosque(MosqueModel mosque);
   Future<void> deleteMosque(int id);
+  Future<List<MosquePersonnelModel>> getMosquePersonnel(int mosqueId);
+  Future<int> saveMosqueWithPersonnel(
+    MosqueModel mosque,
+    List<MosquePersonnelModel> personnel,
+  );
 }
 
 class HrLocalDataSourceImpl implements HrLocalDataSource {
@@ -237,6 +244,125 @@ class HrLocalDataSourceImpl implements HrLocalDataSource {
       );
     } catch (e) {
       throw DatabaseException('Failed to delete mosque: $e');
+    }
+  }
+
+  @override
+  Future<List<MosquePersonnelModel>> getMosquePersonnel(int mosqueId) async {
+    try {
+      final table = MosquePersonnelTable();
+      final results = await _sqliteService.query(
+        table: table.tableName,
+        where: {table.mosqueId: mosqueId},
+        orderBy: '${table.createdAt}, ${table.id}',
+      );
+      return results.map((row) => MosquePersonnelModel.fromMap(row)).toList();
+    } catch (error) {
+      throw DatabaseException('Failed to get mosque personnel: $error');
+    }
+  }
+
+  @override
+  Future<int> saveMosqueWithPersonnel(
+    MosqueModel mosque,
+    List<MosquePersonnelModel> personnel,
+  ) async {
+    final db = await _sqliteService.database;
+    final mosqueTable = MosquesTable();
+    final personnelTable = MosquePersonnelTable();
+    db.execute('BEGIN IMMEDIATE');
+    try {
+      final mosqueData = mosque.toMap()..remove(mosqueTable.id);
+      final mosqueId = mosque.id == null
+          ? await _sqliteService.insert(
+              table: mosqueTable.tableName,
+              data: mosqueData,
+            )
+          : mosque.id!;
+      if (mosque.id != null) {
+        await _sqliteService.update(
+          table: mosqueTable.tableName,
+          data: mosqueData,
+          where: {mosqueTable.id: mosqueId},
+        );
+      }
+
+      final existing = await _sqliteService.query(
+        table: personnelTable.tableName,
+        where: {personnelTable.mosqueId: mosqueId},
+        includeDeleted: true,
+      );
+      final submittedIds = personnel
+          .map((person) => person.id)
+          .whereType<int>()
+          .toSet();
+      final existingIds = existing
+          .map((row) => row[personnelTable.id] as int)
+          .toSet();
+      if (!existingIds.containsAll(submittedIds)) {
+        throw const DatabaseException(
+          'Mosque personnel contains an ID belonging to another mosque',
+        );
+      }
+      for (final row in existing) {
+        final personId = row[personnelTable.id] as int;
+        if (!submittedIds.contains(personId)) {
+          await _sqliteService.update(
+            table: personnelTable.tableName,
+            data: {
+              personnelTable.isDeleted: 1,
+              personnelTable.updatedAt: DateTime.now().toIso8601String(),
+            },
+            where: {personnelTable.id: personId},
+          );
+        }
+      }
+
+      for (final person in personnel) {
+        final model = MosquePersonnelModel(
+          id: person.id,
+          mosqueId: mosqueId,
+          role: person.role,
+          name: person.name,
+          phone: person.phone,
+          notes: person.notes,
+          createdAt: person.createdAt,
+          updatedAt: DateTime.now(),
+          isDeleted: false,
+        );
+        final data = model.toMap()..remove(personnelTable.id);
+        if (person.id == null) {
+          await _sqliteService.insert(
+            table: personnelTable.tableName,
+            data: data,
+          );
+        } else {
+          await _sqliteService.update(
+            table: personnelTable.tableName,
+            data: data,
+            where: {personnelTable.id: person.id},
+          );
+        }
+      }
+
+      db.execute('COMMIT');
+      return mosqueId;
+    } catch (error, stackTrace) {
+      try {
+        db.execute('ROLLBACK');
+      } catch (rollbackError) {
+        Error.throwWithStackTrace(
+          DatabaseException(
+            'Saving mosque and personnel failed ($error); '
+            'rollback failed ($rollbackError).',
+          ),
+          stackTrace,
+        );
+      }
+      Error.throwWithStackTrace(
+        DatabaseException('Failed to save mosque and personnel: $error'),
+        stackTrace,
+      );
     }
   }
 }

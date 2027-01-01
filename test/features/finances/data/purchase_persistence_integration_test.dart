@@ -245,6 +245,12 @@ void main() {
       ),
     );
     await tester.pumpAndSettle();
-    expect(find.text('30.00 YER'), findsOneWidget);
+    await tester.ensureVisible(
+      find.byKey(const ValueKey('purchase-total-amount')),
+    );
+    final totalAmount = tester.widget<Text>(
+      find.byKey(const ValueKey('purchase-total-amount')),
+    );
+    expect(totalAmount.data, '30');
   });
 }

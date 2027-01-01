@@ -3,12 +3,24 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 
 import '../../../../core/constants/app_spacing.dart';
 import '../../../../core/currency/currency_info.dart';
+import '../../../../core/widgets/app_form_page.dart'
+    show AppFormPage, AppFormSection, AppNumericFormField;
 import '../../../../core/widgets/currency_selector.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../domain/entities/cost_estimate_breakdown.dart';
 import '../../domain/entities/cost_estimate_entity.dart';
 import '../cubit/cost_estimate_cubit.dart';
 import '../cubit/cost_estimate_state.dart';
+
+class CostEstimateRouteArgs {
+  final int missionId;
+  final String missionTitle;
+
+  const CostEstimateRouteArgs({
+    required this.missionId,
+    required this.missionTitle,
+  });
+}
 
 class CostEstimatePage extends StatefulWidget {
   final int missionId;
@@ -111,17 +123,11 @@ class _CostEstimatePageState extends State<CostEstimatePage> {
     required String label,
     required String unit,
   }) {
-    return TextFormField(
-      key: ValueKey('cost-estimate-price-$key'),
-      controller: _controllers[key],
-      keyboardType: const TextInputType.numberWithOptions(
-        decimal: true,
-        signed: false,
-      ),
-      decoration: InputDecoration(
-        labelText: label,
-        suffixText: '$_currencyCode / $unit',
-      ),
+    return AppNumericFormField(
+      fieldKey: ValueKey('cost-estimate-price-$key'),
+      controller: _controllers[key]!,
+      label: label,
+      suffixText: '$_currencyCode / $unit',
       validator: (value) {
         final price = double.tryParse(value?.trim() ?? '');
         if (price == null || !price.isFinite || price < 0) {
@@ -192,84 +198,88 @@ class _CostEstimatePageState extends State<CostEstimatePage> {
     final glueUnit = localization.costEstimateGlueUnit;
     final currency = _currencyCode;
 
-    return Form(
-      key: _formKey,
-      child: ListView(
-        padding: const EdgeInsets.all(Spacing.medium),
-        children: [
-          Text(
-            localization.costEstimateQuantitySource,
-            style: TextStyle(color: colors.onSurfaceVariant),
+    return AppFormPage(
+      title: '${localization.costEstimationTitle}: ${widget.missionTitle}',
+      formKey: _formKey,
+      saveLabel: localization.saveButton,
+      cancelLabel: localization.cancelButton,
+      onSave: () => _save(state),
+      children: [
+        AppFormSection(
+          title: localization.costEstimationTitle,
+          description: localization.costEstimateQuantitySource,
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              CurrencySelector(
+                value: _currencyCode,
+                onChanged: (code) => setState(() => _currencyCode = code),
+              ),
+            ],
           ),
-          spacing,
-          CurrencySelector(
-            value: _currencyCode,
-            onChanged: (code) => setState(() => _currencyCode = code),
+        ),
+        AppFormSection(
+          title: localization.materialCostsSection,
+          child: Column(
+            children: [
+              _buildPriceField(
+                localization: localization,
+                key: 'carpet',
+                label: localization.carpetPricePerMeter,
+                unit: squareMeter,
+              ),
+              spacing,
+              _buildPriceField(
+                localization: localization,
+                key: 'insulation',
+                label: localization.insulationPricePerMeter,
+                unit: squareMeter,
+              ),
+              spacing,
+              _buildPriceField(
+                localization: localization,
+                key: 'glue',
+                label: localization.gluePricePerUnit,
+                unit: glueUnit,
+              ),
+            ],
           ),
-          spacing,
-          Text(
-            localization.materialCostsSection,
-            style: Theme.of(context).textTheme.titleMedium,
+        ),
+        AppFormSection(
+          title: localization.laborAndTransportSection,
+          child: Column(
+            children: [
+              _buildPriceField(
+                localization: localization,
+                key: 'installation',
+                label: localization.installationPricePerMeter,
+                unit: squareMeter,
+              ),
+              spacing,
+              _buildPriceField(
+                localization: localization,
+                key: 'transport',
+                label: localization.transportCost,
+                unit: localization.costEstimateFixedUnit,
+              ),
+              spacing,
+              _buildPriceField(
+                localization: localization,
+                key: 'workerTransport',
+                label: localization.workerTransportCost,
+                unit: localization.costEstimateFixedUnit,
+              ),
+            ],
           ),
-          spacing,
-          _buildPriceField(
-            localization: localization,
-            key: 'carpet',
-            label: localization.carpetPricePerMeter,
-            unit: squareMeter,
-          ),
-          spacing,
-          _buildPriceField(
-            localization: localization,
-            key: 'insulation',
-            label: localization.insulationPricePerMeter,
-            unit: squareMeter,
-          ),
-          spacing,
-          _buildPriceField(
-            localization: localization,
-            key: 'glue',
-            label: localization.gluePricePerUnit,
-            unit: glueUnit,
-          ),
-          spacing,
-          Text(
-            localization.laborAndTransportSection,
-            style: Theme.of(context).textTheme.titleMedium,
-          ),
-          spacing,
-          _buildPriceField(
-            localization: localization,
-            key: 'installation',
-            label: localization.installationPricePerMeter,
-            unit: squareMeter,
-          ),
-          spacing,
-          _buildPriceField(
-            localization: localization,
-            key: 'transport',
-            label: localization.transportCost,
-            unit: localization.costEstimateFixedUnit,
-          ),
-          spacing,
-          _buildPriceField(
-            localization: localization,
-            key: 'workerTransport',
-            label: localization.workerTransportCost,
-            unit: localization.costEstimateFixedUnit,
-          ),
-          spacing,
-          Card(
+        ),
+        AppFormSection(
+          title: localization.costSummaryTitle,
+          child: Card(
             child: Padding(
               padding: const EdgeInsets.all(Spacing.medium),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Text(
-                    localization.costSummaryTitle,
-                    style: Theme.of(context).textTheme.titleMedium,
-                  ),
-                  const Divider(),
                   _buildBreakdownRow(
                     label: localization.materialCarpet,
                     quantity:
@@ -347,15 +357,8 @@ class _CostEstimatePageState extends State<CostEstimatePage> {
               ),
             ),
           ),
-          spacing,
-          FilledButton.icon(
-            key: const ValueKey('save-cost-estimate-button'),
-            onPressed: () => _save(state),
-            icon: const Icon(Icons.save_outlined),
-            label: Text(localization.saveButton),
-          ),
-        ],
-      ),
+        ),
+      ],
     );
   }
 

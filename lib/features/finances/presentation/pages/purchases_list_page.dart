@@ -6,13 +6,24 @@ import '../../../../core/constants/app_icons.dart';
 import '../../../../core/constants/app_radius.dart';
 import '../../../../core/constants/app_spacing.dart';
 import '../../../../core/currency/currency_info.dart';
+import '../../../../core/routing/app_route_keys.dart';
 import '../../../../core/theme/app_text_theme.dart';
 import '../../../../init_dependencies.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../domain/entities/purchase_entity.dart';
+import 'purchase_form_page.dart';
 import '../cubit/financial_summary_cubit.dart';
 import '../cubit/purchases_cubit.dart';
-import 'purchase_form_page.dart';
+
+class PurchasesListRouteArgs {
+  final int missionId;
+  final String campaignName;
+
+  const PurchasesListRouteArgs({
+    required this.missionId,
+    required this.campaignName,
+  });
+}
 
 class PurchasesListPage extends StatelessWidget {
   final int missionId;
@@ -62,6 +73,22 @@ class PurchasesListView extends StatefulWidget {
 class _PurchasesListViewState extends State<PurchasesListView> {
   final _dateFormat = DateFormat('yyyy-MM-dd', 'en');
 
+  Future<void> _openPurchaseForm({PurchaseEntity? purchase}) async {
+    final purchasesCubit = context.read<PurchasesCubit>();
+    final financialSummaryCubit = context.read<FinancialSummaryCubit>();
+    await Navigator.of(context).pushNamed<void>(
+      AppRouteKeys.purchaseForm,
+      arguments: PurchaseFormRouteArgs(
+        missionId: widget.missionId,
+        campaignName: widget.campaignName,
+        purchase: purchase,
+      ),
+    );
+    if (!mounted) return;
+    await purchasesCubit.getPurchases(widget.missionId);
+    await financialSummaryCubit.getMissionFinancialSummary(widget.missionId);
+  }
+
   @override
   Widget build(BuildContext context) {
     final localization = AppLocalizations.of(context);
@@ -106,23 +133,7 @@ class _PurchasesListViewState extends State<PurchasesListView> {
         ],
       ),
       floatingActionButton: FloatingActionButton.extended(
-        onPressed: () {
-          Navigator.of(context)
-              .push(
-                MaterialPageRoute(
-                  builder: (_) => BlocProvider.value(
-                    value: context.read<PurchasesCubit>(),
-                    child: PurchaseFormPage(missionId: widget.missionId),
-                  ),
-                ),
-              )
-              .then((_) {
-                if (!context.mounted) return;
-                context
-                    .read<FinancialSummaryCubit>()
-                    .getMissionFinancialSummary(widget.missionId);
-              });
-        },
+        onPressed: _openPurchaseForm,
         backgroundColor: colors.primary,
         icon: Icon(AppIcons.add, color: colors.onPrimary),
         label: Text(
@@ -210,13 +221,11 @@ class _PurchasesListViewState extends State<PurchasesListView> {
                             color: colors.onPrimary.withValues(alpha: 0.8),
                           ),
                         ),
-                        for (final total
-                            in summary.purchasesByCurrency.entries)
+                        for (final total in summary.purchasesByCurrency.entries)
                           Text(
-                            currencyInfoFor(total.key).format(
-                              total.value,
-                              locale,
-                            ),
+                            currencyInfoFor(
+                              total.key,
+                            ).format(total.value, locale),
                             style: AppTextTheme.titleMedium.copyWith(
                               color: colors.onPrimary,
                               fontWeight: FontWeight.bold,
@@ -397,25 +406,7 @@ class _PurchasesListViewState extends State<PurchasesListView> {
                   icon: Icon(AppIcons.more, color: colors.onSurfaceVariant),
                   onSelected: (value) {
                     if (value == 'edit') {
-                      final financialSummaryCubit = context
-                          .read<FinancialSummaryCubit>();
-                      Navigator.of(context)
-                          .push(
-                            MaterialPageRoute(
-                              builder: (_) => BlocProvider.value(
-                                value: context.read<PurchasesCubit>(),
-                                child: PurchaseFormPage(
-                                  missionId: widget.missionId,
-                                  purchase: purchase,
-                                ),
-                              ),
-                            ),
-                          )
-                          .then((_) {
-                            financialSummaryCubit.getMissionFinancialSummary(
-                              widget.missionId,
-                            );
-                          });
+                      _openPurchaseForm(purchase: purchase);
                     } else if (value == 'delete') {
                       _showDeleteDialog(
                         context,

@@ -13,7 +13,9 @@ final sl = GetIt.instance;
 
 Future<void> initHrDependencies() async {
   // Data Source
-  sl.registerLazySingleton<HrLocalDataSource>(() => HrLocalDataSourceImpl(sl()));
+  sl.registerLazySingleton<HrLocalDataSource>(
+    () => HrLocalDataSourceImpl(sl()),
+  );
 
   // Repository
   sl.registerLazySingleton<HrRepository>(() => HrRepositoryImpl(sl()));
@@ -35,6 +37,8 @@ Future<void> initHrDependencies() async {
   sl.registerLazySingleton(() => AddMosqueUseCase(sl()));
   sl.registerLazySingleton(() => UpdateMosqueUseCase(sl()));
   sl.registerLazySingleton(() => DeleteMosqueUseCase(sl()));
+  sl.registerLazySingleton(() => GetMosquePersonnelUseCase(sl()));
+  sl.registerLazySingleton(() => SaveMosqueWithPersonnelUseCase(sl()));
 
   // Cubits (Factory registration)
   sl.registerFactory(
@@ -61,6 +65,7 @@ Future<void> initHrDependencies() async {
       addMosqueUseCase: sl(),
       updateMosqueUseCase: sl(),
       deleteMosqueUseCase: sl(),
+      saveMosqueWithPersonnelUseCase: sl(),
     ),
   );
 }

@@ -3,6 +3,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:mocktail/mocktail.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:carpets_tasks/l10n/app_localizations.dart';
+import 'package:carpets_tasks/core/routing/app_router.dart';
 import 'package:carpets_tasks/features/campaigns/domain/entities/mission_entity.dart';
 import 'package:carpets_tasks/features/campaigns/presentation/cubit/missions_cubit.dart';
 import 'package:carpets_tasks/features/campaigns/presentation/cubit/missions_state.dart';
@@ -47,6 +48,7 @@ void main() {
         value: mockMissionsCubit,
         child: const MissionsPage(),
       ),
+      onGenerateRoute: AppRouter.onGenerateRoute,
     );
   }
 
@@ -169,7 +171,7 @@ void main() {
     await tester.tap(find.byKey(const ValueKey('add-campaign-button')));
     await tester.pumpAndSettle();
 
-    await tester.tap(find.byKey(const ValueKey('save-campaign-button')));
+    await tester.tap(find.widgetWithText(FilledButton, 'حفظ'));
     await tester.pumpAndSettle();
     expect(find.text('اسم الحملة مطلوب'), findsOneWidget);
 
@@ -181,7 +183,7 @@ void main() {
       find.byKey(const ValueKey('campaign-budget-field')),
       '-5',
     );
-    await tester.tap(find.byKey(const ValueKey('save-campaign-button')));
+    await tester.tap(find.widgetWithText(FilledButton, 'حفظ'));
     await tester.pumpAndSettle();
     expect(find.text('أدخل ميزانية صحيحة غير سالبة'), findsOneWidget);
 
@@ -197,7 +199,7 @@ void main() {
     await tester.pumpAndSettle();
     await tester.tap(find.text('معاينة').last);
     await tester.pumpAndSettle();
-    await tester.tap(find.byKey(const ValueKey('save-campaign-button')));
+    await tester.tap(find.widgetWithText(FilledButton, 'حفظ'));
     await tester.pumpAndSettle();
 
     final created =
@@ -247,7 +249,7 @@ void main() {
     await tester.pumpAndSettle();
     await tester.tap(find.text('تقدير تكلفة').last);
     await tester.pumpAndSettle();
-    await tester.tap(find.byKey(const ValueKey('save-campaign-button')));
+    await tester.tap(find.widgetWithText(FilledButton, 'حفظ'));
     await tester.pumpAndSettle();
 
     final updated =

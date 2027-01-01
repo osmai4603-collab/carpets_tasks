@@ -4,9 +4,11 @@ import 'package:carpets_tasks/features/human_resources/data/datasources/hr_local
 import 'package:carpets_tasks/features/human_resources/data/models/worker_model.dart';
 import 'package:carpets_tasks/features/human_resources/data/models/transporter_model.dart';
 import 'package:carpets_tasks/features/human_resources/data/models/mosque_model.dart';
+import 'package:carpets_tasks/features/human_resources/data/models/mosque_personnel_model.dart';
 import 'package:carpets_tasks/features/human_resources/domain/entities/worker_entity.dart';
 import 'package:carpets_tasks/features/human_resources/domain/entities/transporter_entity.dart';
 import 'package:carpets_tasks/features/human_resources/domain/entities/mosque_entity.dart';
+import 'package:carpets_tasks/features/human_resources/domain/entities/mosque_personnel_entity.dart';
 import 'package:carpets_tasks/features/human_resources/domain/repositories/hr_repository.dart';
 import 'package:fpdart/fpdart.dart';
 
@@ -68,7 +70,9 @@ class HrRepositoryImpl implements HrRepository {
   }
 
   @override
-  Future<Either<Failure, int>> addTransporter(TransporterEntity transporter) async {
+  Future<Either<Failure, int>> addTransporter(
+    TransporterEntity transporter,
+  ) async {
     try {
       final model = TransporterModel.fromEntity(transporter);
       final id = await _localDataSource.addTransporter(model);
@@ -79,7 +83,9 @@ class HrRepositoryImpl implements HrRepository {
   }
 
   @override
-  Future<Either<Failure, void>> updateTransporter(TransporterEntity transporter) async {
+  Future<Either<Failure, void>> updateTransporter(
+    TransporterEntity transporter,
+  ) async {
     try {
       final model = TransporterModel.fromEntity(transporter);
       await _localDataSource.updateTransporter(model);
@@ -138,6 +144,33 @@ class HrRepositoryImpl implements HrRepository {
       return const Right(null);
     } on DatabaseException catch (e) {
       return Left(DatabaseFailure(e.message));
+    }
+  }
+
+  @override
+  Future<Either<Failure, List<MosquePersonnelEntity>>> getMosquePersonnel(
+    int mosqueId,
+  ) async {
+    try {
+      return Right(await _localDataSource.getMosquePersonnel(mosqueId));
+    } on DatabaseException catch (error) {
+      return Left(DatabaseFailure(error.message));
+    }
+  }
+
+  @override
+  Future<Either<Failure, int>> saveMosqueWithPersonnel(
+    MosqueEntity mosque,
+    List<MosquePersonnelEntity> personnel,
+  ) async {
+    try {
+      final mosqueId = await _localDataSource.saveMosqueWithPersonnel(
+        MosqueModel.fromEntity(mosque),
+        personnel.map(MosquePersonnelModel.fromEntity).toList(),
+      );
+      return Right(mosqueId);
+    } on DatabaseException catch (error) {
+      return Left(DatabaseFailure(error.message));
     }
   }
 }

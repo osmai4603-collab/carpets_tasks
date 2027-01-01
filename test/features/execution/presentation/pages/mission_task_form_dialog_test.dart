@@ -1,4 +1,5 @@
 import 'package:carpets_tasks/core/enums/mosque_task_status.dart';
+import 'package:carpets_tasks/core/widgets/app_form_page.dart';
 import 'package:carpets_tasks/features/execution/domain/entities/mission_task_entity.dart';
 import 'package:carpets_tasks/features/execution/presentation/pages/mission_tasks_page.dart';
 import 'package:carpets_tasks/features/human_resources/domain/entities/mosque_entity.dart';
@@ -11,9 +12,8 @@ void main() {
     MissionTaskEntity? submittedTask;
     await _openForm(
       tester,
-      onSave: (task) async {
+      onSave: (task) {
         submittedTask = task;
-        return true;
       },
     );
 
@@ -22,7 +22,7 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(submittedTask, isNull);
-    expect(find.byType(AlertDialog), findsOneWidget);
+    expect(find.byType(AppFormPage), findsOneWidget);
   });
 
   testWidgets('submits selected mosque and validated task fields', (
@@ -31,9 +31,8 @@ void main() {
     MissionTaskEntity? submittedTask;
     await _openForm(
       tester,
-      onSave: (task) async {
+      onSave: (task) {
         submittedTask = task;
-        return true;
       },
     );
 
@@ -43,7 +42,7 @@ void main() {
     await tester.tap(find.text('Save'));
     await tester.pumpAndSettle();
 
-    expect(find.byType(AlertDialog), findsNothing);
+    expect(find.byType(AppFormPage), findsNothing);
     expect(submittedTask?.missionId, 7);
     expect(submittedTask?.mosqueId, 31);
     expect(submittedTask?.carpetArea, 12.5);
@@ -60,9 +59,8 @@ void main() {
     await _openForm(
       tester,
       task: existing,
-      onSave: (task) async {
+      onSave: (task) {
         submittedTask = task;
-        return true;
       },
     );
 
@@ -82,7 +80,7 @@ void main() {
 Future<void> _openForm(
   WidgetTester tester, {
   MissionTaskEntity? task,
-  required Future<bool> Function(MissionTaskEntity task) onSave,
+  required ValueChanged<MissionTaskEntity> onSave,
 }) async {
   await tester.pumpWidget(
     MaterialApp(
@@ -91,15 +89,19 @@ Future<void> _openForm(
       home: Scaffold(
         body: Builder(
           builder: (context) => TextButton(
-            onPressed: () => showDialog<void>(
-              context: context,
-              builder: (_) => MissionTaskFormDialog(
-                missionId: 7,
-                mosques: [_mosque()],
-                task: task,
-                onSave: onSave,
-              ),
-            ),
+            onPressed: () async {
+              final result = await Navigator.of(context)
+                  .push<MissionTaskEntity>(
+                    MaterialPageRoute(
+                      builder: (_) => MissionTaskFormPage(
+                        missionId: 7,
+                        mosques: [_mosque()],
+                        task: task,
+                      ),
+                    ),
+                  );
+              if (result != null) onSave(result);
+            },
             child: const Text('Open form'),
           ),
         ),

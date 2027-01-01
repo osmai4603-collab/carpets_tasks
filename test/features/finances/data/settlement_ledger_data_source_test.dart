@@ -1130,7 +1130,7 @@ void main() {
       legacy.close();
 
       final upgraded = await sqliteService.database;
-      expect(upgraded.userVersion, 22);
+      expect(upgraded.userVersion, 23);
       expect(
         upgraded
             .select('SELECT type, amount, description FROM worker_transactions')

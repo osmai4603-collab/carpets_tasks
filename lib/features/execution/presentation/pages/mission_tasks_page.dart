@@ -1,4 +1,6 @@
 import 'package:carpets_tasks/features/human_resources/domain/entities/mosque_entity.dart';
+import 'package:carpets_tasks/core/routing/app_route_keys.dart';
+import 'package:carpets_tasks/core/widgets/app_form_page.dart';
 import 'package:carpets_tasks/l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -14,7 +16,7 @@ import '../../domain/entities/mission_task_entity.dart';
 import '../cubit/mission_tasks_cubit.dart';
 import '../cubit/mission_tasks_state.dart';
 import '../widgets/route_order_section.dart';
-import 'task_details_page.dart';
+import 'task_details_page.dart' show TaskDetailsRouteArgs;
 
 class MissionTasksPage extends StatelessWidget {
   final int missionId;
@@ -42,6 +44,16 @@ class MissionTasksPage extends StatelessWidget {
       child: MissionTasksView(missionId: missionId, campaignName: campaignName),
     );
   }
+}
+
+class MissionTasksRouteArgs {
+  final int missionId;
+  final String campaignName;
+
+  const MissionTasksRouteArgs({
+    required this.missionId,
+    required this.campaignName,
+  });
 }
 
 class MissionTasksView extends StatefulWidget {
@@ -149,7 +161,7 @@ class _MissionTasksViewState extends State<MissionTasksView> {
                   Text(
                     'الحملة الحالية',
                     style: TextStyle(
-                        color: colors.onPrimary,
+                      color: colors.onPrimary,
                       fontSize: 12,
                       fontWeight: FontWeight.w500,
                     ),
@@ -196,8 +208,8 @@ class _MissionTasksViewState extends State<MissionTasksView> {
                           const Spacer(),
                           Text(
                             'نسبة الإنجاز: $completed/$total',
-                              style: TextStyle(
-                                color: colors.onPrimary,
+                            style: TextStyle(
+                              color: colors.onPrimary,
                               fontSize: 12,
                               fontWeight: FontWeight.bold,
                             ),
@@ -435,8 +447,8 @@ class _MissionTasksViewState extends State<MissionTasksView> {
               padding: const EdgeInsets.all(4),
               decoration: BoxDecoration(
                 color: isActive
-                  ? colors.onPrimary
-                  : colors.surfaceContainerHighest,
+                    ? colors.onPrimary
+                    : colors.surfaceContainerHighest,
                 shape: BoxShape.circle,
               ),
               child: Text(
@@ -465,8 +477,7 @@ class _MissionTasksViewState extends State<MissionTasksView> {
     AppLocalizations localization,
   ) {
     // Determine status design
-    final semanticColors = Theme.of(context)
-        .extension<AppSemanticColors>()!;
+    final semanticColors = Theme.of(context).extension<AppSemanticColors>()!;
     Color statusColor = semanticColors.warning;
     String statusText = 'قيد التنفيذ';
     if (task.taskStatus == MissionTaskStatus.completed) {
@@ -511,13 +522,12 @@ class _MissionTasksViewState extends State<MissionTasksView> {
         borderRadius: AppRadius.mediumBorderRadius,
         child: InkWell(
           onTap: () async {
-            await Navigator.of(context).push(
-              MaterialPageRoute(
-                builder: (_) => TaskDetailsPage(
-                  task: task,
-                  mosqueName: mosque.name,
-                  mosqueDistrict: mosque.district,
-                ),
+            await Navigator.of(context).pushNamed<void>(
+              AppRouteKeys.taskDetails,
+              arguments: TaskDetailsRouteArgs(
+                task: task,
+                mosqueName: mosque.name,
+                mosqueDistrict: mosque.district,
               ),
             );
             if (context.mounted) {
@@ -694,50 +704,62 @@ class _MissionTasksViewState extends State<MissionTasksView> {
     BuildContext context,
     List<MosqueEntity> mosques, {
     MissionTaskEntity? task,
-  }) {
-    return showDialog<void>(
-      context: context,
-      builder: (_) => MissionTaskFormDialog(
-        missionId: widget.missionId,
-        mosques: mosques,
-        task: task,
-        onSave: (missionTask) {
-          final localization = AppLocalizations.of(context);
-          final cubit = context.read<MissionTasksCubit>();
-          return task == null
-              ? cubit.createMissionTask(
-                  missionTask,
-                  successMessage: localization.savedSuccessfully,
-                )
-              : cubit.updateMissionTask(
-                  missionTask,
-                  successMessage: localization.savedSuccessfully,
-                );
-        },
-      ),
-    );
+  }) async {
+    final missionTask = await Navigator.of(context)
+        .pushNamed<MissionTaskEntity>(
+          AppRouteKeys.missionTaskForm,
+          arguments: MissionTaskFormRouteArgs(
+            missionId: widget.missionId,
+            mosques: mosques,
+            task: task,
+          ),
+        );
+    if (!context.mounted || missionTask == null) return;
+    final localization = AppLocalizations.of(context);
+    final cubit = context.read<MissionTasksCubit>();
+    if (task == null) {
+      await cubit.createMissionTask(
+        missionTask,
+        successMessage: localization.savedSuccessfully,
+      );
+    } else {
+      await cubit.updateMissionTask(
+        missionTask,
+        successMessage: localization.savedSuccessfully,
+      );
+    }
   }
 }
 
-class MissionTaskFormDialog extends StatefulWidget {
+class MissionTaskFormRouteArgs {
   final int missionId;
   final List<MosqueEntity> mosques;
   final MissionTaskEntity? task;
-  final Future<bool> Function(MissionTaskEntity task) onSave;
 
-  const MissionTaskFormDialog({
+  const MissionTaskFormRouteArgs({
+    required this.missionId,
+    required this.mosques,
+    this.task,
+  });
+}
+
+class MissionTaskFormPage extends StatefulWidget {
+  final int missionId;
+  final List<MosqueEntity> mosques;
+  final MissionTaskEntity? task;
+
+  const MissionTaskFormPage({
     super.key,
     required this.missionId,
     required this.mosques,
-    required this.onSave,
     this.task,
   });
 
   @override
-  State<MissionTaskFormDialog> createState() => _MissionTaskFormDialogState();
+  State<MissionTaskFormPage> createState() => _MissionTaskFormPageState();
 }
 
-class _MissionTaskFormDialogState extends State<MissionTaskFormDialog> {
+class _MissionTaskFormPageState extends State<MissionTaskFormPage> {
   final _formKey = GlobalKey<FormState>();
   late final TextEditingController _carpetAreaController;
   late final TextEditingController _insulationAreaController;
@@ -745,7 +767,6 @@ class _MissionTaskFormDialogState extends State<MissionTaskFormDialog> {
   late int? _selectedMosqueId;
   late String _priority;
   DateTime? _dueDate;
-  bool _saving = false;
 
   @override
   void initState() {
@@ -775,8 +796,8 @@ class _MissionTaskFormDialogState extends State<MissionTaskFormDialog> {
     super.dispose();
   }
 
-  Future<void> _save() async {
-    if (_saving || !_formKey.currentState!.validate()) return;
+  void _save() {
+    if (!_formKey.currentState!.validate()) return;
     final task = widget.task;
     final now = DateTime.now();
     final missionTask = MissionTaskEntity(
@@ -798,31 +819,25 @@ class _MissionTaskFormDialogState extends State<MissionTaskFormDialog> {
       isDeleted: false,
     );
 
-    setState(() => _saving = true);
-    final saved = await widget.onSave(missionTask);
-    if (saved && mounted) {
-      Navigator.of(context).pop();
-    } else if (mounted) {
-      setState(() => _saving = false);
-    }
+    Navigator.of(context).pop(missionTask);
   }
 
   @override
   Widget build(BuildContext context) {
     final localization = AppLocalizations.of(context);
     final isEditing = widget.task != null;
-
-    return AlertDialog(
-      title: Text(
-        isEditing
-            ? localization.editMissionTaskTitle
-            : localization.addMissionTaskTitle,
-      ),
-      content: Form(
-        key: _formKey,
-        child: SingleChildScrollView(
+    return AppFormPage(
+      title: isEditing
+          ? localization.editMissionTaskTitle
+          : localization.addMissionTaskTitle,
+      formKey: _formKey,
+      saveLabel: localization.saveButton,
+      cancelLabel: localization.cancelButton,
+      onSave: _save,
+      children: [
+        AppFormSection(
+          title: localization.missionTasksTitle,
           child: Column(
-            mainAxisSize: MainAxisSize.min,
             children: [
               DropdownButtonFormField<int>(
                 initialValue: _selectedMosqueId,
@@ -896,12 +911,10 @@ class _MissionTaskFormDialogState extends State<MissionTaskFormDialog> {
                 label: localization.insulationAreaLabel,
                 errorText: localization.invalidNonNegativeNumber,
               ),
-              TextFormField(
+              AppNumericFormField(
                 controller: _glueCountController,
-                keyboardType: TextInputType.number,
-                decoration: InputDecoration(
-                  labelText: localization.glueCountLabel,
-                ),
+                allowDecimal: false,
+                label: localization.glueCountLabel,
                 validator: (value) {
                   final count = int.tryParse(value?.trim() ?? '');
                   return count == null || count < 0
@@ -912,35 +925,18 @@ class _MissionTaskFormDialogState extends State<MissionTaskFormDialog> {
             ],
           ),
         ),
-      ),
-      actions: [
-        TextButton(
-          onPressed: _saving ? null : () => Navigator.of(context).pop(),
-          child: Text(localization.cancelButton),
-        ),
-        FilledButton(
-          onPressed: _saving ? null : _save,
-          child: _saving
-              ? const SizedBox(
-                  width: 18,
-                  height: 18,
-                  child: CircularProgressIndicator(strokeWidth: 2),
-                )
-              : Text(localization.saveButton),
-        ),
       ],
     );
   }
 
-  TextFormField _nonNegativeDoubleField({
+  AppNumericFormField _nonNegativeDoubleField({
     required TextEditingController controller,
     required String label,
     required String errorText,
   }) {
-    return TextFormField(
+    return AppNumericFormField(
       controller: controller,
-      keyboardType: const TextInputType.numberWithOptions(decimal: true),
-      decoration: InputDecoration(labelText: label),
+      label: label,
       validator: (value) {
         final number = double.tryParse(value?.trim() ?? '');
         return number == null || !number.isFinite || number < 0

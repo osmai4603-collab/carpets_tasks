@@ -3865,6 +3865,126 @@ abstract class AppLocalizations {
   /// In ar, this message translates to:
   /// **'إنشاء ومشاركة Excel'**
   String get reportShareExcel;
+
+  /// No description provided for @mosqueDetailsSection.
+  ///
+  /// In ar, this message translates to:
+  /// **'بيانات المسجد'**
+  String get mosqueDetailsSection;
+
+  /// No description provided for @mosquePersonnelSection.
+  ///
+  /// In ar, this message translates to:
+  /// **'الأئمة والوكلاء'**
+  String get mosquePersonnelSection;
+
+  /// No description provided for @addImamAction.
+  ///
+  /// In ar, this message translates to:
+  /// **'إضافة إمام'**
+  String get addImamAction;
+
+  /// No description provided for @addAgentAction.
+  ///
+  /// In ar, this message translates to:
+  /// **'إضافة وكيل'**
+  String get addAgentAction;
+
+  /// No description provided for @personRoleLabel.
+  ///
+  /// In ar, this message translates to:
+  /// **'الصفة'**
+  String get personRoleLabel;
+
+  /// No description provided for @imamRoleLabel.
+  ///
+  /// In ar, this message translates to:
+  /// **'إمام'**
+  String get imamRoleLabel;
+
+  /// No description provided for @agentRoleLabel.
+  ///
+  /// In ar, this message translates to:
+  /// **'وكيل'**
+  String get agentRoleLabel;
+
+  /// No description provided for @purchaseDetailsSection.
+  ///
+  /// In ar, this message translates to:
+  /// **'تفاصيل المشتريات'**
+  String get purchaseDetailsSection;
+
+  /// No description provided for @purchaseSupplierSection.
+  ///
+  /// In ar, this message translates to:
+  /// **'المورد والتاريخ'**
+  String get purchaseSupplierSection;
+
+  /// No description provided for @supplierNameOptionalLabel.
+  ///
+  /// In ar, this message translates to:
+  /// **'اسم المورد (اختياري)'**
+  String get supplierNameOptionalLabel;
+
+  /// No description provided for @purchaseDateLabel.
+  ///
+  /// In ar, this message translates to:
+  /// **'تاريخ الشراء'**
+  String get purchaseDateLabel;
+
+  /// No description provided for @removeAssignmentLabel.
+  ///
+  /// In ar, this message translates to:
+  /// **'إزالة التعيين'**
+  String get removeAssignmentLabel;
+
+  /// No description provided for @removeAssignmentConfirmation.
+  ///
+  /// In ar, this message translates to:
+  /// **'هل تريد إزالة {worker} من هذه المهمة؟'**
+  String removeAssignmentConfirmation(String worker);
+
+  /// No description provided for @editWorkerAssignmentTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'تعديل تعيين {worker}'**
+  String editWorkerAssignmentTitle(String worker);
+
+  /// No description provided for @allocateWorkerTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'تعيين {worker}'**
+  String allocateWorkerTitle(String worker);
+
+  /// No description provided for @workerAssignmentSection.
+  ///
+  /// In ar, this message translates to:
+  /// **'تفاصيل التعيين'**
+  String get workerAssignmentSection;
+
+  /// No description provided for @areaSquareMeterUnit.
+  ///
+  /// In ar, this message translates to:
+  /// **'م²'**
+  String get areaSquareMeterUnit;
+
+  /// No description provided for @expectedEarningsLabel.
+  ///
+  /// In ar, this message translates to:
+  /// **'الأجر المتوقع (ريال يمني)'**
+  String get expectedEarningsLabel;
+
+  /// No description provided for @assignmentAreaInvalid.
+  ///
+  /// In ar, this message translates to:
+  /// **'أدخل مساحة أكبر من صفر.'**
+  String get assignmentAreaInvalid;
+
+  /// No description provided for @assignmentEarningsInvalid.
+  ///
+  /// In ar, this message translates to:
+  /// **'أدخل أجراً صالحاً غير سالب.'**
+  String get assignmentEarningsInvalid;
 }
 
 class _AppLocalizationsDelegate

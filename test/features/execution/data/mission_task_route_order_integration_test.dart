@@ -250,7 +250,7 @@ void main() {
 
     final migratedDb = await sqliteService.database;
     final tasks = await dataSource.getMissionTasks(7, limit: null);
-    expect(migratedDb.userVersion, 22);
+    expect(migratedDb.userVersion, 23);
     expect(tasks.map((task) => task.id).toList(), [101, 102, 103]);
     expect(tasks.map((task) => task.taskNumber).toList(), [1, 2, 3]);
   });

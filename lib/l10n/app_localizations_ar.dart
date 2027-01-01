@@ -1958,4 +1958,70 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get reportShareExcel => 'إنشاء ومشاركة Excel';
+
+  @override
+  String get mosqueDetailsSection => 'بيانات المسجد';
+
+  @override
+  String get mosquePersonnelSection => 'الأئمة والوكلاء';
+
+  @override
+  String get addImamAction => 'إضافة إمام';
+
+  @override
+  String get addAgentAction => 'إضافة وكيل';
+
+  @override
+  String get personRoleLabel => 'الصفة';
+
+  @override
+  String get imamRoleLabel => 'إمام';
+
+  @override
+  String get agentRoleLabel => 'وكيل';
+
+  @override
+  String get purchaseDetailsSection => 'تفاصيل المشتريات';
+
+  @override
+  String get purchaseSupplierSection => 'المورد والتاريخ';
+
+  @override
+  String get supplierNameOptionalLabel => 'اسم المورد (اختياري)';
+
+  @override
+  String get purchaseDateLabel => 'تاريخ الشراء';
+
+  @override
+  String get removeAssignmentLabel => 'إزالة التعيين';
+
+  @override
+  String removeAssignmentConfirmation(String worker) {
+    return 'هل تريد إزالة $worker من هذه المهمة؟';
+  }
+
+  @override
+  String editWorkerAssignmentTitle(String worker) {
+    return 'تعديل تعيين $worker';
+  }
+
+  @override
+  String allocateWorkerTitle(String worker) {
+    return 'تعيين $worker';
+  }
+
+  @override
+  String get workerAssignmentSection => 'تفاصيل التعيين';
+
+  @override
+  String get areaSquareMeterUnit => 'م²';
+
+  @override
+  String get expectedEarningsLabel => 'الأجر المتوقع (ريال يمني)';
+
+  @override
+  String get assignmentAreaInvalid => 'أدخل مساحة أكبر من صفر.';
+
+  @override
+  String get assignmentEarningsInvalid => 'أدخل أجراً صالحاً غير سالب.';
 }

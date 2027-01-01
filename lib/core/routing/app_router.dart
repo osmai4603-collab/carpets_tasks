@@ -1,152 +1,229 @@
-// import 'package:carpets_tasks/features/auth/presentation/pages/pin_lock_page.dart';
-// import 'package:carpets_tasks/features/carriers/presentation/pages/carriers_list_page.dart';
-// import 'package:carpets_tasks/features/cost_estimation/presentation/pages/cost_summary_report_page.dart';
-// import 'package:carpets_tasks/features/dashboard/presentation/pages/dashboard_page.dart';
-// import 'package:carpets_tasks/features/dashboard/presentation/widgets/main_shell.dart';
-// import 'package:carpets_tasks/features/donors/presentation/pages/add_donor_page.dart';
-// import 'package:carpets_tasks/features/donors/presentation/pages/donor_detail_page.dart';
-// import 'package:carpets_tasks/features/donors/presentation/pages/donors_list_page.dart';
-// import 'package:carpets_tasks/features/expenses/presentation/pages/add_expense_page.dart';
-// import 'package:carpets_tasks/features/inventory/presentation/pages/inventory_management_page.dart';
-// import 'package:carpets_tasks/features/mosques/presentation/pages/add_mosque_page.dart';
-// import 'package:carpets_tasks/features/mosques/presentation/pages/mosques_list_page.dart';
-// import 'package:carpets_tasks/features/notifications/presentation/pages/notifications_page.dart';
-// import 'package:carpets_tasks/features/performers/presentation/pages/add_performer_page.dart';
-// import 'package:carpets_tasks/features/performers/presentation/pages/carpet_performers_list_page.dart';
-// import 'package:carpets_tasks/features/performers/presentation/pages/performer_account_statement_page.dart';
-// import 'package:carpets_tasks/features/purchases/presentation/pages/add_purchase_order_page.dart';
-// import 'package:carpets_tasks/features/purchases/presentation/pages/purchases_list_page.dart';
-// import 'package:carpets_tasks/features/reports/presentation/pages/financial_reports_page.dart';
-// import 'package:carpets_tasks/features/reports/presentation/pages/report_viewer_page.dart';
-// import 'package:carpets_tasks/features/reports/presentation/pages/reports_list_page.dart';
-// import 'package:carpets_tasks/features/settings/presentation/pages/settings_page.dart';
-// import 'package:carpets_tasks/features/tasks/presentation/pages/add_task_page.dart';
-// import 'package:carpets_tasks/features/tasks/presentation/pages/mosque_task_detail_page.dart';
-// import 'package:carpets_tasks/features/tasks/presentation/pages/task_detail_dashboard_page.dart';
-// import 'package:carpets_tasks/features/tasks/presentation/pages/tasks_list_page.dart';
-// import 'package:flutter/material.dart';
+import 'package:carpets_tasks/core/routing/app_route_keys.dart';
+import 'package:carpets_tasks/core/usecase/usecase.dart';
+import 'package:carpets_tasks/features/campaigns/domain/entities/donor_entity.dart';
+import 'package:carpets_tasks/features/campaigns/domain/entities/mission_entity.dart';
+import 'package:carpets_tasks/features/campaigns/domain/repositories/campaigns_repository.dart';
+import 'package:carpets_tasks/features/campaigns/presentation/cubit/cost_estimate_cubit.dart';
+import 'package:carpets_tasks/features/campaigns/presentation/cubit/missions_cubit.dart';
+import 'package:carpets_tasks/features/campaigns/presentation/pages/cost_estimate_page.dart';
+import 'package:carpets_tasks/features/campaigns/presentation/pages/donor_contribution_form_page.dart';
+import 'package:carpets_tasks/features/campaigns/presentation/pages/donor_form_page.dart';
+import 'package:carpets_tasks/features/campaigns/presentation/pages/donors_management_page.dart';
+import 'package:carpets_tasks/features/campaigns/presentation/pages/missions_page.dart';
+import 'package:carpets_tasks/features/execution/domain/entities/mission_task_entity.dart';
+import 'package:carpets_tasks/features/execution/domain/entities/mission_task_worker_entity.dart';
+import 'package:carpets_tasks/features/execution/presentation/pages/mission_tasks_page.dart';
+import 'package:carpets_tasks/features/execution/presentation/pages/task_details_page.dart';
+import 'package:carpets_tasks/features/execution/presentation/pages/assign_workers_page.dart'
+    show
+        AssignWorkersPage,
+        AssignWorkersRouteArgs,
+        WorkerAssignmentFormPage,
+        WorkerAssignmentFormRouteArgs;
+import 'package:carpets_tasks/features/finances/presentation/pages/purchase_form_page.dart';
+import 'package:carpets_tasks/features/finances/presentation/pages/purchases_list_page.dart';
+import 'package:carpets_tasks/features/finances/presentation/pages/settlement_ledger_page.dart';
+import 'package:carpets_tasks/features/finances/presentation/cubit/purchases_cubit.dart';
+import 'package:carpets_tasks/features/human_resources/domain/entities/mosque_entity.dart';
+import 'package:carpets_tasks/features/human_resources/presentation/cubit/mosques_cubit.dart';
+import 'package:carpets_tasks/features/human_resources/domain/usecases/mosque_usecases.dart';
+import 'package:carpets_tasks/features/human_resources/presentation/pages/mosque_form_page.dart';
+import 'package:carpets_tasks/features/human_resources/presentation/pages/mosques_page.dart';
+import 'package:carpets_tasks/init_dependencies.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 
-// final class AppRouter {
-//   // Navigation Helper Methods
-//   static void toDashboard(BuildContext context) =>
-//       AppRoute.toAndRemoveUntil(const DashboardPage());
-//   // Navigation Helper Methods
-//   static void toMainShell(BuildContext context) =>
-//       AppRoute.toAndRemoveUntil(const MainShell());
+final class AppRouter {
+  static final GlobalKey<NavigatorState> navigatorKey =
+      GlobalKey<NavigatorState>();
 
-//   static void toDonors(BuildContext context) =>
-//       AppRoute.replace(const DonorsListPage());
+  static Route<dynamic> onGenerateRoute(RouteSettings settings) {
+    final WidgetBuilder builder = switch (settings.name) {
+      AppRouteKeys.donors => (_) => const DonorsManagementPage(),
+      AppRouteKeys.donorForm || AppRouteKeys.addDonor => (_) => DonorFormPage(
+        donor: _optionalArgument<DonorEntity>(settings),
+      ),
+      AppRouteKeys.donorContributionForm => (_) {
+        final args = _requiredArgument<DonorContributionFormArgs>(settings);
+        return DonorContributionFormPage(
+          donor: args.donor,
+          missions: args.missions,
+          repository: sl<CampaignsRepository>(),
+        );
+      },
+      AppRouteKeys.missions => (_) => BlocProvider<MissionsCubit>(
+        create: (_) => sl<MissionsCubit>(),
+        child: const MissionsPage(),
+      ),
+      AppRouteKeys.missionForm => (_) => MissionFormPage(
+        mission: _optionalArgument<MissionEntity>(settings),
+      ),
+      AppRouteKeys.missionTasks => (_) {
+        final args = _requiredArgument<MissionTasksRouteArgs>(settings);
+        return MissionTasksPage(
+          missionId: args.missionId,
+          campaignName: args.campaignName,
+        );
+      },
+      AppRouteKeys.missionTaskForm || AppRouteKeys.addTask => (_) {
+        final args = _requiredArgument<MissionTaskFormRouteArgs>(settings);
+        return MissionTaskFormPage(
+          missionId: args.missionId,
+          mosques: args.mosques,
+          task: args.task,
+        );
+      },
+      AppRouteKeys.taskDetails => (_) {
+        final args = _requiredArgument<TaskDetailsRouteArgs>(settings);
+        return TaskDetailsPage(
+          task: args.task,
+          mosqueName: args.mosqueName,
+          mosqueDistrict: args.mosqueDistrict,
+        );
+      },
+      AppRouteKeys.mosques => (_) => BlocProvider<MosquesCubit>(
+        create: (_) => sl<MosquesCubit>(),
+        child: const MosquesPage(),
+      ),
+      AppRouteKeys.mosqueForm ||
+      AppRouteKeys.addMosque => (_) => MosqueFormPage(
+        mosque: _optionalArgument<MosqueEntity>(settings),
+        loadPersonnel: (mosqueId) async {
+          final result = await sl<GetMosquePersonnelUseCase>()(
+            params: IdParams(id: mosqueId),
+          );
+          return result.fold(
+            (failure) => throw StateError(failure.message),
+            (personnel) => personnel,
+          );
+        },
+      ),
+      AppRouteKeys.costEstimate => (_) {
+        final args = _requiredArgument<CostEstimateRouteArgs>(settings);
+        return BlocProvider(
+          create: (_) =>
+              sl<CostEstimateCubit>()..fetchCostEstimate(args.missionId),
+          child: CostEstimatePage(
+            missionId: args.missionId,
+            missionTitle: args.missionTitle,
+          ),
+        );
+      },
+      AppRouteKeys.purchases => (_) {
+        final args = _requiredArgument<PurchasesListRouteArgs>(settings);
+        return PurchasesListPage(
+          missionId: args.missionId,
+          campaignName: args.campaignName,
+        );
+      },
+      AppRouteKeys.purchaseForm => (_) {
+        final args = _requiredArgument<PurchaseFormRouteArgs>(settings);
+        return BlocProvider<PurchasesCubit>(
+          create: (_) => sl<PurchasesCubit>(),
+          child: PurchaseFormPage(
+            missionId: args.missionId,
+            purchase: args.purchase,
+          ),
+        );
+      },
+      AppRouteKeys.settlementLedger => (_) {
+        final args = _requiredArgument<SettlementLedgerRouteArgs>(settings);
+        return SettlementLedgerPage(
+          missionId: args.missionId,
+          campaignName: args.campaignName,
+        );
+      },
+      AppRouteKeys.settlementEntryForm => (_) {
+        final args = _requiredArgument<SettlementEntryFormRouteArgs>(settings);
+        return SettlementEntryFormPage(partyType: args.partyType);
+      },
+      AppRouteKeys.assignWorkers => (_) {
+        final args = _requiredArgument<AssignWorkersRouteArgs>(settings);
+        return AssignWorkersPage(
+          task: args.task,
+          mosqueName: args.mosqueName,
+          mosqueDistrict: args.mosqueDistrict,
+        );
+      },
+      AppRouteKeys.workerAssignmentForm => (_) {
+        final args = _requiredArgument<WorkerAssignmentFormRouteArgs>(settings);
+        return WorkerAssignmentFormPage(
+          task: args.task,
+          worker: args.worker,
+          assignment: args.assignment,
+        );
+      },
+      AppRouteKeys.deliveredQuantitiesForm =>
+        (_) => DeliveredQuantitiesFormPage(
+          task: _requiredArgument<MissionTaskEntity>(settings),
+        ),
+      _ => throw FlutterError('No route is registered for "${settings.name}".'),
+    };
+    return _materialRoute(settings, builder);
+  }
 
-//   static void toAddDonor(BuildContext context) =>
-//       AppRoute.to(const AddDonorPage());
+  static Route<dynamic> _materialRoute(
+    RouteSettings settings,
+    WidgetBuilder builder,
+  ) {
+    return switch (settings.name) {
+      AppRouteKeys.donorForm || AppRouteKeys.addDonor =>
+        MaterialPageRoute<DonorEntity>(settings: settings, builder: builder),
+      AppRouteKeys.donorContributionForm => MaterialPageRoute<bool>(
+        settings: settings,
+        builder: builder,
+      ),
+      AppRouteKeys.missionForm => MaterialPageRoute<MissionEntity>(
+        settings: settings,
+        builder: builder,
+      ),
+      AppRouteKeys.missionTaskForm ||
+      AppRouteKeys.addTask => MaterialPageRoute<MissionTaskEntity>(
+        settings: settings,
+        builder: builder,
+      ),
+      AppRouteKeys.taskDetails || AppRouteKeys.purchaseForm =>
+        MaterialPageRoute<void>(settings: settings, builder: builder),
+      AppRouteKeys.mosqueForm ||
+      AppRouteKeys.addMosque => MaterialPageRoute<MosqueFormSubmission>(
+        settings: settings,
+        builder: builder,
+      ),
+      AppRouteKeys.assignWorkers => MaterialPageRoute<bool>(
+        settings: settings,
+        builder: builder,
+      ),
+      AppRouteKeys.workerAssignmentForm =>
+        MaterialPageRoute<MissionTaskWorkerEntity>(
+          settings: settings,
+          builder: builder,
+        ),
+      AppRouteKeys.deliveredQuantitiesForm =>
+        MaterialPageRoute<DeliveredQuantitiesFormResult>(
+          settings: settings,
+          builder: builder,
+        ),
+      AppRouteKeys.settlementEntryForm =>
+        MaterialPageRoute<SettlementEntryFormResult>(
+          settings: settings,
+          builder: builder,
+        ),
+      _ => MaterialPageRoute<Object?>(settings: settings, builder: builder),
+    };
+  }
 
-//   static void toDonorDetail(BuildContext context, {Object? arguments}) =>
-//       AppRoute.to(const DonorDetailPage(), arguments: arguments);
+  static T _requiredArgument<T>(RouteSettings settings) {
+    final argument = settings.arguments;
+    if (argument is T) return argument;
+    throw FlutterError(
+      'Route "${settings.name}" requires an argument of type $T; '
+      'received ${argument.runtimeType}.',
+    );
+  }
 
-//   static void toWorkers(BuildContext context) =>
-//       AppRoute.replace(const CarpetPerformersListPage());
-
-//   static void toAddPerformer(BuildContext context) =>
-//       AppRoute.to(const AddPerformerPage());
-
-//   static void toWorkerAccountStatement(
-//     BuildContext context, {
-//     Object? arguments,
-//   }) =>
-//       AppRoute.to(const PerformerAccountStatementPage(), arguments: arguments);
-
-//   static void toCarriers(BuildContext context) =>
-//       AppRoute.replace(const CarriersListPage());
-
-//   static void toTasks(BuildContext context) =>
-//       AppRoute.replace(const TasksListPage());
-
-//   static void toAddTask(BuildContext context) =>
-//       AppRoute.to(const AddTaskPage());
-
-//   static void toTaskDetail(BuildContext context, {Object? arguments}) =>
-//       AppRoute.to(const TaskDetailPage(), arguments: arguments);
-
-//   static void toMosqueTaskDetail(BuildContext context, {Object? arguments}) =>
-//       AppRoute.to(const MosqueTaskDetailPage(), arguments: arguments);
-
-//   static void toMosques(BuildContext context) =>
-//       AppRoute.replace(const MosquesListPage());
-
-//   static void toAddMosque(BuildContext context) =>
-//       AppRoute.to(const AddMosquePage());
-
-//   static void toCostEstimate(BuildContext context) =>
-//       AppRoute.replace(const CostSummaryPage());
-
-//   static void toPurchases(BuildContext context) =>
-//       AppRoute.replace(const PurchasesListPage());
-
-//   static void toAddPurchaseOrder(BuildContext context) =>
-//       AppRoute.to(const AddPurchaseOrderPage());
-
-//   static void toNotifications(BuildContext context) =>
-//       AppRoute.replace(const NotificationsPage());
-
-//   static void toInventory(BuildContext context) =>
-//       AppRoute.replace(const InventoryManagementPage());
-
-//   static void toSettings(BuildContext context) =>
-//       AppRoute.replace(const SettingsPage());
-
-//   static void toFinancialReports(BuildContext context) =>
-//       AppRoute.replace(const FinancialReportsPage());
-
-//   static void toReports(BuildContext context) =>
-//       AppRoute.replace(const ReportsListPage());
-
-//   static void toReportViewer(BuildContext context, {Object? arguments}) =>
-//       AppRoute.to(const ReportViewerPage(), arguments: arguments);
-
-//   static void toPinLock(BuildContext context) =>
-//       AppRoute.to(const PinLockPage());
-
-//   static void toAddExpense(BuildContext context) =>
-//       AppRoute.to(const AddExpensePage());
-// }
-
-// final class AppRoute {
-//   static final GlobalKey<NavigatorState> navigatorKey =
-//       GlobalKey<NavigatorState>();
-
-//   /// الانتقال لصفحة جديدة
-//   static Future<T?> to<T>(Widget page, {Object? arguments}) {
-//     return navigatorKey.currentState!.push<T>(
-//       MaterialPageRoute(
-//         builder: (_) => page,
-//         settings: RouteSettings(arguments: arguments),
-//       ),
-//     );
-//   }
-
-//   /// استبدال الصفحة الحالية بصفحة جديدة
-//   static Future<T?> replace<T>(Widget page, {Object? arguments}) {
-//     return navigatorKey.currentState!.pushReplacement<T, dynamic>(
-//       MaterialPageRoute(
-//         builder: (_) => page,
-//         settings: RouteSettings(arguments: arguments),
-//       ),
-//     );
-//   }
-
-//   /// العودة للخلف
-//   static void pop([dynamic result]) {
-//     return navigatorKey.currentState?.pop(result);
-//   }
-
-//   /// الانتقال لصفحة جديدة وحذف كل الصفحات السابقة
-//   static Future<T?> toAndRemoveUntil<T>(Widget page, {Object? arguments}) {
-//     return navigatorKey.currentState!.pushAndRemoveUntil<T>(
-//       MaterialPageRoute(
-//         builder: (_) => page,
-//         settings: RouteSettings(arguments: arguments),
-//       ),
-//       (route) => false,
-//     );
-//   }
-// }
+  static T? _optionalArgument<T>(RouteSettings settings) {
+    final argument = settings.arguments;
+    if (argument == null) return null;
+    return _requiredArgument<T>(settings);
+  }
+}

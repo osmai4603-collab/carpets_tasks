@@ -4,6 +4,7 @@ import 'package:carpets_tasks/core/database/sqlite_service.dart';
 import 'package:carpets_tasks/features/human_resources/data/datasources/hr_local_datasource.dart';
 import 'package:carpets_tasks/features/human_resources/data/repositories/hr_repository_impl.dart';
 import 'package:carpets_tasks/features/human_resources/domain/entities/mosque_entity.dart';
+import 'package:carpets_tasks/features/human_resources/domain/entities/mosque_personnel_entity.dart';
 import 'package:carpets_tasks/features/human_resources/domain/usecases/mosque_usecases.dart';
 import 'package:carpets_tasks/features/human_resources/presentation/cubit/mosques_cubit.dart';
 import 'package:carpets_tasks/features/human_resources/presentation/cubit/mosques_state.dart';
@@ -44,6 +45,9 @@ void main() {
       addMosqueUseCase: AddMosqueUseCase(repository),
       updateMosqueUseCase: UpdateMosqueUseCase(repository),
       deleteMosqueUseCase: DeleteMosqueUseCase(repository),
+      saveMosqueWithPersonnelUseCase: SaveMosqueWithPersonnelUseCase(
+        repository,
+      ),
     );
   });
 
@@ -120,6 +124,50 @@ void main() {
     expect(missionTasks, hasLength(1));
     expect(missionTasks.single['mosque_id'], mosque.id);
   });
+
+  test(
+    'saves multiple personnel atomically and soft-deletes removals',
+    () async {
+      await cubit.saveMosqueWithPersonnel(_mosque(), [
+        _personnel(MosquePersonnelRole.imam, 'First imam'),
+        _personnel(MosquePersonnelRole.agent, 'First agent'),
+      ]);
+      final mosque = cubit.state.mosques.single;
+      expect(mosque.id, isNotNull);
+
+      final savedPersonnel = await repository.getMosquePersonnel(mosque.id!);
+      final people = savedPersonnel.fold(
+        (failure) => fail(failure.message),
+        (items) => items,
+      );
+      expect(people.map((person) => person.name), [
+        'First imam',
+        'First agent',
+      ]);
+
+      await cubit.saveMosqueWithPersonnel(
+        mosque.copyWith(name: 'Updated Mosque'),
+        [people.first.copyWith(name: 'Updated imam')],
+      );
+
+      final activePersonnel = await sqliteService.query(
+        table: 'mosque_personnel',
+        where: {'mosque_id': mosque.id},
+      );
+      expect(activePersonnel, hasLength(1));
+      expect(activePersonnel.single['name'], 'Updated imam');
+      final retainedPersonnel = await sqliteService.query(
+        table: 'mosque_personnel',
+        where: {'mosque_id': mosque.id},
+        includeDeleted: true,
+      );
+      expect(retainedPersonnel, hasLength(2));
+      expect(
+        retainedPersonnel.where((row) => row['is_deleted'] == 1),
+        hasLength(1),
+      );
+    },
+  );
 }
 
 MosqueEntity _mosque() {
@@ -130,6 +178,17 @@ MosqueEntity _mosque() {
     district: 'Old City',
     imamName: 'Ali',
     imamPhone: '12345',
+    createdAt: now,
+    updatedAt: now,
+  );
+}
+
+MosquePersonnelEntity _personnel(MosquePersonnelRole role, String name) {
+  final now = DateTime.utc(2026, 1, 1);
+  return MosquePersonnelEntity(
+    mosqueId: 0,
+    role: role,
+    name: name,
     createdAt: now,
     updatedAt: now,
   );

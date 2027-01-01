@@ -3,6 +3,8 @@ import 'dart:async';
 
 import 'package:flutter/material.dart';
 import 'package:carpets_tasks/core/theme/app_theme.dart';
+import 'package:carpets_tasks/core/routing/app_route_keys.dart';
+import 'package:carpets_tasks/core/routing/app_router.dart';
 import 'package:carpets_tasks/core/currency/currency_info.dart';
 import 'package:carpets_tasks/core/localization/app_locale.dart';
 import 'package:carpets_tasks/core/constants/app_prefs.dart';
@@ -210,6 +212,7 @@ class _CarpetsAppState extends State<CarpetsApp> with WidgetsBindingObserver {
         return AppSettingsScope(
           controller: _settings,
           child: MaterialApp(
+            navigatorKey: AppRouter.navigatorKey,
             debugShowCheckedModeBanner: false,
             title: 'إدارة سجاد المساجد',
             theme: AppTheme.lightTheme,
@@ -218,10 +221,14 @@ class _CarpetsAppState extends State<CarpetsApp> with WidgetsBindingObserver {
             localizationsDelegates: AppLocale.localizationsDelegates,
             supportedLocales: AppLocale.supportedLocales,
             locale: _settings.locale,
-            home: AuthGate(
-              settingsListenable: _settings,
-              child: const DashboardPage(),
-            ),
+            initialRoute: AppRouteKeys.root,
+            routes: {
+              AppRouteKeys.root: (_) => AuthGate(
+                settingsListenable: _settings,
+                child: const DashboardPage(),
+              ),
+            },
+            onGenerateRoute: AppRouter.onGenerateRoute,
           ),
         );
       },

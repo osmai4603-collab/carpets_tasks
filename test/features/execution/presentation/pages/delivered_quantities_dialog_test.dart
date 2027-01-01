@@ -1,4 +1,5 @@
 import 'package:carpets_tasks/core/enums/mosque_task_status.dart';
+import 'package:carpets_tasks/core/widgets/app_form_page.dart';
 import 'package:carpets_tasks/features/execution/domain/entities/mission_task_entity.dart';
 import 'package:carpets_tasks/features/execution/presentation/pages/task_details_page.dart';
 import 'package:carpets_tasks/l10n/app_localizations.dart';
@@ -9,21 +10,15 @@ void main() {
   testWidgets('validates delivered quantities before saving', (tester) async {
     double? savedCarpet;
     int? savedGlue;
-    await _openDialog(
-      tester,
-      onSave: (carpet, insulation, glue) async {
-        savedCarpet = carpet;
-        savedGlue = glue;
-        return true;
-      },
-    );
+    DeliveredQuantitiesFormResult? savedResult;
+    await _openForm(tester, onSave: (result) => savedResult = result);
 
     await tester.enterText(find.byType(TextFormField).first, '-1');
     await tester.tap(find.text('Confirm'));
     await tester.pumpAndSettle();
 
     expect(savedCarpet, isNull);
-    expect(find.byType(AlertDialog), findsOneWidget);
+    expect(find.byType(AppFormPage), findsOneWidget);
 
     await tester.enterText(find.byType(TextFormField).first, '4.5');
     await tester.enterText(find.byType(TextFormField).at(1), '3');
@@ -32,31 +27,34 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(savedCarpet, isNull);
-    expect(find.byType(AlertDialog), findsOneWidget);
+    expect(find.byType(AppFormPage), findsOneWidget);
 
     await tester.enterText(find.byType(TextFormField).at(2), '2');
     await tester.tap(find.text('Confirm'));
     await tester.pumpAndSettle();
 
+    savedCarpet = savedResult?.carpetArea;
+    savedGlue = savedResult?.glueCount;
     expect(savedCarpet, 4.5);
     expect(savedGlue, 2);
-    expect(find.byType(AlertDialog), findsNothing);
+    expect(find.byType(AppFormPage), findsNothing);
   });
 
-  testWidgets('keeps dialog open when saving fails', (tester) async {
-    await _openDialog(tester, onSave: (_, _, _) async => false);
+  testWidgets('cancel returns without submitting quantities', (tester) async {
+    DeliveredQuantitiesFormResult? result;
+    await _openForm(tester, onSave: (value) => result = value);
 
-    await tester.tap(find.text('Confirm'));
+    await tester.tap(find.text('Cancel'));
     await tester.pumpAndSettle();
 
-    expect(find.byType(AlertDialog), findsOneWidget);
+    expect(result, isNull);
+    expect(find.byType(AppFormPage), findsNothing);
   });
 }
 
-Future<void> _openDialog(
+Future<void> _openForm(
   WidgetTester tester, {
-  required Future<bool> Function(double carpet, double insulation, int glue)
-  onSave,
+  required ValueChanged<DeliveredQuantitiesFormResult> onSave,
 }) async {
   await tester.pumpWidget(
     MaterialApp(
@@ -65,11 +63,16 @@ Future<void> _openDialog(
       home: Scaffold(
         body: Builder(
           builder: (context) => TextButton(
-            onPressed: () => showDialog<void>(
-              context: context,
-              builder: (_) =>
-                  DeliveredQuantitiesDialog(task: _task(), onSave: onSave),
-            ),
+            onPressed: () async {
+              final result = await Navigator.of(context)
+                  .push<DeliveredQuantitiesFormResult>(
+                    MaterialPageRoute(
+                      builder: (_) =>
+                          DeliveredQuantitiesFormPage(task: _task()),
+                    ),
+                  );
+              if (result != null) onSave(result);
+            },
             child: const Text('Open form'),
           ),
         ),

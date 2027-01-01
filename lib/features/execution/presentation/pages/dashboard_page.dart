@@ -1,4 +1,5 @@
 import 'package:carpets_tasks/l10n/app_localizations.dart';
+import 'package:carpets_tasks/core/routing/app_route_keys.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import '../../../../core/constants/app_icons.dart';
@@ -19,7 +20,7 @@ import '../../../control/presentation/pages/settings_page.dart';
 import '../../../control/presentation/pages/notifications_page.dart';
 import '../../../reports/presentation/reports_page.dart';
 import '../widgets/dashboard_statistics_section.dart';
-import 'mission_tasks_page.dart';
+import 'mission_tasks_page.dart' show MissionTasksRouteArgs;
 
 class DashboardPage extends StatefulWidget {
   const DashboardPage({super.key});
@@ -187,10 +188,7 @@ class DashboardOverviewTab extends StatelessWidget {
                   children: [
                     Text(
                       localization.dashboardWelcomeBackLabel,
-                      style: TextStyle(
-                        color: colors.onPrimary,
-                        fontSize: 13,
-                      ),
+                      style: TextStyle(color: colors.onPrimary, fontSize: 13),
                     ),
                     Spacing.verticalSpaceTiny,
                     Text(
@@ -231,9 +229,7 @@ class DashboardOverviewTab extends StatelessWidget {
               // Active Campaigns / Missions Section
               GestureDetector(
                 onTap: () {
-                  Navigator.of(context).push(
-                    MaterialPageRoute(builder: (_) => const MissionsPage()),
-                  );
+                  Navigator.of(context).pushNamed(AppRouteKeys.missions);
                 },
                 child: Row(
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -335,12 +331,11 @@ class DashboardOverviewTab extends StatelessWidget {
         borderRadius: AppRadius.mediumBorderRadius,
         child: InkWell(
           onTap: () {
-            Navigator.of(context).push(
-              MaterialPageRoute(
-                builder: (_) => MissionTasksPage(
-                  missionId: mission.id,
-                  campaignName: mission.title,
-                ),
+            Navigator.of(context).pushNamed(
+              AppRouteKeys.missionTasks,
+              arguments: MissionTasksRouteArgs(
+                missionId: mission.id,
+                campaignName: mission.title,
               ),
             );
           },

@@ -1,6 +1,9 @@
 import 'package:carpets_tasks/features/execution/presentation/pages/media_gallery_page.dart';
 import 'package:carpets_tasks/features/human_resources/domain/entities/worker_entity.dart';
 import 'package:carpets_tasks/l10n/app_localizations.dart';
+import 'package:carpets_tasks/core/routing/app_route_keys.dart';
+import 'package:carpets_tasks/core/widgets/app_form_page.dart'
+    show AppFormPage, AppFormSection, AppNumericFormField;
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import '../../../../core/constants/app_icons.dart';
@@ -15,7 +18,19 @@ import '../cubit/mission_tasks_cubit.dart';
 import '../cubit/mission_tasks_state.dart';
 import '../cubit/task_workers_cubit.dart';
 import '../cubit/task_workers_state.dart';
-import 'assign_workers_page.dart';
+import 'assign_workers_page.dart' show AssignWorkersRouteArgs;
+
+class TaskDetailsRouteArgs {
+  final MissionTaskEntity task;
+  final String mosqueName;
+  final String mosqueDistrict;
+
+  const TaskDetailsRouteArgs({
+    required this.task,
+    required this.mosqueName,
+    required this.mosqueDistrict,
+  });
+}
 
 class TaskDetailsPage extends StatelessWidget {
   final MissionTaskEntity task;
@@ -259,11 +274,11 @@ class _TaskDetailsViewState extends State<TaskDetailsView> {
                     Align(
                       alignment: Alignment.centerLeft,
                       child: TextButton.icon(
-                        onPressed: () => _showUpdateQuantitiesDialog(context),
+                        onPressed: _showUpdateQuantitiesForm,
                         icon: const Icon(AppIcons.edit, size: 16),
-                        label: const Text(
-                          'تحديث الكميات المنجزة',
-                          style: TextStyle(fontWeight: FontWeight.bold),
+                        label: Text(
+                          localization.updateDeliveredQuantitiesTitle,
+                          style: const TextStyle(fontWeight: FontWeight.bold),
                         ),
                       ),
                     ),
@@ -356,15 +371,15 @@ class _TaskDetailsViewState extends State<TaskDetailsView> {
                         ),
                         TextButton.icon(
                           onPressed: () async {
-                            final result = await Navigator.of(context).push(
-                              MaterialPageRoute(
-                                builder: (_) => AssignWorkersPage(
-                                  task: _currentTask,
-                                  mosqueName: widget.mosqueName,
-                                  mosqueDistrict: widget.mosqueDistrict,
-                                ),
-                              ),
-                            );
+                            final result = await Navigator.of(context)
+                                .pushNamed<bool>(
+                                  AppRouteKeys.assignWorkers,
+                                  arguments: AssignWorkersRouteArgs(
+                                    task: _currentTask,
+                                    mosqueName: widget.mosqueName,
+                                    mosqueDistrict: widget.mosqueDistrict,
+                                  ),
+                                );
                             if (result == true && context.mounted) {
                               context.read<TaskWorkersCubit>().fetchTaskWorkers(
                                 _currentTask.id,
@@ -454,7 +469,7 @@ class _TaskDetailsViewState extends State<TaskDetailsView> {
                                               Text(
                                                 'الحصة: ${assignment.assignedArea.toInt()} م²',
                                                 style: TextStyle(
-                                                    color:
+                                                  color:
                                                       colors.onSurfaceVariant,
                                                   fontSize: 12,
                                                 ),
@@ -683,60 +698,63 @@ class _TaskDetailsViewState extends State<TaskDetailsView> {
     );
   }
 
-  void _showUpdateQuantitiesDialog(BuildContext context) {
+  Future<void> _showUpdateQuantitiesForm() async {
     final cubit = context.read<MissionTasksCubit>();
     final localization = AppLocalizations.of(context);
-    showDialog<void>(
-      context: context,
-      builder: (_) => DeliveredQuantitiesDialog(
-        task: _currentTask,
-        onSave: (carpet, insulation, glue) async {
-          final saved = await cubit.updateTaskDeliveredQuantities(
-            _currentTask.id,
-            carpet,
-            insulation,
-            glue,
-            successMessage: localization.savedSuccessfully,
-          );
-          if (saved && mounted) {
-            setState(() {
-              _currentTask = _currentTask.copyWith(
-                deliveredCarpetArea: carpet,
-                deliveredInsulationArea: insulation,
-                deliveredGlueCount: glue,
-                updatedAt: DateTime.now(),
-              );
-            });
-          }
-          return saved;
-        },
-      ),
+    final quantities = await Navigator.of(context)
+        .pushNamed<DeliveredQuantitiesFormResult>(
+          AppRouteKeys.deliveredQuantitiesForm,
+          arguments: _currentTask,
+        );
+    if (!mounted || quantities == null) return;
+    final saved = await cubit.updateTaskDeliveredQuantities(
+      _currentTask.id,
+      quantities.carpetArea,
+      quantities.insulationArea,
+      quantities.glueCount,
+      successMessage: localization.savedSuccessfully,
     );
+    if (saved && mounted) {
+      setState(() {
+        _currentTask = _currentTask.copyWith(
+          deliveredCarpetArea: quantities.carpetArea,
+          deliveredInsulationArea: quantities.insulationArea,
+          deliveredGlueCount: quantities.glueCount,
+          updatedAt: DateTime.now(),
+        );
+      });
+    }
   }
 }
 
-class DeliveredQuantitiesDialog extends StatefulWidget {
-  final MissionTaskEntity task;
-  final Future<bool> Function(double carpet, double insulation, int glue)
-  onSave;
+class DeliveredQuantitiesFormResult {
+  final double carpetArea;
+  final double insulationArea;
+  final int glueCount;
 
-  const DeliveredQuantitiesDialog({
-    super.key,
-    required this.task,
-    required this.onSave,
+  const DeliveredQuantitiesFormResult({
+    required this.carpetArea,
+    required this.insulationArea,
+    required this.glueCount,
   });
-
-  @override
-  State<DeliveredQuantitiesDialog> createState() =>
-      _DeliveredQuantitiesDialogState();
 }
 
-class _DeliveredQuantitiesDialogState extends State<DeliveredQuantitiesDialog> {
+class DeliveredQuantitiesFormPage extends StatefulWidget {
+  final MissionTaskEntity task;
+
+  const DeliveredQuantitiesFormPage({super.key, required this.task});
+
+  @override
+  State<DeliveredQuantitiesFormPage> createState() =>
+      _DeliveredQuantitiesFormPageState();
+}
+
+class _DeliveredQuantitiesFormPageState
+    extends State<DeliveredQuantitiesFormPage> {
   final _formKey = GlobalKey<FormState>();
   late final TextEditingController _carpetController;
   late final TextEditingController _insulationController;
   late final TextEditingController _glueController;
-  bool _saving = false;
 
   @override
   void initState() {
@@ -760,32 +778,30 @@ class _DeliveredQuantitiesDialogState extends State<DeliveredQuantitiesDialog> {
     super.dispose();
   }
 
-  Future<void> _save() async {
-    if (_saving || !_formKey.currentState!.validate()) return;
-    setState(() => _saving = true);
-    final saved = await widget.onSave(
-      double.parse(_carpetController.text.trim()),
-      double.parse(_insulationController.text.trim()),
-      int.parse(_glueController.text.trim()),
+  void _save() {
+    if (!_formKey.currentState!.validate()) return;
+    Navigator.of(context).pop(
+      DeliveredQuantitiesFormResult(
+        carpetArea: double.parse(_carpetController.text.trim()),
+        insulationArea: double.parse(_insulationController.text.trim()),
+        glueCount: int.parse(_glueController.text.trim()),
+      ),
     );
-    if (!mounted) return;
-    if (saved) {
-      Navigator.of(context).pop();
-    } else {
-      setState(() => _saving = false);
-    }
   }
 
   @override
   Widget build(BuildContext context) {
     final localization = AppLocalizations.of(context);
-    return AlertDialog(
-      title: Text(localization.updateDeliveredQuantitiesTitle),
-      content: Form(
-        key: _formKey,
-        child: SingleChildScrollView(
+    return AppFormPage(
+      title: localization.updateDeliveredQuantitiesTitle,
+      formKey: _formKey,
+      saveLabel: localization.confirm,
+      cancelLabel: localization.cancelButton,
+      onSave: _save,
+      children: [
+        AppFormSection(
+          title: localization.updateDeliveredQuantitiesTitle,
           child: Column(
-            mainAxisSize: MainAxisSize.min,
             children: [
               _nonNegativeDoubleField(
                 controller: _carpetController,
@@ -797,12 +813,10 @@ class _DeliveredQuantitiesDialogState extends State<DeliveredQuantitiesDialog> {
                 label: localization.deliveredInsulationLabel,
                 errorText: localization.invalidNonNegativeNumber,
               ),
-              TextFormField(
+              AppNumericFormField(
                 controller: _glueController,
-                keyboardType: TextInputType.number,
-                decoration: InputDecoration(
-                  labelText: localization.deliveredGlueLabel,
-                ),
+                allowDecimal: false,
+                label: localization.deliveredGlueLabel,
                 validator: (value) {
                   final count = int.tryParse(value?.trim() ?? '');
                   return count == null || count < 0
@@ -813,35 +827,18 @@ class _DeliveredQuantitiesDialogState extends State<DeliveredQuantitiesDialog> {
             ],
           ),
         ),
-      ),
-      actions: [
-        TextButton(
-          onPressed: _saving ? null : () => Navigator.of(context).pop(),
-          child: Text(localization.cancel),
-        ),
-        FilledButton(
-          onPressed: _saving ? null : _save,
-          child: _saving
-              ? const SizedBox(
-                  width: 18,
-                  height: 18,
-                  child: CircularProgressIndicator(strokeWidth: 2),
-                )
-              : Text(localization.confirm),
-        ),
       ],
     );
   }
 
-  TextFormField _nonNegativeDoubleField({
+  AppNumericFormField _nonNegativeDoubleField({
     required TextEditingController controller,
     required String label,
     required String errorText,
   }) {
-    return TextFormField(
+    return AppNumericFormField(
       controller: controller,
-      keyboardType: const TextInputType.numberWithOptions(decimal: true),
-      decoration: InputDecoration(labelText: label),
+      label: label,
       validator: (value) {
         final number = double.tryParse(value?.trim() ?? '');
         return number == null || !number.isFinite || number < 0

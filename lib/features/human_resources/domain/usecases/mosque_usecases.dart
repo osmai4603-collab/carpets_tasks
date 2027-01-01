@@ -1,6 +1,7 @@
 import 'package:carpets_tasks/core/errors/failure.dart';
 import 'package:carpets_tasks/core/usecase/usecase.dart';
 import 'package:carpets_tasks/features/human_resources/domain/entities/mosque_entity.dart';
+import 'package:carpets_tasks/features/human_resources/domain/entities/mosque_personnel_entity.dart';
 import 'package:carpets_tasks/features/human_resources/domain/repositories/hr_repository.dart';
 import 'package:fpdart/fpdart.dart';
 
@@ -49,5 +50,44 @@ class DeleteMosqueUseCase extends UseCase<void, IdParams> {
   @override
   Future<Either<Failure, void>> call({required IdParams params}) {
     return _repository.deleteMosque(params.id);
+  }
+}
+
+class GetMosquePersonnelUseCase
+    extends UseCase<List<MosquePersonnelEntity>, IdParams> {
+  final HrRepository _repository;
+  const GetMosquePersonnelUseCase(this._repository);
+
+  @override
+  Future<Either<Failure, List<MosquePersonnelEntity>>> call({
+    required IdParams params,
+  }) {
+    return _repository.getMosquePersonnel(params.id);
+  }
+}
+
+class SaveMosqueWithPersonnelParams extends Params {
+  final MosqueEntity mosque;
+  final List<MosquePersonnelEntity> personnel;
+
+  const SaveMosqueWithPersonnelParams({
+    required this.mosque,
+    required this.personnel,
+  });
+
+  @override
+  List<Object?> get props => [mosque, personnel];
+}
+
+class SaveMosqueWithPersonnelUseCase
+    extends UseCase<int, SaveMosqueWithPersonnelParams> {
+  final HrRepository _repository;
+  const SaveMosqueWithPersonnelUseCase(this._repository);
+
+  @override
+  Future<Either<Failure, int>> call({
+    required SaveMosqueWithPersonnelParams params,
+  }) {
+    return _repository.saveMosqueWithPersonnel(params.mosque, params.personnel);
   }
 }

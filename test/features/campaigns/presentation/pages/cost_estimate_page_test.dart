@@ -101,7 +101,7 @@ void main() {
     await tester.pump();
     expect(find.text(currencyInfoFor('YER').format(121, 'ar')), findsOneWidget);
 
-    final saveButton = find.byKey(const ValueKey('save-cost-estimate-button'));
+    final saveButton = find.widgetWithText(FilledButton, 'حفظ');
     await tester.ensureVisible(saveButton);
     await tester.tap(saveButton);
     await tester.pump();

@@ -5,10 +5,29 @@ import 'package:intl/intl.dart';
 
 import '../../../../init_dependencies.dart';
 import '../../../../core/currency/currency_info.dart';
+import '../../../../core/routing/app_route_keys.dart';
+import '../../../../core/widgets/app_form_page.dart'
+    show AppFormPage, AppFormSection, AppNumericFormField;
 import '../../../../core/widgets/currency_selector.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../data/datasources/settlement_ledger_data_source.dart';
 import '../../domain/entities/settlement_ledger_entity.dart';
+
+class SettlementLedgerRouteArgs {
+  final int missionId;
+  final String campaignName;
+
+  const SettlementLedgerRouteArgs({
+    required this.missionId,
+    required this.campaignName,
+  });
+}
+
+class SettlementEntryFormRouteArgs {
+  final String partyType;
+
+  const SettlementEntryFormRouteArgs({required this.partyType});
+}
 
 class SettlementLedgerPage extends StatefulWidget {
   final int missionId;
@@ -149,10 +168,10 @@ class _SettlementLedgerPageState extends State<SettlementLedgerPage> {
     }
   }
 
-  Future<_EntryFormResult?> _showEntryForm() {
-    return showDialog<_EntryFormResult>(
-      context: context,
-      builder: (_) => _SettlementEntryFormDialog(partyType: _partyType),
+  Future<SettlementEntryFormResult?> _showEntryForm() {
+    return Navigator.of(context).pushNamed<SettlementEntryFormResult>(
+      AppRouteKeys.settlementEntryForm,
+      arguments: SettlementEntryFormRouteArgs(partyType: _partyType),
     );
   }
 
@@ -522,7 +541,7 @@ class _AccountSummary extends StatelessWidget {
   }
 }
 
-class _EntryFormResult {
+class SettlementEntryFormResult {
   final String kind;
   final double amount;
   final String currencyCode;
@@ -530,7 +549,7 @@ class _EntryFormResult {
   final String source;
   final String? note;
 
-  const _EntryFormResult({
+  const SettlementEntryFormResult({
     required this.kind,
     required this.amount,
     required this.currencyCode,
@@ -540,18 +559,17 @@ class _EntryFormResult {
   });
 }
 
-class _SettlementEntryFormDialog extends StatefulWidget {
+class SettlementEntryFormPage extends StatefulWidget {
   final String partyType;
 
-  const _SettlementEntryFormDialog({required this.partyType});
+  const SettlementEntryFormPage({super.key, required this.partyType});
 
   @override
-  State<_SettlementEntryFormDialog> createState() =>
-      _SettlementEntryFormDialogState();
+  State<SettlementEntryFormPage> createState() =>
+      _SettlementEntryFormPageState();
 }
 
-class _SettlementEntryFormDialogState
-    extends State<_SettlementEntryFormDialog> {
+class _SettlementEntryFormPageState extends State<SettlementEntryFormPage> {
   final _formKey = GlobalKey<FormState>();
   final _amountController = TextEditingController();
   final _sourceController = TextEditingController();
@@ -572,13 +590,30 @@ class _SettlementEntryFormDialogState
   Widget build(BuildContext context) {
     final localization = AppLocalizations.of(context);
     final locale = Localizations.localeOf(context).toLanguageTag();
-    return AlertDialog(
-      title: Text(localization.settlementAddEntry),
-      content: Form(
-        key: _formKey,
-        child: SingleChildScrollView(
+    return AppFormPage(
+      title: localization.settlementAddEntry,
+      formKey: _formKey,
+      saveLabel: localization.settlementSave,
+      cancelLabel: localization.cancelButton,
+      onSave: () {
+        if (!_formKey.currentState!.validate()) return;
+        Navigator.of(context).pop(
+          SettlementEntryFormResult(
+            kind: _kind,
+            amount: double.parse(_amountController.text.trim()),
+            currencyCode: _currencyCode,
+            dueDate: _kind == 'obligation' ? _dueDate : null,
+            source: _sourceController.text.trim(),
+            note: _noteController.text.trim().isEmpty
+                ? null
+                : _noteController.text.trim(),
+          ),
+        );
+      },
+      children: [
+        AppFormSection(
+          title: localization.settlementAddEntry,
           child: Column(
-            mainAxisSize: MainAxisSize.min,
             children: [
               DropdownButtonFormField<String>(
                 initialValue: _kind,
@@ -607,14 +642,9 @@ class _SettlementEntryFormDialogState
                   if (value != null) setState(() => _kind = value);
                 },
               ),
-              TextFormField(
+              AppNumericFormField(
                 controller: _amountController,
-                keyboardType: const TextInputType.numberWithOptions(
-                  decimal: true,
-                ),
-                decoration: InputDecoration(
-                  labelText: localization.settlementAmount,
-                ),
+                label: localization.settlementAmount,
                 validator: (value) {
                   final amount = double.tryParse(value ?? '');
                   return amount == null || !amount.isFinite || amount <= 0
@@ -660,30 +690,6 @@ class _SettlementEntryFormDialogState
               ),
             ],
           ),
-        ),
-      ),
-      actions: [
-        TextButton(
-          onPressed: () => Navigator.of(context).pop(),
-          child: Text(localization.cancelButton),
-        ),
-        FilledButton(
-          onPressed: () {
-            if (!_formKey.currentState!.validate()) return;
-            Navigator.of(context).pop(
-              _EntryFormResult(
-                kind: _kind,
-                amount: double.parse(_amountController.text.trim()),
-                currencyCode: _currencyCode,
-                dueDate: _kind == 'obligation' ? _dueDate : null,
-                source: _sourceController.text.trim(),
-                note: _noteController.text.trim().isEmpty
-                    ? null
-                    : _noteController.text.trim(),
-              ),
-            );
-          },
-          child: Text(localization.settlementSave),
         ),
       ],
     );

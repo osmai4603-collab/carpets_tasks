@@ -1,4 +1,7 @@
 import 'package:carpets_tasks/l10n/app_localizations.dart';
+import 'package:carpets_tasks/core/routing/app_route_keys.dart';
+import 'package:carpets_tasks/core/widgets/app_form_page.dart'
+    show AppFormPage, AppFormSection, AppNumericFormField;
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import '../../../../core/constants/app_icons.dart';
@@ -45,6 +48,18 @@ class AssignWorkersPage extends StatelessWidget {
       ),
     );
   }
+}
+
+class AssignWorkersRouteArgs {
+  final MissionTaskEntity task;
+  final String mosqueName;
+  final String mosqueDistrict;
+
+  const AssignWorkersRouteArgs({
+    required this.task,
+    required this.mosqueName,
+    required this.mosqueDistrict,
+  });
 }
 
 class AssignWorkersView extends StatefulWidget {
@@ -411,7 +426,7 @@ class _AssignWorkersViewState extends State<AssignWorkersView> {
                                 if (assignment == null)
                                   ElevatedButton(
                                     onPressed: () =>
-                                        _showAssignDialog(context, worker),
+                                        _showAssignmentForm(worker),
                                     style: ElevatedButton.styleFrom(
                                       backgroundColor: colors.secondary,
                                       shape: RoundedRectangleBorder(
@@ -436,17 +451,17 @@ class _AssignWorkersViewState extends State<AssignWorkersView> {
                                     mainAxisSize: MainAxisSize.min,
                                     children: [
                                       IconButton(
-                                        tooltip: 'تعديل التعيين',
-                                        onPressed: () => _showEditDialog(
-                                          context,
+                                        tooltip: localization.editButton,
+                                        onPressed: () => _showAssignmentForm(
                                           worker,
-                                          assignment!,
+                                          assignment: assignment,
                                         ),
                                         icon: const Icon(AppIcons.edit),
                                         color: colors.primary,
                                       ),
                                       IconButton(
-                                        tooltip: 'إزالة التعيين',
+                                        tooltip:
+                                            localization.removeAssignmentLabel,
                                         onPressed: () => _confirmRemove(
                                           context,
                                           worker,
@@ -575,86 +590,26 @@ class _AssignWorkersViewState extends State<AssignWorkersView> {
     );
   }
 
-  void _showEditDialog(
-    BuildContext context,
-    WorkerEntity worker,
-    MissionTaskWorkerEntity assignment,
-  ) {
-    final colors = Theme.of(context).colorScheme;
-    final areaController = TextEditingController(
-      text: assignment.assignedArea.toString(),
-    );
-    final earnedController = TextEditingController(
-      text: assignment.earnedAmount.toString(),
-    );
-
-    showDialog(
-      context: context,
-      builder: (dialogContext) => AlertDialog(
-        title: Text('تعديل تعيين ${worker.name}'),
-        content: Column(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            TextField(
-              controller: areaController,
-              keyboardType: const TextInputType.numberWithOptions(
-                decimal: true,
-              ),
-              decoration: const InputDecoration(
-                labelText: 'المساحة المخصصة',
-                suffixText: 'م²',
-              ),
-            ),
-            Spacing.verticalSpaceSmall,
-            TextField(
-              controller: earnedController,
-              keyboardType: const TextInputType.numberWithOptions(
-                decimal: true,
-              ),
-              decoration: const InputDecoration(
-                labelText: 'الأجر المتوقع',
-                suffixText: 'ر.س',
-              ),
-            ),
-          ],
-        ),
-        actions: [
-          TextButton(
-            onPressed: () => Navigator.of(dialogContext).pop(),
-            child: const Text('إلغاء'),
+  Future<void> _showAssignmentForm(
+    WorkerEntity worker, {
+    MissionTaskWorkerEntity? assignment,
+  }) async {
+    final result = await Navigator.of(context)
+        .pushNamed<MissionTaskWorkerEntity>(
+          AppRouteKeys.workerAssignmentForm,
+          arguments: WorkerAssignmentFormRouteArgs(
+            task: widget.task,
+            worker: worker,
+            assignment: assignment,
           ),
-          ElevatedButton(
-            onPressed: () {
-              final area = double.tryParse(areaController.text);
-              final earned = double.tryParse(earnedController.text);
-              if (area == null || area <= 0 || earned == null || earned < 0) {
-                ScaffoldMessenger.of(context).showSnackBar(
-                  SnackBar(
-                    content: const Text('يجب إدخال مساحة وأجر غير سالبين'),
-                    backgroundColor: colors.error,
-                  ),
-                );
-                return;
-              }
-              context.read<TaskWorkersCubit>().updateAssignment(
-                MissionTaskWorkerEntity(
-                  id: assignment.id,
-                  missionTaskId: assignment.missionTaskId,
-                  workerId: assignment.workerId,
-                  assignedArea: area,
-                  earnedAmount: earned,
-                  createdAt: assignment.createdAt,
-                  updatedAt: DateTime.now(),
-                  isDeleted: false,
-                ),
-              );
-              Navigator.of(dialogContext).pop();
-            },
-            child: const Text('حفظ'),
-          ),
-        ],
-      ),
-    );
+        );
+    if (!mounted || result == null) return;
+    final cubit = context.read<TaskWorkersCubit>();
+    if (assignment == null) {
+      await cubit.assignWorker(result);
+    } else {
+      await cubit.updateAssignment(result);
+    }
   }
 
   void _confirmRemove(
@@ -665,12 +620,16 @@ class _AssignWorkersViewState extends State<AssignWorkersView> {
     showDialog(
       context: context,
       builder: (dialogContext) => AlertDialog(
-        title: const Text('إزالة التعيين'),
-        content: Text('هل تريد إزالة ${worker.name} من هذه المهمة؟'),
+        title: Text(AppLocalizations.of(context).removeAssignmentLabel),
+        content: Text(
+          AppLocalizations.of(
+            context,
+          ).removeAssignmentConfirmation(worker.name),
+        ),
         actions: [
           TextButton(
             onPressed: () => Navigator.of(dialogContext).pop(),
-            child: const Text('إلغاء'),
+            child: Text(AppLocalizations.of(context).cancelButton),
           ),
           TextButton(
             onPressed: () {
@@ -678,7 +637,7 @@ class _AssignWorkersViewState extends State<AssignWorkersView> {
               Navigator.of(dialogContext).pop();
             },
             child: Text(
-              'إزالة',
+              AppLocalizations.of(context).removeAssignmentLabel,
               style: TextStyle(color: Theme.of(context).colorScheme.error),
             ),
           ),
@@ -686,108 +645,125 @@ class _AssignWorkersViewState extends State<AssignWorkersView> {
       ),
     );
   }
+}
 
-  void _showAssignDialog(BuildContext context, WorkerEntity worker) {
+class WorkerAssignmentFormRouteArgs {
+  final MissionTaskEntity task;
+  final WorkerEntity worker;
+  final MissionTaskWorkerEntity? assignment;
+
+  const WorkerAssignmentFormRouteArgs({
+    required this.task,
+    required this.worker,
+    this.assignment,
+  });
+}
+
+class WorkerAssignmentFormPage extends StatefulWidget {
+  final MissionTaskEntity task;
+  final WorkerEntity worker;
+  final MissionTaskWorkerEntity? assignment;
+
+  const WorkerAssignmentFormPage({
+    super.key,
+    required this.task,
+    required this.worker,
+    this.assignment,
+  });
+
+  @override
+  State<WorkerAssignmentFormPage> createState() =>
+      _WorkerAssignmentFormPageState();
+}
+
+class _WorkerAssignmentFormPageState extends State<WorkerAssignmentFormPage> {
+  final _formKey = GlobalKey<FormState>();
+  late final TextEditingController _areaController;
+  late final TextEditingController _earnedController;
+
+  @override
+  void initState() {
+    super.initState();
+    _areaController = TextEditingController(
+      text:
+          widget.assignment?.assignedArea.toString() ??
+          widget.task.carpetArea.toString(),
+    );
+    _earnedController = TextEditingController(
+      text:
+          widget.assignment?.earnedAmount.toString() ??
+          (widget.task.carpetArea * 10).toString(),
+    );
+  }
+
+  @override
+  void dispose() {
+    _areaController.dispose();
+    _earnedController.dispose();
+    super.dispose();
+  }
+
+  void _save() {
+    if (!_formKey.currentState!.validate()) return;
+    final now = DateTime.now();
+    final assignment = widget.assignment;
+    Navigator.of(context).pop(
+      MissionTaskWorkerEntity(
+        id: assignment?.id ?? 0,
+        missionTaskId: widget.task.id,
+        workerId: widget.worker.id!,
+        assignedArea: double.parse(_areaController.text.trim()),
+        earnedAmount: double.parse(_earnedController.text.trim()),
+        createdAt: assignment?.createdAt ?? now,
+        updatedAt: now,
+        isDeleted: false,
+      ),
+    );
+  }
+
+  @override
+  Widget build(BuildContext context) {
     final localization = AppLocalizations.of(context);
-    final colors = Theme.of(context).colorScheme;
-    final areaController = TextEditingController(
-      text: widget.task.carpetArea.toString(),
-    );
-    final earnedController = TextEditingController(
-      text: (widget.task.carpetArea * 10).toString(),
-    );
-
-    showDialog(
-      context: context,
-      builder: (dialContext) {
-        return AlertDialog(
-          shape: RoundedRectangleBorder(
-            borderRadius: AppRadius.mediumBorderRadius,
-          ),
-          title: Text(
-            '${localization.allocateButton}: ${worker.name}',
-            style: TextStyle(
-              color: colors.primary,
-              fontWeight: FontWeight.bold,
-            ),
-          ),
-          content: Column(
-            mainAxisSize: MainAxisSize.min,
+    final isEditing = widget.assignment != null;
+    return AppFormPage(
+      title: isEditing
+          ? localization.editWorkerAssignmentTitle(widget.worker.name)
+          : localization.allocateWorkerTitle(widget.worker.name),
+      formKey: _formKey,
+      saveLabel: localization.saveButton,
+      cancelLabel: localization.cancelButton,
+      onSave: _save,
+      children: [
+        AppFormSection(
+          title: localization.workerAssignmentSection,
+          child: Column(
             children: [
-              TextField(
-                controller: areaController,
-                keyboardType: const TextInputType.numberWithOptions(
-                  decimal: true,
-                ),
-                decoration: InputDecoration(
-                  labelText: localization.assignedAreaRequiredLabel,
-                  suffixText: 'م²',
-                ),
-                onChanged: (val) {
-                  final parsed = double.tryParse(val) ?? 0;
-                  earnedController.text = (parsed * 10).toString();
+              AppNumericFormField(
+                controller: _areaController,
+                label: localization.assignedAreaRequiredLabel,
+                suffixText: localization.areaSquareMeterUnit,
+                validator: (value) {
+                  final area = double.tryParse(value?.trim() ?? '');
+                  return area == null || !area.isFinite || area <= 0
+                      ? localization.assignmentAreaInvalid
+                      : null;
                 },
               ),
-              Spacing.verticalSpaceSmall,
-              TextField(
-                controller: earnedController,
-                keyboardType: const TextInputType.numberWithOptions(
-                  decimal: true,
-                ),
-                decoration: const InputDecoration(
-                  labelText: 'الأجر المتوقع (ريال)',
-                  suffixText: 'ر.س',
-                ),
+              const SizedBox(height: 16),
+              AppNumericFormField(
+                controller: _earnedController,
+                label: localization.expectedEarningsLabel,
+                validator: (value) {
+                  final amount = double.tryParse(value?.trim() ?? '');
+                  return amount == null || !amount.isFinite || amount < 0
+                      ? localization.assignmentEarningsInvalid
+                      : null;
+                },
               ),
             ],
           ),
-          actions: [
-            TextButton(
-              onPressed: () => Navigator.of(dialContext).pop(),
-              child: Text(
-                localization.cancel,
-                style: TextStyle(color: colors.onSurfaceVariant),
-              ),
-            ),
-            ElevatedButton(
-              onPressed: () {
-                final area = double.tryParse(areaController.text);
-                final earned = double.tryParse(earnedController.text);
-
-                if (area == null || area <= 0 || earned == null || earned < 0) {
-                  ScaffoldMessenger.of(context).showSnackBar(
-                    SnackBar(
-                      content: const Text(
-                        'يجب أن تكون المساحة أكبر من صفر والأجر غير سالب',
-                      ),
-                      backgroundColor: colors.error,
-                    ),
-                  );
-                  return;
-                }
-                context.read<TaskWorkersCubit>().assignWorker(
-                  MissionTaskWorkerEntity(
-                    id: 0,
-                    missionTaskId: widget.task.id,
-                    workerId: worker.id!,
-                    assignedArea: area,
-                    earnedAmount: earned,
-                    createdAt: DateTime.now(),
-                    updatedAt: DateTime.now(),
-                    isDeleted: false,
-                  ),
-                );
-                Navigator.of(dialContext).pop();
-              },
-              style: ElevatedButton.styleFrom(backgroundColor: colors.primary),
-              child: Text(
-                localization.confirm,
-                style: TextStyle(color: colors.onPrimary),
-              ),
-            ),
-          ],
-        );
-      },
+        ),
+      ],
     );
   }
 }

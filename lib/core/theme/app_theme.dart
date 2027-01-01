@@ -203,7 +203,7 @@ sealed class AppTheme {
           final isSelected = states.contains(WidgetState.selected);
           return textTheme.labelSmall?.copyWith(
             color: isSelected
-                ? colorScheme.onPrimaryContainer
+                ? colorScheme.primaryContainer
                 : colorScheme.onSurfaceVariant,
             fontWeight: isSelected ? FontWeight.bold : FontWeight.normal,
           );

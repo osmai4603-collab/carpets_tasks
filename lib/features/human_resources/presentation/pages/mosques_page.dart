@@ -3,10 +3,12 @@ import 'package:carpets_tasks/core/constants/app_radius.dart';
 import 'package:carpets_tasks/core/constants/app_sizes.dart';
 import 'package:carpets_tasks/core/constants/app_spacing.dart';
 import 'package:carpets_tasks/core/theme/app_text_theme.dart';
+import 'package:carpets_tasks/core/routing/app_route_keys.dart';
 import 'package:carpets_tasks/l10n/app_localizations.dart';
 import 'package:carpets_tasks/features/human_resources/domain/entities/mosque_entity.dart';
 import 'package:carpets_tasks/features/human_resources/presentation/cubit/mosques_cubit.dart';
 import 'package:carpets_tasks/features/human_resources/presentation/cubit/mosques_state.dart';
+import 'package:carpets_tasks/features/human_resources/presentation/pages/mosque_form_page.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:url_launcher/url_launcher.dart' as url_launcher;
@@ -20,11 +22,6 @@ class MosquesPage extends StatefulWidget {
 
 class _MosquesPageState extends State<MosquesPage> {
   final _searchController = TextEditingController();
-  final _nameController = TextEditingController();
-  final _cityController = TextEditingController();
-  final _districtController = TextEditingController();
-  final _imamController = TextEditingController();
-  final _phoneController = TextEditingController();
   String _searchQuery = '';
 
   @override
@@ -43,11 +40,6 @@ class _MosquesPageState extends State<MosquesPage> {
   @override
   void dispose() {
     _searchController.dispose();
-    _nameController.dispose();
-    _cityController.dispose();
-    _districtController.dispose();
-    _imamController.dispose();
-    _phoneController.dispose();
     super.dispose();
   }
 
@@ -58,135 +50,16 @@ class _MosquesPageState extends State<MosquesPage> {
     }
   }
 
-  void _showMosqueDialog(
-    BuildContext context,
-    AppLocalizations localization,
-    ColorScheme colors, {
-    MosqueEntity? mosque,
-  }) {
-    _nameController.text = mosque?.name ?? '';
-    _cityController.text = mosque?.city ?? '';
-    _districtController.text = mosque?.district ?? '';
-    _imamController.text = mosque?.imamName ?? '';
-    _phoneController.text = mosque?.imamPhone ?? '';
-    final formKey = GlobalKey<FormState>();
-
-    showDialog<void>(
-      context: context,
-      builder: (dialogContext) {
-        return AlertDialog(
-          constraints: BoxConstraints(maxWidth: 500, minWidth: 400),
-          title: Text(
-            mosque == null
-                ? localization.addMosqueTitle
-                : localization.editMosqueTitle,
-            style: AppTextTheme.titleLarge.copyWith(color: colors.primary),
-          ),
-          content: SingleChildScrollView(
-            child: Form(
-              key: formKey,
-              child: Column(
-                mainAxisSize: MainAxisSize.min,
-                children: [
-                  TextFormField(
-                    controller: _nameController,
-                    decoration: InputDecoration(
-                      labelText: localization.mosqueNameLabel,
-                      border: const OutlineInputBorder(),
-                    ),
-                    validator: (value) => value == null || value.trim().isEmpty
-                        ? localization.mosqueNameLabel
-                        : null,
-                  ),
-                  Spacing.verticalSpaceMedium,
-                  TextFormField(
-                    controller: _cityController,
-                    decoration: InputDecoration(
-                      labelText: localization.cityLabel,
-                      border: const OutlineInputBorder(),
-                    ),
-                    validator: (value) => value == null || value.trim().isEmpty
-                        ? localization.cityLabel
-                        : null,
-                  ),
-                  Spacing.verticalSpaceMedium,
-                  TextFormField(
-                    controller: _districtController,
-                    decoration: InputDecoration(
-                      labelText: localization.districtLabel,
-                      border: const OutlineInputBorder(),
-                    ),
-                    validator: (value) => value == null || value.trim().isEmpty
-                        ? localization.districtLabel
-                        : null,
-                  ),
-                  Spacing.verticalSpaceMedium,
-                  TextFormField(
-                    controller: _imamController,
-                    decoration: InputDecoration(
-                      labelText: localization.imamNameLabel,
-                      border: const OutlineInputBorder(),
-                    ),
-                    validator: (value) => value == null || value.trim().isEmpty
-                        ? localization.imamNameLabel
-                        : null,
-                  ),
-                  Spacing.verticalSpaceMedium,
-                  TextFormField(
-                    controller: _phoneController,
-                    decoration: InputDecoration(
-                      labelText: localization.imamPhoneLabel,
-                      border: const OutlineInputBorder(),
-                    ),
-                    keyboardType: TextInputType.phone,
-                    validator: (value) => value == null || value.trim().isEmpty
-                        ? localization.imamPhoneLabel
-                        : null,
-                  ),
-                ],
-              ),
-            ),
-          ),
-          actions: [
-            TextButton(
-              onPressed: () => Navigator.pop(dialogContext),
-              child: Text(localization.cancelButton),
-            ),
-            ElevatedButton(
-              onPressed: () {
-                if (formKey.currentState!.validate()) {
-                  final now = DateTime.now();
-                  final updatedMosque = MosqueEntity(
-                    id: mosque?.id,
-                    name: _nameController.text.trim(),
-                    city: _cityController.text.trim(),
-                    district: _districtController.text.trim(),
-                    village: mosque?.village,
-                    latitude: mosque?.latitude,
-                    longitude: mosque?.longitude,
-                    imamName: _imamController.text.trim(),
-                    imamPhone: _phoneController.text.trim(),
-                    createdAt: mosque?.createdAt ?? now,
-                    updatedAt: now,
-                    isDeleted: mosque?.isDeleted ?? false,
-                  );
-                  if (mosque == null) {
-                    context.read<MosquesCubit>().addMosque(updatedMosque);
-                  } else {
-                    context.read<MosquesCubit>().updateMosque(updatedMosque);
-                  }
-                  Navigator.pop(dialogContext);
-                }
-              },
-              style: ElevatedButton.styleFrom(
-                backgroundColor: colors.primary,
-                foregroundColor: colors.onPrimary,
-              ),
-              child: Text(localization.saveButton),
-            ),
-          ],
+  Future<void> _showMosqueForm({MosqueEntity? mosque}) async {
+    final submission = await Navigator.of(context)
+        .pushNamed<MosqueFormSubmission>(
+          AppRouteKeys.mosqueForm,
+          arguments: mosque,
         );
-      },
+    if (!mounted || submission == null) return;
+    await context.read<MosquesCubit>().saveMosqueWithPersonnel(
+      submission.mosque,
+      submission.personnel,
     );
   }
 
@@ -259,7 +132,9 @@ class _MosquesPageState extends State<MosquesPage> {
                   color: colors.onSurfaceVariant,
                 ),
                 filled: true,
-                fillColor: colors.surfaceContainerHighest.withValues(alpha: 0.1),
+                fillColor: colors.surfaceContainerHighest.withValues(
+                  alpha: 0.1,
+                ),
                 contentPadding: Spacing.mediumPadding,
                 border: OutlineInputBorder(
                   borderRadius: AppRadius.smllBorderRadius,
@@ -343,7 +218,7 @@ class _MosquesPageState extends State<MosquesPage> {
         ],
       ),
       floatingActionButton: FloatingActionButton(
-        onPressed: () => _showMosqueDialog(context, localization, colors),
+        onPressed: _showMosqueForm,
         backgroundColor: colors.primary,
         child: Icon(AppIcons.add, color: colors.onPrimary),
       ),
@@ -407,12 +282,7 @@ class _MosquesPageState extends State<MosquesPage> {
                   IconButton(
                     tooltip: localization.editButton,
                     icon: const Icon(AppIcons.edit),
-                    onPressed: () => _showMosqueDialog(
-                      context,
-                      localization,
-                      colors,
-                      mosque: mosque,
-                    ),
+                    onPressed: () => _showMosqueForm(mosque: mosque),
                   ),
                   IconButton(
                     tooltip: localization.deleteButton,

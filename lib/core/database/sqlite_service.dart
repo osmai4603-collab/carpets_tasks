@@ -11,6 +11,7 @@ import 'package:carpets_tasks/core/tables/worker_transactions_table.dart';
 import 'package:carpets_tasks/core/tables/transporter_transactions_table.dart';
 import 'package:carpets_tasks/core/tables/missions_table.dart';
 import 'package:carpets_tasks/core/tables/mosques_table.dart';
+import 'package:carpets_tasks/core/tables/mosque_personnel_table.dart';
 import 'package:carpets_tasks/core/tables/mission_task_workers_table.dart';
 import 'package:carpets_tasks/core/tables/cost_estimates_table.dart';
 import 'package:carpets_tasks/core/tables/purchases_table.dart';
@@ -29,7 +30,7 @@ final class SqliteService {
   factory SqliteService() => instance;
 
   static Database? _database;
-  static const int _version = 22;
+  static const int _version = 23;
   static const int _minimumSupportedVersion = 16;
   static const String _dbName = 'carpets_tasks.db';
 
@@ -104,6 +105,11 @@ final class SqliteService {
       if (candidateVersion < 21) {
         expectedSchema.execute(
           'DROP TABLE IF EXISTS ${CurrenciesTable().tableName}',
+        );
+      }
+      if (candidateVersion < 23) {
+        expectedSchema.execute(
+          'DROP TABLE IF EXISTS ${MosquePersonnelTable().tableName}',
         );
       }
       final expectedTables = expectedSchema
@@ -309,6 +315,7 @@ final class SqliteService {
     _createWorkerTransactionsTable(db);
     _createTransporterTransactionsTable(db);
     _createMosquesTable(db);
+    _createMosquePersonnelTable(db);
     _createMissionTasksTable(db);
     _createMissionTaskWorkersTable(db);
     _createCostEstimatesTable(db);
@@ -777,6 +784,73 @@ final class SqliteService {
         ${table.isDeleted} INTEGER NOT NULL DEFAULT 0
       )
     ''');
+  }
+
+  static void _createMosquePersonnelTable(Database db) {
+    final table = MosquePersonnelTable();
+    db.execute('''
+      CREATE TABLE IF NOT EXISTS ${table.tableName} (
+        ${table.id} INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL,
+        ${table.mosqueId} INTEGER NOT NULL,
+        ${table.role} TEXT NOT NULL CHECK(${table.role} IN ('imam', 'agent')),
+        ${table.name} TEXT NOT NULL,
+        ${table.phone} TEXT,
+        ${table.notes} TEXT,
+        ${table.createdAt} TEXT NOT NULL DEFAULT (DATETIME('now', 'localtime')),
+        ${table.updatedAt} TEXT NOT NULL DEFAULT (DATETIME('now', 'localtime')),
+        ${table.isDeleted} INTEGER NOT NULL DEFAULT 0 CHECK(${table.isDeleted} IN (0, 1)),
+        FOREIGN KEY (${table.mosqueId})
+          REFERENCES ${MosquesTable().tableName}(${MosquesTable().id}) ON DELETE CASCADE
+      )
+    ''');
+    db.execute(
+      'CREATE INDEX IF NOT EXISTS idx_mosque_personnel_mosque_id '
+      'ON ${table.tableName}(${table.mosqueId})',
+    );
+  }
+
+  static void migrateMosquePersonnel(Database db) {
+    final table = MosquePersonnelTable();
+    final mosque = MosquesTable();
+    db.execute('BEGIN IMMEDIATE');
+    try {
+      _createMosquePersonnelTable(db);
+      db.execute('''
+        INSERT INTO ${table.tableName}
+          (${table.mosqueId}, ${table.role}, ${table.name}, ${table.phone},
+           ${table.createdAt}, ${table.updatedAt}, ${table.isDeleted})
+        SELECT ${mosque.id}, 'imam', TRIM(${mosque.imamName}),
+               NULLIF(TRIM(${mosque.imamPhone}), ''),
+               ${mosque.createdAt}, ${mosque.updatedAt}, ${mosque.isDeleted}
+        FROM ${mosque.tableName}
+        WHERE TRIM(${mosque.imamName}) != ''
+          AND NOT EXISTS (
+            SELECT 1 FROM ${table.tableName} personnel
+            WHERE personnel.${table.mosqueId} = ${mosque.tableName}.${mosque.id}
+              AND personnel.${table.role} = 'imam'
+              AND personnel.${table.name} = TRIM(${mosque.tableName}.${mosque.imamName})
+          )
+      ''');
+      if (db.select('PRAGMA foreign_key_check').isNotEmpty) {
+        throw StateError(
+          'Mosque personnel migration found foreign-key violations',
+        );
+      }
+      db.execute('COMMIT');
+    } catch (error, stackTrace) {
+      try {
+        db.execute('ROLLBACK');
+      } catch (rollbackError) {
+        Error.throwWithStackTrace(
+          StateError(
+            'Mosque personnel migration failed ($error); '
+            'rollback failed ($rollbackError).',
+          ),
+          stackTrace,
+        );
+      }
+      Error.throwWithStackTrace(error, stackTrace);
+    }
   }
 
   void _createMissionTasksTable(Database db) {
@@ -1436,6 +1510,9 @@ final class SqliteService {
     }
     if (oldVersion < 22) {
       migrateCurrencyRules(db);
+    }
+    if (oldVersion < 23) {
+      migrateMosquePersonnel(db);
     }
   }
 

@@ -1,6 +1,7 @@
 import 'dart:io';
 
 import 'package:carpets_tasks/core/database/sqlite_service.dart';
+import 'package:carpets_tasks/core/routing/app_router.dart';
 import 'package:carpets_tasks/features/campaigns/campaigns_injection.dart';
 import 'package:carpets_tasks/features/campaigns/presentation/pages/donors_management_page.dart';
 import 'package:carpets_tasks/init_dependencies.dart' as app_dependencies;
@@ -55,22 +56,34 @@ void main() {
         localizationsDelegates: AppLocalizations.localizationsDelegates,
         supportedLocales: AppLocalizations.supportedLocales,
         home: const DonorsManagementPage(),
+        onGenerateRoute: AppRouter.onGenerateRoute,
       ),
     );
     await tester.pumpAndSettle();
 
     await tester.tap(find.byKey(const ValueKey('add-donor-button')));
     await tester.pumpAndSettle();
-    await tester.enterText(find.byType(TextFormField).at(0), 'Local donor');
-    await tester.enterText(find.byType(TextFormField).at(1), '123456');
-    await tester.tap(find.byKey(const ValueKey('save-donor-button')));
+    await tester.enterText(
+      find.byKey(const ValueKey('donor-name-field')),
+      'Local donor',
+    );
+    final phoneField = find.descendant(
+      of: find.byKey(const ValueKey('donor-phone-field')),
+      matching: find.byType(TextFormField),
+    );
+    await tester.ensureVisible(phoneField);
+    await tester.enterText(phoneField, '123456');
+    await tester.tap(find.widgetWithText(FilledButton, 'Save'));
     await tester.pumpAndSettle();
     expect(find.text('Local donor'), findsOneWidget);
 
     await tester.tap(find.byTooltip('Edit'));
     await tester.pumpAndSettle();
-    await tester.enterText(find.byType(TextFormField).at(0), 'Edited donor');
-    await tester.tap(find.byKey(const ValueKey('save-donor-button')));
+    await tester.enterText(
+      find.byKey(const ValueKey('donor-name-field')),
+      'Edited donor',
+    );
+    await tester.tap(find.widgetWithText(FilledButton, 'Save'));
     await tester.pumpAndSettle();
     expect(find.text('Edited donor'), findsOneWidget);
 

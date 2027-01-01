@@ -118,7 +118,7 @@ void main() {
     await sqliteService.replaceDatabaseAtomically(stagedPath);
 
     final restored = await sqliteService.database;
-    expect(restored.userVersion, 22);
+    expect(restored.userVersion, 23);
     expect(
       restored.select('SELECT received_amount FROM missions WHERE id = ?', [
         missionId,

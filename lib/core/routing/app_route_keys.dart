@@ -6,8 +6,13 @@ final class AppRouteKeys {
   static const String transporters = '/transporters';
   static const String missions = '/missions';
   static const String missionDetails = '/mission-details';
+  static const String missionTasks = '/mission-tasks';
+  static const String taskDetails = '/task-details';
   static const String missionForm = '/mission-form';
+  static const String donorForm = '/donor-form';
+  static const String donorContributionForm = '/donor-contribution-form';
   static const String mosques = '/mosques';
+  static const String mosqueForm = '/mosque-form';
   static const String costEstimate = '/cost-estimate';
   static const String costSummary = '/cost-summary';
   static const String purchases = '/purchases';
@@ -17,6 +22,12 @@ final class AppRouteKeys {
   static const String reports = '/reports';
   static const String notifications = '/notifications';
   static const String addTask = '/add-task';
+  static const String missionTaskForm = '/mission-task-form';
+  static const String workerAssignmentForm = '/worker-assignment-form';
+  static const String assignWorkers = '/assign-workers';
+  static const String deliveredQuantitiesForm = '/delivered-quantities-form';
+  static const String settlementEntryForm = '/settlement-entry-form';
+  static const String settlementLedger = '/settlement-ledger';
   static const String mosqueTaskDetail = '/mosque-task-detail';
   static const String addMosque = '/add-mosque';
   static const String addDonor = '/add-donor';

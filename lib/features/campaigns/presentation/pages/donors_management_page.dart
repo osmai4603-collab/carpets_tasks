@@ -2,20 +2,18 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 import '../../../../core/constants/app_icons.dart';
-import '../../../../core/widgets/currency_selector.dart';
+import '../../../../core/routing/app_route_keys.dart';
 import '../../../../init_dependencies.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../domain/entities/donor_entity.dart';
 import '../../domain/entities/donor_reconciliation_entity.dart';
-import '../../domain/entities/mission_donor_entity.dart';
-import '../../domain/entities/mission_entity.dart';
-import '../../domain/repositories/campaigns_repository.dart';
 import '../cubit/donor_reconciliation_cubit.dart';
 import '../cubit/donor_reconciliation_state.dart';
 import '../cubit/donors_cubit.dart';
 import '../cubit/donors_state.dart';
 import '../cubit/missions_cubit.dart';
 import '../cubit/missions_state.dart';
+import 'donor_contribution_form_page.dart';
 
 class DonorsManagementPage extends StatelessWidget {
   const DonorsManagementPage({super.key});
@@ -70,10 +68,9 @@ class _DonorsManagementViewState extends State<_DonorsManagementView>
   }
 
   Future<void> _showDonorForm([DonorEntity? donor]) async {
-    final result = await showDialog<DonorEntity>(
-      context: context,
-      builder: (_) => _DonorFormDialog(donor: donor),
-    );
+    final result = await Navigator.of(
+      context,
+    ).pushNamed<DonorEntity>(AppRouteKeys.donorForm, arguments: donor);
     if (result == null || !mounted) return;
     final cubit = context.read<DonorsCubit>();
     if (donor == null) {
@@ -129,12 +126,11 @@ class _DonorsManagementViewState extends State<_DonorsManagementView>
       ).showSnackBar(SnackBar(content: Text(localization.donorNoCampaigns)));
       return;
     }
-    final saved = await showDialog<bool>(
-      context: context,
-      builder: (_) => _ContributionDialog(
+    final saved = await Navigator.of(context).pushNamed<bool>(
+      AppRouteKeys.donorContributionForm,
+      arguments: DonorContributionFormArgs(
         donor: donor,
         missions: missionsState.missions,
-        repository: sl<CampaignsRepository>(),
       ),
     );
     if (saved == true && mounted) {
@@ -479,314 +475,6 @@ class _ErrorView extends StatelessWidget {
           ],
         ),
       ),
-    );
-  }
-}
-
-class _DonorFormDialog extends StatefulWidget {
-  final DonorEntity? donor;
-
-  const _DonorFormDialog({this.donor});
-
-  @override
-  State<_DonorFormDialog> createState() => _DonorFormDialogState();
-}
-
-class _DonorFormDialogState extends State<_DonorFormDialog> {
-  final _formKey = GlobalKey<FormState>();
-  late final TextEditingController _nameController;
-  late final TextEditingController _phoneController;
-  late final TextEditingController _notesController;
-
-  @override
-  void initState() {
-    super.initState();
-    _nameController = TextEditingController(text: widget.donor?.name ?? '');
-    _phoneController = TextEditingController(text: widget.donor?.phone ?? '');
-    _notesController = TextEditingController(text: widget.donor?.notes ?? '');
-  }
-
-  @override
-  void dispose() {
-    _nameController.dispose();
-    _phoneController.dispose();
-    _notesController.dispose();
-    super.dispose();
-  }
-
-  void _save() {
-    if (!_formKey.currentState!.validate()) return;
-    final donor = widget.donor;
-    final now = DateTime.now().toIso8601String();
-    Navigator.pop(
-      context,
-      DonorEntity(
-        id: donor?.id ?? 0,
-        name: _nameController.text.trim(),
-        phone: _phoneController.text.trim(),
-        notes: _notesController.text.trim().isEmpty
-            ? null
-            : _notesController.text.trim(),
-        createdAt: donor?.createdAt ?? now,
-        updatedAt: now,
-        isDeleted: false,
-      ),
-    );
-  }
-
-  @override
-  Widget build(BuildContext context) {
-    final localization = AppLocalizations.of(context);
-    return AlertDialog(
-      title: Text(
-        widget.donor == null
-            ? localization.donorAddAction
-            : localization.donorEditAction,
-      ),
-      content: Form(
-        key: _formKey,
-        child: SingleChildScrollView(
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              TextFormField(
-                controller: _nameController,
-                autofocus: true,
-                decoration: InputDecoration(labelText: localization.nameLabel),
-                validator: (value) => value == null || value.trim().isEmpty
-                    ? localization.donorRequiredField
-                    : null,
-              ),
-              TextFormField(
-                controller: _phoneController,
-                keyboardType: TextInputType.phone,
-                decoration: InputDecoration(labelText: localization.phoneLabel),
-                validator: (value) => value == null || value.trim().isEmpty
-                    ? localization.donorRequiredField
-                    : null,
-              ),
-              TextFormField(
-                controller: _notesController,
-                minLines: 1,
-                maxLines: 3,
-                decoration: InputDecoration(labelText: localization.notesLabel),
-              ),
-            ],
-          ),
-        ),
-      ),
-      actions: [
-        TextButton(
-          onPressed: () => Navigator.pop(context),
-          child: Text(localization.cancelButton),
-        ),
-        FilledButton(
-          key: const ValueKey('save-donor-button'),
-          onPressed: _save,
-          child: Text(localization.saveButton),
-        ),
-      ],
-    );
-  }
-}
-
-class _ContributionDialog extends StatefulWidget {
-  final DonorEntity donor;
-  final List<MissionEntity> missions;
-  final CampaignsRepository repository;
-
-  const _ContributionDialog({
-    required this.donor,
-    required this.missions,
-    required this.repository,
-  });
-
-  @override
-  State<_ContributionDialog> createState() => _ContributionDialogState();
-}
-
-class _ContributionDialogState extends State<_ContributionDialog> {
-  final _formKey = GlobalKey<FormState>();
-  late final TextEditingController _amountController;
-  int? _missionId;
-  String _currencyCode = 'YER';
-  MissionDonorEntity? _existing;
-  bool _loading = false;
-  bool _saving = false;
-  String? _error;
-
-  @override
-  void initState() {
-    super.initState();
-    _amountController = TextEditingController();
-    if (widget.missions.isNotEmpty) {
-      _missionId = widget.missions.first.id;
-      _currencyCode = widget.missions.first.currencyCode;
-      _loadExisting();
-    }
-  }
-
-  @override
-  void dispose() {
-    _amountController.dispose();
-    super.dispose();
-  }
-
-  Future<void> _loadExisting() async {
-    final missionId = _missionId;
-    if (missionId == null) return;
-    setState(() {
-      _loading = true;
-      _error = null;
-      _existing = null;
-      _amountController.clear();
-    });
-    final result = await widget.repository.getMissionDonors(missionId);
-    if (!mounted) return;
-    result.fold(
-      (failure) => setState(() {
-        _error = failure.message;
-        _loading = false;
-      }),
-      (contributions) {
-        final matches = contributions
-            .where((item) => item.donorId == widget.donor.id)
-            .toList();
-        final matching = matches.isEmpty ? null : matches.first;
-        setState(() {
-          _existing = matching;
-          _currencyCode =
-              matching?.currencyCode ??
-              widget.missions
-                  .firstWhere((mission) => mission.id == missionId)
-                  .currencyCode;
-          _amountController.text =
-              matching?.contributionAmount?.toString() ?? '';
-          _loading = false;
-        });
-      },
-    );
-  }
-
-  Future<void> _save() async {
-    if (_missionId == null || !_formKey.currentState!.validate()) return;
-    final amount = double.parse(_amountController.text.trim());
-    setState(() {
-      _saving = true;
-      _error = null;
-    });
-    final now = DateTime.now().toIso8601String();
-    final result = await widget.repository.addMissionDonor(
-      MissionDonorEntity(
-        id: _existing?.id ?? 0,
-        missionId: _missionId!,
-        donorId: widget.donor.id,
-        contributionAmount: amount,
-        currencyCode: _currencyCode,
-        createdAt: _existing?.createdAt ?? now,
-        updatedAt: now,
-        isDeleted: false,
-      ),
-    );
-    if (!mounted) return;
-    result.fold(
-      (failure) => setState(() {
-        _error = failure.message;
-        _saving = false;
-      }),
-      (_) => Navigator.pop(context, true),
-    );
-  }
-
-  @override
-  Widget build(BuildContext context) {
-    final localization = AppLocalizations.of(context);
-    return AlertDialog(
-      title: Text(localization.donorContributionTitle),
-      content: widget.missions.isEmpty
-          ? Text(localization.donorNoCampaigns)
-          : Form(
-              key: _formKey,
-              child: Column(
-                mainAxisSize: MainAxisSize.min,
-                children: [
-                  DropdownButtonFormField<int>(
-                    initialValue: _missionId,
-                    decoration: InputDecoration(
-                      labelText: localization.donorCampaignLabel,
-                    ),
-                    items: widget.missions
-                        .map(
-                          (mission) => DropdownMenuItem(
-                            value: mission.id,
-                            child: Text(mission.title),
-                          ),
-                        )
-                        .toList(),
-                    onChanged: _saving
-                        ? null
-                        : (value) {
-                            if (value == null) return;
-                            setState(() {
-                              _missionId = value;
-                              _currencyCode = widget.missions
-                                  .firstWhere((mission) => mission.id == value)
-                                  .currencyCode;
-                            });
-                            _loadExisting();
-                          },
-                  ),
-                  CurrencySelector(
-                    value: _currencyCode,
-                    onChanged: (code) => setState(() => _currencyCode = code),
-                  ),
-                  TextFormField(
-                    controller: _amountController,
-                    enabled: !_loading && !_saving,
-                    keyboardType: const TextInputType.numberWithOptions(
-                      decimal: true,
-                      signed: false,
-                    ),
-                    decoration: InputDecoration(
-                      labelText: localization.donorContributionAmountLabel,
-                    ),
-                    validator: (value) {
-                      final amount = double.tryParse(value?.trim() ?? '');
-                      return amount == null || !amount.isFinite || amount < 0
-                          ? localization.donorContributionInvalid
-                          : null;
-                    },
-                  ),
-                  if (_loading) const LinearProgressIndicator(),
-                  if (_error != null) ...[
-                    const SizedBox(height: 8),
-                    Text(
-                      _error!,
-                      style: TextStyle(
-                        color: Theme.of(context).colorScheme.error,
-                      ),
-                    ),
-                  ],
-                ],
-              ),
-            ),
-      actions: [
-        TextButton(
-          onPressed: _saving ? null : () => Navigator.pop(context),
-          child: Text(localization.cancelButton),
-        ),
-        if (widget.missions.isNotEmpty)
-          FilledButton(
-            onPressed: _loading || _saving ? null : _save,
-            child: _saving
-                ? const SizedBox(
-                    width: 18,
-                    height: 18,
-                    child: CircularProgressIndicator(strokeWidth: 2),
-                  )
-                : Text(localization.saveButton),
-          ),
-      ],
     );
   }
 }

@@ -1968,4 +1968,70 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get reportShareExcel => 'Create and share Excel';
+
+  @override
+  String get mosqueDetailsSection => 'Mosque details';
+
+  @override
+  String get mosquePersonnelSection => 'Imams and agents';
+
+  @override
+  String get addImamAction => 'Add imam';
+
+  @override
+  String get addAgentAction => 'Add agent';
+
+  @override
+  String get personRoleLabel => 'Role';
+
+  @override
+  String get imamRoleLabel => 'Imam';
+
+  @override
+  String get agentRoleLabel => 'Agent';
+
+  @override
+  String get purchaseDetailsSection => 'Purchase details';
+
+  @override
+  String get purchaseSupplierSection => 'Supplier and date';
+
+  @override
+  String get supplierNameOptionalLabel => 'Supplier name (optional)';
+
+  @override
+  String get purchaseDateLabel => 'Purchase date';
+
+  @override
+  String get removeAssignmentLabel => 'Remove assignment';
+
+  @override
+  String removeAssignmentConfirmation(String worker) {
+    return 'Remove $worker from this task?';
+  }
+
+  @override
+  String editWorkerAssignmentTitle(String worker) {
+    return 'Edit assignment for $worker';
+  }
+
+  @override
+  String allocateWorkerTitle(String worker) {
+    return 'Assign $worker';
+  }
+
+  @override
+  String get workerAssignmentSection => 'Assignment details';
+
+  @override
+  String get areaSquareMeterUnit => 'm²';
+
+  @override
+  String get expectedEarningsLabel => 'Expected earnings (YER)';
+
+  @override
+  String get assignmentAreaInvalid => 'Enter an area greater than zero.';
+
+  @override
+  String get assignmentEarningsInvalid => 'Enter a valid non-negative amount.';
 }

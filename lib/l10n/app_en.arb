@@ -700,5 +700,46 @@
   "reportDeliveredGlueLabel": "Glue delivered",
   "reportShareError": "The file could not be shared.",
   "reportSharePdf": "Create and share PDF",
-  "reportShareExcel": "Create and share Excel"
+  "reportShareExcel": "Create and share Excel",
+  "mosqueDetailsSection": "Mosque details",
+  "mosquePersonnelSection": "Imams and agents",
+  "addImamAction": "Add imam",
+  "addAgentAction": "Add agent",
+  "personRoleLabel": "Role",
+  "imamRoleLabel": "Imam",
+  "agentRoleLabel": "Agent",
+  "purchaseDetailsSection": "Purchase details",
+  "purchaseSupplierSection": "Supplier and date",
+  "supplierNameOptionalLabel": "Supplier name (optional)",
+  "purchaseDateLabel": "Purchase date",
+  "removeAssignmentLabel": "Remove assignment",
+  "removeAssignmentConfirmation": "Remove {worker} from this task?",
+  "@removeAssignmentConfirmation": {
+    "placeholders": {
+      "worker": {
+        "type": "String"
+      }
+    }
+  },
+  "editWorkerAssignmentTitle": "Edit assignment for {worker}",
+  "@editWorkerAssignmentTitle": {
+    "placeholders": {
+      "worker": {
+        "type": "String"
+      }
+    }
+  },
+  "allocateWorkerTitle": "Assign {worker}",
+  "@allocateWorkerTitle": {
+    "placeholders": {
+      "worker": {
+        "type": "String"
+      }
+    }
+  },
+  "workerAssignmentSection": "Assignment details",
+  "areaSquareMeterUnit": "m²",
+  "expectedEarningsLabel": "Expected earnings (YER)",
+  "assignmentAreaInvalid": "Enter an area greater than zero.",
+  "assignmentEarningsInvalid": "Enter a valid non-negative amount."
 }

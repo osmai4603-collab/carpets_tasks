@@ -701,5 +701,46 @@
   "reportDeliveredGlueLabel": "الغراء المستلم",
   "reportShareError": "تعذرت مشاركة الملف.",
   "reportSharePdf": "إنشاء ومشاركة PDF",
-  "reportShareExcel": "إنشاء ومشاركة Excel"
+  "reportShareExcel": "إنشاء ومشاركة Excel",
+  "mosqueDetailsSection": "بيانات المسجد",
+  "mosquePersonnelSection": "الأئمة والوكلاء",
+  "addImamAction": "إضافة إمام",
+  "addAgentAction": "إضافة وكيل",
+  "personRoleLabel": "الصفة",
+  "imamRoleLabel": "إمام",
+  "agentRoleLabel": "وكيل",
+  "purchaseDetailsSection": "تفاصيل المشتريات",
+  "purchaseSupplierSection": "المورد والتاريخ",
+  "supplierNameOptionalLabel": "اسم المورد (اختياري)",
+  "purchaseDateLabel": "تاريخ الشراء",
+  "removeAssignmentLabel": "إزالة التعيين",
+  "removeAssignmentConfirmation": "هل تريد إزالة {worker} من هذه المهمة؟",
+  "@removeAssignmentConfirmation": {
+    "placeholders": {
+      "worker": {
+        "type": "String"
+      }
+    }
+  },
+  "editWorkerAssignmentTitle": "تعديل تعيين {worker}",
+  "@editWorkerAssignmentTitle": {
+    "placeholders": {
+      "worker": {
+        "type": "String"
+      }
+    }
+  },
+  "allocateWorkerTitle": "تعيين {worker}",
+  "@allocateWorkerTitle": {
+    "placeholders": {
+      "worker": {
+        "type": "String"
+      }
+    }
+  },
+  "workerAssignmentSection": "تفاصيل التعيين",
+  "areaSquareMeterUnit": "م²",
+  "expectedEarningsLabel": "الأجر المتوقع (ريال يمني)",
+  "assignmentAreaInvalid": "أدخل مساحة أكبر من صفر.",
+  "assignmentEarningsInvalid": "أدخل أجراً صالحاً غير سالب."
 }

@@ -40,6 +40,7 @@ MosquesCubit _createCubit(HrRepository repository) {
     addMosqueUseCase: AddMosqueUseCase(repository),
     updateMosqueUseCase: UpdateMosqueUseCase(repository),
     deleteMosqueUseCase: DeleteMosqueUseCase(repository),
+    saveMosqueWithPersonnelUseCase: SaveMosqueWithPersonnelUseCase(repository),
   );
 }
 

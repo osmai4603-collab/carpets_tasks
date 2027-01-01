@@ -1,6 +1,7 @@
 import 'dart:io';
 
 import 'package:carpets_tasks/core/database/sqlite_service.dart';
+import 'package:carpets_tasks/core/routing/app_router.dart';
 import 'package:carpets_tasks/features/finances/data/datasources/settlement_ledger_data_source.dart';
 import 'package:carpets_tasks/features/finances/presentation/pages/settlement_ledger_page.dart';
 import 'package:carpets_tasks/l10n/app_localizations.dart';
@@ -61,6 +62,7 @@ void main() {
         localizationsDelegates: AppLocalizations.localizationsDelegates,
         supportedLocales: AppLocalizations.supportedLocales,
         home: SettlementLedgerPage(missionId: 7, campaignName: 'Campaign A'),
+        onGenerateRoute: AppRouter.onGenerateRoute,
       ),
     );
     await tester.pumpAndSettle();
