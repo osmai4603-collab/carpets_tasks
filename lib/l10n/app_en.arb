@@ -741,5 +741,117 @@
   "areaSquareMeterUnit": "m²",
   "expectedEarningsLabel": "Expected earnings (YER)",
   "assignmentAreaInvalid": "Enter an area greater than zero.",
-  "assignmentEarningsInvalid": "Enter a valid non-negative amount."
+  "assignmentEarningsInvalid": "Enter a valid non-negative amount.",
+  "resourcesTabLabel": "Resources",
+  "appLockTitle": "App lock",
+  "setAppPasswordTitle": "Set app password",
+  "passwordLabel": "Password",
+  "unlockButton": "Unlock",
+  "savePasswordButton": "Save password",
+  "passwordsMustMatchError": "Passwords must match.",
+  "appPasswordSaveError": "Could not save the app password.",
+  "incorrectPasswordError": "Incorrect password.",
+  "appPasswordVerifyError": "Could not verify the app password.",
+  "passwordsDoNotMatchError": "Passwords do not match.",
+  "passwordChangedSuccessBody": "Password changed successfully.",
+  "profileAdminTitle": "Ahmed Mohammed (Operations Manager)",
+  "deletePurchaseTitle": "Delete purchase",
+  "deletePurchaseConfirmationBody": "Are you sure you want to delete this purchase?",
+  "currentCampaignLabel": "Current campaign",
+  "targetMosquesCountLabel": "Target mosques: {count}",
+  "@targetMosquesCountLabel": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "completionProgressLabel": "Completion: {completed}/{total}",
+  "@completionProgressLabel": {
+    "placeholders": {
+      "completed": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "allTasksFilterLabel": "All",
+  "pendingTasksFilterLabel": "Pending",
+  "inProgressTasksFilterLabel": "In progress",
+  "completedTasksFilterLabel": "Completed",
+  "noTasksForFilterBody": "No tasks match the selected filter.",
+  "fallbackMosqueNameLabel": "Unknown mosque",
+  "fallbackMosqueDistrictLabel": "Unknown district",
+  "fallbackMosqueCityLabel": "Unknown city",
+  "fallbackWorkerNameLabel": "Field worker",
+  "noWorkersAssignedToTaskBody": "No workers have been assigned to this task yet.",
+  "carpetProductDescription": "High-quality Belgian carpet",
+  "insulationProductDescription": "National insulating felt (10 mm)",
+  "glueProductDescription": "Turkish adhesive for mosques",
+  "deliveredAmountLabel": "Delivered: {amount} {unit}",
+  "@deliveredAmountLabel": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      },
+      "unit": {
+        "type": "String"
+      }
+    }
+  },
+  "jumboGlueBoxesLabel": "{count} jumbo boxes",
+  "@jumboGlueBoxesLabel": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "glueBoxesLabel": "{count} boxes",
+  "@glueBoxesLabel": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "assignedAreaValueLabel": "{area} m²",
+  "@assignedAreaValueLabel": {
+    "placeholders": {
+      "area": {
+        "type": "String"
+      }
+    }
+  },
+  "workerCountValueLabel": "{count} workers",
+  "@workerCountValueLabel": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "supplierLabel": "Supplier",
+  "missionAddedSuccessBody": "Campaign added successfully.",
+  "missionUpdatedSuccessBody": "Campaign updated successfully.",
+  "missionDeletedSuccessBody": "Campaign deleted successfully.",
+  "donorAddedSuccessBody": "Donor added successfully.",
+  "donorUpdatedSuccessBody": "Donor updated successfully.",
+  "donorDeletedSuccessBody": "Donor deleted successfully.",
+  "costEstimateAddedSuccessBody": "Cost estimate added successfully.",
+  "costEstimateUpdatedSuccessBody": "Cost estimate updated successfully.",
+  "missionDonorAddedSuccessBody": "Contribution added successfully.",
+  "missionDonorDeletedSuccessBody": "Contribution deleted successfully.",
+  "workerAssignedSuccessBody": "Worker assigned successfully.",
+  "workerAssignmentUpdatedSuccessBody": "Worker assignment updated successfully.",
+  "workerRemovedSuccessBody": "Worker removed from the task.",
+  "missionTaskValuesInvalidError": "The mosque task details are invalid.",
+  "missionTaskStatusInvalidError": "The mosque task status is invalid.",
+  "missionTaskStatusTransitionInvalidError": "The task cannot transition to the selected status.",
+  "deliveredQuantitiesNonNegativeError": "Delivered quantities cannot be negative.",
+  "deliveredQuantitiesExceedPlannedError": "Delivered quantities cannot exceed the planned quantities.",
+  "arabicLanguageLabel": "Arabic",
+  "englishLanguageLabel": "English"
 }

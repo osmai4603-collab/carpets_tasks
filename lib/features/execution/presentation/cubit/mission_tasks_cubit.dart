@@ -62,7 +62,7 @@ class MissionTasksCubit extends Cubit<MissionTasksState> {
     required String successMessage,
   }) async {
     if (!_hasValidTaskValues(task)) {
-      emit(const MissionTasksError(message: 'Mission task values are invalid'));
+      emit(const MissionTasksError(message: 'missionTaskValuesInvalidError'));
       return false;
     }
     final result = await createMissionTaskUseCase(task);
@@ -83,7 +83,7 @@ class MissionTasksCubit extends Cubit<MissionTasksState> {
     required String successMessage,
   }) async {
     if (task.id <= 0 || !_hasValidTaskValues(task)) {
-      emit(const MissionTasksError(message: 'Mission task values are invalid'));
+      emit(const MissionTasksError(message: 'missionTaskValuesInvalidError'));
       return false;
     }
     final result = await updateMissionTaskUseCase(task);
@@ -105,7 +105,7 @@ class MissionTasksCubit extends Cubit<MissionTasksState> {
     required String successMessage,
   }) async {
     if (!MissionTaskStatus.values.any((value) => value.name == status)) {
-      emit(const MissionTasksError(message: 'Mission task status is invalid'));
+      emit(const MissionTasksError(message: 'missionTaskStatusInvalidError'));
       return false;
     }
     final details = await getMissionTaskDetailsUseCase(taskId);
@@ -117,7 +117,7 @@ class MissionTasksCubit extends Cubit<MissionTasksState> {
     if (!canTransition) {
       emit(
         const MissionTasksError(
-          message: 'Mission task status transition is invalid',
+          message: 'missionTaskStatusTransitionInvalidError',
         ),
       );
       return false;
@@ -149,9 +149,7 @@ class MissionTasksCubit extends Cubit<MissionTasksState> {
         !_isValidQuantity(insulationArea) ||
         glueCount < 0) {
       emit(
-        const MissionTasksError(
-          message: 'Delivered quantities must be non-negative values',
-        ),
+        const MissionTasksError(message: 'deliveredQuantitiesNonNegativeError'),
       );
       return false;
     }
@@ -166,7 +164,7 @@ class MissionTasksCubit extends Cubit<MissionTasksState> {
     if (exceedsPlanned) {
       emit(
         const MissionTasksError(
-          message: 'Delivered quantities cannot exceed planned quantities',
+          message: 'deliveredQuantitiesExceedPlannedError',
         ),
       );
       return false;

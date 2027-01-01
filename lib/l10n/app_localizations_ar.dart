@@ -2024,4 +2024,195 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get assignmentEarningsInvalid => 'أدخل أجراً صالحاً غير سالب.';
+
+  @override
+  String get resourcesTabLabel => 'الموارد';
+
+  @override
+  String get appLockTitle => 'قفل التطبيق';
+
+  @override
+  String get setAppPasswordTitle => 'إنشاء كلمة مرور التطبيق';
+
+  @override
+  String get passwordLabel => 'كلمة المرور';
+
+  @override
+  String get unlockButton => 'فتح القفل';
+
+  @override
+  String get savePasswordButton => 'حفظ كلمة المرور';
+
+  @override
+  String get passwordsMustMatchError => 'يجب أن تتطابق كلمتا المرور.';
+
+  @override
+  String get appPasswordSaveError => 'تعذر حفظ كلمة مرور التطبيق.';
+
+  @override
+  String get incorrectPasswordError => 'كلمة المرور غير صحيحة.';
+
+  @override
+  String get appPasswordVerifyError => 'تعذر التحقق من كلمة مرور التطبيق.';
+
+  @override
+  String get passwordsDoNotMatchError => 'كلمتا المرور غير متطابقتين.';
+
+  @override
+  String get passwordChangedSuccessBody => 'تم تغيير كلمة المرور بنجاح.';
+
+  @override
+  String get profileAdminTitle => 'أحمد محمد (مدير العمليات)';
+
+  @override
+  String get deletePurchaseTitle => 'حذف عملية الشراء';
+
+  @override
+  String get deletePurchaseConfirmationBody =>
+      'هل أنت متأكد من حذف عملية الشراء هذه؟';
+
+  @override
+  String get currentCampaignLabel => 'الحملة الحالية';
+
+  @override
+  String targetMosquesCountLabel(int count) {
+    return 'المساجد المستهدفة: $count';
+  }
+
+  @override
+  String completionProgressLabel(int completed, int total) {
+    return 'نسبة الإنجاز: $completed/$total';
+  }
+
+  @override
+  String get allTasksFilterLabel => 'الكل';
+
+  @override
+  String get pendingTasksFilterLabel => 'معلقة';
+
+  @override
+  String get inProgressTasksFilterLabel => 'قيد التنفيذ';
+
+  @override
+  String get completedTasksFilterLabel => 'مكتملة';
+
+  @override
+  String get noTasksForFilterBody => 'لا توجد مهام تطابق عامل التصفية المحدد.';
+
+  @override
+  String get fallbackMosqueNameLabel => 'مسجد غير معروف';
+
+  @override
+  String get fallbackMosqueDistrictLabel => 'حي غير معروف';
+
+  @override
+  String get fallbackMosqueCityLabel => 'مدينة غير معروفة';
+
+  @override
+  String get fallbackWorkerNameLabel => 'مفرش ميداني';
+
+  @override
+  String get noWorkersAssignedToTaskBody =>
+      'لم يتم تعيين مفرشين لهذه المهمة بعد.';
+
+  @override
+  String get carpetProductDescription => 'سجاد بلجيكي عالي الجودة';
+
+  @override
+  String get insulationProductDescription => 'لباد وطني عازل (10 ملم)';
+
+  @override
+  String get glueProductDescription => 'صمغ تركي مخصص للمساجد';
+
+  @override
+  String deliveredAmountLabel(String amount, String unit) {
+    return 'تم التسليم: $amount $unit';
+  }
+
+  @override
+  String jumboGlueBoxesLabel(int count) {
+    return '$count علب جامبو';
+  }
+
+  @override
+  String glueBoxesLabel(int count) {
+    return '$count علب';
+  }
+
+  @override
+  String assignedAreaValueLabel(String area) {
+    return '$area م²';
+  }
+
+  @override
+  String workerCountValueLabel(int count) {
+    return '$count مفرشين';
+  }
+
+  @override
+  String get supplierLabel => 'المورد';
+
+  @override
+  String get missionAddedSuccessBody => 'تمت إضافة الحملة بنجاح.';
+
+  @override
+  String get missionUpdatedSuccessBody => 'تم تحديث الحملة بنجاح.';
+
+  @override
+  String get missionDeletedSuccessBody => 'تم حذف الحملة بنجاح.';
+
+  @override
+  String get donorAddedSuccessBody => 'تمت إضافة فاعل الخير بنجاح.';
+
+  @override
+  String get donorUpdatedSuccessBody => 'تم تحديث بيانات فاعل الخير بنجاح.';
+
+  @override
+  String get donorDeletedSuccessBody => 'تم حذف فاعل الخير بنجاح.';
+
+  @override
+  String get costEstimateAddedSuccessBody => 'تمت إضافة تقدير التكلفة بنجاح.';
+
+  @override
+  String get costEstimateUpdatedSuccessBody => 'تم تحديث تقدير التكلفة بنجاح.';
+
+  @override
+  String get missionDonorAddedSuccessBody => 'تمت إضافة المساهمة بنجاح.';
+
+  @override
+  String get missionDonorDeletedSuccessBody => 'تم حذف المساهمة بنجاح.';
+
+  @override
+  String get workerAssignedSuccessBody => 'تم تعيين المفرش بنجاح.';
+
+  @override
+  String get workerAssignmentUpdatedSuccessBody =>
+      'تم تحديث تعيين المفرش بنجاح.';
+
+  @override
+  String get workerRemovedSuccessBody => 'تمت إزالة المفرش من المهمة.';
+
+  @override
+  String get missionTaskValuesInvalidError => 'بيانات مهمة المسجد غير صالحة.';
+
+  @override
+  String get missionTaskStatusInvalidError => 'حالة مهمة المسجد غير صالحة.';
+
+  @override
+  String get missionTaskStatusTransitionInvalidError =>
+      'لا يمكن الانتقال إلى حالة المهمة المحددة.';
+
+  @override
+  String get deliveredQuantitiesNonNegativeError =>
+      'يجب ألا تكون الكميات المستلمة سالبة.';
+
+  @override
+  String get deliveredQuantitiesExceedPlannedError =>
+      'لا يمكن أن تتجاوز الكميات المستلمة الكميات المطلوبة.';
+
+  @override
+  String get arabicLanguageLabel => 'العربية';
+
+  @override
+  String get englishLanguageLabel => 'الإنجليزية';
 }

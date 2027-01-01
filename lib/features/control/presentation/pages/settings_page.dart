@@ -250,7 +250,7 @@ class SettingsView extends StatelessWidget {
           children: [
             ListTile(
               leading: Icon(AppIcons.profile, color: colors.primary),
-              title: const Text('أحمد محمد (مدير عمليات)'),
+              title: Text(localization.profileAdminTitle),
               subtitle: Text(localization.emailLabel),
               trailing: Icon(
                 AppIcons.arrowForward,
@@ -318,15 +318,21 @@ class SettingsView extends StatelessWidget {
               title: Text(localization.interfaceLanguageLabel),
               subtitle: Text(
                 settings.locale == 'en'
-                    ? 'English'
-                    : localization.arabicSaudiLabel,
+                    ? localization.englishLanguageLabel
+                    : localization.arabicLanguageLabel,
               ),
               trailing: DropdownButton<String>(
                 value: settings.locale,
                 underline: const SizedBox(),
-                items: const [
-                  DropdownMenuItem(value: 'ar', child: Text('العربية')),
-                  DropdownMenuItem(value: 'en', child: Text('English')),
+                items: [
+                  DropdownMenuItem(
+                    value: 'ar',
+                    child: Text(localization.arabicLanguageLabel),
+                  ),
+                  DropdownMenuItem(
+                    value: 'en',
+                    child: Text(localization.englishLanguageLabel),
+                  ),
                 ],
                 onChanged: (val) {
                   if (val != null) {

@@ -1,4 +1,5 @@
 import 'package:carpets_tasks/features/human_resources/domain/entities/mosque_entity.dart';
+import 'package:carpets_tasks/core/localization/app_localization_messages.dart';
 import 'package:carpets_tasks/core/routing/app_route_keys.dart';
 import 'package:carpets_tasks/core/widgets/app_form_page.dart';
 import 'package:carpets_tasks/l10n/app_localizations.dart';
@@ -116,7 +117,7 @@ class _MissionTasksViewState extends State<MissionTasksView> {
           if (state is MissionTaskOperationSuccess) {
             ScaffoldMessenger.of(context).showSnackBar(
               SnackBar(
-                content: Text(state.message),
+                content: Text(localization.localizeMessage(state.message)),
                 backgroundColor: colors.primary,
               ),
             );
@@ -127,7 +128,7 @@ class _MissionTasksViewState extends State<MissionTasksView> {
           } else if (state is MissionTasksError) {
             ScaffoldMessenger.of(context).showSnackBar(
               SnackBar(
-                content: Text(state.message),
+                content: Text(localization.localizeMessage(state.message)),
                 backgroundColor: colors.error,
               ),
             );
@@ -159,7 +160,7 @@ class _MissionTasksViewState extends State<MissionTasksView> {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Text(
-                    'الحملة الحالية',
+                    localization.currentCampaignLabel,
                     style: TextStyle(
                       color: colors.onPrimary,
                       fontSize: 12,
@@ -199,7 +200,7 @@ class _MissionTasksViewState extends State<MissionTasksView> {
                           ),
                           Spacing.horizontalSpaceSmall,
                           Text(
-                            'المساجد المستهدفة: $total مساجد',
+                            localization.targetMosquesCountLabel(total),
                             style: TextStyle(
                               color: colors.onPrimary,
                               fontSize: 12,
@@ -207,7 +208,10 @@ class _MissionTasksViewState extends State<MissionTasksView> {
                           ),
                           const Spacer(),
                           Text(
-                            'نسبة الإنجاز: $completed/$total',
+                            localization.completionProgressLabel(
+                              completed,
+                              total,
+                            ),
                             style: TextStyle(
                               color: colors.onPrimary,
                               fontSize: 12,
@@ -256,28 +260,28 @@ class _MissionTasksViewState extends State<MissionTasksView> {
                     return Row(
                       children: [
                         _buildFilterChip(
-                          'الكل',
+                          localization.allTasksFilterLabel,
                           _activeSegmentIndex == 0,
                           total,
                           0,
                           colors,
                         ),
                         _buildFilterChip(
-                          'معلق',
+                          localization.pendingTasksFilterLabel,
                           _activeSegmentIndex == 1,
                           pending,
                           1,
                           colors,
                         ),
                         _buildFilterChip(
-                          'قيد التنفيذ',
+                          localization.inProgressTasksFilterLabel,
                           _activeSegmentIndex == 2,
                           inProgress,
                           2,
                           colors,
                         ),
                         _buildFilterChip(
-                          'مكتمل',
+                          localization.completedTasksFilterLabel,
                           _activeSegmentIndex == 3,
                           completed,
                           3,
@@ -304,7 +308,11 @@ class _MissionTasksViewState extends State<MissionTasksView> {
                       if (state is MissionTasksLoading) {
                         return const Center(child: CircularProgressIndicator());
                       } else if (state is MissionTasksError) {
-                        return Center(child: Text(state.message));
+                        return Center(
+                          child: Text(
+                            localization.localizeMessage(state.message),
+                          ),
+                        );
                       } else if (state is MissionTasksLoaded) {
                         final allTasks = state.tasks;
                         final filteredTasks = allTasks.where((task) {
@@ -332,7 +340,7 @@ class _MissionTasksViewState extends State<MissionTasksView> {
                                 ),
                                 Spacing.verticalSpaceMedium,
                                 Text(
-                                  'لا توجد مهام مطابقة للمرشح المحدد.',
+                                  localization.noTasksForFilterBody,
                                   style: TextStyle(
                                     color: colors.onSurfaceVariant,
                                     fontWeight: FontWeight.bold,
@@ -350,11 +358,13 @@ class _MissionTasksViewState extends State<MissionTasksView> {
                                 (m) => m.id == task.mosqueId,
                                 orElse: () => MosqueEntity(
                                   id: task.mosqueId,
-                                  name: 'مسجد ميداني',
-                                  district: 'الحي العام',
-                                  city: 'صنعاء',
-                                  imamName: 'احمد ناصر الراعي',
-                                  imamPhone: '+967 774228355',
+                                  name: localization.fallbackMosqueNameLabel,
+                                  district:
+                                      localization.fallbackMosqueDistrictLabel,
+                                  city: localization.fallbackMosqueCityLabel,
+                                  imamName:
+                                      localization.fallbackMosqueNameLabel,
+                                  imamPhone: '',
                                   createdAt: DateTime.now(),
                                   updatedAt: DateTime.now(),
                                 ),
@@ -479,13 +489,11 @@ class _MissionTasksViewState extends State<MissionTasksView> {
     // Determine status design
     final semanticColors = Theme.of(context).extension<AppSemanticColors>()!;
     Color statusColor = semanticColors.warning;
-    String statusText = 'قيد التنفيذ';
+    String statusText = task.taskStatus.displayName(localization);
     if (task.taskStatus == MissionTaskStatus.completed) {
       statusColor = semanticColors.success;
-      statusText = 'مكتمل';
     } else if (task.taskStatus == MissionTaskStatus.pending) {
       statusColor = semanticColors.info;
-      statusText = 'معلق';
     }
 
     // Determine priority color
@@ -605,7 +613,7 @@ class _MissionTasksViewState extends State<MissionTasksView> {
                         borderRadius: AppRadius.borderRadiusSmall,
                       ),
                       child: Text(
-                        'الأولوية: $priorityText',
+                        '${localization.priorityLabel}: $priorityText',
                         style: TextStyle(
                           color: priorityColor,
                           fontSize: 9,
@@ -620,14 +628,16 @@ class _MissionTasksViewState extends State<MissionTasksView> {
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
                     Text(
-                      'المساحة المطلوبة: ${task.carpetArea.toInt()} م²',
+                      '${localization.carpetAreaLabel}: '
+                      '${task.carpetArea.toInt()} '
+                      '${localization.areaSquareMeterUnit}',
                       style: const TextStyle(
                         fontSize: 12,
                         fontWeight: FontWeight.bold,
                       ),
                     ),
                     Text(
-                      'المنجز: $progressPercent%',
+                      '${localization.completionRateLabel}: $progressPercent%',
                       style: TextStyle(
                         fontSize: 12,
                         fontWeight: FontWeight.bold,
@@ -651,7 +661,7 @@ class _MissionTasksViewState extends State<MissionTasksView> {
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
                     Text(
-                      'تحديث الحالة السريع:',
+                      '${localization.statusLabel}:',
                       style: TextStyle(
                         color: colors.onSurfaceVariant,
                         fontSize: 11,

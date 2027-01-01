@@ -2034,4 +2034,200 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get assignmentEarningsInvalid => 'Enter a valid non-negative amount.';
+
+  @override
+  String get resourcesTabLabel => 'Resources';
+
+  @override
+  String get appLockTitle => 'App lock';
+
+  @override
+  String get setAppPasswordTitle => 'Set app password';
+
+  @override
+  String get passwordLabel => 'Password';
+
+  @override
+  String get unlockButton => 'Unlock';
+
+  @override
+  String get savePasswordButton => 'Save password';
+
+  @override
+  String get passwordsMustMatchError => 'Passwords must match.';
+
+  @override
+  String get appPasswordSaveError => 'Could not save the app password.';
+
+  @override
+  String get incorrectPasswordError => 'Incorrect password.';
+
+  @override
+  String get appPasswordVerifyError => 'Could not verify the app password.';
+
+  @override
+  String get passwordsDoNotMatchError => 'Passwords do not match.';
+
+  @override
+  String get passwordChangedSuccessBody => 'Password changed successfully.';
+
+  @override
+  String get profileAdminTitle => 'Ahmed Mohammed (Operations Manager)';
+
+  @override
+  String get deletePurchaseTitle => 'Delete purchase';
+
+  @override
+  String get deletePurchaseConfirmationBody =>
+      'Are you sure you want to delete this purchase?';
+
+  @override
+  String get currentCampaignLabel => 'Current campaign';
+
+  @override
+  String targetMosquesCountLabel(int count) {
+    return 'Target mosques: $count';
+  }
+
+  @override
+  String completionProgressLabel(int completed, int total) {
+    return 'Completion: $completed/$total';
+  }
+
+  @override
+  String get allTasksFilterLabel => 'All';
+
+  @override
+  String get pendingTasksFilterLabel => 'Pending';
+
+  @override
+  String get inProgressTasksFilterLabel => 'In progress';
+
+  @override
+  String get completedTasksFilterLabel => 'Completed';
+
+  @override
+  String get noTasksForFilterBody => 'No tasks match the selected filter.';
+
+  @override
+  String get fallbackMosqueNameLabel => 'Unknown mosque';
+
+  @override
+  String get fallbackMosqueDistrictLabel => 'Unknown district';
+
+  @override
+  String get fallbackMosqueCityLabel => 'Unknown city';
+
+  @override
+  String get fallbackWorkerNameLabel => 'Field worker';
+
+  @override
+  String get noWorkersAssignedToTaskBody =>
+      'No workers have been assigned to this task yet.';
+
+  @override
+  String get carpetProductDescription => 'High-quality Belgian carpet';
+
+  @override
+  String get insulationProductDescription => 'National insulating felt (10 mm)';
+
+  @override
+  String get glueProductDescription => 'Turkish adhesive for mosques';
+
+  @override
+  String deliveredAmountLabel(String amount, String unit) {
+    return 'Delivered: $amount $unit';
+  }
+
+  @override
+  String jumboGlueBoxesLabel(int count) {
+    return '$count jumbo boxes';
+  }
+
+  @override
+  String glueBoxesLabel(int count) {
+    return '$count boxes';
+  }
+
+  @override
+  String assignedAreaValueLabel(String area) {
+    return '$area m²';
+  }
+
+  @override
+  String workerCountValueLabel(int count) {
+    return '$count workers';
+  }
+
+  @override
+  String get supplierLabel => 'Supplier';
+
+  @override
+  String get missionAddedSuccessBody => 'Campaign added successfully.';
+
+  @override
+  String get missionUpdatedSuccessBody => 'Campaign updated successfully.';
+
+  @override
+  String get missionDeletedSuccessBody => 'Campaign deleted successfully.';
+
+  @override
+  String get donorAddedSuccessBody => 'Donor added successfully.';
+
+  @override
+  String get donorUpdatedSuccessBody => 'Donor updated successfully.';
+
+  @override
+  String get donorDeletedSuccessBody => 'Donor deleted successfully.';
+
+  @override
+  String get costEstimateAddedSuccessBody =>
+      'Cost estimate added successfully.';
+
+  @override
+  String get costEstimateUpdatedSuccessBody =>
+      'Cost estimate updated successfully.';
+
+  @override
+  String get missionDonorAddedSuccessBody => 'Contribution added successfully.';
+
+  @override
+  String get missionDonorDeletedSuccessBody =>
+      'Contribution deleted successfully.';
+
+  @override
+  String get workerAssignedSuccessBody => 'Worker assigned successfully.';
+
+  @override
+  String get workerAssignmentUpdatedSuccessBody =>
+      'Worker assignment updated successfully.';
+
+  @override
+  String get workerRemovedSuccessBody => 'Worker removed from the task.';
+
+  @override
+  String get missionTaskValuesInvalidError =>
+      'The mosque task details are invalid.';
+
+  @override
+  String get missionTaskStatusInvalidError =>
+      'The mosque task status is invalid.';
+
+  @override
+  String get missionTaskStatusTransitionInvalidError =>
+      'The task cannot transition to the selected status.';
+
+  @override
+  String get deliveredQuantitiesNonNegativeError =>
+      'Delivered quantities cannot be negative.';
+
+  @override
+  String get deliveredQuantitiesExceedPlannedError =>
+      'Delivered quantities cannot exceed the planned quantities.';
+
+  @override
+  String get arabicLanguageLabel => 'Arabic';
+
+  @override
+  String get englishLanguageLabel => 'English';
 }

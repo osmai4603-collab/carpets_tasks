@@ -7,7 +7,7 @@ import 'package:carpets_tasks/core/constants/app_spacing.dart';
 import 'package:carpets_tasks/core/theme/app_text_theme.dart';
 import 'package:carpets_tasks/core/routing/app_route_keys.dart';
 import 'package:carpets_tasks/core/widgets/app_form_page.dart'
-    show AppFormPage, AppFormSection, AppNumericFormField;
+    show AppFormPage, AppNumericFormField;
 import 'package:carpets_tasks/l10n/app_localizations.dart';
 import 'package:carpets_tasks/features/campaigns/domain/entities/mission_entity.dart';
 import 'package:carpets_tasks/features/campaigns/presentation/cubit/missions_cubit.dart';
@@ -111,90 +111,79 @@ class _MissionsPageState extends State<MissionsPage> {
         icon: const Icon(Icons.add),
         label: Text(localization.addCampaignButton),
       ),
-      body: Directionality(
-        textDirection: TextDirection.rtl,
-        child: Column(
-          children: [
-            // Resource Stats Header Card
-            _buildResourceOverviewHeader(localization, colors),
+      body: Column(
+        children: [
+          // Resource Stats Header Card
+          _buildResourceOverviewHeader(localization, colors),
 
-            // Search and Filters Segment
-            _buildSearchAndFiltersRow(localization, colors),
+          // Search and Filters Segment
+          _buildSearchAndFiltersRow(localization, colors),
 
-            // Campaigns List Block
-            Expanded(
-              child: BlocBuilder<MissionsCubit, MissionsState>(
-                builder: (context, state) {
-                  if (state is MissionsLoading) {
-                    return const Center(child: CircularProgressIndicator());
-                  } else if (state is MissionsError) {
-                    return _buildErrorWidget(
-                      state.message,
-                      colors,
-                      localization,
-                    );
-                  } else if (state is MissionsLoaded) {
-                    var filteredMissions = state.missions
-                        .where((m) {
-                          // Apply Filter Segment
-                          if (_selectedFilterIndex == 1) {
-                            return _isActiveMission(m);
-                          } else if (_selectedFilterIndex == 2) {
-                            // Planned
-                            return m.status is PendingApprovalMissionStatus;
-                          } else if (_selectedFilterIndex == 3) {
-                            // Completed
-                            return m.status is CompletedMissionStatus;
-                          }
-                          return true; // All
-                        })
-                        .where((m) {
-                          // Apply Search Query
-                          if (_searchQuery.isEmpty) return true;
-                          final query = _searchQuery.toLowerCase();
-                          return m.title.toLowerCase().contains(query) ||
-                              (m.description?.toLowerCase().contains(query) ??
-                                  false);
-                        })
-                        .toList();
+          // Campaigns List Block
+          Expanded(
+            child: BlocBuilder<MissionsCubit, MissionsState>(
+              builder: (context, state) {
+                if (state is MissionsLoading) {
+                  return const Center(child: CircularProgressIndicator());
+                } else if (state is MissionsError) {
+                  return _buildErrorWidget(state.message, colors, localization);
+                } else if (state is MissionsLoaded) {
+                  var filteredMissions = state.missions
+                      .where((m) {
+                        // Apply Filter Segment
+                        if (_selectedFilterIndex == 1) {
+                          return _isActiveMission(m);
+                        } else if (_selectedFilterIndex == 2) {
+                          // Planned
+                          return m.status is PendingApprovalMissionStatus;
+                        } else if (_selectedFilterIndex == 3) {
+                          // Completed
+                          return m.status is CompletedMissionStatus;
+                        }
+                        return true; // All
+                      })
+                      .where((m) {
+                        // Apply Search Query
+                        if (_searchQuery.isEmpty) return true;
+                        final query = _searchQuery.toLowerCase();
+                        return m.title.toLowerCase().contains(query) ||
+                            (m.description?.toLowerCase().contains(query) ??
+                                false);
+                      })
+                      .toList();
 
-                    // Apply Sort Order (by Title or ID)
-                    filteredMissions.sort((a, b) {
-                      final comparison = a.title.compareTo(b.title);
-                      return _isAscending ? comparison : -comparison;
-                    });
+                  // Apply Sort Order (by Title or ID)
+                  filteredMissions.sort((a, b) {
+                    final comparison = a.title.compareTo(b.title);
+                    return _isAscending ? comparison : -comparison;
+                  });
 
-                    if (filteredMissions.isEmpty) {
-                      return _buildEmptyWidget(localization, colors);
-                    }
-
-                    return RefreshIndicator(
-                      onRefresh: () async {
-                        context.read<MissionsCubit>().fetchMissions();
-                      },
-                      color: colors.primary,
-                      child: ListView.builder(
-                        padding: const EdgeInsets.symmetric(
-                          horizontal: Spacing.medium,
-                        ),
-                        itemCount: filteredMissions.length,
-                        itemBuilder: (context, index) {
-                          final mission = filteredMissions[index];
-                          return _buildMissionCard(
-                            mission,
-                            localization,
-                            colors,
-                          );
-                        },
-                      ),
-                    );
+                  if (filteredMissions.isEmpty) {
+                    return _buildEmptyWidget(localization, colors);
                   }
-                  return const SizedBox.shrink();
-                },
-              ),
+
+                  return RefreshIndicator(
+                    onRefresh: () async {
+                      context.read<MissionsCubit>().fetchMissions();
+                    },
+                    color: colors.primary,
+                    child: ListView.builder(
+                      padding: const EdgeInsets.symmetric(
+                        horizontal: Spacing.medium,
+                      ),
+                      itemCount: filteredMissions.length,
+                      itemBuilder: (context, index) {
+                        final mission = filteredMissions[index];
+                        return _buildMissionCard(mission, localization, colors);
+                      },
+                    ),
+                  );
+                }
+                return const SizedBox.shrink();
+              },
             ),
-          ],
-        ),
+          ),
+        ],
       ),
     );
   }
@@ -843,73 +832,62 @@ class _MissionFormPageState extends State<MissionFormPage> {
       cancelLabel: localization.cancelButton,
       onSave: _save,
       children: [
-        AppFormSection(
-          title: localization.missionDetailsTitle,
-          child: Column(
-            children: [
-              TextFormField(
-                key: const ValueKey('campaign-title-field'),
-                controller: _titleController,
-                autofocus: true,
-                textCapitalization: TextCapitalization.sentences,
-                decoration: InputDecoration(
-                  labelText: localization.campaignTitleLabel,
-                ),
-                validator: (value) => value == null || value.trim().isEmpty
-                    ? localization.campaignTitleRequired
-                    : null,
-              ),
-              TextFormField(
-                key: const ValueKey('campaign-description-field'),
-                controller: _descriptionController,
-                decoration: InputDecoration(
-                  labelText: localization.campaignDescriptionLabel,
-                ),
-                minLines: 1,
-                maxLines: 3,
-              ),
-              AppNumericFormField(
-                key: const ValueKey('campaign-budget-field'),
-                controller: _budgetController,
-                label: localization.campaignBudgetLabel,
-                validator: (value) {
-                  final text = value?.trim() ?? '';
-                  if (text.isEmpty) return null;
-                  final budget = double.tryParse(text);
-                  if (budget == null || !budget.isFinite || budget < 0) {
-                    return localization.campaignBudgetInvalid;
-                  }
-                  return null;
-                },
-              ),
-              const SizedBox(height: 16),
-              CurrencySelector(
-                value: _currencyCode,
-                onChanged: (currencyCode) {
-                  setState(() => _currencyCode = currencyCode);
-                },
-              ),
-              const SizedBox(height: 16),
-              DropdownButtonFormField<MissionStatusEnum>(
-                key: const ValueKey('campaign-status-field'),
-                initialValue: _status,
-                decoration: InputDecoration(
-                  labelText: localization.statusLabel,
-                ),
-                items: MissionStatusEnum.values
-                    .map(
-                      (status) => DropdownMenuItem(
-                        value: status,
-                        child: Text(status.displayName(localization)),
-                      ),
-                    )
-                    .toList(),
-                onChanged: (status) {
-                  if (status != null) setState(() => _status = status);
-                },
-              ),
-            ],
+        TextFormField(
+          key: const ValueKey('campaign-title-field'),
+          controller: _titleController,
+          autofocus: true,
+          textCapitalization: TextCapitalization.sentences,
+          decoration: InputDecoration(
+            labelText: localization.campaignTitleLabel,
           ),
+          validator: (value) => value == null || value.trim().isEmpty
+              ? localization.campaignTitleRequired
+              : null,
+        ),
+        TextFormField(
+          key: const ValueKey('campaign-description-field'),
+          controller: _descriptionController,
+          decoration: InputDecoration(
+            labelText: localization.campaignDescriptionLabel,
+          ),
+          minLines: 1,
+          maxLines: 3,
+        ),
+        AppNumericFormField(
+          key: const ValueKey('campaign-budget-field'),
+          controller: _budgetController,
+          label: localization.campaignBudgetLabel,
+          validator: (value) {
+            final text = value?.trim() ?? '';
+            if (text.isEmpty) return null;
+            final budget = double.tryParse(text);
+            if (budget == null || !budget.isFinite || budget < 0) {
+              return localization.campaignBudgetInvalid;
+            }
+            return null;
+          },
+        ),
+        CurrencySelector(
+          value: _currencyCode,
+          onChanged: (currencyCode) {
+            setState(() => _currencyCode = currencyCode);
+          },
+        ),
+        DropdownButtonFormField<MissionStatusEnum>(
+          key: const ValueKey('campaign-status-field'),
+          initialValue: _status,
+          decoration: InputDecoration(labelText: localization.statusLabel),
+          items: MissionStatusEnum.values
+              .map(
+                (status) => DropdownMenuItem(
+                  value: status,
+                  child: Text(status.displayName(localization)),
+                ),
+              )
+              .toList(),
+          onChanged: (status) {
+            if (status != null) setState(() => _status = status);
+          },
         ),
       ],
     );

@@ -37,9 +37,7 @@ class TaskWorkersCubit extends Cubit<TaskWorkersState> {
     result.fold(
       (failure) => emit(TaskWorkersError(message: failure.message)),
       (_) => emit(
-        const TaskWorkerOperationSuccess(
-          message: 'Worker assigned successfully',
-        ),
+        const TaskWorkerOperationSuccess(message: 'workerAssignedSuccessBody'),
       ),
     );
   }
@@ -51,7 +49,7 @@ class TaskWorkersCubit extends Cubit<TaskWorkersState> {
       (failure) => emit(TaskWorkersError(message: failure.message)),
       (_) => emit(
         const TaskWorkerOperationSuccess(
-          message: 'Worker assignment updated successfully',
+          message: 'workerAssignmentUpdatedSuccessBody',
         ),
       ),
     );
@@ -63,9 +61,7 @@ class TaskWorkersCubit extends Cubit<TaskWorkersState> {
     result.fold(
       (failure) => emit(TaskWorkersError(message: failure.message)),
       (_) => emit(
-        const TaskWorkerOperationSuccess(
-          message: 'Worker removed successfully',
-        ),
+        const TaskWorkerOperationSuccess(message: 'workerRemovedSuccessBody'),
       ),
     );
   }

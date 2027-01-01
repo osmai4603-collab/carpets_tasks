@@ -33,7 +33,7 @@ class MissionsCubit extends Cubit<MissionsState> {
     failureOrId.fold(
       (failure) => emit(MissionsError(message: failure.message)),
       (_) {
-        emit(const MissionActionSuccess(message: 'Mission added successfully'));
+        emit(const MissionActionSuccess(message: 'missionAddedSuccessBody'));
         fetchMissions();
       },
     );
@@ -45,7 +45,7 @@ class MissionsCubit extends Cubit<MissionsState> {
     failureOrUnit.fold(
       (failure) => emit(MissionsError(message: failure.message)),
       (_) {
-        emit(const MissionActionSuccess(message: 'Mission updated successfully'));
+        emit(const MissionActionSuccess(message: 'missionUpdatedSuccessBody'));
         fetchMissions();
       },
     );
@@ -57,7 +57,7 @@ class MissionsCubit extends Cubit<MissionsState> {
     failureOrUnit.fold(
       (failure) => emit(MissionsError(message: failure.message)),
       (_) {
-        emit(const MissionActionSuccess(message: 'Mission deleted successfully'));
+        emit(const MissionActionSuccess(message: 'missionDeletedSuccessBody'));
         fetchMissions();
       },
     );

@@ -83,35 +83,32 @@ class _ResourcesPageState extends State<ResourcesPage> {
             ),
           ],
         ),
-        body: Directionality(
-          textDirection: TextDirection.rtl,
-          child: Column(
-            children: [
-              Container(
-                color: colors.surface,
-                child: TabBar(
-                  indicatorColor: colors.primary,
-                  labelColor: colors.primary,
-                  unselectedLabelColor: colors.onSurfaceVariant,
-                  labelStyle: AppTextTheme.labelLarge,
-                  tabs: [
-                    Tab(text: localization.workersTab),
-                    Tab(text: localization.transportersTab),
-                    Tab(text: localization.donorsTab),
-                  ],
-                ),
+        body: Column(
+          children: [
+            Container(
+              color: colors.surface,
+              child: TabBar(
+                indicatorColor: colors.primary,
+                labelColor: colors.primary,
+                unselectedLabelColor: colors.onSurfaceVariant,
+                labelStyle: AppTextTheme.labelLarge,
+                tabs: [
+                  Tab(text: localization.workersTab),
+                  Tab(text: localization.transportersTab),
+                  Tab(text: localization.donorsTab),
+                ],
               ),
-              Expanded(
-                child: TabBarView(
-                  children: [
-                    _buildWorkersTab(localization, colors),
-                    _buildTransportersTab(localization, colors),
-                    _buildDonorsTab(localization, colors),
-                  ],
-                ),
+            ),
+            Expanded(
+              child: TabBarView(
+                children: [
+                  _buildWorkersTab(localization, colors),
+                  _buildTransportersTab(localization, colors),
+                  _buildDonorsTab(localization, colors),
+                ],
               ),
-            ],
-          ),
+            ),
+          ],
         ),
         floatingActionButton: Builder(
           builder: (context) {
@@ -285,8 +282,7 @@ class _ResourcesPageState extends State<ResourcesPage> {
     ColorScheme colors,
   ) {
     final initials = _getInitials(worker.name);
-    final semanticColors = Theme.of(context)
-        .extension<AppSemanticColors>()!;
+    final semanticColors = Theme.of(context).extension<AppSemanticColors>()!;
 
     return Container(
       margin: const EdgeInsets.only(bottom: Spacing.medium),
@@ -371,7 +367,11 @@ class _ResourcesPageState extends State<ResourcesPage> {
                 color: colors.onSurfaceVariant,
               ),
               Spacing.horizontalSpaceSmall,
-              Text(worker.phone, style: AppTextTheme.bodyMedium),
+              Text(
+                worker.phone,
+                style: AppTextTheme.bodyMedium,
+                textDirection: TextDirection.ltr,
+              ),
             ],
           ),
           Spacing.verticalSpaceSmall,
@@ -549,7 +549,11 @@ class _ResourcesPageState extends State<ResourcesPage> {
                 color: colors.onSurfaceVariant,
               ),
               Spacing.horizontalSpaceSmall,
-              Text(transporter.phone, style: AppTextTheme.bodyMedium),
+              Text(
+                transporter.phone,
+                style: AppTextTheme.bodyMedium,
+                textDirection: TextDirection.ltr,
+              ),
             ],
           ),
           if (transporter.routes != null && transporter.routes!.isNotEmpty) ...[
@@ -646,7 +650,11 @@ class _ResourcesPageState extends State<ResourcesPage> {
                       color: colors.onSurfaceVariant,
                     ),
                     Spacing.horizontalSpaceSmall,
-                    Text(donor.phone, style: AppTextTheme.bodyMedium),
+                    Text(
+                      donor.phone,
+                      style: AppTextTheme.bodyMedium,
+                      textDirection: TextDirection.ltr,
+                    ),
                   ],
                 ),
                 Spacing.verticalSpaceSmall,

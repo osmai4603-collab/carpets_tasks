@@ -8,6 +8,7 @@ import '../../../../core/constants/app_icons.dart';
 import '../../../../core/constants/app_radius.dart';
 import '../../../../core/constants/app_sizes.dart';
 import '../../../../core/constants/app_spacing.dart';
+import '../../../../core/localization/app_localization_messages.dart';
 import '../../../../init_dependencies.dart';
 import '../../../human_resources/domain/entities/worker_entity.dart';
 import '../../../human_resources/presentation/cubit/workers_cubit.dart';
@@ -113,7 +114,7 @@ class _AssignWorkersViewState extends State<AssignWorkersView> {
           if (state is TaskWorkerOperationSuccess) {
             ScaffoldMessenger.of(context).showSnackBar(
               SnackBar(
-                content: Text(state.message),
+                content: Text(localization.localizeMessage(state.message)),
                 backgroundColor: colors.primary,
               ),
             );
@@ -121,7 +122,7 @@ class _AssignWorkersViewState extends State<AssignWorkersView> {
           } else if (state is TaskWorkersError) {
             ScaffoldMessenger.of(context).showSnackBar(
               SnackBar(
-                content: Text(state.message),
+                content: Text(localization.localizeMessage(state.message)),
                 backgroundColor: colors.error,
               ),
             );
@@ -224,7 +225,9 @@ class _AssignWorkersViewState extends State<AssignWorkersView> {
                           ),
                           Spacing.verticalSpaceTiny,
                           Text(
-                            '${widget.task.carpetArea} م²',
+                            localization.assignedAreaValueLabel(
+                              widget.task.carpetArea.toString(),
+                            ),
                             style: TextStyle(
                               color: colors.onPrimary,
                               fontSize: 16,
@@ -417,6 +420,7 @@ class _AssignWorkersViewState extends State<AssignWorkersView> {
                                               color: colors.onSurfaceVariant,
                                               fontSize: 12,
                                             ),
+                                            textDirection: TextDirection.ltr,
                                           ),
                                         ],
                                       ),
@@ -527,7 +531,9 @@ class _AssignWorkersViewState extends State<AssignWorkersView> {
                               ),
                             ),
                             Text(
-                              '${assigned.length} عمال',
+                              localization.workerCountValueLabel(
+                                assigned.length,
+                              ),
                               style: TextStyle(
                                 color: colors.onSurface,
                                 fontWeight: FontWeight.bold,
@@ -547,7 +553,9 @@ class _AssignWorkersViewState extends State<AssignWorkersView> {
                               ),
                             ),
                             Text(
-                              '$totalArea م²',
+                              localization.assignedAreaValueLabel(
+                                totalArea.toString(),
+                              ),
                               style: TextStyle(
                                 color: colors.primary,
                                 fontWeight: FontWeight.bold,

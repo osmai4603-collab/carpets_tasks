@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../../../../l10n/app_localizations.dart';
 import '../../data/auth_local_service.dart';
 
 class ChangePasswordPage extends StatefulWidget {
@@ -25,8 +26,9 @@ class _ChangePasswordPageState extends State<ChangePasswordPage> {
 
   @override
   Widget build(BuildContext context) {
+    final localization = AppLocalizations.of(context);
     return Scaffold(
-      appBar: AppBar(title: const Text('Change Password')),
+      appBar: AppBar(title: Text(localization.changePassword)),
       body: Center(
         child: ConstrainedBox(
           constraints: const BoxConstraints(maxWidth: 420),
@@ -38,26 +40,32 @@ class _ChangePasswordPageState extends State<ChangePasswordPage> {
                 TextField(
                   controller: _oldController,
                   obscureText: true,
-                  decoration: const InputDecoration(labelText: 'Old password'),
+                  decoration: InputDecoration(
+                    labelText: localization.oldPassword,
+                  ),
                 ),
                 const SizedBox(height: 12),
                 TextField(
                   controller: _newController,
                   obscureText: true,
-                  decoration: const InputDecoration(labelText: 'New password'),
+                  decoration: InputDecoration(
+                    labelText: localization.newPassword,
+                  ),
                 ),
                 const SizedBox(height: 12),
                 TextField(
                   controller: _confirmController,
                   obscureText: true,
-                  decoration: const InputDecoration(labelText: 'Confirm password'),
+                  decoration: InputDecoration(
+                    labelText: localization.confirmPassword,
+                  ),
                 ),
                 const SizedBox(height: 20),
                 SizedBox(
                   width: double.infinity,
                   child: ElevatedButton(
                     onPressed: _change,
-                    child: const Text('Change password'),
+                    child: Text(localization.changePassword),
                   ),
                 ),
               ],
@@ -72,7 +80,9 @@ class _ChangePasswordPageState extends State<ChangePasswordPage> {
     if (_newController.text.isEmpty ||
         _newController.text != _confirmController.text) {
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text('Passwords do not match')),
+        SnackBar(
+          content: Text(AppLocalizations.of(context).passwordsDoNotMatchError),
+        ),
       );
       return;
     }
@@ -88,8 +98,8 @@ class _ChangePasswordPageState extends State<ChangePasswordPage> {
       SnackBar(
         content: Text(
           changed
-              ? 'Password changed successfully'
-              : 'Invalid old password',
+              ? AppLocalizations.of(context).passwordChangedSuccessBody
+              : AppLocalizations.of(context).invalidOldPassword,
         ),
       ),
     );

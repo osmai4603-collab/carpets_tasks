@@ -1,3 +1,4 @@
+import 'package:carpets_tasks/core/localization/app_locale.dart';
 import 'package:carpets_tasks/core/utils/prefs_service.dart';
 import 'package:carpets_tasks/features/auth/presentation/pages/auth_gate.dart';
 import 'package:flutter/material.dart';
@@ -14,12 +15,15 @@ void main() {
     tester,
   ) async {
     await tester.pumpWidget(
-      const MaterialApp(
-        home: AuthGate(child: Text('dashboard')),
+      MaterialApp(
+        locale: AppLocale.en,
+        localizationsDelegates: AppLocale.localizationsDelegates,
+        supportedLocales: AppLocale.supportedLocales,
+        home: const AuthGate(child: Text('dashboard')),
       ),
     );
 
-    expect(find.text('Set App Password'), findsOneWidget);
+    expect(find.text('Set app password'), findsOneWidget);
     expect(find.text('dashboard'), findsNothing);
 
     await tester.enterText(find.byType(TextField).at(0), 'secure password');

@@ -1,4 +1,5 @@
 import 'dart:math';
+import 'dart:ui' as ui;
 
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
@@ -674,6 +675,7 @@ class _SettlementEntryFormPageState extends State<SettlementEntryFormPage> {
                 ),
               TextFormField(
                 controller: _sourceController,
+                textDirection: ui.TextDirection.ltr,
                 decoration: InputDecoration(
                   labelText: localization.settlementReviewSource,
                 ),
@@ -799,6 +801,7 @@ class _SettlementHistoricalReviewDialogState
             Text(localization.settlementLegacyNotice),
             TextFormField(
               controller: _sourceController,
+              textDirection: ui.TextDirection.ltr,
               decoration: InputDecoration(
                 labelText: localization.settlementReviewSource,
               ),

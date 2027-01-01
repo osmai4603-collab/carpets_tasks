@@ -5,6 +5,7 @@ import 'package:flutter/material.dart';
 
 import '../../../../core/constants/app_prefs.dart';
 import '../../../../core/utils/prefs_service.dart';
+import '../../../../l10n/app_localizations.dart';
 import '../../data/auth_local_service.dart';
 
 class AuthGate extends StatefulWidget {
@@ -164,9 +165,14 @@ class _AuthGateState extends State<AuthGate> with WidgetsBindingObserver {
     }
 
     final hasPassword = _auth.hasPassword;
+    final localization = AppLocalizations.of(context);
     return Scaffold(
       appBar: AppBar(
-        title: Text(hasPassword ? 'App Lock' : 'Set App Password'),
+        title: Text(
+          hasPassword
+              ? localization.appLockTitle
+              : localization.setAppPasswordTitle,
+        ),
         centerTitle: true,
       ),
       body: Center(
@@ -181,7 +187,9 @@ class _AuthGateState extends State<AuthGate> with WidgetsBindingObserver {
                   controller: _passwordController,
                   obscureText: true,
                   decoration: InputDecoration(
-                    labelText: hasPassword ? 'Password' : 'New password',
+                    labelText: hasPassword
+                        ? localization.passwordLabel
+                        : localization.newPassword,
                   ),
                   onSubmitted: (_) => hasPassword ? _login() : _setup(),
                 ),
@@ -190,8 +198,8 @@ class _AuthGateState extends State<AuthGate> with WidgetsBindingObserver {
                   TextField(
                     controller: _confirmController,
                     obscureText: true,
-                    decoration: const InputDecoration(
-                      labelText: 'Confirm password',
+                    decoration: InputDecoration(
+                      labelText: localization.confirmPassword,
                     ),
                     onSubmitted: (_) => _setup(),
                   ),
@@ -201,7 +209,11 @@ class _AuthGateState extends State<AuthGate> with WidgetsBindingObserver {
                   width: double.infinity,
                   child: ElevatedButton(
                     onPressed: hasPassword ? _login : _setup,
-                    child: Text(hasPassword ? 'Unlock' : 'Save password'),
+                    child: Text(
+                      hasPassword
+                          ? localization.unlockButton
+                          : localization.savePasswordButton,
+                    ),
                   ),
                 ),
               ],
@@ -213,14 +225,15 @@ class _AuthGateState extends State<AuthGate> with WidgetsBindingObserver {
   }
 
   Future<void> _setup() async {
+    final localization = AppLocalizations.of(context);
     if (_passwordController.text.isEmpty ||
         _passwordController.text != _confirmController.text) {
-      _showMessage('Passwords must match');
+      _showMessage(localization.passwordsMustMatchError);
       return;
     }
     try {
       if (!await _auth.setupPassword(_passwordController.text)) {
-        _showMessage('Could not save the app password');
+        _showMessage(localization.appPasswordSaveError);
         return;
       }
       if (!mounted) {
@@ -230,8 +243,16 @@ class _AuthGateState extends State<AuthGate> with WidgetsBindingObserver {
       _confirmController.clear();
       setState(() => _authenticated = true);
       _scheduleIdleLock();
-    } catch (_) {
-      _showMessage('Could not save the app password');
+    } catch (error, stackTrace) {
+      FlutterError.reportError(
+        FlutterErrorDetails(
+          exception: error,
+          stack: stackTrace,
+          library: 'app authentication',
+          context: ErrorDescription('while setting the app password'),
+        ),
+      );
+      _showMessage(localization.appPasswordSaveError);
     }
   }
 
@@ -240,14 +261,22 @@ class _AuthGateState extends State<AuthGate> with WidgetsBindingObserver {
       final authenticated = _auth.verifyPassword(_passwordController.text);
       _passwordController.clear();
       if (!authenticated) {
-        _showMessage('Incorrect password');
+        _showMessage(AppLocalizations.of(context).incorrectPasswordError);
         return;
       }
       setState(() => _authenticated = true);
       _scheduleIdleLock();
-    } catch (_) {
+    } catch (error, stackTrace) {
       _passwordController.clear();
-      _showMessage('Could not verify the app password');
+      FlutterError.reportError(
+        FlutterErrorDetails(
+          exception: error,
+          stack: stackTrace,
+          library: 'app authentication',
+          context: ErrorDescription('while verifying the app password'),
+        ),
+      );
+      _showMessage(AppLocalizations.of(context).appPasswordVerifyError);
     }
   }
 

@@ -65,38 +65,31 @@ class _DonorFormPageState extends State<DonorFormPage> {
       cancelLabel: localization.cancelButton,
       onSave: () => _save(localization),
       children: [
-        AppFormSection(
-          title: localization.donorRecordsTab,
-          child: Column(
-            children: [
-              TextFormField(
-                key: const ValueKey('donor-name-field'),
-                controller: _nameController,
-                textCapitalization: TextCapitalization.words,
-                decoration: InputDecoration(labelText: localization.nameLabel),
-                validator: (value) => value == null || value.trim().isEmpty
-                    ? localization.donorRequiredField
-                    : null,
-              ),
-              const SizedBox(height: 16),
-              AppPhoneFormField(
-                key: const ValueKey('donor-phone-field'),
-                controller: _phoneController,
-                label: localization.phoneLabel,
-                validator: (value) => value == null || value.trim().isEmpty
-                    ? localization.donorRequiredField
-                    : null,
-              ),
-              const SizedBox(height: 16),
-              TextFormField(
-                key: const ValueKey('donor-notes-field'),
-                controller: _notesController,
-                minLines: 2,
-                maxLines: 4,
-                decoration: InputDecoration(labelText: localization.notesLabel),
-              ),
-            ],
-          ),
+        TextFormField(
+          key: const ValueKey('donor-name-field'),
+          controller: _nameController,
+          textCapitalization: TextCapitalization.words,
+          decoration: InputDecoration(labelText: localization.nameLabel),
+          validator: (value) => value == null || value.trim().isEmpty
+              ? localization.donorRequiredField
+              : null,
+        ),
+        const SizedBox(height: 16),
+        AppPhoneFormField(
+          key: const ValueKey('donor-phone-field'),
+          controller: _phoneController,
+          label: localization.phoneLabel,
+          validator: (value) => value == null || value.trim().isEmpty
+              ? localization.donorRequiredField
+              : null,
+        ),
+        const SizedBox(height: 16),
+        TextFormField(
+          key: const ValueKey('donor-notes-field'),
+          controller: _notesController,
+          minLines: 2,
+          maxLines: 4,
+          decoration: InputDecoration(labelText: localization.notesLabel),
         ),
       ],
     );

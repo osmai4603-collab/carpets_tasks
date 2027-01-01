@@ -47,7 +47,7 @@ class CostEstimateCubit extends Cubit<CostEstimateState> {
       (_) async {
         emit(
           const CostEstimateActionSuccess(
-            message: 'Cost estimate added successfully',
+            message: 'costEstimateAddedSuccessBody',
           ),
         );
         await fetchCostEstimate(costEstimate.missionId);
@@ -63,7 +63,7 @@ class CostEstimateCubit extends Cubit<CostEstimateState> {
       (_) async {
         emit(
           const CostEstimateActionSuccess(
-            message: 'Cost estimate updated successfully',
+            message: 'costEstimateUpdatedSuccessBody',
           ),
         );
         await fetchCostEstimate(costEstimate.missionId);

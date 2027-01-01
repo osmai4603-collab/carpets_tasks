@@ -48,7 +48,7 @@ class AppFormPage extends StatelessWidget {
                       child: SingleChildScrollView(
                         child: Column(
                           mainAxisAlignment: .start,
-                          spacing: 8,
+                          spacing: 16,
                           children: children,
                         ),
                       ),
@@ -78,7 +78,7 @@ class AppFormPage extends StatelessWidget {
                             ),
                             const SizedBox(width: 12),
                             Expanded(
-                              child: FilledButton(
+                              child: ElevatedButton(
                                 onPressed: isSaving || !canSave ? null : onSave,
                                 child: isSaving
                                     ? const SizedBox(

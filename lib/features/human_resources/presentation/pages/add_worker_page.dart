@@ -95,69 +95,67 @@ class _AddWorkerPageState extends State<AddWorkerPage> {
               onPressed: () => Navigator.pop(context),
             ),
           ),
-          body: Directionality(
-            textDirection: TextDirection.rtl,
-            child: Stack(
-              children: [
-                Form(
-                  key: _formKey,
-                  child: ListView(
-                    padding: Spacing.mediumPadding,
-                    children: [
-                      TextFormField(
-                        key: const Key('worker-name'),
-                        controller: _nameController,
-                        decoration: InputDecoration(
-                          labelText: localization.fullNameLabel,
-                        ),
-                        textInputAction: TextInputAction.next,
-                        validator: (value) =>
-                            value == null || value.trim().isEmpty
-                                ? localization.fullNameLabel
-                                : null,
+          body: Stack(
+            children: [
+              Form(
+                key: _formKey,
+                child: ListView(
+                  padding: Spacing.mediumPadding,
+                  children: [
+                    TextFormField(
+                      key: const Key('worker-name'),
+                      controller: _nameController,
+                      decoration: InputDecoration(
+                        labelText: localization.fullNameLabel,
                       ),
-                      Spacing.verticalSpaceMedium,
-                      TextFormField(
-                        key: const Key('worker-phone'),
-                        controller: _phoneController,
-                        decoration: InputDecoration(
-                          labelText: localization.phoneLabel,
-                        ),
-                        keyboardType: TextInputType.phone,
-                        textInputAction: TextInputAction.done,
-                        validator: (value) =>
-                            value == null || value.trim().isEmpty
-                                ? localization.phoneLabel
-                                : null,
+                      textInputAction: TextInputAction.next,
+                      validator: (value) =>
+                          value == null || value.trim().isEmpty
+                          ? localization.fullNameLabel
+                          : null,
+                    ),
+                    Spacing.verticalSpaceMedium,
+                    TextFormField(
+                      key: const Key('worker-phone'),
+                      controller: _phoneController,
+                      textDirection: TextDirection.ltr,
+                      decoration: InputDecoration(
+                        labelText: localization.phoneLabel,
                       ),
-                      Spacing.verticalSpaceLarge,
-                      Row(
-                        children: [
-                          Expanded(
-                            child: OutlinedButton(
-                              onPressed: () => Navigator.pop(context),
-                              child: Text(localization.cancelButton),
-                            ),
+                      keyboardType: TextInputType.phone,
+                      textInputAction: TextInputAction.done,
+                      validator: (value) =>
+                          value == null || value.trim().isEmpty
+                          ? localization.phoneLabel
+                          : null,
+                    ),
+                    Spacing.verticalSpaceLarge,
+                    Row(
+                      children: [
+                        Expanded(
+                          child: OutlinedButton(
+                            onPressed: () => Navigator.pop(context),
+                            child: Text(localization.cancelButton),
                           ),
-                          Spacing.horizontalSpaceMedium,
-                          Expanded(
-                            child: ElevatedButton(
-                              onPressed: state.isLoading ? null : _submit,
-                              child: Text(localization.saveButton),
-                            ),
+                        ),
+                        Spacing.horizontalSpaceMedium,
+                        Expanded(
+                          child: ElevatedButton(
+                            onPressed: state.isLoading ? null : _submit,
+                            child: Text(localization.saveButton),
                           ),
-                        ],
-                      ),
-                    ],
-                  ),
+                        ),
+                      ],
+                    ),
+                  ],
                 ),
-                if (state.isLoading)
-                  ColoredBox(
-                    color: colors.scrim.withValues(alpha: 0.26),
-                    child: Center(child: CircularProgressIndicator()),
-                  ),
-              ],
-            ),
+              ),
+              if (state.isLoading)
+                ColoredBox(
+                  color: colors.scrim.withValues(alpha: 0.26),
+                  child: Center(child: CircularProgressIndicator()),
+                ),
+            ],
           ),
         );
       },

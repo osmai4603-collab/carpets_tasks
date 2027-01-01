@@ -1,6 +1,7 @@
 import 'dart:convert';
 
 import 'package:carpets_tasks/core/constants/app_prefs.dart';
+import 'package:carpets_tasks/core/localization/app_locale.dart';
 import 'package:carpets_tasks/core/utils/prefs_service.dart';
 import 'package:carpets_tasks/features/auth/data/auth_local_service.dart';
 import 'package:carpets_tasks/features/auth/presentation/pages/auth_gate.dart';
@@ -42,10 +43,10 @@ void main() {
   ) async {
     await configureAppLock(enabled: false);
     await tester.pumpWidget(
-      const MaterialApp(home: AuthGate(child: Text('dashboard'))),
+      _localizedApp(home: const AuthGate(child: Text('dashboard'))),
     );
 
-    expect(find.text('App Lock'), findsOneWidget);
+    expect(find.text('App lock'), findsOneWidget);
     expect(find.text('dashboard'), findsNothing);
 
     await unlock(tester);
@@ -57,8 +58,8 @@ void main() {
   ) async {
     await configureAppLock(enabled: true);
     await tester.pumpWidget(
-      const MaterialApp(
-        home: AuthGate(
+      _localizedApp(
+        home: const AuthGate(
           idleTimeout: Duration(seconds: 10),
           child: Text('dashboard'),
         ),
@@ -68,7 +69,7 @@ void main() {
 
     await tester.pump(const Duration(seconds: 10));
 
-    expect(find.text('App Lock'), findsOneWidget);
+    expect(find.text('App lock'), findsOneWidget);
     expect(find.text('dashboard'), findsNothing);
   });
 
@@ -78,7 +79,7 @@ void main() {
     await configureAppLock(enabled: true);
     await PrefsService.setInt(AppPrefs.autoLockDuration, 1);
     await tester.pumpWidget(
-      const MaterialApp(home: AuthGate(child: Text('dashboard'))),
+      _localizedApp(home: const AuthGate(child: Text('dashboard'))),
     );
     await unlock(tester);
 
@@ -86,7 +87,7 @@ void main() {
     expect(find.text('dashboard'), findsOneWidget);
     await tester.pump(const Duration(seconds: 1));
 
-    expect(find.text('App Lock'), findsOneWidget);
+    expect(find.text('App lock'), findsOneWidget);
     expect(find.text('dashboard'), findsNothing);
   });
 
@@ -106,7 +107,7 @@ void main() {
       ),
     );
     await tester.pumpWidget(
-      const MaterialApp(home: AuthGate(child: Text('dashboard'))),
+      _localizedApp(home: const AuthGate(child: Text('dashboard'))),
     );
     await unlock(tester);
 
@@ -114,7 +115,7 @@ void main() {
     expect(find.text('dashboard'), findsOneWidget);
     await tester.pump(const Duration(minutes: 1));
 
-    expect(find.text('App Lock'), findsOneWidget);
+    expect(find.text('App lock'), findsOneWidget);
     expect(find.text('dashboard'), findsNothing);
   });
 
@@ -124,7 +125,7 @@ void main() {
     final settingsListenable = ValueNotifier<int>(5);
     addTearDown(settingsListenable.dispose);
     await tester.pumpWidget(
-      MaterialApp(
+      _localizedApp(
         home: AuthGate(
           settingsListenable: settingsListenable,
           child: const Text('dashboard'),
@@ -141,7 +142,7 @@ void main() {
     expect(find.text('dashboard'), findsOneWidget);
     await tester.pump(const Duration(minutes: 1));
 
-    expect(find.text('App Lock'), findsOneWidget);
+    expect(find.text('App lock'), findsOneWidget);
     expect(find.text('dashboard'), findsNothing);
   });
 
@@ -150,13 +151,13 @@ void main() {
   ) async {
     await configureAppLock(enabled: true);
     await tester.pumpWidget(
-      const MaterialApp(home: AuthGate(child: Text('dashboard'))),
+      _localizedApp(home: const AuthGate(child: Text('dashboard'))),
     );
     await unlock(tester);
 
     await backgroundAndResume(tester);
 
-    expect(find.text('App Lock'), findsOneWidget);
+    expect(find.text('App lock'), findsOneWidget);
     expect(find.text('dashboard'), findsNothing);
   });
 
@@ -165,8 +166,8 @@ void main() {
     (tester) async {
       await configureAppLock(enabled: false);
       await tester.pumpWidget(
-        const MaterialApp(
-          home: AuthGate(
+        _localizedApp(
+          home: const AuthGate(
             idleTimeout: Duration(seconds: 1),
             child: Text('dashboard'),
           ),
@@ -178,7 +179,7 @@ void main() {
       await backgroundAndResume(tester);
 
       expect(find.text('dashboard'), findsOneWidget);
-      expect(find.text('App Lock'), findsNothing);
+      expect(find.text('App lock'), findsNothing);
     },
   );
 
@@ -187,7 +188,7 @@ void main() {
     (tester) async {
       await configureAppLock(enabled: true);
       await tester.pumpWidget(
-        const MaterialApp(home: AuthGate(child: Text('dashboard'))),
+        _localizedApp(home: const AuthGate(child: Text('dashboard'))),
       );
       await unlock(tester);
       await backgroundAndResume(tester);
@@ -203,8 +204,15 @@ void main() {
       expect(find.text('dashboard'), findsOneWidget);
 
       await backgroundAndResume(tester);
-      expect(find.text('App Lock'), findsOneWidget);
+      expect(find.text('App lock'), findsOneWidget);
       expect(find.text('dashboard'), findsNothing);
     },
   );
 }
+
+Widget _localizedApp({required Widget home}) => MaterialApp(
+  locale: AppLocale.en,
+  localizationsDelegates: AppLocale.localizationsDelegates,
+  supportedLocales: AppLocale.supportedLocales,
+  home: home,
+);

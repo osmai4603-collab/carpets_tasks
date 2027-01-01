@@ -30,13 +30,12 @@ class DonorsCubit extends Cubit<DonorsState> {
   Future<void> addDonor(DonorEntity donor) async {
     emit(DonorsLoading());
     final failureOrId = await addDonorUseCase(donor);
-    failureOrId.fold(
-      (failure) => emit(DonorsError(message: failure.message)),
-      (_) {
-        emit(const DonorActionSuccess(message: 'Donor added successfully'));
-        fetchDonors();
-      },
-    );
+    failureOrId.fold((failure) => emit(DonorsError(message: failure.message)), (
+      _,
+    ) {
+      emit(const DonorActionSuccess(message: 'donorAddedSuccessBody'));
+      fetchDonors();
+    });
   }
 
   Future<void> updateDonor(DonorEntity donor) async {
@@ -45,7 +44,7 @@ class DonorsCubit extends Cubit<DonorsState> {
     failureOrUnit.fold(
       (failure) => emit(DonorsError(message: failure.message)),
       (_) {
-        emit(const DonorActionSuccess(message: 'Donor updated successfully'));
+        emit(const DonorActionSuccess(message: 'donorUpdatedSuccessBody'));
         fetchDonors();
       },
     );
@@ -57,7 +56,7 @@ class DonorsCubit extends Cubit<DonorsState> {
     failureOrUnit.fold(
       (failure) => emit(DonorsError(message: failure.message)),
       (_) {
-        emit(const DonorActionSuccess(message: 'Donor deleted successfully'));
+        emit(const DonorActionSuccess(message: 'donorDeletedSuccessBody'));
         fetchDonors();
       },
     );

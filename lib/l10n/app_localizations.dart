@@ -3985,6 +3985,348 @@ abstract class AppLocalizations {
   /// In ar, this message translates to:
   /// **'أدخل أجراً صالحاً غير سالب.'**
   String get assignmentEarningsInvalid;
+
+  /// No description provided for @resourcesTabLabel.
+  ///
+  /// In ar, this message translates to:
+  /// **'الموارد'**
+  String get resourcesTabLabel;
+
+  /// No description provided for @appLockTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'قفل التطبيق'**
+  String get appLockTitle;
+
+  /// No description provided for @setAppPasswordTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'إنشاء كلمة مرور التطبيق'**
+  String get setAppPasswordTitle;
+
+  /// No description provided for @passwordLabel.
+  ///
+  /// In ar, this message translates to:
+  /// **'كلمة المرور'**
+  String get passwordLabel;
+
+  /// No description provided for @unlockButton.
+  ///
+  /// In ar, this message translates to:
+  /// **'فتح القفل'**
+  String get unlockButton;
+
+  /// No description provided for @savePasswordButton.
+  ///
+  /// In ar, this message translates to:
+  /// **'حفظ كلمة المرور'**
+  String get savePasswordButton;
+
+  /// No description provided for @passwordsMustMatchError.
+  ///
+  /// In ar, this message translates to:
+  /// **'يجب أن تتطابق كلمتا المرور.'**
+  String get passwordsMustMatchError;
+
+  /// No description provided for @appPasswordSaveError.
+  ///
+  /// In ar, this message translates to:
+  /// **'تعذر حفظ كلمة مرور التطبيق.'**
+  String get appPasswordSaveError;
+
+  /// No description provided for @incorrectPasswordError.
+  ///
+  /// In ar, this message translates to:
+  /// **'كلمة المرور غير صحيحة.'**
+  String get incorrectPasswordError;
+
+  /// No description provided for @appPasswordVerifyError.
+  ///
+  /// In ar, this message translates to:
+  /// **'تعذر التحقق من كلمة مرور التطبيق.'**
+  String get appPasswordVerifyError;
+
+  /// No description provided for @passwordsDoNotMatchError.
+  ///
+  /// In ar, this message translates to:
+  /// **'كلمتا المرور غير متطابقتين.'**
+  String get passwordsDoNotMatchError;
+
+  /// No description provided for @passwordChangedSuccessBody.
+  ///
+  /// In ar, this message translates to:
+  /// **'تم تغيير كلمة المرور بنجاح.'**
+  String get passwordChangedSuccessBody;
+
+  /// No description provided for @profileAdminTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'أحمد محمد (مدير العمليات)'**
+  String get profileAdminTitle;
+
+  /// No description provided for @deletePurchaseTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'حذف عملية الشراء'**
+  String get deletePurchaseTitle;
+
+  /// No description provided for @deletePurchaseConfirmationBody.
+  ///
+  /// In ar, this message translates to:
+  /// **'هل أنت متأكد من حذف عملية الشراء هذه؟'**
+  String get deletePurchaseConfirmationBody;
+
+  /// No description provided for @currentCampaignLabel.
+  ///
+  /// In ar, this message translates to:
+  /// **'الحملة الحالية'**
+  String get currentCampaignLabel;
+
+  /// No description provided for @targetMosquesCountLabel.
+  ///
+  /// In ar, this message translates to:
+  /// **'المساجد المستهدفة: {count}'**
+  String targetMosquesCountLabel(int count);
+
+  /// No description provided for @completionProgressLabel.
+  ///
+  /// In ar, this message translates to:
+  /// **'نسبة الإنجاز: {completed}/{total}'**
+  String completionProgressLabel(int completed, int total);
+
+  /// No description provided for @allTasksFilterLabel.
+  ///
+  /// In ar, this message translates to:
+  /// **'الكل'**
+  String get allTasksFilterLabel;
+
+  /// No description provided for @pendingTasksFilterLabel.
+  ///
+  /// In ar, this message translates to:
+  /// **'معلقة'**
+  String get pendingTasksFilterLabel;
+
+  /// No description provided for @inProgressTasksFilterLabel.
+  ///
+  /// In ar, this message translates to:
+  /// **'قيد التنفيذ'**
+  String get inProgressTasksFilterLabel;
+
+  /// No description provided for @completedTasksFilterLabel.
+  ///
+  /// In ar, this message translates to:
+  /// **'مكتملة'**
+  String get completedTasksFilterLabel;
+
+  /// No description provided for @noTasksForFilterBody.
+  ///
+  /// In ar, this message translates to:
+  /// **'لا توجد مهام تطابق عامل التصفية المحدد.'**
+  String get noTasksForFilterBody;
+
+  /// No description provided for @fallbackMosqueNameLabel.
+  ///
+  /// In ar, this message translates to:
+  /// **'مسجد غير معروف'**
+  String get fallbackMosqueNameLabel;
+
+  /// No description provided for @fallbackMosqueDistrictLabel.
+  ///
+  /// In ar, this message translates to:
+  /// **'حي غير معروف'**
+  String get fallbackMosqueDistrictLabel;
+
+  /// No description provided for @fallbackMosqueCityLabel.
+  ///
+  /// In ar, this message translates to:
+  /// **'مدينة غير معروفة'**
+  String get fallbackMosqueCityLabel;
+
+  /// No description provided for @fallbackWorkerNameLabel.
+  ///
+  /// In ar, this message translates to:
+  /// **'مفرش ميداني'**
+  String get fallbackWorkerNameLabel;
+
+  /// No description provided for @noWorkersAssignedToTaskBody.
+  ///
+  /// In ar, this message translates to:
+  /// **'لم يتم تعيين مفرشين لهذه المهمة بعد.'**
+  String get noWorkersAssignedToTaskBody;
+
+  /// No description provided for @carpetProductDescription.
+  ///
+  /// In ar, this message translates to:
+  /// **'سجاد بلجيكي عالي الجودة'**
+  String get carpetProductDescription;
+
+  /// No description provided for @insulationProductDescription.
+  ///
+  /// In ar, this message translates to:
+  /// **'لباد وطني عازل (10 ملم)'**
+  String get insulationProductDescription;
+
+  /// No description provided for @glueProductDescription.
+  ///
+  /// In ar, this message translates to:
+  /// **'صمغ تركي مخصص للمساجد'**
+  String get glueProductDescription;
+
+  /// No description provided for @deliveredAmountLabel.
+  ///
+  /// In ar, this message translates to:
+  /// **'تم التسليم: {amount} {unit}'**
+  String deliveredAmountLabel(String amount, String unit);
+
+  /// No description provided for @jumboGlueBoxesLabel.
+  ///
+  /// In ar, this message translates to:
+  /// **'{count} علب جامبو'**
+  String jumboGlueBoxesLabel(int count);
+
+  /// No description provided for @glueBoxesLabel.
+  ///
+  /// In ar, this message translates to:
+  /// **'{count} علب'**
+  String glueBoxesLabel(int count);
+
+  /// No description provided for @assignedAreaValueLabel.
+  ///
+  /// In ar, this message translates to:
+  /// **'{area} م²'**
+  String assignedAreaValueLabel(String area);
+
+  /// No description provided for @workerCountValueLabel.
+  ///
+  /// In ar, this message translates to:
+  /// **'{count} مفرشين'**
+  String workerCountValueLabel(int count);
+
+  /// No description provided for @supplierLabel.
+  ///
+  /// In ar, this message translates to:
+  /// **'المورد'**
+  String get supplierLabel;
+
+  /// No description provided for @missionAddedSuccessBody.
+  ///
+  /// In ar, this message translates to:
+  /// **'تمت إضافة الحملة بنجاح.'**
+  String get missionAddedSuccessBody;
+
+  /// No description provided for @missionUpdatedSuccessBody.
+  ///
+  /// In ar, this message translates to:
+  /// **'تم تحديث الحملة بنجاح.'**
+  String get missionUpdatedSuccessBody;
+
+  /// No description provided for @missionDeletedSuccessBody.
+  ///
+  /// In ar, this message translates to:
+  /// **'تم حذف الحملة بنجاح.'**
+  String get missionDeletedSuccessBody;
+
+  /// No description provided for @donorAddedSuccessBody.
+  ///
+  /// In ar, this message translates to:
+  /// **'تمت إضافة فاعل الخير بنجاح.'**
+  String get donorAddedSuccessBody;
+
+  /// No description provided for @donorUpdatedSuccessBody.
+  ///
+  /// In ar, this message translates to:
+  /// **'تم تحديث بيانات فاعل الخير بنجاح.'**
+  String get donorUpdatedSuccessBody;
+
+  /// No description provided for @donorDeletedSuccessBody.
+  ///
+  /// In ar, this message translates to:
+  /// **'تم حذف فاعل الخير بنجاح.'**
+  String get donorDeletedSuccessBody;
+
+  /// No description provided for @costEstimateAddedSuccessBody.
+  ///
+  /// In ar, this message translates to:
+  /// **'تمت إضافة تقدير التكلفة بنجاح.'**
+  String get costEstimateAddedSuccessBody;
+
+  /// No description provided for @costEstimateUpdatedSuccessBody.
+  ///
+  /// In ar, this message translates to:
+  /// **'تم تحديث تقدير التكلفة بنجاح.'**
+  String get costEstimateUpdatedSuccessBody;
+
+  /// No description provided for @missionDonorAddedSuccessBody.
+  ///
+  /// In ar, this message translates to:
+  /// **'تمت إضافة المساهمة بنجاح.'**
+  String get missionDonorAddedSuccessBody;
+
+  /// No description provided for @missionDonorDeletedSuccessBody.
+  ///
+  /// In ar, this message translates to:
+  /// **'تم حذف المساهمة بنجاح.'**
+  String get missionDonorDeletedSuccessBody;
+
+  /// No description provided for @workerAssignedSuccessBody.
+  ///
+  /// In ar, this message translates to:
+  /// **'تم تعيين المفرش بنجاح.'**
+  String get workerAssignedSuccessBody;
+
+  /// No description provided for @workerAssignmentUpdatedSuccessBody.
+  ///
+  /// In ar, this message translates to:
+  /// **'تم تحديث تعيين المفرش بنجاح.'**
+  String get workerAssignmentUpdatedSuccessBody;
+
+  /// No description provided for @workerRemovedSuccessBody.
+  ///
+  /// In ar, this message translates to:
+  /// **'تمت إزالة المفرش من المهمة.'**
+  String get workerRemovedSuccessBody;
+
+  /// No description provided for @missionTaskValuesInvalidError.
+  ///
+  /// In ar, this message translates to:
+  /// **'بيانات مهمة المسجد غير صالحة.'**
+  String get missionTaskValuesInvalidError;
+
+  /// No description provided for @missionTaskStatusInvalidError.
+  ///
+  /// In ar, this message translates to:
+  /// **'حالة مهمة المسجد غير صالحة.'**
+  String get missionTaskStatusInvalidError;
+
+  /// No description provided for @missionTaskStatusTransitionInvalidError.
+  ///
+  /// In ar, this message translates to:
+  /// **'لا يمكن الانتقال إلى حالة المهمة المحددة.'**
+  String get missionTaskStatusTransitionInvalidError;
+
+  /// No description provided for @deliveredQuantitiesNonNegativeError.
+  ///
+  /// In ar, this message translates to:
+  /// **'يجب ألا تكون الكميات المستلمة سالبة.'**
+  String get deliveredQuantitiesNonNegativeError;
+
+  /// No description provided for @deliveredQuantitiesExceedPlannedError.
+  ///
+  /// In ar, this message translates to:
+  /// **'لا يمكن أن تتجاوز الكميات المستلمة الكميات المطلوبة.'**
+  String get deliveredQuantitiesExceedPlannedError;
+
+  /// No description provided for @arabicLanguageLabel.
+  ///
+  /// In ar, this message translates to:
+  /// **'العربية'**
+  String get arabicLanguageLabel;
+
+  /// No description provided for @englishLanguageLabel.
+  ///
+  /// In ar, this message translates to:
+  /// **'الإنجليزية'**
+  String get englishLanguageLabel;
 }
 
 class _AppLocalizationsDelegate

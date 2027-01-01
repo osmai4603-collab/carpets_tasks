@@ -191,44 +191,36 @@ class _PurchaseFormPageState extends State<PurchaseFormPage> {
       cancelLabel: localization.cancelButton,
       onSave: _savePurchase,
       children: [
-        AppFormSection(
-          title: localization.purchaseDetailsSection,
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            children: [
-              _buildMaterialTypeSelector(localization, colors),
-              const SizedBox(height: 16),
-              CurrencySelector(
-                value: _currencyCode,
-                onChanged: (code) => setState(() => _currencyCode = code),
-              ),
-              const SizedBox(height: 16),
-              AppNumericFormField(
-                controller: _quantityController,
-                label: localization.quantityLabel,
-                validator: (value) {
-                  final quantity = double.tryParse(value?.trim() ?? '');
-                  return quantity == null || !quantity.isFinite || quantity <= 0
-                      ? localization.invalidNumberMessage
-                      : null;
-                },
-              ),
-              const SizedBox(height: 16),
-              AppNumericFormField(
-                controller: _unitPriceController,
-                label: localization.priceLabel,
-                validator: (value) {
-                  final price = double.tryParse(value?.trim() ?? '');
-                  return price == null || !price.isFinite || price < 0
-                      ? localization.invalidNumberMessage
-                      : null;
-                },
-              ),
-              const SizedBox(height: 16),
-              _buildTotalAmountBox(localization, colors),
-            ],
-          ),
+        _buildMaterialTypeSelector(localization, colors),
+        const SizedBox(height: 16),
+        CurrencySelector(
+          value: _currencyCode,
+          onChanged: (code) => setState(() => _currencyCode = code),
         ),
+        const SizedBox(height: 16),
+        AppNumericFormField(
+          controller: _quantityController,
+          label: localization.quantityLabel,
+          validator: (value) {
+            final quantity = double.tryParse(value?.trim() ?? '');
+            return quantity == null || !quantity.isFinite || quantity <= 0
+                ? localization.invalidNumberMessage
+                : null;
+          },
+        ),
+        const SizedBox(height: 16),
+        AppNumericFormField(
+          controller: _unitPriceController,
+          label: localization.priceLabel,
+          validator: (value) {
+            final price = double.tryParse(value?.trim() ?? '');
+            return price == null || !price.isFinite || price < 0
+                ? localization.invalidNumberMessage
+                : null;
+          },
+        ),
+        const SizedBox(height: 16),
+        _buildTotalAmountBox(localization, colors),
         AppFormSection(
           title: localization.purchaseSupplierSection,
           child: Column(

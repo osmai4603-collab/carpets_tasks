@@ -34,7 +34,9 @@ class _AddTransporterPageState extends State<AddTransporterPage> {
     _nameController = TextEditingController(text: transporter?.name ?? '');
     _phoneController = TextEditingController(text: transporter?.phone ?? '');
     _routesController = TextEditingController(text: transporter?.routes ?? '');
-    _addressController = TextEditingController(text: transporter?.address ?? '');
+    _addressController = TextEditingController(
+      text: transporter?.address ?? '',
+    );
     _notesController = TextEditingController(text: transporter?.notes ?? '');
     _selectedType = transporter?.type ?? TransporterTypeEnum.pickup;
   }
@@ -118,116 +120,114 @@ class _AddTransporterPageState extends State<AddTransporterPage> {
               onPressed: () => Navigator.pop(context),
             ),
           ),
-          body: Directionality(
-            textDirection: TextDirection.rtl,
-            child: Stack(
-              children: [
-                Form(
-                  key: _formKey,
-                  child: ListView(
-                    padding: Spacing.mediumPadding,
-                    children: [
-                      TextFormField(
-                        key: const Key('transporter-name'),
-                        controller: _nameController,
-                        decoration: InputDecoration(
-                          labelText: localization.fullNameLabel,
-                        ),
-                        textInputAction: TextInputAction.next,
-                        validator: (value) =>
-                            value == null || value.trim().isEmpty
-                                ? localization.fullNameLabel
-                                : null,
+          body: Stack(
+            children: [
+              Form(
+                key: _formKey,
+                child: ListView(
+                  padding: Spacing.mediumPadding,
+                  children: [
+                    TextFormField(
+                      key: const Key('transporter-name'),
+                      controller: _nameController,
+                      decoration: InputDecoration(
+                        labelText: localization.fullNameLabel,
                       ),
-                      Spacing.verticalSpaceMedium,
-                      TextFormField(
-                        key: const Key('transporter-phone'),
-                        controller: _phoneController,
-                        decoration: InputDecoration(
-                          labelText: localization.phoneLabel,
-                        ),
-                        keyboardType: TextInputType.phone,
-                        textInputAction: TextInputAction.next,
-                        validator: (value) =>
-                            value == null || value.trim().isEmpty
-                                ? localization.phoneLabel
-                                : null,
+                      textInputAction: TextInputAction.next,
+                      validator: (value) =>
+                          value == null || value.trim().isEmpty
+                          ? localization.fullNameLabel
+                          : null,
+                    ),
+                    Spacing.verticalSpaceMedium,
+                    TextFormField(
+                      key: const Key('transporter-phone'),
+                      controller: _phoneController,
+                      textDirection: TextDirection.ltr,
+                      decoration: InputDecoration(
+                        labelText: localization.phoneLabel,
                       ),
-                      Spacing.verticalSpaceMedium,
-                      DropdownButtonFormField<TransporterTypeEnum>(
-                        initialValue: _selectedType,
-                        decoration: InputDecoration(
-                          labelText: localization.transporterTypeLabel,
-                        ),
-                        items: TransporterTypeEnum.values
-                            .map(
-                              (type) => DropdownMenuItem(
-                                value: type,
-                                child: Text(type.displayName(localization)),
-                              ),
-                            )
-                            .toList(),
-                        onChanged: (type) {
-                          if (type != null) {
-                            setState(() => _selectedType = type);
-                          }
-                        },
+                      keyboardType: TextInputType.phone,
+                      textInputAction: TextInputAction.next,
+                      validator: (value) =>
+                          value == null || value.trim().isEmpty
+                          ? localization.phoneLabel
+                          : null,
+                    ),
+                    Spacing.verticalSpaceMedium,
+                    DropdownButtonFormField<TransporterTypeEnum>(
+                      initialValue: _selectedType,
+                      decoration: InputDecoration(
+                        labelText: localization.transporterTypeLabel,
                       ),
-                      Spacing.verticalSpaceMedium,
-                      TextFormField(
-                        key: const Key('transporter-routes'),
-                        controller: _routesController,
-                        decoration: InputDecoration(
-                          labelText: localization.mosquesTitle,
-                        ),
-                        textInputAction: TextInputAction.next,
-                      ),
-                      Spacing.verticalSpaceMedium,
-                      TextFormField(
-                        key: const Key('transporter-address'),
-                        controller: _addressController,
-                        decoration: InputDecoration(
-                          labelText: localization.addressLabel,
-                        ),
-                        textInputAction: TextInputAction.next,
-                      ),
-                      Spacing.verticalSpaceMedium,
-                      TextFormField(
-                        key: const Key('transporter-notes'),
-                        controller: _notesController,
-                        decoration: InputDecoration(
-                          labelText: localization.notesLabel,
-                        ),
-                        maxLines: 3,
-                      ),
-                      Spacing.verticalSpaceLarge,
-                      Row(
-                        children: [
-                          Expanded(
-                            child: OutlinedButton(
-                              onPressed: () => Navigator.pop(context),
-                              child: Text(localization.cancelButton),
+                      items: TransporterTypeEnum.values
+                          .map(
+                            (type) => DropdownMenuItem(
+                              value: type,
+                              child: Text(type.displayName(localization)),
                             ),
-                          ),
-                          Spacing.horizontalSpaceMedium,
-                          Expanded(
-                            child: ElevatedButton(
-                              onPressed: state.isLoading ? null : _submit,
-                              child: Text(localization.saveButton),
-                            ),
-                          ),
-                        ],
+                          )
+                          .toList(),
+                      onChanged: (type) {
+                        if (type != null) {
+                          setState(() => _selectedType = type);
+                        }
+                      },
+                    ),
+                    Spacing.verticalSpaceMedium,
+                    TextFormField(
+                      key: const Key('transporter-routes'),
+                      controller: _routesController,
+                      decoration: InputDecoration(
+                        labelText: localization.mosquesTitle,
                       ),
-                    ],
-                  ),
+                      textInputAction: TextInputAction.next,
+                    ),
+                    Spacing.verticalSpaceMedium,
+                    TextFormField(
+                      key: const Key('transporter-address'),
+                      controller: _addressController,
+                      decoration: InputDecoration(
+                        labelText: localization.addressLabel,
+                      ),
+                      textInputAction: TextInputAction.next,
+                    ),
+                    Spacing.verticalSpaceMedium,
+                    TextFormField(
+                      key: const Key('transporter-notes'),
+                      controller: _notesController,
+                      decoration: InputDecoration(
+                        labelText: localization.notesLabel,
+                      ),
+                      maxLines: 3,
+                    ),
+                    Spacing.verticalSpaceLarge,
+                    Row(
+                      children: [
+                        Expanded(
+                          child: OutlinedButton(
+                            onPressed: () => Navigator.pop(context),
+                            child: Text(localization.cancelButton),
+                          ),
+                        ),
+                        Spacing.horizontalSpaceMedium,
+                        Expanded(
+                          child: ElevatedButton(
+                            onPressed: state.isLoading ? null : _submit,
+                            child: Text(localization.saveButton),
+                          ),
+                        ),
+                      ],
+                    ),
+                  ],
                 ),
-                if (state.isLoading)
-                  ColoredBox(
-                    color: colors.scrim.withValues(alpha: 0.26),
-                    child: Center(child: CircularProgressIndicator()),
-                  ),
-              ],
-            ),
+              ),
+              if (state.isLoading)
+                ColoredBox(
+                  color: colors.scrim.withValues(alpha: 0.26),
+                  child: Center(child: CircularProgressIndicator()),
+                ),
+            ],
           ),
         );
       },

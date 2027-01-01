@@ -319,7 +319,11 @@ class _MosquesPageState extends State<MosquesPage> {
                   color: colors.onSurfaceVariant,
                 ),
                 Spacing.horizontalSpaceSmall,
-                Text(mosque.imamPhone, style: AppTextTheme.bodyMedium),
+                Text(
+                  mosque.imamPhone,
+                  style: AppTextTheme.bodyMedium,
+                  textDirection: TextDirection.ltr,
+                ),
               ],
             ),
             Spacing.verticalSpaceMedium,

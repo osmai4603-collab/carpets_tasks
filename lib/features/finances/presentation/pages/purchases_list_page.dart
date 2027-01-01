@@ -466,7 +466,11 @@ class _PurchasesListViewState extends State<PurchasesListView> {
             if (purchase.supplierName != null &&
                 purchase.supplierName!.isNotEmpty) ...[
               const SizedBox(height: Spacing.small),
-              _buildDetailRow('المورد', purchase.supplierName!, colors),
+              _buildDetailRow(
+                localization.supplierLabel,
+                purchase.supplierName!,
+                colors,
+              ),
             ],
             const SizedBox(height: Spacing.small),
             Row(
@@ -521,8 +525,11 @@ class _PurchasesListViewState extends State<PurchasesListView> {
     showDialog(
       context: context,
       builder: (dialogContext) => AlertDialog(
-        title: Text('حذف عملية الشراء', style: AppTextTheme.titleLarge),
-        content: Text('هل أنت متأكد من حذف هذه العملية؟'),
+        title: Text(
+          localization.deletePurchaseTitle,
+          style: AppTextTheme.titleLarge,
+        ),
+        content: Text(localization.deletePurchaseConfirmationBody),
         shape: RoundedRectangleBorder(
           borderRadius: AppRadius.mediumBorderRadius,
         ),

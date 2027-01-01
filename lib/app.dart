@@ -214,7 +214,7 @@ class _CarpetsAppState extends State<CarpetsApp> with WidgetsBindingObserver {
           child: MaterialApp(
             navigatorKey: AppRouter.navigatorKey,
             debugShowCheckedModeBanner: false,
-            title: 'إدارة سجاد المساجد',
+            onGenerateTitle: (context) => AppLocalizations.of(context).appName,
             theme: AppTheme.lightTheme,
             darkTheme: AppTheme.darkTheme,
             themeMode: _settings.themeMode,

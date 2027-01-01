@@ -62,52 +62,58 @@ class _DashboardPageState extends State<DashboardPage> {
 
   @override
   Widget build(BuildContext context) {
-    final localization = AppLocalizations.of(context);
-
     return Scaffold(
       body: _pages[_currentIndex],
-      bottomNavigationBar: SizedBox(
-        height: 60,
-        child: NavigationBar(
-          // type: BottomNavigationBarType.fixed,
-          selectedIndex: _currentIndex,
-          // selectedItemColor: colors.primary,
-          // unselectedItemColor: colors.onSurfaceVariant.withValues(alpha: 0.6),
-          // selectedLabelStyle: const TextStyle(
-          //   fontWeight: FontWeight.bold,
-          //   fontSize: 12,
-          // ),
-
-          // unselectedLabelStyle: const TextStyle(fontSize: 11),
-          onDestinationSelected: (index) {
-            setState(() {
-              _currentIndex = index;
-            });
-          },
-          destinations: [
-            NavigationDestination(
-              icon: const Icon(AppIcons.dashboard),
-              label: localization.dashboardTitle,
-            ),
-            NavigationDestination(
-              icon: const Icon(AppIcons.missions),
-              label: localization.missionsTitle,
-            ),
-            NavigationDestination(
-              icon: const Icon(AppIcons.mosques),
-              label: localization.mosquesTitle,
-            ),
-            NavigationDestination(
-              icon: const Icon(AppIcons.person),
-              label: localization.resourcesTitle,
-            ),
-            NavigationDestination(
-              icon: const Icon(AppIcons.notifications),
-              label: localization.notificationsTitle,
-            ),
-          ],
-        ),
+      bottomNavigationBar: DashboardNavigationBar(
+        selectedIndex: _currentIndex,
+        onDestinationSelected: (index) {
+          setState(() => _currentIndex = index);
+        },
       ),
+    );
+  }
+}
+
+class DashboardNavigationBar extends StatelessWidget {
+  const DashboardNavigationBar({
+    super.key,
+    required this.selectedIndex,
+    required this.onDestinationSelected,
+  });
+
+  final int selectedIndex;
+  final ValueChanged<int> onDestinationSelected;
+
+  @override
+  Widget build(BuildContext context) {
+    final localization = AppLocalizations.of(context);
+
+    return NavigationBar(
+      selectedIndex: selectedIndex,
+      onDestinationSelected: onDestinationSelected,
+      destinations: [
+        NavigationDestination(
+          icon: const Icon(AppIcons.dashboard),
+          label: localization.dashboardTitle,
+        ),
+        NavigationDestination(
+          icon: const Icon(AppIcons.missions),
+          label: localization.missionsTitle,
+        ),
+        NavigationDestination(
+          icon: const Icon(AppIcons.mosques),
+          label: localization.mosquesTitle,
+        ),
+        NavigationDestination(
+          icon: const Icon(AppIcons.person),
+          label: localization.resourcesTabLabel,
+          tooltip: localization.resourcesTitle,
+        ),
+        NavigationDestination(
+          icon: const Icon(AppIcons.notifications),
+          label: localization.notificationsTitle,
+        ),
+      ],
     );
   }
 }

@@ -1,4 +1,5 @@
 import 'package:carpets_tasks/features/execution/presentation/pages/media_gallery_page.dart';
+import 'package:carpets_tasks/core/localization/app_localization_messages.dart';
 import 'package:carpets_tasks/features/human_resources/domain/entities/worker_entity.dart';
 import 'package:carpets_tasks/l10n/app_localizations.dart';
 import 'package:carpets_tasks/core/routing/app_route_keys.dart';
@@ -142,7 +143,7 @@ class _TaskDetailsViewState extends State<TaskDetailsView> {
               if (state is MissionTaskOperationSuccess) {
                 ScaffoldMessenger.of(context).showSnackBar(
                   SnackBar(
-                    content: Text(state.message),
+                    content: Text(localization.localizeMessage(state.message)),
                     backgroundColor: colors.primary,
                   ),
                 );
@@ -151,7 +152,7 @@ class _TaskDetailsViewState extends State<TaskDetailsView> {
               } else if (state is MissionTasksError) {
                 ScaffoldMessenger.of(context).showSnackBar(
                   SnackBar(
-                    content: Text(state.message),
+                    content: Text(localization.localizeMessage(state.message)),
                     backgroundColor: colors.error,
                   ),
                 );
@@ -163,7 +164,7 @@ class _TaskDetailsViewState extends State<TaskDetailsView> {
               if (state is TaskWorkerOperationSuccess) {
                 ScaffoldMessenger.of(context).showSnackBar(
                   SnackBar(
-                    content: Text(state.message),
+                    content: Text(localization.localizeMessage(state.message)),
                     backgroundColor: colors.primary,
                   ),
                 );
@@ -173,7 +174,7 @@ class _TaskDetailsViewState extends State<TaskDetailsView> {
               } else if (state is TaskWorkersError) {
                 ScaffoldMessenger.of(context).showSnackBar(
                   SnackBar(
-                    content: Text(state.message),
+                    content: Text(localization.localizeMessage(state.message)),
                     backgroundColor: colors.error,
                   ),
                 );
@@ -245,8 +246,10 @@ class _TaskDetailsViewState extends State<TaskDetailsView> {
                       children: [
                         _buildIndicatorStats(
                           colors,
-                          'المساحة المنجزة',
-                          '${_currentTask.deliveredCarpetArea.toInt()} / ${_currentTask.carpetArea.toInt()} م²',
+                          localization.deliveredCarpetLabel,
+                          '${_currentTask.deliveredCarpetArea.toInt()} / '
+                          '${_currentTask.carpetArea.toInt()} '
+                          '${localization.areaSquareMeterUnit}',
                         ),
                         Container(
                           height: 30,
@@ -255,8 +258,10 @@ class _TaskDetailsViewState extends State<TaskDetailsView> {
                         ),
                         _buildIndicatorStats(
                           colors,
-                          'اللباد المركب',
-                          '${_currentTask.deliveredInsulationArea.toInt()} / ${_currentTask.insulationArea.toInt()} م²',
+                          localization.deliveredInsulationLabel,
+                          '${_currentTask.deliveredInsulationArea.toInt()} / '
+                          '${_currentTask.insulationArea.toInt()} '
+                          '${localization.areaSquareMeterUnit}',
                         ),
                         Container(
                           height: 30,
@@ -265,8 +270,9 @@ class _TaskDetailsViewState extends State<TaskDetailsView> {
                         ),
                         _buildIndicatorStats(
                           colors,
-                          'علب الصمغ',
-                          '${_currentTask.deliveredGlueCount} / ${_currentTask.glueCount} علبة',
+                          localization.deliveredGlueLabel,
+                          '${_currentTask.deliveredGlueCount} / '
+                          '${_currentTask.glueCount}',
                         ),
                       ],
                     ),
@@ -316,25 +322,37 @@ class _TaskDetailsViewState extends State<TaskDetailsView> {
                     _buildMaterialRow(
                       colors,
                       AppIcons.mosque,
-                      'سجاد بلجيكي عالي الجودة',
-                      '${_currentTask.carpetArea.toInt()} م²',
-                      'تم التسليم ${_currentTask.deliveredCarpetArea.toInt()} م²',
+                      localization.carpetProductDescription,
+                      localization.assignedAreaValueLabel(
+                        _currentTask.carpetArea.toInt().toString(),
+                      ),
+                      localization.deliveredAmountLabel(
+                        _currentTask.deliveredCarpetArea.toInt().toString(),
+                        localization.areaSquareMeterUnit,
+                      ),
                     ),
                     Divider(height: 24, color: colors.surfaceContainerHighest),
                     _buildMaterialRow(
                       colors,
                       AppIcons.materials,
-                      'لباد وطني عازل (10 ملم)',
-                      '${_currentTask.insulationArea.toInt()} م²',
-                      'تم التسليم ${_currentTask.deliveredInsulationArea.toInt()} م²',
+                      localization.insulationProductDescription,
+                      localization.assignedAreaValueLabel(
+                        _currentTask.insulationArea.toInt().toString(),
+                      ),
+                      localization.deliveredAmountLabel(
+                        _currentTask.deliveredInsulationArea.toInt().toString(),
+                        localization.areaSquareMeterUnit,
+                      ),
                     ),
                     Divider(height: 24, color: colors.surfaceContainerHighest),
                     _buildMaterialRow(
                       colors,
                       AppIcons.inventory,
-                      'صمغ تركي مخصص للمساجد',
-                      '${_currentTask.glueCount} علب جامبو',
-                      'تم التسليم ${_currentTask.deliveredGlueCount} علب',
+                      localization.glueProductDescription,
+                      localization.jumboGlueBoxesLabel(_currentTask.glueCount),
+                      localization.glueBoxesLabel(
+                        _currentTask.deliveredGlueCount,
+                      ),
                     ),
                   ],
                 ),
@@ -402,7 +420,9 @@ class _TaskDetailsViewState extends State<TaskDetailsView> {
                             child: CircularProgressIndicator(),
                           );
                         } else if (state is TaskWorkersError) {
-                          return Text(state.message);
+                          return Text(
+                            localization.localizeMessage(state.message),
+                          );
                         } else if (state is TaskWorkersLoaded) {
                           final assignments = state.workers;
                           if (assignments.isEmpty) {
@@ -412,7 +432,7 @@ class _TaskDetailsViewState extends State<TaskDetailsView> {
                               ),
                               child: Center(
                                 child: Text(
-                                  'لم يتم تعيين عمال بعد لهذه المهمة.',
+                                  localization.noWorkersAssignedToTaskBody,
                                   style: TextStyle(
                                     color: colors.onSurfaceVariant,
                                   ),
@@ -434,7 +454,8 @@ class _TaskDetailsViewState extends State<TaskDetailsView> {
                                         (w) => w.id == assignment.workerId,
                                         orElse: () => WorkerEntity(
                                           id: assignment.workerId,
-                                          name: 'مفرش ميداني',
+                                          name: localization
+                                              .fallbackWorkerNameLabel,
                                           phone: '',
                                         ),
                                       );
@@ -467,7 +488,8 @@ class _TaskDetailsViewState extends State<TaskDetailsView> {
                                                 ),
                                               ),
                                               Text(
-                                                'الحصة: ${assignment.assignedArea.toInt()} م²',
+                                                '${localization.assignedAreaRequiredLabel}: '
+                                                '${localization.assignedAreaValueLabel(assignment.assignedArea.toInt().toString())}',
                                                 style: TextStyle(
                                                   color:
                                                       colors.onSurfaceVariant,

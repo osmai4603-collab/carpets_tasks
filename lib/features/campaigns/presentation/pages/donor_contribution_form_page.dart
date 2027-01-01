@@ -146,73 +146,66 @@ class _DonorContributionFormPageState extends State<DonorContributionFormPage> {
       cancelLabel: localization.cancelButton,
       onSave: () => _save(localization),
       children: [
-        AppFormSection(
-          title: localization.donorContributionTitle,
-          child: Column(
-            children: [
-              if (widget.missions.isEmpty)
-                Text(localization.donorNoCampaigns)
-              else ...[
-                DropdownButtonFormField<int>(
-                  initialValue: _missionId,
-                  decoration: InputDecoration(
-                    labelText: localization.donorCampaignLabel,
+        if (widget.missions.isEmpty)
+          Text(localization.donorNoCampaigns)
+        else ...[
+          DropdownButtonFormField<int>(
+            initialValue: _missionId,
+            decoration: InputDecoration(
+              labelText: localization.donorCampaignLabel,
+            ),
+            items: widget.missions
+                .map(
+                  (mission) => DropdownMenuItem(
+                    value: mission.id,
+                    child: Text(mission.title),
                   ),
-                  items: widget.missions
-                      .map(
-                        (mission) => DropdownMenuItem(
-                          value: mission.id,
-                          child: Text(mission.title),
-                        ),
-                      )
-                      .toList(),
-                  onChanged: _saving
-                      ? null
-                      : (value) {
-                          if (value == null) return;
-                          setState(() {
-                            _missionId = value;
-                            _currencyCode = widget.missions
-                                .firstWhere((mission) => mission.id == value)
-                                .currencyCode;
-                          });
-                          _loadExisting();
-                        },
-                ),
-                const SizedBox(height: 16),
-                CurrencySelector(
-                  value: _currencyCode,
-                  onChanged: (code) => setState(() => _currencyCode = code),
-                ),
-                const SizedBox(height: 16),
-                AppNumericFormField(
-                  controller: _amountController,
-                  label: localization.donorContributionAmountLabel,
-                  enabled: !_loading && !_saving,
-                  validator: (value) {
-                    final amount = double.tryParse(value?.trim() ?? '');
-                    return amount == null || !amount.isFinite || amount < 0
-                        ? localization.donorContributionInvalid
-                        : null;
+                )
+                .toList(),
+            onChanged: _saving
+                ? null
+                : (value) {
+                    if (value == null) return;
+                    setState(() {
+                      _missionId = value;
+                      _currencyCode = widget.missions
+                          .firstWhere((mission) => mission.id == value)
+                          .currencyCode;
+                    });
+                    _loadExisting();
                   },
-                ),
-                if (_loading) ...[
-                  const SizedBox(height: 12),
-                  const LinearProgressIndicator(),
-                ],
-                if (_error != null) ...[
-                  const SizedBox(height: 12),
-                  Text(
-                    _error!,
-                    style: TextStyle(
-                      color: Theme.of(context).colorScheme.error,
-                    ),
-                  ),
-                ],
-              ],
-            ],
           ),
-        ),
+          const SizedBox(height: 16),
+          CurrencySelector(
+            value: _currencyCode,
+            onChanged: (code) => setState(() => _currencyCode = code),
+          ),
+          const SizedBox(height: 16),
+          AppNumericFormField(
+            controller: _amountController,
+            label: localization.donorContributionAmountLabel,
+            enabled: !_loading && !_saving,
+            validator: (value) {
+              final amount = double.tryParse(value?.trim() ?? '');
+              return amount == null || !amount.isFinite || amount < 0
+                  ? localization.donorContributionInvalid
+                  : null;
+            },
+          ),
+          if (_loading) ...[
+            const SizedBox(height: 12),
+            const LinearProgressIndicator(),
+          ],
+          if (_error != null) ...[
+            const SizedBox(height: 12),
+            Text(
+              _error!,
+              style: TextStyle(
+                color: Theme.of(context).colorScheme.error,
+              ),
+            ),
+          ],
+        ],
       ],
     );
   }

@@ -742,5 +742,117 @@
   "areaSquareMeterUnit": "م²",
   "expectedEarningsLabel": "الأجر المتوقع (ريال يمني)",
   "assignmentAreaInvalid": "أدخل مساحة أكبر من صفر.",
-  "assignmentEarningsInvalid": "أدخل أجراً صالحاً غير سالب."
+  "assignmentEarningsInvalid": "أدخل أجراً صالحاً غير سالب.",
+  "resourcesTabLabel": "الموارد",
+  "appLockTitle": "قفل التطبيق",
+  "setAppPasswordTitle": "إنشاء كلمة مرور التطبيق",
+  "passwordLabel": "كلمة المرور",
+  "unlockButton": "فتح القفل",
+  "savePasswordButton": "حفظ كلمة المرور",
+  "passwordsMustMatchError": "يجب أن تتطابق كلمتا المرور.",
+  "appPasswordSaveError": "تعذر حفظ كلمة مرور التطبيق.",
+  "incorrectPasswordError": "كلمة المرور غير صحيحة.",
+  "appPasswordVerifyError": "تعذر التحقق من كلمة مرور التطبيق.",
+  "passwordsDoNotMatchError": "كلمتا المرور غير متطابقتين.",
+  "passwordChangedSuccessBody": "تم تغيير كلمة المرور بنجاح.",
+  "profileAdminTitle": "أحمد محمد (مدير العمليات)",
+  "deletePurchaseTitle": "حذف عملية الشراء",
+  "deletePurchaseConfirmationBody": "هل أنت متأكد من حذف عملية الشراء هذه؟",
+  "currentCampaignLabel": "الحملة الحالية",
+  "targetMosquesCountLabel": "المساجد المستهدفة: {count}",
+  "@targetMosquesCountLabel": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "completionProgressLabel": "نسبة الإنجاز: {completed}/{total}",
+  "@completionProgressLabel": {
+    "placeholders": {
+      "completed": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "allTasksFilterLabel": "الكل",
+  "pendingTasksFilterLabel": "معلقة",
+  "inProgressTasksFilterLabel": "قيد التنفيذ",
+  "completedTasksFilterLabel": "مكتملة",
+  "noTasksForFilterBody": "لا توجد مهام تطابق عامل التصفية المحدد.",
+  "fallbackMosqueNameLabel": "مسجد غير معروف",
+  "fallbackMosqueDistrictLabel": "حي غير معروف",
+  "fallbackMosqueCityLabel": "مدينة غير معروفة",
+  "fallbackWorkerNameLabel": "مفرش ميداني",
+  "noWorkersAssignedToTaskBody": "لم يتم تعيين مفرشين لهذه المهمة بعد.",
+  "carpetProductDescription": "سجاد بلجيكي عالي الجودة",
+  "insulationProductDescription": "لباد وطني عازل (10 ملم)",
+  "glueProductDescription": "صمغ تركي مخصص للمساجد",
+  "deliveredAmountLabel": "تم التسليم: {amount} {unit}",
+  "@deliveredAmountLabel": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      },
+      "unit": {
+        "type": "String"
+      }
+    }
+  },
+  "jumboGlueBoxesLabel": "{count} علب جامبو",
+  "@jumboGlueBoxesLabel": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "glueBoxesLabel": "{count} علب",
+  "@glueBoxesLabel": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "assignedAreaValueLabel": "{area} م²",
+  "@assignedAreaValueLabel": {
+    "placeholders": {
+      "area": {
+        "type": "String"
+      }
+    }
+  },
+  "workerCountValueLabel": "{count} مفرشين",
+  "@workerCountValueLabel": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "supplierLabel": "المورد",
+  "missionAddedSuccessBody": "تمت إضافة الحملة بنجاح.",
+  "missionUpdatedSuccessBody": "تم تحديث الحملة بنجاح.",
+  "missionDeletedSuccessBody": "تم حذف الحملة بنجاح.",
+  "donorAddedSuccessBody": "تمت إضافة فاعل الخير بنجاح.",
+  "donorUpdatedSuccessBody": "تم تحديث بيانات فاعل الخير بنجاح.",
+  "donorDeletedSuccessBody": "تم حذف فاعل الخير بنجاح.",
+  "costEstimateAddedSuccessBody": "تمت إضافة تقدير التكلفة بنجاح.",
+  "costEstimateUpdatedSuccessBody": "تم تحديث تقدير التكلفة بنجاح.",
+  "missionDonorAddedSuccessBody": "تمت إضافة المساهمة بنجاح.",
+  "missionDonorDeletedSuccessBody": "تم حذف المساهمة بنجاح.",
+  "workerAssignedSuccessBody": "تم تعيين المفرش بنجاح.",
+  "workerAssignmentUpdatedSuccessBody": "تم تحديث تعيين المفرش بنجاح.",
+  "workerRemovedSuccessBody": "تمت إزالة المفرش من المهمة.",
+  "missionTaskValuesInvalidError": "بيانات مهمة المسجد غير صالحة.",
+  "missionTaskStatusInvalidError": "حالة مهمة المسجد غير صالحة.",
+  "missionTaskStatusTransitionInvalidError": "لا يمكن الانتقال إلى حالة المهمة المحددة.",
+  "deliveredQuantitiesNonNegativeError": "يجب ألا تكون الكميات المستلمة سالبة.",
+  "deliveredQuantitiesExceedPlannedError": "لا يمكن أن تتجاوز الكميات المستلمة الكميات المطلوبة.",
+  "arabicLanguageLabel": "العربية",
+  "englishLanguageLabel": "الإنجليزية"
 }

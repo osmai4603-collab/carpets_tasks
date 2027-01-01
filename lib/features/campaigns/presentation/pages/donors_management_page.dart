@@ -232,7 +232,10 @@ class _DonorsManagementViewState extends State<_DonorsManagementView>
                                     context,
                                   ).textTheme.titleMedium,
                                 ),
-                                Text(donor.phone),
+                                Text(
+                                  donor.phone,
+                                  textDirection: TextDirection.ltr,
+                                ),
                               ],
                             ),
                           ),

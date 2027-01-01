@@ -20,7 +20,8 @@ class MissionDonorsCubit extends Cubit<MissionDonorsState> {
     final failureOrMissionDonors = await getMissionDonorsUseCase(missionId);
     failureOrMissionDonors.fold(
       (failure) => emit(MissionDonorsError(message: failure.message)),
-      (missionDonors) => emit(MissionDonorsLoaded(missionDonors: missionDonors)),
+      (missionDonors) =>
+          emit(MissionDonorsLoaded(missionDonors: missionDonors)),
     );
   }
 
@@ -30,7 +31,11 @@ class MissionDonorsCubit extends Cubit<MissionDonorsState> {
     failureOrId.fold(
       (failure) => emit(MissionDonorsError(message: failure.message)),
       (_) {
-        emit(const MissionDonorActionSuccess(message: 'Mission donor added successfully'));
+        emit(
+          const MissionDonorActionSuccess(
+            message: 'missionDonorAddedSuccessBody',
+          ),
+        );
         fetchMissionDonors(missionDonor.missionId);
       },
     );
@@ -42,7 +47,11 @@ class MissionDonorsCubit extends Cubit<MissionDonorsState> {
     failureOrUnit.fold(
       (failure) => emit(MissionDonorsError(message: failure.message)),
       (_) {
-        emit(const MissionDonorActionSuccess(message: 'Mission donor deleted successfully'));
+        emit(
+          const MissionDonorActionSuccess(
+            message: 'missionDonorDeletedSuccessBody',
+          ),
+        );
         fetchMissionDonors(missionId);
       },
     );
